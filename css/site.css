@@ -2775,15 +2775,27 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 @media (prefers-reduced-motion: reduce) { .mjb-entre, .mjb-eclate, .mjb-secoue { animation: none; } }
 
 /* ---------- Paramètres › Sons (v10.61, demande du 26/11/2026) : curseurs de volume et vibration à 4 niveaux ---------- */
-.sons-reglage { display: grid; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
-.sons-reglage > label, .sons-vib legend { font-weight: 800; display: flex; justify-content: space-between; gap: 8px; padding: 0; }
-.sons-valeur { font-weight: 700; color: var(--encre-douce); }
+/* v10.67 (30/11/2026) : page épurée, sans textes d'aide ; vibration en une rangée de 4 choix égaux, texte centré. */
+.sons-carte { padding-block: 4px; }
+.sons-reglage { display: grid; gap: 4px; min-width: 0; border: 0; margin: 0; padding: 16px 0; border-bottom: var(--contour-fin) solid var(--parchemin-bord); }
+.sons-reglage:last-child { border-bottom: 0; }
+.sons-entete { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sons-entete label, .sons-vib legend { font-weight: 800; padding: 0; }
+.sons-valeur { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--encre-douce); }
 .sons-reglage input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--encre); }
-.sons-vib { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.sons-vib legend { grid-column: 1 / -1; }
-.sons-vib label { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; }
-.sons-vib input { width: 22px; height: 22px; accent-color: var(--encre); flex: none; }
-.sons-vib .petit { grid-column: 1 / -1; }
+.sons-vib legend { margin-bottom: 10px; }
+.sons-choix { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--contour) solid var(--encre); border-radius: 12px; overflow: hidden; background: #fff; }
+.sons-choix label { position: relative; display: block; }
+.sons-choix label + label { border-left: var(--contour-fin) solid var(--encre); }
+.sons-choix input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.sons-choix span { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 6px; text-align: center; font-weight: 700; font-size: .95rem; }
+.sons-choix input:checked + span { background: var(--encre); color: #fff; }
+.sons-choix input:focus-visible + span { outline: 3px solid var(--rouge); outline-offset: -3px; }
+@media (max-width: 400px) {
+  .sons-choix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sons-choix label:nth-child(odd) { border-left: 0; }
+  .sons-choix label:nth-child(n+3) { border-top: var(--contour-fin) solid var(--encre); }
+}
 
 /* ---------- Boutons : charte v10.64 (choix de l'utilisateur, 30/11/2026, backlog lignes 575 et 576) ----------
    « Bois » (style 5 de la page de test) : Commencer l'aventure, Défi du jour, Mini-jeux.

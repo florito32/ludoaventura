@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.67', date: '2026-11-30', changes: [
+    "Page « Sons et vibration » plus claire : les textes d’aide sont supprimés, chaque réglage a sa ligne (nom à gauche, pourcentage à droite) et la vibration se choisit parmi 4 boutons alignés au lieu de ronds à cocher."
+  ] },
   { v: '10.66', date: '2026-11-30', changes: [
     "Nouveau mini-jeu « Les bulles » : éclate les 10 bulles dans l’ordre, du plus petit chiffre au plus grand. Quand tu as tout éclaté, 10 nouvelles bulles arrivent, avec des chiffres de plus en plus grands (jusqu’à 20, puis 30…). Une minute, 3 cœurs, 1 point par bulle, et ton record est gardé."
   ] },
