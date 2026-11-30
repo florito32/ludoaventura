@@ -42,7 +42,7 @@ test('Mini-jeux : la liste, « Qui joue ? », la fabrique à mots et +10 étoile
   await page.locator('#btn-minijeux').click();
   await expect(page.getByRole('heading', { name: 'Mini-jeux' })).toBeVisible();
   const carte = page.locator('.minijeu-carte[data-jeu="fabrique"]');
-  await expect(page.locator('.minijeu-carte')).toHaveCount(8); // La fabrique à mots, Les sons (v10.43), Course aux étoiles, Aventure des multiplications (v10.47), Quiz (v10.51), Chasse aux lettres (v10.54), Attrape le chiffre (v10.63), Les bulles (v10.66)
+  await expect(page.locator('.minijeu-carte')).toHaveCount(10); // La fabrique à mots, Les sons (v10.43), Course aux étoiles, Aventure des multiplications (v10.47), Quiz (v10.51), Chasse aux lettres (v10.54), Attrape le chiffre (v10.63), Les bulles (v10.66), Alphabet dans l'ordre et Compte les objets (v10.72)
   await expect(carte).toContainText('La fabrique à mots');
   await expect(carte).not.toContainText('+10'); // v10.54 : la tuile ne dit que le nom (les étoiles sont dites en haut de l'écran)
   expect(await debordements(page)).toEqual([]);

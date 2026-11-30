@@ -63,7 +63,16 @@ def bulles(page):
     page.evaluate("() => { const j = window.MJBulles.courant(); j.bulles.slice(0, 3).forEach(b => b.el.click()); }")  # 3 éclatées : on voit le jeu en cours
     page.wait_for_timeout(400)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles}
+def alphabet(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis les 10 bulles
+    page.evaluate("() => { const j = window.MJAlphabet.courant(); j.bulles.slice(0, 3).forEach(b => b.el.click()); }")
+
+def compte(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis la première question
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte}
 
 def main(ids):
     with sync_playwright() as p:

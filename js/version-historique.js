@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.72', date: '2026-11-30', changes: [
+    "Deux nouveaux mini-jeux d’une minute, 3 cœurs, avec record : « Alphabet dans l’ordre » (10 bulles-lettres à éclater dans l’ordre de l’alphabet, puis d’autres arrivent ; majuscule, minuscule ou mélange, imprimerie ou cursive au choix) et « Compte les objets » (compte de 1 à 10 objets et touche le bon chiffre, question après question)."
+  ] },
   { v: '10.71', date: '2026-11-30', changes: [
     "Les bulles : dix niveaux au choix avant de jouer. Niveau 1 : chiffres de 1 à 10, niveau 2 : de 1 à 20, niveau 3 : de 1 à 30… jusqu’au niveau 10 : de 1 à 100. Le niveau choisi reste le même à chaque vague (toujours 10 bulles) et il est gardé pour la prochaine partie."
   ] },
