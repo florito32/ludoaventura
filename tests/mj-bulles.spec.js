@@ -1,5 +1,5 @@
 // Mini-jeu « Les bulles » (v10.66, demande du 30/11/2026, backlog ligne 584) : js/mj-bulles.js.
-// 10 bulles à éclater dans l'ordre (du plus petit chiffre au plus grand), vagues successives (1 à 10, puis 10 chiffres entre 1 et 20, entre 1 et 30…),
+// 10 bulles à éclater dans l'ordre (du plus petit chiffre au plus grand), vagues successives ; v10.70 : 10 niveaux au choix (1 à 10, 1 à 20 … 1 à 100), le même à chaque vague,
 // 1 point par bulle, 3 cœurs, une minute, record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
 const { test, expect } = require('@playwright/test');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
@@ -69,7 +69,7 @@ test('Les bulles : 10 bulles au départ (1 à 10), de plus en plus grosses, sans
   expect(await debordements(page)).toEqual([]);
 });
 
-test('Les bulles : éclater dans l\'ordre = 1 point par bulle ; une fois les 10 éclatées, 10 nouvelles bulles (1 à 20 puis 1 à 30…) toujours dans l\'ordre @smoke', async ({ page }) => {
+test('Les bulles : éclater dans l\'ordre = 1 point par bulle ; une fois les 10 éclatées, 10 nouvelles bulles (même niveau) toujours dans l\'ordre @smoke', async ({ page }) => {
   await ouvrir(page);
   await jouer(page);
   await eclater(page, 4);
@@ -78,20 +78,42 @@ test('Les bulles : éclater dans l\'ordre = 1 point par bulle ; une fois les 10 
   await expect(page.locator('.rep-bons')).toHaveText('✓ 4');
   await expect(page.locator('.mjb-bulle')).toHaveCount(6); // les bulles éclatées disparaissent
   await eclater(page, 6);
-  // vague 2 : 10 nouvelles bulles, 10 chiffres distincts entre 1 et 20, rangés du plus petit au plus grand
+  // vague 2 : 10 nouvelles bulles (niveau 1 par défaut : toujours 1 à 10), rangées du plus petit au plus grand
   await expect.poll(async () => (await etat(page)).vagues).toBe(2);
   await expect(page.locator('.mjb-bulle')).toHaveCount(10);
   e = await etat(page);
   expect(e.bons).toBe(10); expect(e.suivant).toBe(0);
-  expect(new Set(e.nums).size).toBe(10);
-  expect(Math.max(...e.nums)).toBeLessThanOrEqual(20); expect(Math.min(...e.nums)).toBeGreaterThanOrEqual(1);
-  expect(e.nums).toEqual([...e.nums].sort((a, b) => a - b));
+  expect(e.nums).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
   expect(await debordements(page)).toEqual([]);
   await eclater(page, 10);
   await expect.poll(async () => (await etat(page)).vagues).toBe(3);
   e = await etat(page);
-  expect(e.bons).toBe(20); expect(Math.max(...e.nums)).toBeLessThanOrEqual(30);
+  expect(e.bons).toBe(20);
   await expect(page.locator('.rep-bons')).toHaveText('✓ 20');
+});
+
+test('Les bulles : 10 niveaux à la préparation (1 à 10 … 1 à 100) ; le niveau choisi reste le même à chaque vague et est gardé @smoke', async ({ page }) => {
+  await ouvrir(page);
+  const niv = page.locator('.mjb-niveau');
+  await expect(niv).toHaveCount(10);
+  await expect(niv.nth(0)).toContainText('1 à 10'); await expect(niv.nth(1)).toContainText('1 à 20'); await expect(niv.nth(9)).toContainText('1 à 100');
+  await expect(niv.nth(0)).toHaveAttribute('aria-pressed', 'true'); // niveau 1 par défaut
+  expect(await debordements(page)).toEqual([]);
+  const b = await page.locator('.rep-jouer').boundingBox();
+  expect(b.y + b.height).toBeLessThanOrEqual(page.viewportSize().height + 1);
+  await niv.nth(2).click(); // niveau 3 : 1 à 30
+  await expect(niv.nth(2)).toHaveAttribute('aria-pressed', 'true'); await expect(niv.nth(0)).toHaveAttribute('aria-pressed', 'false');
+  await jouer(page);
+  for (let v = 1; v <= 3; v++) {
+    await expect.poll(async () => (await etat(page)).vagues).toBe(v);
+    const e = await etat(page);
+    expect(new Set(e.nums).size).toBe(10); expect(Math.min(...e.nums)).toBeGreaterThanOrEqual(1); expect(Math.max(...e.nums)).toBeLessThanOrEqual(30);
+    expect(e.nums).toEqual([...e.nums].sort((a, c) => a - c));
+    await eclater(page, 10);
+  }
+  // niveau 10 : jusqu'à 100 ; le niveau est gardé pour le profil
+  const r = await page.evaluate(() => { const M = window.MJBulles; let max = 0, ok = true; for (let k = 0; k < 300; k++) { const n = M.chiffresVague(10); max = Math.max(max, ...n); if (new Set(n).size !== 10 || Math.min(...n) < 1 || n.some((x, i) => i && x < n[i - 1])) ok = false; } return { max, ok }; });
+  expect(r.ok).toBe(true); expect(r.max).toBeLessThanOrEqual(100); expect(r.max).toBeGreaterThan(50);
 });
 
 test('Les bulles : une mauvaise bulle coûte un cœur et ne donne pas de point ; à 0 cœur, la partie se termine', async ({ page }) => {
@@ -196,7 +218,7 @@ test('Les bulles : le placement ne fait jamais se toucher les bulles (zone de t�
         for (let j = i + 1; j < 10; j++) if (Math.hypot(x - p[j].x * W, y - p[j].y * H) < r + d[j] / 2 - 0.5) touche++;
       }
     }
-    for (let v = 1; v <= 12; v++) { const n = M.chiffresVague(v); if (n.length !== 10 || new Set(n).size !== 10 || n.some((x, i) => i && x < n[i - 1]) || Math.max(...n) > Math.min(100, 10 * v)) mauvaisRang++; }
+    for (let v = 1; v <= 10; v++) { const n = M.chiffresVague(v); if (n.length !== 10 || new Set(n).size !== 10 || n.some((x, i) => i && x < n[i - 1]) || Math.max(...n) > 10 * v) mauvaisRang++; }
     return { touche, hors, mauvaisRang, v1: M.chiffresVague(1) };
   });
   expect(r.mauvaisRang).toBe(0);

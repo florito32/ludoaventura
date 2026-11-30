@@ -1,11 +1,11 @@
 // Mini-jeu « Les bulles » (v10.66, demande du 30/11/2026, backlog ligne 584), tiré du jeu « Les bulles » de Baby jeux (js/baby.js, meca « bulles »).
 // Une partie d'une minute : 10 bulles numérotées sont à l'écran, à éclater dans l'ordre, du plus petit chiffre au plus grand. Quand les 10 sont
 // éclatées, 10 autres bulles apparaissent aussitôt (une « vague »), à éclater dans l'ordre aussi, et ainsi de suite jusqu'à la fin du temps.
-// Choix de l'utilisateur (30/11/2026) : chiffres de 1 à 10 à la 1re vague, 10 chiffres tirés entre 1 et 20 à la 2e, entre 1 et 30 à la 3e, etc.
-// (toujours 10 bulles par écran) ; 1 point par bulle éclatée ; 3 cœurs : toucher une mauvaise bulle en coûte un, plus de cœur = fin de partie.
-// Hypothèses à valider : durée 60 s ; plafond des chiffres à 100 (vague 10 et suivantes) ; la taille et la couleur suivent le RANG de la bulle
-// dans la vague (la plus petite = la plus petite bulle), comme dans Baby jeux où elles suivent le chiffre ; bulles immobiles ; record = un
-// seul par profil (points), dans la table commune des mini-jeux (outils/supabase/20261130_mj_parties.sql), recopié sur l'appareil.
+// v10.70 (demande du 30/11/2026) : 10 NIVEAUX au choix à la préparation : niveau 1 = chiffres de 1 à 10, niveau 2 = de 1 à 20, … niveau 10 = de 1 à 100 ;
+// le niveau choisi reste le même à chaque vague (10 chiffres distincts tirés dans la plage, toujours 10 bulles par écran) ; 1 point par bulle éclatée ; 3 cœurs : toucher une mauvaise bulle en coûte un, plus de cœur = fin de partie.
+// Hypothèses à valider : durée 60 s ; un seul record par profil (tous niveaux confondus, le niveau joué est envoyé en « variante ») ; la taille et la couleur suivent le RANG de la bulle
+// dans la vague (la plus petite = la plus petite bulle), comme dans Baby jeux où elles suivent le chiffre ; bulles immobiles ; record
+// (points), dans la table commune des mini-jeux (outils/supabase/20261130_mj_parties.sql), recopié sur l'appareil.
 // Le mode Mini-jeux (js/minijeux.js) lance ce module : window.MJBulles.monter(hote, { profil, fini(gagne, ligneHtml) }) → { detruire() }.
 // Les styles de l'écran (bandeau, zone de jeu, préparation) sont ceux de la Chasse aux lettres (.rep-*), les bulles ont les leurs (.mjb-*).
 (function (racine) {
@@ -15,20 +15,22 @@
   var NB = 10;          // bulles par écran
   var DUREE = 60;       // secondes
   var VIES = 3;
-  var MAX_CHIFFRE = 100; // les chiffres montent de 10 par vague, jusqu'à 100
+  var NIVEAUX = 10;     // niveau k : chiffres de 1 à 10 × k (niveau 10 : 1 à 100)
   var COMPTE = 3;       // décompte avant le départ (secondes, non compté dans la minute)
   var PAUSE_VAGUE = 350; // ms entre la dernière bulle éclatée et la vague suivante
   var DELAI_BASE = 4000; // au plus 4 s d'attente de la base
   var CLE_RECORDS = 'ludoaventura-mj-bulles-records-v1';
+  var CLE_NIVEAU = 'ludoaventura-mj-bulles-niveau-v1'; // dernier niveau joué, par profil
   var TEINTES = [210, 0, 130, 45, 280, 20, 175, 320, 80, 240]; // une couleur par rang (comme Baby jeux)
 
   function alea(n) { return Math.floor(Math.random() * n); }
   function melanger(t) { for (var i = t.length - 1; i > 0; i--) { var j = alea(i + 1), x = t[i]; t[i] = t[j]; t[j] = x; } return t; }
   function diametre(rang) { return Math.round(40 + 3.6 * Math.min(10, Math.max(1, rang))); } // rang 1 à 10 : 44 à 76 px
 
-  // Les 10 chiffres d'une vague (1 = la première), rangés du plus petit au plus grand : 1 à 10, puis 10 tirés entre 1 et 20, entre 1 et 30…
-  function chiffresVague(vague) {
-    var max = Math.min(MAX_CHIFFRE, NB * Math.max(1, vague)), tous = [], i;
+  function niveauValide(n) { n = Math.round(Number(n)); return n >= 1 && n <= NIVEAUX ? n : 1; }
+  // Les 10 chiffres d'une vague au niveau choisi (1 à 10) : 10 chiffres distincts tirés entre 1 et 10 × niveau, rangés du plus petit au plus grand.
+  function chiffresVague(niveau) {
+    var max = NB * niveauValide(niveau), tous = [], i;
     for (i = 1; i <= max; i++) tous.push(i);
     return melanger(tous).slice(0, NB).sort(function (a, b) { return a - b; });
   }
@@ -59,24 +61,33 @@
   function record(profil) { return Number(charger()[profil || 'invite']) || 0; }
   function garderRecord(profil, n) { var r = charger(); r[profil || 'invite'] = n; try { localStorage.setItem(CLE_RECORDS, JSON.stringify(r)); } catch (e) { /* stockage bloqué : sans importance */ } }
 
+  function niveauGarde(profil) { try { var v = JSON.parse(localStorage.getItem(CLE_NIVEAU)); return niveauValide(v && v[profil || 'invite']); } catch (e) { return 1; } }
+  function garderNiveau(profil, n) { try { var v = JSON.parse(localStorage.getItem(CLE_NIVEAU)) || {}; v[profil || 'invite'] = n; localStorage.setItem(CLE_NIVEAU, JSON.stringify(v)); } catch (e) { /* sans importance */ } }
+
   var actif = null; // partie en cours (pour les tests)
-  var api = { JEU: JEU, NB: NB, DUREE: DUREE, VIES: VIES, chiffresVague: chiffresVague, placer: placer, diametre: diametre, record: record, garderRecord: garderRecord, courant: function () { return actif; } };
+  var api = { JEU: JEU, NB: NB, NIVEAUX: NIVEAUX, DUREE: DUREE, VIES: VIES, chiffresVague: chiffresVague, niveauValide: niveauValide, placer: placer, diametre: diametre, record: record, garderRecord: garderRecord, courant: function () { return actif; } };
 
   function monter(hote, opts) {
     opts = opts || {};
     // Tests : window.AVENTURA_BULLES = { duree (s), compte (s), compteMs } raccourcit la partie.
     var cfg = racine.AVENTURA_BULLES || {};
     var duree = cfg.duree > 0 ? cfg.duree : DUREE, compte = cfg.compte >= 0 ? cfg.compte : COMPTE;
-    var profil = opts.profil || 'invite', vivant = true, jeu = null, timer = null, depart = null, vague = null;
+    var profil = opts.profil || 'invite', niveau = niveauGarde(opts.profil || 'invite'), vivant = true, jeu = null, timer = null, depart = null, vague = null;
     var reduit = racine.matchMedia && racine.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ---------- Préparation ----------
     function texteRecord() { var r = record(profil); return r ? 'Record : <strong>' + r + ' bulle' + (r > 1 ? 's' : '') + '</strong>' : 'Record : <strong>à battre !</strong>'; }
     function prep() {
-      hote.innerHTML = '<div class="rep rep-prep mj-bulles"><p class="rep-record">🏅 ' + texteRecord() + '</p>' +
+      var h = '<div class="rep rep-prep mj-bulles"><p class="rep-record">🏅 ' + texteRecord() + '</p>' +
         '<p class="mjb-regle">Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand. Quand tu as tout éclaté, d’autres bulles arrivent. Tu as ' + VIES + ' cœurs : une erreur en coûte un.</p>' +
-        '<button type="button" class="btn btn-principal rep-jouer" data-jouer="1">Jouer ! (' + duree + ' s)</button></div>';
+        '<div class="mjb-niveaux" role="group" aria-label="Niveau : les chiffres vont de 1 à…">';
+      for (var k = 1; k <= NIVEAUX; k++) h += '<button type="button" class="rep-touche mjb-niveau" data-niveau="' + k + '" aria-pressed="false" aria-label="Niveau ' + k + ', chiffres de 1 à ' + NB * k + '"><span class="mjb-niv-n">Niveau ' + k + '</span><span class="mjb-niv-p">1 à ' + NB * k + '</span></button>';
+      hote.innerHTML = h + '</div><button type="button" class="btn btn-principal rep-jouer" data-jouer="1">Jouer ! (' + duree + ' s)</button></div>';
+      majNiveaux();
       chargerRecord();
+    }
+    function majNiveaux() {
+      Array.prototype.forEach.call(hote.querySelectorAll('[data-niveau]'), function (b) { b.setAttribute('aria-pressed', String(Number(b.getAttribute('data-niveau')) === niveau)); });
     }
     // Le record du profil est lu dans Supabase (si le joueur est connecté) ; le plus haut de la base et de l'appareil est gardé.
     function chargerRecord() {
@@ -97,7 +108,7 @@
       return s;
     }
     function lancer() {
-      jeu = { bons: 0, vagues: 0, vies: VIES, bulles: [], suivant: 0, fini: false, debut: 0, enVague: false };
+      jeu = { niveau: niveau, bons: 0, vagues: 0, vies: VIES, bulles: [], suivant: 0, fini: false, debut: 0, enVague: false };
       actif = jeu;
       hote.innerHTML = '<div class="rep rep-jeu mj-bulles"><div class="rep-hud"><div class="rep-cible"><span class="mj-coeurs" data-coeurs></span></div>' +
         '<div class="rep-temps" role="timer" aria-live="off"><span class="rep-chrono">' + fmt(duree) + '</span><div class="rep-barre" aria-hidden="true"><span></span></div></div>' +
@@ -134,7 +145,7 @@
       if (!jeu || jeu.fini) return;
       jeu.vagues++; jeu.suivant = 0; jeu.enVague = true;
       Array.prototype.forEach.call(jeu.aire.querySelectorAll('.mjb-bulle'), function (b) { b.parentNode.removeChild(b); });
-      var nums = chiffresVague(jeu.vagues), diams = nums.map(function (n, i) { return diametre(i + 1); });
+      var nums = chiffresVague(jeu.niveau), diams = nums.map(function (n, i) { return diametre(i + 1); });
       var W = jeu.aire.clientWidth || 300, H = jeu.aire.clientHeight || 300;
       // v10.63 (aucun défilement) : sur un écran court la zone est plus petite ; les bulles rétrécissent ensemble (même proportions)
       // pour occuper au plus ~40 % de la zone et rester sans se toucher. Jamais plus grosses que d'habitude, au plus petit 28 px.
@@ -190,7 +201,7 @@
       var C = racine.Compte, envoi;
       if (C && C.rpc) {
         envoi = Promise.race([
-          C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: n, p_temps_ms: null, p_erreurs: perdus, p_variante: '', p_joueur: opts.profil || '' }),
+          C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: n, p_temps_ms: null, p_erreurs: perdus, p_variante: 'niveau-' + j.niveau, p_joueur: opts.profil || '' }),
           new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })
         ]).catch(function () { return null; });
       } else envoi = Promise.resolve(null);
@@ -208,7 +219,11 @@
     }
 
     // ---------- Branchements ----------
-    function clic(e) { if (e.target.closest('[data-jouer]')) lancer(); }
+    function clic(e) {
+      var b = e.target.closest('[data-niveau]');
+      if (b) { niveau = niveauValide(b.getAttribute('data-niveau')); garderNiveau(profil, niveau); majNiveaux(); return; }
+      if (e.target.closest('[data-jouer]')) lancer();
+    }
     hote.addEventListener('click', clic);
     prep();
 

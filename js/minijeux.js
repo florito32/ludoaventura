@@ -30,7 +30,7 @@
     { id: 'quiz', nom: 'Quiz', icone: '❓', module: 'MJQuiz', aide: 'Histoire et Géographie : 10 ou 15 questions, 15 secondes pour répondre, un niveau de 1 à 10 à choisir.' },
     { id: 'reperes', nom: 'Chasse aux lettres', icone: '🔎', module: 'MJReperes', aide: 'Trouve le plus de fois possible la lettre demandée en une minute : b ou d, m ou n…' },
     { id: 'chiffres', nom: 'Attrape le chiffre', icone: '🎲', module: 'MJChiffres', aide: 'Trouve le plus de fois possible le chiffre demandé en une minute : 6 ou 9, 2 ou 5, 3 ou 8…' },
-    { id: 'bulles', nom: 'Les bulles', icone: '🫧', module: 'MJBulles', aide: 'Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' }
+    { id: 'bulles', nom: 'Les bulles', icone: '🫧', module: 'MJBulles', aide: 'Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand, puis d’autres arrivent. 10 niveaux (de 1 à 10 jusqu’à de 1 à 100), 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 
