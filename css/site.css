@@ -2827,6 +2827,13 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 @keyframes mja-entre { from { transform: scale(.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .mja-entre { animation: none; } }
 .mj-ajoute .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+/* « Les doigts » (v10.81) : la consigne et une ou deux mains (dessins de Baby jeux), au-dessus du même pavé de 1 à 10. */
+.mjd-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; container-type: size; }
+.mjd-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 2cqh, 14px); width: 100%; max-height: 100%; padding: 0 6px; text-align: center; }
+.mjd-phrase { margin: 0; font-weight: 700; font-size: clamp(.95rem, min(5.4cqw, 11cqh), 1.9rem); line-height: 1.2; }
+.mjd-mains { display: flex; justify-content: center; max-width: 100%; }
+.mjd-mains .baby-main { height: clamp(60px, min(52cqh, 34cqw), 230px); max-width: 46cqw; }
+.mj-doigts .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
 .mjo-corps { display: flex; flex-direction: column; min-height: 0; }
 .mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
@@ -3031,7 +3038,7 @@ main { min-height: 0; overflow: hidden; }
 /* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (13 mini-jeux depuis v10.78 : 5 rangées sur 320 à 390 px de large). */
 @media (max-height: 900px) and (max-width: 520px), (max-height: 680px) {
   #minijeux-corps .minijeux-intro { margin: 0 0 4px; font-size: .9rem; }
-  #minijeux-corps .minijeux-liste { gap: 10px 8px; padding-top: 6px; }
+  #minijeux-corps .minijeux-liste { gap: 10px 8px; padding-top: 6px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } /* v10.81 : 3 colonnes dès 300 px de large (15 tuiles) */
   #minijeux-corps .minijeu-ico { font-size: 1.5rem; }
   #minijeux-corps .minijeu-carte { padding: 3px 2px; gap: 2px; }
   #minijeux-corps .minijeu-nom { font-size: .7rem; line-height: 1.1; }

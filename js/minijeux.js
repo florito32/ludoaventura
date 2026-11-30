@@ -36,7 +36,8 @@
     { id: 'manque', nom: 'Le chiffre qui manque', icone: '❓', module: 'MJManque', aide: 'Trouve le chiffre qui manque dans une suite de quatre chiffres (de 1 à 10). 1 minute, 3 cœurs.' },
     { id: 'ordre', nom: 'Du plus petit au plus grand', icone: '📶', module: 'MJOrdre', aide: 'Touche les quatre chiffres (de 1 à 10) du plus petit au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' },
     { id: 'plus', nom: 'Où y en a-t-il le plus ?', icone: '⚖️', module: 'MJPlus', aide: 'Deux paniers : touche celui qui contient le plus d’objets (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'ajoute', nom: 'J’en ajoute', icone: '➕', module: 'MJAjoute', aide: 'Tu as quelques objets et on t’en donne encore : combien en as-tu en tout ? Touche le bon chiffre (de 1 à 10). 1 minute, 3 cœurs.' }
+    { id: 'ajoute', nom: 'J’en ajoute', icone: '➕', module: 'MJAjoute', aide: 'Tu as quelques objets et on t’en donne encore : combien en as-tu en tout ? Touche le bon chiffre (de 1 à 10). 1 minute, 3 cœurs.' },
+    { id: 'doigts', nom: 'Les doigts', icone: '✋', module: 'MJDoigts', aide: 'Compte les doigts levés (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 
