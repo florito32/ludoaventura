@@ -343,3 +343,34 @@ test('Aventure : le bouton retour arrête le jeu sans étoiles, le clavier ne bo
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThanOrEqual(y);
   expect((await compte(page)) - avant).toBe(0);
 });
+
+// Backlog ligne 582 : le score de l'Aventure est enregistré dans la table commune des mini-jeux (jeu « aventure ») ; un record par profil.
+test('Aventure : record lu (record_mj) au choix des tables, score enregistré (enregistrer_mj), nouveau record et « mieux que X % » @smoke', async ({ page }) => {
+  await accueil(page);
+  await page.evaluate(() => {
+    window.__appels = [];
+    window.Compte.rpc = (nom, corps) => {
+      window.__appels.push([nom, corps]);
+      if (nom === 'record_mj') return Promise.resolve({ score: 1, temps_ms: null });
+      if (nom === 'enregistrer_mj') return Promise.resolve({ record_avant: 1, record: Math.max(1, corps.p_score), joueurs: 5, battus: 4, pourcentage: 80 });
+      return Promise.resolve(null);
+    };
+  });
+  await ouvrir(page, 'Aventure des multiplications');
+  await expect(page.locator('.mj-aventure [data-record]')).toContainText('Ton record : 1 bonne caisse');
+  await page.locator('.mj-aventure [data-toutes]').click();
+  await page.locator('[data-jouer]').click();
+  await expect.poll(async () => (await jeu(page)).statut).toBe('playing');
+  await casserBonne(page); await casserBonne(page);
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  for (const i of fausses) await casser(page, i);
+  await expect(page.locator('.minijeu-fin')).toContainText('Nouveau record', { timeout: 8000 });
+  await expect(page.locator('.minijeu-fin')).toContainText('mieux que 80 %');
+  const envoi = (await page.evaluate(() => window.__appels)).filter((a) => a[0] === 'enregistrer_mj');
+  expect(envoi).toHaveLength(1);
+  expect(envoi[0][1]).toMatchObject({ p_jeu: 'aventure', p_score: 2, p_temps_ms: null, p_erreurs: 3, p_variante: '1,2,3,4,5,6,7,8,9,10' });
+  // Rejouer : le record de l'appareil (2) est affiché au choix des tables.
+  await page.locator('#minijeu-rejouer').click();
+  await expect(page.locator('.mj-aventure [data-record]')).toContainText('Ton record : 2 bonnes caisses');
+  expect(await debordements(page)).toEqual([]);
+});

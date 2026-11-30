@@ -7,6 +7,9 @@
 // cœur par niveau (3 au plus) ; la partie s'arrête à 0 cœur. Niveaux 1 à 5 : chiffre × 1 à 10 ; 6 à 10 : chiffre × 1 à 20 ; 11 et plus :
 // chiffre × 20 à 30. Score = nombre de bonnes caisses cassées. Chaque niveau cache 2 étoiles à ramasser (en plus des 10 étoiles de la partie).
 // Décors : js/mj-aventure-themes.js ; dessins (sol, trou, caisses, personnage…) : js/mj-aventure-dessin.js.
+// Classement (backlog ligne 582) : un record par profil (meilleur score, toutes tables confondues), dans la table commune des mini-jeux
+// (jeu « aventure », outils/supabase/20261130_mj_parties.sql : enregistrer_mj / record_mj), recopié sur l'appareil pour le hors connexion.
+// Les tables jouées sont gardées en « variante » ; erreurs = cœurs perdus. Hypothèse à valider : un seul record, quelles que soient les tables.
 (function () {
   'use strict';
 
@@ -22,6 +25,8 @@
   var BARRIERE_W = 16, BARRIERE_H = 130; // trop haute pour être sautée (saut ≈ 97)
   var ETOILES_PAR_NIVEAU = 2;
   var CLE_TABLES = 'ludoaventura-mj-aventure-tables-v1';
+  var CLE_RECORDS = 'ludoaventura-mj-aventure-records-v1';
+  var JEU = 'aventure', DELAI_BASE = 4000;   // au plus 4 s d'attente de la base (record au choix des tables, enregistrement à la fin)
   var T = window.MJAventureThemes, D = window.MJAventureDessin;
 
   function charger() {
@@ -29,6 +34,10 @@
     return [];
   }
   function garder(t) { try { localStorage.setItem(CLE_TABLES, JSON.stringify(t)); } catch (e) { /* sans importance */ } }
+  // Records de l'appareil, par profil : { "j-1": 12, "invite": 4 }.
+  function records() { try { var r = JSON.parse(localStorage.getItem(CLE_RECORDS)); if (r && typeof r === 'object') return r; } catch (e) { /* stockage bloqué */ } return {}; }
+  function record(profil) { return Number(records()[profil || 'invite']) || 0; }
+  function garderRecord(profil, n) { var r = records(); r[profil || 'invite'] = n; try { localStorage.setItem(CLE_RECORDS, JSON.stringify(r)); } catch (e) { /* sans importance */ } }
   function melanger(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function entier(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
   function reduit() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -78,6 +87,7 @@
     for (var n = 1; n <= 10; n++) h += '<button type="button" class="mj-puce" data-table="' + n + '" aria-pressed="false">' + n + '</button>';
     h += '</div><button type="button" class="mj-lien" data-toutes>Toutes</button>' +
         '<p class="petit" data-aide role="status"></p>' +
+        '<p class="petit" data-record></p>' +
         '<button type="button" class="btn btn-principal" data-jouer disabled>Jouer</button>' +
       '</div>' +
       '<div data-ecran="jeu" hidden>' +
@@ -103,12 +113,26 @@
 
     /* ---------- État ---------- */
     var tables = charger(), statut = 'choix';   // choix | playing | iris | lost
-    var niveau = 1, score = 0, etoilesPrises = 0, coeurs = COEURS, cible = 0;
+    var niveau = 1, score = 0, etoilesPrises = 0, coeurs = COEURS, cible = 0, pertes = 0;   // pertes : cœurs perdus dans la partie
     var monde = null, joueur, camX = 0, ambiance = null, pal = null, iris = null, banniere = null;
     var particules = [], flottants = [], dernierSur = { x: 60, y: GROUND - 30 };
     var entree = { left: false, right: false, jump: false }, tampon = 0, coyote = 0;
     var actif = true, raf = 0, dernier = 0, temps = 0, attente = [], fini = false, observateur = null;
 
+    var profil = (opts && opts.profil) || '';
+    function texteRecord() { var r = record(profil); return r ? 'Ton record : ' + r + ' bonne' + (r > 1 ? 's' : '') + ' caisse' + (r > 1 ? 's' : '') : 'Record : à battre !'; }
+    function majRecord() { var el = $('[data-record]'); if (el) el.textContent = '🏅 ' + texteRecord(); }
+    // Le record du profil est lu dans Supabase (joueur connecté) ; on garde le plus haut de la base et de l'appareil.
+    function chargerRecord() {
+      majRecord();
+      var C = window.Compte; if (!C || !C.rpc) return;
+      Promise.race([C.rpc('record_mj', { p_jeu: JEU, p_joueur: profil }), new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })]).then(function (r) {
+        if (!actif) return;
+        var n = r && typeof r.score === 'number' ? r.score : 0;
+        if (n > record(profil)) garderRecord(profil, n);
+        majRecord();
+      }).catch(function () { /* hors connexion : le record de l'appareil suffit */ });
+    }
     function annoncer(t) { $('[data-live]').textContent = t; }
     function apres(fn, ms) { var t = setTimeout(fn, ms); attente.push(t); }
     function majHud() {
@@ -175,7 +199,7 @@
 
     function jouer() {
       if (!tables.length) return;
-      fini = false; niveau = 1; score = 0; etoilesPrises = 0; coeurs = COEURS; iris = null; ambiance = null; cible = 0;
+      fini = false; niveau = 1; score = 0; etoilesPrises = 0; coeurs = COEURS; pertes = 0; iris = null; ambiance = null; cible = 0;
       statut = 'playing'; construireNiveau();
       banniere = { texte: 'Niveau 1', t: 1.8 };
       majHud(); montrer('jeu'); redimensionner(); canvas.focus({ preventScroll: true });
@@ -187,12 +211,28 @@
       annoncer('Plus de cœurs. Score : ' + score + '.');
       apres(function () {
         if (fini) return; fini = true;
-        var ligne = 'Tu as cassé <strong>' + score + '</strong> bonne' + (score > 1 ? 's' : '') + ' caisse' + (score > 1 ? 's' : '') + ' et atteint le niveau <strong>' + niveau + '</strong>.' +
-          (etoilesPrises ? ' Tu as ramassé <strong>' + etoilesPrises + '</strong> étoile' + (etoilesPrises > 1 ? 's' : '') + ' en plus.' : '');
-        opts.fini(score > 0, ligne, etoilesPrises);
+        var n = score, bonus = etoilesPrises, avantLocal = record(profil), C = window.Compte, envoi;
+        var ligne = 'Tu as cassé <strong>' + n + '</strong> bonne' + (n > 1 ? 's' : '') + ' caisse' + (n > 1 ? 's' : '') + ' et atteint le niveau <strong>' + niveau + '</strong>.' +
+          (bonus ? ' Tu as ramassé <strong>' + bonus + '</strong> étoile' + (bonus > 1 ? 's' : '') + ' en plus.' : '');
+        garderRecord(profil, Math.max(avantLocal, n));
+        if (C && C.rpc) {
+          envoi = Promise.race([
+            C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: n, p_temps_ms: null, p_erreurs: pertes, p_variante: tablesActives().join(','), p_joueur: profil }),
+            new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })
+          ]).catch(function () { return null; });
+        } else envoi = Promise.resolve(null);
+        envoi.then(function (r) {
+          if (!actif) return;
+          var avant = Math.max(avantLocal, r && typeof r.record_avant === 'number' ? r.record_avant : 0), nouveau = n > avant;
+          garderRecord(profil, Math.max(avant, n));
+          ligne += '<br>' + (nouveau ? '<strong>🏅 Nouveau record !</strong>' : 'Ton record : <strong>' + avant + '</strong>');
+          // « Tu fais mieux que X % des joueurs » à partir de 50 %, comme les autres mini-jeux.
+          if (r && typeof r.pourcentage === 'number' && r.pourcentage >= 50) ligne += '<br>Félicitations, tu fais mieux que <strong>' + r.pourcentage + ' %</strong> des joueurs !';
+          opts.fini(n > 0, ligne, bonus);
+        });
       }, 900);
     }
-    function perdreCoeur() { coeurs--; joueur.hurt = 1; majHud(); if (coeurs <= 0) terminer(); }
+    function perdreCoeur() { pertes++; coeurs--; joueur.hurt = 1; majHud(); if (coeurs <= 0) terminer(); }
 
     // Fin du niveau : rond noir qui se referme sur le personnage, puis nouveau niveau qui s'ouvre en rond (sans animation si l'on préfère moins de mouvement).
     function finNiveau() {
@@ -387,7 +427,7 @@
     if ('ResizeObserver' in window) { observateur = new ResizeObserver(redimensionner); observateur.observe(canvas); }
     window.addEventListener('resize', redimensionner);
 
-    majPuces(); montrer('choix');
+    majPuces(); chargerRecord(); montrer('choix');
     construireNiveau(); cible = 0; majHud();   // un niveau déjà prêt derrière l'écran de choix ; le nombre est révélé au lancement
 
     raf = requestAnimationFrame(image);
