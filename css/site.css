@@ -2814,6 +2814,19 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjp-panier.mjp-juste { background: #c8e6c9; border-color: #2e7d32; }
 .mjp-panier:disabled.mjp-faux { opacity: .35; cursor: default; }
 @media (max-aspect-ratio: 3/4) { .mjp-aire { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
+/* « J'en ajoute » (v10.79) : la phrase, puis les objets de départ + les objets ajoutés (entourés), au-dessus du même pavé de 1 à 10. */
+.mja-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; container-type: size; }
+.mja-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 2cqh, 14px); width: 100%; max-height: 100%; padding: 0 6px; text-align: center; }
+.mja-phrase { margin: 0; font-weight: 700; font-size: clamp(.95rem, min(5.4cqw, 11cqh), 1.9rem); line-height: 1.2; }
+.mja-ligne { display: flex; align-items: center; justify-content: center; gap: clamp(4px, 2cqw, 14px); flex-wrap: wrap; }
+.mja-groupe { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 46cqw; }
+.mja-objet { font-size: clamp(1.3rem, min(7cqw, 18cqh), 3rem); line-height: 1.1; user-select: none; }
+.mja-objet.mja-ajoute { border-radius: 50%; box-shadow: 0 0 0 2px #2e7d32; background: #e8f5e9; }
+.mja-plus { font-size: clamp(1.4rem, min(8cqw, 20cqh), 3rem); font-weight: 700; color: #2e7d32; line-height: 1; }
+.mja-entre { animation: mja-entre .25s ease-out; }
+@keyframes mja-entre { from { transform: scale(.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mja-entre { animation: none; } }
+.mj-ajoute .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
 .mjo-corps { display: flex; flex-direction: column; min-height: 0; }
 .mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }

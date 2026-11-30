@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.79', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « J’en ajoute » (« Tu as 5 pommes. On t’en donne 2. Combien en as-tu ? » : touche le total de 1 à 10 ; chaque bonne réponse rapporte un point)."
+  ] },
   { v: '10.78', date: '2026-11-30', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Où y en a-t-il le plus ? » (deux paniers de 1 à 10 objets : touche celui qui en contient le plus ; chaque bonne réponse rapporte un point)."
   ] },
