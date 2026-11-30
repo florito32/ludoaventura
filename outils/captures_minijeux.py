@@ -112,7 +112,11 @@ def lentends(page):
     page.locator('[data-jouer]').click()
     page.wait_for_timeout(4200)  # décompte 3-2-1, puis le bouton 🔊 et les 4 lettres
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends}
+def premiere(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis l'image et les 4 lettres
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere}
 
 def main(ids):
     with sync_playwright() as p:
