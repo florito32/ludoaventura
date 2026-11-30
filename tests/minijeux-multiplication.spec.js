@@ -64,10 +64,42 @@ test('Course aux étoiles : tables, 3 réponses, 30 bonnes réponses, +10 étoil
   await expect(page.locator('.minijeu-fin')).toContainText('Ton temps');
   expect((await compte(page)) - avant).toBe(10);
   expect(await debordements(page)).toEqual([]);
-  // Le meilleur temps est gardé : il revient au choix des tables.
+  // Le record est gardé (un seul par joueur, v10.69) : il revient au choix des tables, quelles que soient les tables choisies.
   await page.locator('#minijeu-rejouer').click();
-  await expect(page.locator('[data-record]')).toContainText('Ton meilleur temps');
+  await expect(page.locator('[data-record]')).toContainText('Ton record : ');
+  const record = await page.locator('[data-record]').textContent();
+  await page.locator('.mj-etoiles [data-table="7"]').click();
+  await expect(page.locator('[data-record]')).toHaveText(record);
   expect(erreurs).toEqual([]);
+});
+
+// v10.69 (30/11/2026) : un seul record de temps par joueur, gardé dans Supabase (jeu « etoiles », temps_ms de la table commune des mini-jeux).
+test('Course aux étoiles : le temps est enregistré dans Supabase (jeu, temps, tables) ; le record du serveur (1 s) n\'est pas battu', async ({ page }) => {
+  test.setTimeout(90000);
+  await accueil(page);
+  await page.evaluate(() => {
+    window.__appels = [];
+    window.Compte.rpc = (nom, corps) => {
+      window.__appels.push([nom, corps]);
+      if (nom === 'record_mj') return Promise.resolve({ score: null, temps_ms: 1000 });
+      if (nom === 'enregistrer_mj') return Promise.resolve({ record_avant: 1000, record: 1000, joueurs: 3, battus: 0, pourcentage: 0 });
+      return Promise.resolve(null);
+    };
+  });
+  await demarrerEtoiles(page, [3]);
+  for (let i = 1; i <= 30; i++) {
+    await repondreEtoiles(page, true);
+    if (i < 30) await expect.poll(async () => (await etoiles(page)).score).toBe(i);
+    if (i < 30) await expect.poll(async () => (await etoiles(page)).question.bonne !== undefined && !(await page.locator('.mj-reponse.bonne').count())).toBe(true);
+  }
+  await expect(page.locator('.minijeu-fin')).toContainText('+10 étoiles', { timeout: 6000 });
+  await expect(page.locator('.minijeu-fin')).toContainText('Ton record : 0:01.0');
+  await expect(page.locator('.minijeu-fin')).not.toContainText('Nouveau record');
+  await expect(page.locator('.minijeu-fin')).not.toContainText('mieux que');
+  const envoi = (await page.evaluate(() => window.__appels)).filter((a) => a[0] === 'enregistrer_mj');
+  expect(envoi).toHaveLength(1);
+  expect(envoi[0][1]).toMatchObject({ p_jeu: 'etoiles', p_score: null, p_erreurs: 0, p_variante: '3' });
+  expect(envoi[0][1].p_temps_ms).toBeGreaterThan(0);
 });
 
 test('Course aux étoiles : 3 erreurs = partie perdue, +10 étoiles quand même', async ({ page }) => {
