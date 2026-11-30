@@ -1418,6 +1418,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .ludo-bulle[data-queue="bas"]::after { left: calc(50% - 8px); bottom: -13px; border-width: 14px 8px 0; border-top-color: #fffdf6; }
 .ludo-bulle[data-queue="gauche"]::before { left: -20px; top: 55%; border-width: 10px 20px 10px 0; border-right-color: var(--encre); }
 .ludo-bulle[data-queue="gauche"]::after { left: -13px; top: calc(55% + 4px); border-width: 6px 14px 6px 0; border-right-color: #fffdf6; }
+/* Bulle étroite (ligne 589 : posée entre « Mon compte » et le rouage) : les deux boutons rapetissent pour tenir sur une ligne (sinon ils passent à la ligne). */
+.ludo-bulle.etroite .ludo-actions { gap: 6px; }
+.ludo-bulle.etroite .ludo-actions .btn { padding: 4px 8px; font-size: .78rem; white-space: nowrap; }
 @keyframes ludo-apparait { from { opacity: 0; scale: .9; } to { opacity: 1; scale: 1; } }
 
 /* Flèche rouge qui grandit et rétrécit, pointe sur l'endroit à toucher (elle ne bloque pas le toucher). */

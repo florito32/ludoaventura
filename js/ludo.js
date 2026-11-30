@@ -266,10 +266,11 @@
     } else {
       fleche.hidden = true;
     }
-    // La barre du haut (étoiles, défi du jour depuis la v6.38, coffre) compte moins que l'arche :
-    // la bulle de présentation (premier démarrage, 0 étoile) peut passer dessus sur les petits écrans.
+    // La barre du haut (« Mon compte » et le rouage « Paramètres » depuis la v10.58) : des boutons, jamais cachés
+    // par la bulle (backlog ligne 589 : sur 320 px de large, la bulle recouvrait le rouage, clic impossible).
+    // Poids très fort : même un petit bout de bouton caché coûte plus que l'arche entière.
     document.querySelectorAll('.accueil-haut .pastille').forEach(function (el) {
-      if (el.getClientRects().length) zones.push({ r: el.getBoundingClientRect(), poids: 20 });
+      if (el.getClientRects().length) zones.push({ r: el.getBoundingClientRect(), poids: 100000 });
     });
     // « Tout sélectionner » (v6.27) reste toujours visible : sur petit écran, c'est le moyen sûr de choisir sans que la bulle gêne.
     var actions = '.accueil-actions .btn, .etape:not([hidden]) .etape-actions .btn, .etape:not([hidden]) .cj-parcours-btn, .etape:not([hidden]) .btn-valider-bandeau, .etape:not([hidden]) .btn-tout, #tour-actions .btn, #carte-saisie, .barre .btn-retour, .version-badge';
@@ -292,9 +293,15 @@
     return l * h;
   }
 
+  // Largeur de la bulle ; étroite (moins de 260 px), ses boutons rapetissent pour tenir sur une ligne (ligne 589).
+  function largeurBulle(l) {
+    bulle.style.width = l + 'px';
+    bulle.classList.toggle('etroite', l < 260);
+  }
+
   function placerBulle(zones, vw, vh) {
     var largeur = Math.min(360, vw - 16);
-    bulle.style.width = largeur + 'px';
+    largeurBulle(largeur);
     var h = bulle.offsetHeight;
     var accueil = ecranVisible() === 'ecran-accueil';
     var candidats = [];
@@ -310,16 +317,17 @@
       // (v6.44 : l'encadré « Un jeu éducatif d'aventure… » est retiré ; les boutons restent protégés par « actions ».)
       zones.push({ r: tete, poids: 300 }, { r: arche, poids: 200 });
       // Petits écrans : si le ciel manque, une bulle plus étroite peut se poser ailleurs (dans l'herbe, à côté de Ludo).
-      [largeur, Math.min(250, largeur)].forEach(function (l, n) {
-        if (n && l === largeur) return;
-        bulle.style.width = l + 'px';
+      // Troisième essai (ligne 589) : une bulle qui tient entre « Mon compte » et le rouage, dans le ciel.
+      [largeur, Math.min(250, largeur), largeur - 112].forEach(function (l, n) {
+        if (n && (l === largeur || l < 180)) return;
+        largeurBulle(l);
         var hb = bulle.offsetHeight;
         for (var y = 8; y <= vh - hb - 8; y += 16) {
           [8, (vw - l) / 2, vw - l - 8].forEach(function (x) { candidats.push({ left: x, top: y, largeur: l, h: hb, queue: null }); });
         }
       });
-      bulle.style.width = largeur + 'px';
-        } else {
+      largeurBulle(largeur);
+    } else {
       // Ailleurs : au-dessus du petit Ludo du pied de page de préférence, sinon ailleurs sur l'écran.
       var b = bouton.getBoundingClientRect();
       var bas = b.top - h - 14, milieu = (vh - h) / 2;
@@ -338,7 +346,7 @@
       zones.forEach(function (z) { cout += commun(boite, z.r) * z.poids; });
       if (cout < meilleur - 1) { meilleur = cout; choix = k; } // à égalité, l'ordre de préférence l'emporte
     });
-    bulle.style.width = (choix.largeur || largeur) + 'px';
+    largeurBulle(choix.largeur || largeur);
     bulle.style.left = choix.left + 'px';
     bulle.style.top = choix.top + 'px';
     bulle.dataset.queue = choix.queue || '';

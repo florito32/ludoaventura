@@ -176,3 +176,20 @@ for (const taille of [null, { width: 360, height: 640 }, { width: 915, height: 4
     }
   });
 }
+
+// Backlog ligne 589 : sur un écran de 320 px de large, la bulle de présentation recouvrait le rouage « Paramètres ».
+test('écran de 320 px : la bulle de Ludo ne cache ni « Mon compte » ni « Paramètres »', async ({ browser }) => {
+  const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  await expect(texte(page)).toContainText('je suis Ludo');
+  const b = await bulle(page).boundingBox();
+  for (const id of ['#btn-compte', '#btn-parametres']) {
+    const r = await page.locator(id).boundingBox();
+    const chevauche = b.x < r.x + r.width && b.x + b.width > r.x && b.y < r.y + r.height && b.y + b.height > r.y;
+    expect(chevauche, 'la bulle cache ' + id).toBe(false);
+  }
+  // Le rouage se touche sans fermer la bulle.
+  await page.locator('#btn-parametres').click({ trial: true });
+  await ctx.close();
+});
