@@ -2800,8 +2800,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Le chiffre qui manque » (v10.74) : une suite de 4 cases au centre de la zone, au-dessus du même pavé de 1 à 10. */
 .mjm-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
 .mj-manque .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
-.mj-lmanque .mjc-pave, .mj-lentends .mjc-pave { grid-template-columns: repeat(4, 1fr); }
-.mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
+.mj-lmanque .mjc-pave, .mj-lentends .mjc-pave, .mj-premiere .mjc-pave { grid-template-columns: repeat(4, 1fr); }
+.mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche, .mj-premiere .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
 .mjm-suite { display: flex; gap: clamp(6px, 2.4cqw, 16px); justify-content: center; width: 100%; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
@@ -2853,6 +2853,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mje-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 3cqh, 18px); width: 100%; max-height: 100%; padding: 0 6px; text-align: center; }
 .mje-phrase { margin: 0; font-weight: 700; font-size: clamp(.95rem, min(5.4cqw, 11cqh), 1.9rem); line-height: 1.2; }
 .mje-ecoute { width: clamp(64px, min(46cqh, 40cqw), 180px); aspect-ratio: 1; border-radius: 50%; border: var(--contour, 2px) solid var(--encre); background: #fffaf0; font-size: clamp(2rem, min(22cqh, 20cqw), 5rem); line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.mjp-image { margin: 0; font-size: clamp(3rem, min(38cqh, 30cqw), 8rem); line-height: 1; }
+.mjp-ecoute { width: clamp(44px, min(22cqh, 20cqw), 90px); font-size: clamp(1.4rem, min(11cqh, 10cqw), 2.6rem); }
 .mje-ecoute:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 .mj-entends .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
