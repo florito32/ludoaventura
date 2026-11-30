@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludoaventura — Bordures plus fines : page de test A / B</title>
+<link rel="icon" href="data:,">
+<style>
+/* Page de test — épaisseur des bordures (demande du 30/11/2026).
+   A = le jeu actuel (contours 3 px). B = tes réglages en direct. Les scènes reprennent de vrais écrans du jeu.
+   « Copier mes choix » en bas : colle le texte dans la discussion. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--rouge-texte:#a8161b;--jaune:#ffe600;--bleu:#1c3473}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:1px solid var(--encre);border-radius:999px;padding:4px 12px;cursor:pointer;flex:none;min-height:32px}
+.intro{max-width:1240px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.panneau{max-width:1240px;margin:10px auto;padding:12px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px}
+.panneau h2{font-size:1.05rem;margin-bottom:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.onglets button,.action{font:800 .9rem system-ui;background:var(--parchemin);color:var(--encre);border:1px solid var(--encre);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:40px}
+.presets button[aria-pressed=true],.onglets button[aria-pressed=true]{background:var(--encre);color:#fff}
+.action.principal{background:var(--vert);color:#fff;border-color:var(--vert)}
+.curseurs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin-top:12px}
+label.ch{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:700;min-width:0}
+label.ch output{font-weight:400;color:var(--encre-douce)}
+input[type=range]{width:100%;accent-color:var(--vert);min-height:30px}
+select{font:inherit;padding:5px 6px;border:1px solid var(--parchemin-bord);border-radius:8px;background:#fff;color:var(--encre);min-height:38px;max-width:100%}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.zone{max-width:1240px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.zone{grid-template-columns:minmax(0,1fr)}}
+.cote{min-width:0}
+.cote>h2{font-size:1.05rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.pastille{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--encre);color:#fff;font-family:system-ui;flex:none}
+.cadre-ecran{display:flex;justify-content:center;overflow:hidden;border-radius:10px}
+
+/* ---------- La scène : tout dépend des variables --cb, --cc, --ct, --ci, --sep, --ob, --oc, --r ---------- */
+.scene{--trait:var(--encre);width:var(--largeur,360px);max-width:100%;min-height:560px;background:var(--vert);padding:14px;display:flex;flex-direction:column;gap:12px;container-type:inline-size;position:relative}
+.scene .cadre{background:var(--parchemin);border:var(--cc) solid var(--trait);border-radius:calc(var(--r) + 2px);box-shadow:0 var(--oc) 0 var(--sc-c);padding:14px;display:flex;flex-direction:column;gap:10px}
+.scene .cadre.doux{background:#fff}
+.scene h3{font-size:1.25rem}
+.scene p{margin:0;font-size:.95rem}
+.scene .btn{font:800 1rem "Rockwell",Georgia,serif;letter-spacing:.02em;min-height:48px;padding:10px 18px;border-radius:var(--r);border:var(--cb) solid var(--trait);box-shadow:0 var(--ob) 0 var(--sc-b);cursor:pointer;color:var(--encre);background:#fff;transition:transform .06s,box-shadow .06s}
+.scene .btn:active{transform:translateY(calc(var(--ob)*.75));box-shadow:0 calc(var(--ob)*.25) 0 var(--sc-b)}
+.scene .btn.rouge{background:var(--rouge);color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.scene .btn.bleu{background:var(--bleu);color:#fff}
+.scene .btn.jaune{background:var(--jaune)}
+.scene .btn.vert{background:#1f7a3a;color:#fff}
+.scene .btn.faux{color:var(--rouge-texte)}
+.scene .btn.petit{min-height:40px;font-size:.88rem;padding:6px 12px}
+.scene .champ{font:inherit;min-height:44px;padding:6px 10px;background:#fff;border:var(--ci) solid var(--trait);border-radius:calc(var(--r)*.7);color:var(--encre);width:100%}
+.scene .sep{border:0;border-top:var(--sep) dashed var(--parchemin-bord);margin:2px 0;height:0;width:100%}
+.scene .sep.plein{border-top-style:solid}
+.scene .jauge{height:18px;background:#fff;border:var(--ci) solid var(--trait);border-radius:99px;overflow:hidden}
+.scene .jauge span{display:block;height:100%;background:var(--vert)}
+.scene .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scene .tuile{position:relative;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:2px;font:800 .8rem system-ui;background:var(--parchemin);border:var(--ct) solid var(--trait);border-radius:var(--r);box-shadow:0 var(--ob) 0 var(--sc-t);text-align:center;padding:4px}
+.scene .tuile .em{font-size:1.8rem;line-height:1}
+.scene .i{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--rouge);color:#fff;font:800 .85rem system-ui;display:grid;place-items:center;border:var(--ct) solid var(--trait)}
+.scene .rangee{display:flex;gap:10px;flex-wrap:wrap}
+.scene .rangee>*{flex:1 1 120px}
+.scene .avatar{width:56px;height:56px;border-radius:50%;background:#cfe6f3;border:var(--ct) solid var(--trait);display:grid;place-items:center;font-size:1.8rem;flex:none}
+.scene .ligne{display:flex;align-items:center;gap:12px}
+.scene .mot{font:800 2rem "Rockwell",Georgia,serif;text-align:center;letter-spacing:.12em;padding:8px;background:#fff;border:var(--ci) solid var(--trait);border-radius:calc(var(--r)*.7)}
+.scene .reponses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene .voile{position:absolute;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px}
+.scene .voile .cadre{width:100%}
+.scene .pied{display:flex;justify-content:space-between;align-items:center;color:#fff;font:700 .8rem system-ui}
+.scene .pied .v{background:#fff;color:var(--encre);border:var(--ci) solid var(--trait);border-radius:99px;padding:2px 10px}
+/* Quand un trait est supprimé (0 px), on garde un léger relief doux pour que les formes restent lisibles */
+.scene.sans-cadre .cadre{box-shadow:0 6px 18px rgb(0 0 0/.28)}
+.scene.sans-tuile .tuile{box-shadow:0 3px 10px rgb(0 0 0/.25)}
+.scene.sans-bouton .btn{box-shadow:0 var(--ob) 0 rgb(0 0 0/.3)}
+.scene.sans-bouton .btn.jaune,.scene.sans-bouton .btn:not(.rouge):not(.bleu):not(.vert){outline:1px solid rgb(0 0 0/.12)}
+
+/* ---------- Bas de page ---------- */
+.choix{max-width:1240px;margin:8px auto 24px;padding:14px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px;display:grid;gap:10px}
+.choix textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--parchemin-bord);border-radius:8px}
+.choix pre{margin:0;white-space:pre-wrap;background:#faf6ea;border:1px dashed var(--parchemin-bord);border-radius:8px;padding:10px;font-size:.85rem;max-height:300px;overflow:auto}
+dialog{border:1px solid var(--encre);border-radius:12px;max-width:min(92vw,520px);padding:16px}
+dialog h2{font-size:1.2rem;margin-bottom:8px}
+dialog ul{margin:4px 0 12px;padding-left:20px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Bordures plus fines — page de test A / B</h1>
+  <button type="button" id="version" aria-haspopup="dialog">v1.0</button>
+</header>
+
+<div class="intro">
+  <p>Le jeu a des contours bruns de 3 px presque partout. À gauche (<b>A</b>) : le jeu actuel. À droite (<b>B</b>) : tes réglages. Choisis un préréglage pour partir d'une base, puis ajuste chaque famille d'éléments avec les curseurs. À <b>0 px</b>, le trait disparaît (un léger relief doux le remplace pour que les formes restent lisibles).</p>
+  <p>Les scènes sont de vrais écrans du jeu : accueil, « Qui joue ? », question, mini-jeux, Mon compte, fenêtre. Quand tu es content, clique sur <b>Copier mes choix</b> en bas et colle le texte dans la discussion.</p>
+</div>
+
+<section class="panneau" aria-label="Réglages">
+  <h2>Mes réglages (côté B)</h2>
+  <div class="presets" id="presets" role="group" aria-label="Préréglages"></div>
+  <div class="curseurs" id="curseurs"></div>
+</section>
+
+<section class="panneau" aria-label="Aperçu">
+  <h2>Aperçu</h2>
+  <div class="onglets" id="scenes" role="group" aria-label="Écran à voir"></div>
+  <label class="ch" style="max-width:260px">Largeur d'écran à simuler
+    <select id="largeur">
+      <option value="360">Téléphone (360 px)</option>
+      <option value="480">Téléphone carré (480 px)</option>
+      <option value="600">Tablette (600 px)</option>
+    </select>
+  </label>
+</section>
+
+<main class="zone">
+  <section class="cote"><h2><span class="pastille">A</span> Le jeu actuel</h2><div class="cadre-ecran"><div class="scene" id="sceneA"></div></div></section>
+  <section class="cote"><h2><span class="pastille">B</span> Mes réglages</h2><div class="cadre-ecran"><div class="scene" id="sceneB"></div></div></section>
+</main>
+
+<section class="choix" aria-label="Mes choix">
+  <h2>Mes choix</h2>
+  <label class="ch">Un commentaire (facultatif)
+    <textarea id="commentaire" placeholder="Ex. : cadres sans trait mais boutons à 2 px…"></textarea>
+  </label>
+  <div><button type="button" class="action principal" id="copier">Copier mes choix</button> <span id="etat" role="status"></span></div>
+  <pre id="sortie" aria-label="Texte à coller dans la discussion"></pre>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlg-t">
+  <h2 id="dlg-t">Historique des versions</h2>
+  <ul><li><b>v1.0</b> (30/11/2026) — première version : préréglages, 8 réglages, 6 scènes, comparaison A / B.</li></ul>
+  <button type="button" class="action" id="fermer">Fermer</button>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Réglages ---------- */
+var DEFS=[
+  {id:'cb',  nom:'Contour des boutons',            min:0,max:5, pas:.5},
+  {id:'cc',  nom:'Contour des cadres et fenêtres', min:0,max:5, pas:.5},
+  {id:'ct',  nom:'Contour des tuiles, pastilles, avatars', min:0,max:5, pas:.5},
+  {id:'ci',  nom:'Contour des champs, jauges, mots', min:0,max:5, pas:.5},
+  {id:'sep', nom:'Séparateurs pointillés',          min:0,max:4, pas:.5},
+  {id:'ob',  nom:'Ombre sous les boutons et tuiles', min:0,max:8, pas:1},
+  {id:'oc',  nom:'Ombre sous les cadres',            min:0,max:8, pas:1},
+  {id:'r',   nom:'Arrondi des angles',               min:0,max:24,pas:1}
+];
+var PRESETS=[
+  {id:'actuel', nom:'Actuel (3 px)',        v:{cb:3,  cc:3,  ct:3,  ci:2,  sep:2,  ob:4,oc:4,r:14}},
+  {id:'fin',    nom:'Fin (2 px)',           v:{cb:2,  cc:2,  ct:2,  ci:1.5,sep:1.5,ob:3,oc:3,r:14}},
+  {id:'tresfin',nom:'Très fin (1,5 px)',    v:{cb:1.5,cc:1.5,ct:1.5,ci:1,  sep:1,  ob:2,oc:2,r:14}},
+  {id:'minimal',nom:'Minimal (1 px, cadres sans trait)', v:{cb:1,cc:0,ct:1,ci:1,sep:1,ob:2,oc:0,r:14}},
+  {id:'sans',   nom:'Sans traits (relief doux)',         v:{cb:0,cc:0,ct:0,ci:.5,sep:0,ob:3,oc:0,r:14}}
+];
+var TRAITS={encre:'#3b2a1e',douce:'#7a6552',bord:'#b79f72'};
+var etat={preset:'fin',trait:'encre',scene:'accueil',v:Object.assign({},PRESETS[1].v)};
+var ACTUEL=PRESETS[0].v;
+
+/* ---------- Scènes (HTML) ---------- */
+var SCENES={
+ accueil:{nom:'Accueil',html:function(){return ''+
+  '<div class="cadre" style="align-items:stretch;text-align:center"><h3 style="font-size:1.6rem">Ludoaventura</h3><p>Le jeu d\'aventure pour apprendre en jouant</p>'+
+  '<button class="btn rouge">Commencer l\'aventure</button><button class="btn bleu">Défi du jour</button><button class="btn jaune">Mini-jeux</button>'+
+  '<div class="rangee"><button class="btn petit">👤 Mon compte</button><button class="btn petit">⚙️ Paramètres</button></div></div>'+
+  '<div class="pied"><span>Aventura</span><span class="v">v10.62</span></div>';}},
+ joueurs:{nom:'Qui joue ?',html:function(){return ''+
+  '<div class="cadre"><h3>Qui joue ?</h3>'+
+  '<div class="cadre doux"><div class="ligne"><div class="avatar">🧭</div><div style="flex:1"><b>Lina</b><div class="jauge" style="margin-top:6px"><span style="width:55%"></span></div></div></div>'+
+  '<div class="rangee"><button class="btn petit">Suivre ma progression</button><button class="btn petit">Personnaliser</button></div></div>'+
+  '<hr class="sep">'+
+  '<div class="cadre doux"><div class="ligne"><div class="avatar">🎩</div><div style="flex:1"><b>Hugo</b><div class="jauge" style="margin-top:6px"><span style="width:30%"></span></div></div></div>'+
+  '<div class="rangee"><button class="btn petit">Suivre ma progression</button><button class="btn petit">Personnaliser</button></div></div>'+
+  '<button class="btn rouge">Choisir l\'aventure</button></div>';}},
+ question:{nom:'Question',html:function(){return ''+
+  '<div class="cadre"><h3>Conjugaison</h3><p>Écris le verbe au présent :</p><div class="mot">ils (chanter)</div>'+
+  '<input class="champ" value="ils chantent" aria-label="Réponse">'+
+  '<hr class="sep"><div class="reponses"><button class="btn">chantent</button><button class="btn vert">✔ chantes</button><button class="btn faux">✘ chanter</button><button class="btn">chantons</button></div>'+
+  '<button class="btn jaune">Valider</button></div>';}},
+ minijeux:{nom:'Mini-jeux',html:function(){return ''+
+  '<div class="cadre"><h3>Mini-jeux</h3><p>Chaque partie finie rapporte des étoiles.</p>'+
+  '<div class="tuiles">'+
+  ['🔤|Chasse aux lettres','🎵|Les sons','⭐|Course','🧮|Tables','🏛️|Quiz','🗺️|Cartes'].map(function(t){var p=t.split('|');return '<div class="tuile"><span class="i">i</span><span class="em">'+p[0]+'</span><span>'+p[1]+'</span></div>';}).join('')+
+  '</div><select class="champ" aria-label="Profil"><option>Joueur : Lina</option></select>'+
+  '<button class="btn rouge">Jouer</button></div>';}},
+ compte:{nom:'Mon compte',html:function(){return ''+
+  '<div class="cadre"><h3>Mon compte</h3>'+
+  '<div class="cadre doux"><div class="ligne"><div class="avatar">🧭</div><div style="flex:1"><b>Lina</b><p>⭐ 1 240 · niveau 4</p></div><button class="btn petit" aria-label="Modifier">✏️</button></div>'+
+  '<hr class="sep plein"><p>Français</p><div class="jauge"><span style="width:62%"></span></div><p>Maths</p><div class="jauge"><span style="width:35%"></span></div>'+
+  '<div class="rangee"><button class="btn petit">📊 Statistiques</button><button class="btn petit">🧰 Mes coffres</button></div></div>'+
+  '<button class="btn">＋ Créer un joueur</button></div>';}},
+ fenetre:{nom:'Fenêtre',html:function(){return ''+
+  '<div class="cadre" style="opacity:.55"><h3>Ludoaventura</h3><button class="btn rouge">Commencer l\'aventure</button></div>'+
+  '<div class="voile"><div class="cadre"><h3>Se connecter</h3><input class="champ" placeholder="Adresse e-mail" aria-label="E-mail"><input class="champ" placeholder="Mot de passe" type="password" aria-label="Mot de passe">'+
+  '<button class="btn rouge">Se connecter</button><hr class="sep"><div class="rangee"><button class="btn petit">Créer un compte</button><button class="btn petit">Plus tard</button></div></div></div>';}}
+};
+
+/* ---------- Application des réglages ---------- */
+function appliquer(el,v,traitHex){
+  var px=function(n){return n+'px';};
+  el.style.setProperty('--cb',px(v.cb));el.style.setProperty('--cc',px(v.cc));el.style.setProperty('--ct',px(v.ct));
+  el.style.setProperty('--ci',px(v.ci));el.style.setProperty('--sep',px(v.sep));
+  el.style.setProperty('--ob',px(v.ob));el.style.setProperty('--oc',px(v.oc));el.style.setProperty('--r',px(v.r));
+  el.style.setProperty('--trait',traitHex);
+  el.style.setProperty('--sc-b',v.cb>0?traitHex:'rgb(0 0 0/.3)');
+  el.style.setProperty('--sc-c',v.cc>0?traitHex:'rgb(0 0 0/.3)');
+  el.style.setProperty('--sc-t',v.ct>0?traitHex:'rgb(0 0 0/.3)');
+  el.classList.toggle('sans-cadre',v.cc===0);
+  el.classList.toggle('sans-tuile',v.ct===0);
+  el.classList.toggle('sans-bouton',v.cb===0);
+}
+function dessiner(){
+  var h=SCENES[etat.scene].html();
+  var A=document.getElementById('sceneA'),B=document.getElementById('sceneB');
+  A.innerHTML=h;B.innerHTML=h;
+  var L=document.getElementById('largeur').value+'px';
+  A.style.setProperty('--largeur',L);B.style.setProperty('--largeur',L);
+  appliquer(A,ACTUEL,TRAITS.encre);
+  appliquer(B,etat.v,TRAITS[etat.trait]);
+  A.querySelectorAll('button,input,select').forEach(function(x){x.tabIndex=-1;});
+  sortie();
+}
+function fmt(n){return String(n).replace('.',',')+' px';}
+function texte(){
+  var p=PRESETS.filter(function(x){return x.id===etat.preset;})[0];
+  var l=['Bordures — mes choix (page de test v1.0)','Base : '+(p?p.nom:'personnalisé')+(p&&JSON.stringify(p.v)!==JSON.stringify(etat.v)?' (puis modifiée)':'')];
+  DEFS.forEach(function(d){l.push('- '+d.nom+' : '+(d.id==='r'?etat.v[d.id]+' px':fmt(etat.v[d.id])));});
+  l.push('- Couleur du trait : '+({encre:'brun foncé (actuel)',douce:'brun adouci',bord:'brun clair (parchemin foncé)'})[etat.trait]);
+  var c=document.getElementById('commentaire').value.trim();
+  if(c)l.push('Commentaire : '+c);
+  return l.join('\n');
+}
+function sortie(){document.getElementById('sortie').textContent=texte();}
+
+/* ---------- Interface ---------- */
+var pr=document.getElementById('presets');
+PRESETS.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.textContent=p.nom;b.dataset.id=p.id;
+  b.addEventListener('click',function(){etat.preset=p.id;etat.v=Object.assign({},p.v);majCurseurs();majPresets();dessiner();});
+  pr.appendChild(b);
+});
+function majPresets(){pr.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===etat.preset);});}
+var cu=document.getElementById('curseurs');
+DEFS.forEach(function(d){
+  var lab=document.createElement('label');lab.className='ch';
+  lab.innerHTML='<span>'+d.nom+' <output id="o-'+d.id+'"></output></span><input type="range" id="r-'+d.id+'" min="'+d.min+'" max="'+d.max+'" step="'+d.pas+'">';
+  cu.appendChild(lab);
+  lab.querySelector('input').addEventListener('input',function(e){etat.v[d.id]=parseFloat(e.target.value);etat.preset='perso';majCurseurs();majPresets();dessiner();});
+});
+var lt=document.createElement('label');lt.className='ch';
+lt.innerHTML='<span>Couleur du trait</span><select id="trait"><option value="encre">Brun foncé (actuel)</option><option value="douce">Brun adouci</option><option value="bord">Brun clair</option></select>';
+cu.appendChild(lt);
+lt.querySelector('select').addEventListener('change',function(e){etat.trait=e.target.value;dessiner();});
+function majCurseurs(){DEFS.forEach(function(d){document.getElementById('r-'+d.id).value=etat.v[d.id];document.getElementById('o-'+d.id).textContent=d.id==='r'?etat.v[d.id]+' px':fmt(etat.v[d.id]);});}
+var sc=document.getElementById('scenes');
+Object.keys(SCENES).forEach(function(k){
+  var b=document.createElement('button');b.type='button';b.textContent=SCENES[k].nom;b.dataset.id=k;
+  b.addEventListener('click',function(){etat.scene=k;sc.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.id===k);});dessiner();});
+  b.setAttribute('aria-pressed',k===etat.scene);sc.appendChild(b);
+});
+document.getElementById('largeur').addEventListener('change',dessiner);
+document.getElementById('commentaire').addEventListener('input',sortie);
+document.getElementById('copier').addEventListener('click',function(){
+  var t=texte(),e=document.getElementById('etat');
+  function ok(){e.textContent='Copié ✔ — colle-le dans la discussion.';}
+  function repli(){var s=document.getElementById('sortie'),r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r);
+    try{document.execCommand('copy')?ok():e.textContent='Texte sélectionné : fais « Copier » à la main.';}catch(x){e.textContent='Texte sélectionné : fais « Copier » à la main.';}}
+  try{navigator.clipboard.writeText(t).then(ok,repli);}catch(x){repli();}
+});
+var dlg=document.getElementById('dlg');
+document.getElementById('version').addEventListener('click',function(){dlg.showModal();});
+document.getElementById('fermer').addEventListener('click',function(){dlg.close();});
+majCurseurs();majPresets();dessiner();
+})();
+</script>
+</body>
+</html>
