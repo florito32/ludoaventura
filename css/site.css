@@ -2843,6 +2843,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjr-tuile { display: grid; place-items: center; min-height: 0; min-width: 0; padding: 2px; border: var(--contour, 2px) solid var(--encre); border-radius: 16px; background: #fffaf0; color: var(--encre); font-family: inherit; font-weight: 700; cursor: pointer; }
 .mjr-tuile:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 .mjr-chiffre { font-size: clamp(1.6rem, min(14cqh, 12cqw), 3.2rem); line-height: 1; }
+/* « Grandes et petites » (v10.87) : mêmes tuiles que « Relier dés et chiffres », avec une lettre dedans. */
+.mjr-tuile.mjg-lettre { font-size: clamp(1.6rem, min(14cqh, 12cqw), 3.2rem); line-height: 1; }
 .mjr-de .baby-des { display: grid; place-items: center; height: 100%; }
 .mjr-de .baby-de { height: min(100%, 22cqh, 30cqw); width: auto; aspect-ratio: 1; max-height: 100%; }
 .mjr-tuile.mjr-choisi { outline: 4px solid var(--bleu); outline-offset: 1px; background: #e3f0ff; }
