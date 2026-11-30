@@ -149,7 +149,8 @@ test.describe('Plateau sans bandeau, menu sur le plateau, plein écran', () => {
       const p = document.getElementById('plateau').getBoundingClientRect(), m = document.getElementById('btn-menu').getBoundingClientRect();
       return { hautPlateau: p.top, gaucheP: p.left, droiteP: p.right, hautM: m.top, gaucheM: m.left, droiteM: m.right, basM: m.bottom, basP: p.bottom };
     });
-    expect(g.hautPlateau).toBeLessThanOrEqual(8); // le haut du plateau est en haut de l'écran
+    // Le haut du plateau est en haut de l'écran ; sur ordinateur (v10.71) il est centré en hauteur, donc un peu plus bas (moins de 10 % de l'écran).
+    expect(g.hautPlateau).toBeLessThanOrEqual(test.info().project.name === 'ordinateur' ? 80 : 8);
     expect(g.gaucheM).toBeGreaterThan((g.gaucheP + g.droiteP) / 2); // menu dans la moitié droite
     expect(g.droiteM).toBeLessThanOrEqual(g.droiteP + 1);
     expect(g.hautM).toBeGreaterThanOrEqual(g.hautPlateau);
