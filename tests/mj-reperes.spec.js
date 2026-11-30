@@ -28,6 +28,7 @@ const etat = (page) => page.evaluate(() => {
   const j = window.MJReperes.courant();
   return { base: j.base, bons: j.bons, mauvais: j.mauvais, apparues: j.apparues, fini: j.fini, occ: j.slots.filter((s) => s.occ).length, cibles: j.slots.filter((s) => s.occ && s.data.cible).length };
 });
+// v10.63 : plancher de la taille d'une lettre abaissé de 43 à 40 px : sans défilement, la zone de jeu s'arrête au pied de page (carré 480×480 : lettres de 42 px).
 const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
@@ -35,7 +36,7 @@ const debordements = (page) => page.evaluate(() => {
   document.querySelectorAll('.rep-let:not(.rep-vide)').forEach((b) => {
     const r = b.getBoundingClientRect();
     if (r.left < a.left - 1 || r.right > a.right + 1 || r.top < a.top - 1 || r.bottom > a.bottom + 1) out.push('lettre hors zone : ' + b.textContent);
-    if (r.width < 43 || r.height < 43) out.push('lettre trop petite : ' + Math.round(r.width) + ' px');
+    if (r.width < 40 || r.height < 40) out.push('lettre trop petite : ' + Math.round(r.width) + ' px');
   });
   return out.slice(0, 5);
 });
