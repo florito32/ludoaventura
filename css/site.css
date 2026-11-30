@@ -1164,6 +1164,13 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
   .table.tour-monte .panneau { position: absolute; top: 52px; right: 0; bottom: 0; width: min(100%, 560px); z-index: 6; }
   .table.tour-monte .tour { box-shadow: -6px 0 18px rgb(0 0 0 / .35); }
 }
+/* Ordinateur seulement (v10.70, demande du 30/11/2026) : le plateau est un peu réduit (92 %) et centré en hauteur,
+   au lieu d'être plaqué en haut de l'écran. Tablettes et téléphones (pointeur tactile) : inchangés. */
+@media (min-width: 900px) and (hover: hover) and (pointer: fine) {
+  .table .plateau { align-self: center; width: min(100%, 100cqh * 1.494 * .92); }
+  /* Le bouton Menu est descendu avec le plateau : l'encadré élargi commence plus bas pour ne pas le couvrir. */
+  .table.tour-monte .panneau { top: calc(4% + 52px); }
+}
 /* Écrans larges mais bas (téléphone en paysage) : tour de jeu plus serré. */
 @media (min-width: 900px) and (max-height: 560px) {
   .panneau .tour { padding: 8px 10px; }

@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.72', date: '2026-11-30', changes: [
+    "Le bouton « plein écran » (en bas à droite) est maintenant sur toutes les pages, dès l’accueil, et plus seulement sur le plateau.",
+    "Sur ordinateur, le plateau est un peu plus petit et centré en hauteur au lieu d’être collé en haut de l’écran. Téléphones et tablettes : rien ne change."
+  ] },
   { v: '10.71', date: '2026-11-30', changes: [
     "Les bulles : dix niveaux au choix avant de jouer. Niveau 1 : chiffres de 1 à 10, niveau 2 : de 1 à 20, niveau 3 : de 1 à 30… jusqu’au niveau 10 : de 1 à 100. Le niveau choisi reste le même à chaque vague (toujours 10 bulles) et il est gardé pour la prochaine partie."
   ] },
