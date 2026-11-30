@@ -283,6 +283,8 @@ test('relier les paires : une paire fausse → correction avec les bonnes paires
   }
   await expect(page.locator('#carte-reponse')).toContainText((n - 2) + ' paires justes sur ' + n);
   await expect(page.locator('.gram-traits line[stroke-dasharray]')).toHaveCount(2);
-  await page.getByRole('button', { name: 'J’ai compris' }).click();
+  // Le dé FAIBLE est lu avant « J'ai compris » (comme plus haut) : ensuite le dé roule et le tour peut déjà être passé
+  // (v10.72 : la carte rétrécie pour tenir à l'écran, js/ajuste-ecran.js, laisse moins de temps pour le lire après).
   expect(await de(page)).toBe('faible');
+  await page.getByRole('button', { name: 'J’ai compris' }).click();
 });

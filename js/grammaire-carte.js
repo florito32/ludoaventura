@@ -222,15 +222,19 @@
     if (!zone || !svg || !c || !estRelier(c)) return;
     var z = zone.getBoundingClientRect();
     if (!z.width) return;
-    svg.setAttribute('viewBox', '0 0 ' + z.width + ' ' + z.height);
-    svg.setAttribute('width', z.width); svg.setAttribute('height', z.height);
+    // Carte rétrécie par js/ajuste-ecran.js (propriété CSS zoom, ligne 592) : les mesures à l'écran sont plus petites que les longueurs
+    // dans la carte ; k ramène les traits à l'échelle de la carte (k = 1 sans zoom).
+    var k = zone.offsetWidth ? z.width / zone.offsetWidth : 1;
+    var L = z.width / k, Hz = z.height / k;
+    svg.setAttribute('viewBox', '0 0 ' + L + ' ' + Hz);
+    svg.setAttribute('width', L); svg.setAttribute('height', Hz);
     var fait = c.reponseDonnee != null, h = '';
     c.liens.forEach(function (d, g) {
       if (d === null) return;
       var a = zone.querySelector('[data-cote="g"][data-i="' + g + '"]'), b = zone.querySelector('[data-cote="d"][data-i="' + d + '"]');
       if (!a || !b) return;
       var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-      var x1 = ra.right - z.left, y1 = ra.top + ra.height / 2 - z.top, x2 = rb.left - z.left, y2 = rb.top + rb.height / 2 - z.top;
+      var x1 = (ra.right - z.left) / k, y1 = (ra.top + ra.height / 2 - z.top) / k, x2 = (rb.left - z.left) / k, y2 = (rb.top + rb.height / 2 - z.top) / k;
       var juste = d === c.bonnes[g];
       var couleur = fait ? (juste ? '#1e7b45' : '#b03a2e') : COULEURS[g];
       h += '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + couleur + '" stroke-width="4" stroke-linecap="round"' +

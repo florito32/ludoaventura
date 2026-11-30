@@ -1195,6 +1195,24 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
   body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 0 env(safe-area-inset-bottom); font-size: .72rem; }
   body:has(#ecran-plateau:not([hidden])) .version-badge { min-height: 24px; padding: 0 8px; }
 }
+/* Questions en paysage peu haut, écran de moins de 900 px (844×390, 667×375) (ligne 592 du backlog, 30/11/2026) :
+   « Écouter » et « Voir le mot » côte à côte (comme au-delà de 900 px), pour que le clavier des voyelles / consonnes tienne sans défiler. */
+@media (max-width: 899px) and (min-aspect-ratio: 3/2) and (max-height: 430px) {
+  .tour .carte-outils { flex-direction: row; }
+  .tour #btn-phrase .long { display: none; }
+  .tour #btn-phrase .court { display: inline; }
+  .tour .carte-outils .btn-ecouter { min-height: 36px; padding: 2px 10px; }
+}
+/* Même paysage peu haut, toutes largeurs : « Relier les paires » (6 lignes) aux lignes plus basses (28 px, au-dessus du minimum
+   de 24 px des cibles tactiles, WCAG 2.2 critère 2.5.8), et carte du monde du quiz un peu plus petite. */
+@media (min-aspect-ratio: 3/2) and (max-height: 430px) {
+  .tour .carte-gram { margin: 4px 0 2px; }
+  .tour .gram-col { gap: 3px; }
+  .tour .gram-mot-relier { min-height: 28px; padding: 1px 8px; }
+  .tour .gram-num { width: 18px; height: 18px; font-size: .7rem; }
+  .tour .carte-quiz svg { max-height: 32vh; }
+  .tour .carte-quiz + .savoir-options .btn-option { font-size: .85rem; line-height: 1.1; } /* « République démocratique du Congo » sur 3 lignes tient */
+}
 /* Dans tous les cas, les boutons d'action restent visibles en bas de l'encadré (v6.8) :
    si le contenu ne tenait pas, c'est lui qui passe dessous, jamais les boutons. */
 .tour .tour-actions:not(:empty) { position: sticky; bottom: -1px; z-index: 2; background: var(--parchemin); padding-block: 4px; }
