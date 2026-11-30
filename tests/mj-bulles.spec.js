@@ -30,7 +30,9 @@ const eclater = (page, n) => page.evaluate((k) => { const j = window.MJBulles.co
 const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
-  const a = document.querySelector('.rep-aire').getBoundingClientRect(), rs = [...document.querySelectorAll('.mjb-bulle')].map((b) => ({ r: b.getBoundingClientRect(), t: b.textContent }));
+  const aire = document.querySelector('.rep-aire'); // absente sur l'écran de préparation : seule la largeur de la page compte alors
+  if (!aire) return out;
+  const a = aire.getBoundingClientRect(), rs = [...document.querySelectorAll('.mjb-bulle')].map((b) => ({ r: b.getBoundingClientRect(), t: b.textContent }));
   rs.forEach((o) => {
     if (o.r.left < a.left - 1 || o.r.right > a.right + 1 || o.r.top < a.top - 1 || o.r.bottom > a.bottom + 1) out.push('bulle hors zone : ' + o.t);
     if (o.r.width < 43) out.push('bulle trop petite : ' + o.t);
