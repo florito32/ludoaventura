@@ -26,7 +26,7 @@
     { id: 'fabrique', nom: 'La fabrique à mots', icone: '🏭', aide: 'Fabrique des mots avec des lettres et des sons, puis écoute-les.' },
     { id: 'sons', nom: 'Les sons', icone: '👂', aide: 'Complète, trie, relie : trouve les sons des mots (phonèmes).' },
     { id: 'etoiles', nom: 'Course aux étoiles', icone: '⭐', module: 'MJEtoiles', aide: 'Choisis la bonne réponse parmi trois, gagne des étoiles et bats ton record.' },
-    { id: 'aventure', nom: 'Aventure des multiplications', icone: '🏃', module: 'MJAventure', aide: 'Cours, saute et casse les caisses qui donnent le bon résultat.' },
+    { id: 'aventure', nom: 'Aventure des multiplications', icone: '🏃', module: 'MJAventure', aide: 'Cours, saute et casse la caisse qui donne le nombre à trouver : il change à chaque fois et l’aventure ne s’arrête que quand tu n’as plus de cœur.' },
     { id: 'quiz', nom: 'Quiz', icone: '❓', module: 'MJQuiz', aide: 'Histoire et Géographie : 10 ou 15 questions, 15 secondes pour répondre, un niveau de 1 à 10 à choisir.' },
     { id: 'reperes', nom: 'Chasse aux lettres', icone: '🔎', module: 'MJReperes', aide: 'Trouve le plus de fois possible la lettre demandée en une minute : b ou d, m ou n…' },
     { id: 'chiffres', nom: 'Attrape le chiffre', icone: '🎲', module: 'MJChiffres', aide: 'Trouve le plus de fois possible le chiffre demandé en une minute : 6 ou 9, 2 ou 5, 3 ou 8…' },
@@ -101,7 +101,7 @@
       $('minijeu-corps').innerHTML = '<section class="carte-page minijeu"><p class="minijeu-qui">' + (etat.profil && nomJoueur(etat.profil) ? esc(nomJoueur(etat.profil)) + ' joue' : '') +
         '</p><div class="minijeu-jeu" id="minijeu-jeu"></div></section>';
       var moi = etat;
-      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, fini: function (gagne, ligne) { if (etat === moi) terminer(gagne, null, null, false, ligne); } });
+      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, fini: function (gagne, ligne, bonus) { if (etat === moi) terminer(gagne, null, null, false, ligne, bonus); } });
       return;
     }
     dessiner();
@@ -138,24 +138,25 @@
 
   // Fin de partie : 10 étoiles pour le profil choisi, une seule fois, gagnée ou perdue. Aucun niveau, aucune progression
   // (rien n'est noté dans les matières du joueur).
-  function terminer(gagne, texte, solution, dansCarte, ligne) {
+  function terminer(gagne, texte, solution, dansCarte, ligne, bonus) {
     if (!etat || etat.fini) return;
     etat.fini = true;
+    var total = ETOILES + Math.max(0, Math.floor(bonus || 0)); // v10.72 : « Aventure » ajoute les étoiles ramassées pendant la partie
     demonter();
     var gain = null;
     try {
       var s = etat.profil && R && R.compte.pourJoueur(etat.profil);
-      if (s) { s.visite(); gain = s.gagner(ETOILES, 'minijeu', etat.jeu.nom); }
+      if (s) { s.visite(); gain = s.gagner(total, 'minijeu', etat.jeu.nom); }
     } catch (e) { gain = null; }
     // v10.62 : ces étoiles s'envolent vers « Mon compte » (son et vibration compris) quand le joueur revient à l'accueil.
-    if (gain && R && R.annoncerGain) R.annoncerGain(ETOILES);
+    if (gain && R && R.annoncerGain) R.annoncerGain(total);
     var nom = nomJoueur(etat.profil);
     var h = '<section class="carte-page minijeu minijeu-fin" role="status">' +
       '<p class="minijeu-bravo">' + (gagne ? 'Bravo' + (nom ? ' ' + esc(nom) : '') + ' !' : 'Dommage, mais tu as bien joué !') + '</p>' +
       (texte ? '<p class="minijeu-resultat">Ton mot : <strong>' + esc(texte) + '</strong></p>' : '') +
       (solution ? '<p class="minijeu-resultat">' + esc(solution) + '</p>' : '') +
       (ligne ? '<p class="minijeu-resultat">' + ligne + '</p>' : '') + // résultat d'un jeu à module (HTML fabriqué par le jeu, sans saisie du joueur)
-      '<p class="fin-gain">' + ico('i-etoile', 'ico-gain') + '<strong>+' + ETOILES + ' étoiles</strong></p>' +
+      '<p class="fin-gain">' + ico('i-etoile', 'ico-gain') + '<strong>+' + total + ' étoiles</strong></p>' +
       (gain && gain.apres > gain.avant ? '<p class="fin-niveau">Niveau ' + gain.apres + ' atteint !</p>' : '') +
       (gain && gain.coffres && gain.coffres.length ? '<p class="petit">Un coffre t’attend dans « Mon compte ».</p>' : '') +
       '<div class="minijeu-actions"><button type="button" class="btn btn-principal" id="minijeu-rejouer">Rejouer</button>' +
