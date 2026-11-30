@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.83', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « J’entends le chiffre » (la voix dit un chiffre de 1 à 10, touche-le ; 🔊 pour le réécouter). C’est le dernier jeu des chiffres de Baby jeux repris en mini-jeu."
+  ] },
   { v: '10.82', date: '2026-11-30', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Relier dés et chiffres » (4 dés à gauche, 4 chiffres à droite : touche un dé puis son chiffre ; chaque paire juste rapporte un point)."
   ] },

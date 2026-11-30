@@ -2846,6 +2846,13 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjr-tuile.mjr-choisi { outline: 4px solid var(--bleu); outline-offset: 1px; background: #e3f0ff; }
 .mjr-tuile.mjr-relie { background: #2e7d32; color: #fff; border-color: #1b5e20; cursor: default; outline: none; }
 .mjr-tuile.mjr-relie .baby-de rect { fill: #e8f5e9; }
+/* « J'entends le chiffre » (v10.83) : un gros bouton 🔊 au centre, le pavé 1 à 10 dessous (comme « Les doigts »). */
+.mje-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; container-type: size; }
+.mje-scene { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 3cqh, 18px); width: 100%; max-height: 100%; padding: 0 6px; text-align: center; }
+.mje-phrase { margin: 0; font-weight: 700; font-size: clamp(.95rem, min(5.4cqw, 11cqh), 1.9rem); line-height: 1.2; }
+.mje-ecoute { width: clamp(64px, min(46cqh, 40cqw), 180px); aspect-ratio: 1; border-radius: 50%; border: var(--contour, 2px) solid var(--encre); background: #fffaf0; font-size: clamp(2rem, min(22cqh, 20cqw), 5rem); line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.mje-ecoute:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.mj-entends .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
 .mjo-corps { display: flex; flex-direction: column; min-height: 0; }
 .mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
