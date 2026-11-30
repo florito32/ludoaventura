@@ -2758,7 +2758,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Attrape le chiffre » (v10.63) : 10 chiffres + « Au hasard » sur 5 colonnes, au lieu des 7 / 6 colonnes des 26 lettres. */
 .mj-chiffres .rep-touches { grid-template-columns: repeat(5, 1fr); }
 .mj-chiffres .rep-touche:not(.rep-hasard) { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
-/* « Les bulles » (v10.65) : bulles rondes numérotées dans la zone de jeu de la Chasse aux lettres ; taille (--d) et couleur (--teinte) suivent le rang. */
+/* « Les bulles » (v10.66) : bulles rondes numérotées dans la zone de jeu de la Chasse aux lettres ; taille (--d) et couleur (--teinte) suivent le rang. */
 .mjb-regle { margin: 0 auto; max-width: 34em; text-align: center; font-weight: 700; font-size: clamp(.95rem, 3.8cqw, 1.1rem); }
 .mjb-bulle { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: var(--d); height: var(--d); transform: translate(-50%, -50%);
   display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; font: 800 calc(var(--d) * .42)/1 system-ui, sans-serif;

@@ -1,4 +1,4 @@
-// Mini-jeu « Les bulles » (v10.65, demande du 30/11/2026, backlog ligne 584) : js/mj-bulles.js.
+// Mini-jeu « Les bulles » (v10.66, demande du 30/11/2026, backlog ligne 584) : js/mj-bulles.js.
 // 10 bulles à éclater dans l'ordre (du plus petit chiffre au plus grand), vagues successives (1 à 10, puis 10 chiffres entre 1 et 20, entre 1 et 30…),
 // 1 point par bulle, 3 cœurs, une minute, record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
 const { test, expect } = require('@playwright/test');

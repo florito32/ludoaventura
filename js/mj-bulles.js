@@ -1,4 +1,4 @@
-// Mini-jeu « Les bulles » (v10.65, demande du 30/11/2026, backlog ligne 584), tiré du jeu « Les bulles » de Baby jeux (js/baby.js, meca « bulles »).
+// Mini-jeu « Les bulles » (v10.66, demande du 30/11/2026, backlog ligne 584), tiré du jeu « Les bulles » de Baby jeux (js/baby.js, meca « bulles »).
 // Une partie d'une minute : 10 bulles numérotées sont à l'écran, à éclater dans l'ordre, du plus petit chiffre au plus grand. Quand les 10 sont
 // éclatées, 10 autres bulles apparaissent aussitôt (une « vague »), à éclater dans l'ordre aussi, et ainsi de suite jusqu'à la fin du temps.
 // Choix de l'utilisateur (30/11/2026) : chiffres de 1 à 10 à la 1re vague, 10 chiffres tirés entre 1 et 20 à la 2e, entre 1 et 30 à la 3e, etc.

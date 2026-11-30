@@ -9,7 +9,7 @@
 // (js/mj-quiz.js, v10.51 : choix de la matière, de la sous-matière et du niveau 1 à 10 ; scores dans Supabase), puis « Chasse aux lettres »
 // (js/mj-reperes.js, v10.54 : repérage visuel des lettres qui se ressemblent, une minute, record par profil), puis « Attrape le chiffre »
 // (js/mj-chiffres.js, v10.63 : même jeu avec les chiffres qui se ressemblent ; record dans la table commune mj_parties), puis « Les bulles »
-// (js/mj-bulles.js, v10.65 : éclater 10 bulles dans l'ordre, vagues successives, une minute, 3 cœurs).
+// (js/mj-bulles.js, v10.66 : éclater 10 bulles dans l'ordre, vagues successives, une minute, 3 cœurs).
 // Liste (v10.54, demande du 25/11/2026) : une petite tuile par jeu (icône + nom, rien d'autre : les 10 étoiles sont dites en haut de
 // l'écran) avec, à côté, une pastille « i » rouge qui ouvre une fenêtre : nom du jeu, explication (champ « aide ») et capture d'écran
 // de la partie (img/minijeux/<id>.webp, faite par outils/captures_minijeux.py). Ça vaut pour tous les jeux de JEUX, y compris les futurs.
