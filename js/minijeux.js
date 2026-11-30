@@ -41,7 +41,8 @@
     { id: 'relier', nom: 'Relier dés et chiffres', icone: '🎲', module: 'MJRelier', aide: 'Touche un dé, puis le chiffre qui dit combien il a de points (de 1 à 6). 1 minute, 3 cœurs.' },
     { id: 'entends', nom: 'J’entends le chiffre', icone: '👂', module: 'MJEntends', aide: 'Écoute le chiffre dit par la voix (🔊 pour le réécouter) et touche-le (de 1 à 10). 1 minute, 3 cœurs.' },
     { id: 'lmanque', nom: 'La lettre qui manque', icone: '🔡', module: 'MJLManque', aide: 'Trouve la lettre qui manque dans une suite de quatre lettres de l’alphabet. 1 minute, 3 cœurs.' },
-    { id: 'lentends', nom: 'J’entends la lettre', icone: '🗣️', module: 'MJLEntends', aide: 'Écoute la lettre dite par la voix (🔊 pour la réécouter) et touche-la parmi quatre. 1 minute, 3 cœurs.' }
+    { id: 'lentends', nom: 'J’entends la lettre', icone: '🗣️', module: 'MJLEntends', aide: 'Écoute la lettre dite par la voix (🔊 pour la réécouter) et touche-la parmi quatre. 1 minute, 3 cœurs.' },
+    { id: 'premiere', nom: 'La première lettre', icone: '🍌', module: 'MJPremiere', aide: 'Regarde l’image : par quelle lettre commence son nom ? Touche-la parmi quatre (🔊 pour écouter le mot). 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 

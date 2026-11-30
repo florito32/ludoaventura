@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.86', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « La première lettre » (une image, par quelle lettre commence son nom ? Touche-la parmi quatre ; 🔊 pour écouter le mot)."
+  ] },
   { v: '10.85', date: '2026-11-30', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « J’entends la lettre » (la voix dit une lettre, touche-la parmi quatre ; 🔊 pour la réécouter).",
     "Liste des mini-jeux : sur les petits écrans et en paysage, les tuiles rétrécissent pour que toutes restent visibles (les dernières étaient coupées)."
