@@ -78,7 +78,13 @@ def manque(page):
     page.locator('[data-jouer]').click()
     page.wait_for_timeout(4200)  # décompte 3-2-1, puis la première suite
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque}
+def ordre(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis les premiers chiffres
+    page.evaluate("() => { const q = window.MJOrdre.courant().q; document.querySelector('.mjo-tuile[data-n=\"' + q.bon[0] + '\"]').click(); }")
+    page.wait_for_timeout(300)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre}
 
 def main(ids):
     with sync_playwright() as p:
