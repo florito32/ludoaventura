@@ -364,22 +364,27 @@
         <h3 class="panneau-titre">Sons et vibration</h3>
         <section class="carte-page compte-carte sons-carte">
           <div class="sons-reglage">
-            <label for="sons-anim">Sons de l’animation <span class="sons-valeur" id="sons-anim-val" aria-hidden="true">100 %</span></label>
-            <input type="range" id="sons-anim" min="0" max="100" step="10" value="100" aria-describedby="sons-anim-aide">
-            <p class="petit" id="sons-anim-aide">Dé, bonne ou mauvaise réponse, étoiles gagnées. 0 % : plus aucun son.</p>
+            <div class="sons-entete">
+              <label for="sons-anim">Sons de l’animation</label>
+              <span class="sons-valeur" id="sons-anim-val" aria-hidden="true">100 %</span>
+            </div>
+            <input type="range" id="sons-anim" min="0" max="100" step="10" value="100">
           </div>
           <div class="sons-reglage">
-            <label for="sons-voix">Voix <span class="sons-valeur" id="sons-voix-val" aria-hidden="true">100 %</span></label>
-            <input type="range" id="sons-voix" min="0" max="100" step="10" value="100" aria-describedby="sons-voix-aide">
-            <p class="petit" id="sons-voix-aide">Les questions et les sons lus à voix haute. 0 % : la voix reste muette.</p>
+            <div class="sons-entete">
+              <label for="sons-voix">Voix</label>
+              <span class="sons-valeur" id="sons-voix-val" aria-hidden="true">100 %</span>
+            </div>
+            <input type="range" id="sons-voix" min="0" max="100" step="10" value="100">
           </div>
           <fieldset class="sons-reglage sons-vib">
-            <legend>Vibration du téléphone</legend>
-            <label><input type="radio" name="sons-vib" value="aucune"> Désactivée</label>
-            <label><input type="radio" name="sons-vib" value="legere"> Légère</label>
-            <label><input type="radio" name="sons-vib" value="normale" checked> Normale</label>
-            <label><input type="radio" name="sons-vib" value="forte"> Forte</label>
-            <p class="petit" id="sons-vib-aide">Sur Android. L’iPhone ne permet pas de vibrer depuis un site.</p>
+            <legend>Vibration</legend>
+            <div class="sons-choix">
+              <label><input type="radio" name="sons-vib" value="aucune"><span>Désactivée</span></label>
+              <label><input type="radio" name="sons-vib" value="legere"><span>Légère</span></label>
+              <label><input type="radio" name="sons-vib" value="normale" checked><span>Normale</span></label>
+              <label><input type="radio" name="sons-vib" value="forte"><span>Forte</span></label>
+            </div>
           </fieldset>
         </section>
       </div>

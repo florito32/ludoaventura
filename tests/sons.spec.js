@@ -110,3 +110,29 @@ test('étoiles gagnées : un son toutes les 0,1 s avec une petite vibration, et 
   expect(await sons(page, 'etoile')).toBe(avant);
   expect(await page.evaluate(() => window.__vib)).toContain(0); // navigator.vibrate(0) = arrêt
 });
+
+// v10.67 (demande du 30/11/2026) : page épurée, sans textes d'aide ; vibration en une rangée de 4 boutons alignés.
+for (const [nom, l, h] of [['téléphone', 360, 740], ['petit téléphone', 320, 640], ['tablette', 820, 1180], ['ordinateur', 1280, 800]]) {
+  test(`Paramètres › Sons v10.67 : épuré, vibration alignée, sans débordement (${nom})`, async ({ page }) => {
+    await page.setViewportSize({ width: l, height: h });
+    await page.goto('./');
+    await page.locator('#btn-parametres').dispatchEvent('click'); // à 320 px la bulle « Ludo » recouvre le bouton (défaut ancien, backlog 587)
+    await page.locator('#onglet-sons').click();
+    const carte = page.locator('.sons-carte');
+    await expect(carte).toBeVisible();
+    // Plus aucun texte d'aide (ni sous les curseurs, ni la mention iPhone).
+    await expect(carte.locator('.petit')).toHaveCount(0);
+    await expect(carte).not.toContainText('iPhone');
+    await expect(carte.locator('legend')).toHaveText('Vibration');
+    // 4 choix, texte centré dans chaque bouton ; une rangée au-dessus de 400 px, 2 × 2 en dessous.
+    const boites = await carte.locator('.sons-choix span').evaluateAll(els => els.map(e => { const r = e.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, a: getComputedStyle(e).textAlign, j: getComputedStyle(e).justifyContent }; }));
+    expect(boites).toHaveLength(4);
+    for (const b of boites) { expect(b.a).toBe('center'); expect(b.j).toBe('center'); }
+    const lignes = new Set(boites.map(b => Math.round(b.y))).size;
+    expect(lignes).toBe(l > 400 ? 1 : 2);
+    // Un clic sur le libellé choisit bien la vibration.
+    await page.locator('input[name="sons-vib"][value="forte"]').click(); // l'input transparent recouvre tout le bouton
+    await expect(page.locator('input[name="sons-vib"][value="forte"]')).toBeChecked();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+  });
+}
