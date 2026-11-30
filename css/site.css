@@ -2761,6 +2761,19 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Attrape le chiffre » (v10.63) : 10 chiffres + « Au hasard » sur 5 colonnes, au lieu des 7 / 6 colonnes des 26 lettres. */
 .mj-chiffres .rep-touches { grid-template-columns: repeat(5, 1fr); }
 .mj-chiffres .rep-touche:not(.rep-hasard) { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+/* « Alphabet dans l'ordre » (v10.72) : les lettres sont des bulles comme aux « Les bulles » ; une lettre double (Aa) est un peu plus petite. */
+.mj-alphabet .mjb-lettre { font-size: calc(var(--d) * .46); }
+.mj-alphabet .mjb-lettre.rep-police-imp { font-family: "Ludo Imprimerie", Verdana, Arial, sans-serif; }
+.mj-alphabet .mjb-lettre.rep-police-cur { font-family: "Ludo Cursive", "Playwrite FR Trad", cursive; font-weight: 400; font-size: calc(var(--d) * .36); padding-bottom: 6%; }
+/* « Compte les objets » (v10.72) : zone des objets (prend la place restante) au-dessus d'un pavé de 1 à 10 sur 2 rangées. */
+.mjc-corps { display: flex; flex-direction: column; gap: clamp(4px, 1.4cqw, 10px); min-height: 0; }
+.mjc-aire { flex: 1 1 auto; min-height: 0; height: auto; }
+.mjc-pave, .mj-compte .rep-touches.mjc-pave { flex: none; grid-template-columns: repeat(5, 1fr); }
+.mj-compte .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+.mjc-objet { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: var(--d); height: var(--d); transform: translate(-50%, -50%);
+  display: grid; place-items: center; font-size: calc(var(--d) * .8); line-height: 1; pointer-events: none; user-select: none; }
+.mjc-pave .rep-touche:disabled.mjc-faux { opacity: .35; cursor: default; }
+.mjc-pave .rep-touche.mjc-juste { background: #2e7d32; color: #fff; border-color: #1b5e20; }
 /* « Les bulles » (v10.66) : bulles rondes numérotées dans la zone de jeu de la Chasse aux lettres ; taille (--d) et couleur (--teinte) suivent le rang. */
 .mjb-niveaux { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(3px, 1.2cqw, 8px); }
 .mjb-niveau { display: grid; gap: 1px; align-content: center; min-height: clamp(44px, 11cqw, 58px); padding: 2px; }
