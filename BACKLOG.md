@@ -215,3 +215,5 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 591 | Idem : choix de l'utilisateur (30/11) — pages longues (Mon compte, Mes coffres) : défilement DANS leur cadre, jamais sur la page | fait à valider (v10.68) | ✅ local + CI |
 | 592 | Idem : questions de certains jeux en paysage (844×390, 667×375) ou carré 480×480 (ex. grammaire « relier ») : vérifier chaque type, plus petit si besoin | à faire — non couvert par le test ; tailles minimales abaissées (lettres et chiffres 40 px, pavé) : à valider | — |
 | 593 | Idem : fenêtres (Qui joue ?, Défi du jour, info mini-jeu, mentions) : max-height + défilement interne gardé en très petit écran | à faire — à vérifier avec toi : fenêtres incluses dans « aucun défilement » ? | — |
+| 594 | Bouton plein écran en bas à droite sur toutes les pages, dès l'accueil (demande du 30/11/2026) | fait à valider (v10.71) | ✅ local (4 formats) + CI |
+| 595 | Ordinateur seulement : plateau descendu, centré en hauteur et non plaqué en haut | fait à valider (v10.71) — hypothèse à valider : plateau réduit à 92 % et centré ; téléphones et tablettes inchangés | ✅ local (4 formats) + CI |
