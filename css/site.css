@@ -2800,6 +2800,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Le chiffre qui manque » (v10.74) : une suite de 4 cases au centre de la zone, au-dessus du même pavé de 1 à 10. */
 .mjm-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
 .mj-manque .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+.mj-lmanque .mjc-pave { grid-template-columns: repeat(4, 1fr); }
+.mj-lmanque .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
 .mjm-suite { display: flex; gap: clamp(6px, 2.4cqw, 16px); justify-content: center; width: 100%; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
