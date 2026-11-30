@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.74', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Le chiffre qui manque » (une suite de quatre chiffres avec un trou, touche le chiffre qui manque sur le pavé de 1 à 10)."
+  ] },
   { v: '10.73', date: '2026-11-30', changes: [
     "Le bouton « plein écran » (en bas à droite) est maintenant sur toutes les pages, dès l’accueil, et plus seulement sur le plateau.",
     "Sur ordinateur, le plateau est un peu plus petit et centré en hauteur au lieu d’être collé en haut de l’écran. Téléphones et tablettes : rien ne change."
