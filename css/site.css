@@ -2800,8 +2800,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Le chiffre qui manque » (v10.74) : une suite de 4 cases au centre de la zone, au-dessus du même pavé de 1 à 10. */
 .mjm-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
 .mj-manque .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
-.mj-lmanque .mjc-pave { grid-template-columns: repeat(4, 1fr); }
-.mj-lmanque .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
+.mj-lmanque .mjc-pave, .mj-lentends .mjc-pave { grid-template-columns: repeat(4, 1fr); }
+.mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
 .mjm-suite { display: flex; gap: clamp(6px, 2.4cqw, 16px); justify-content: center; width: 100%; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
@@ -3063,6 +3063,12 @@ main { min-height: 0; overflow: hidden; }
   #minijeux-corps .minijeu-ico { font-size: 1.5rem; }
   #minijeux-corps .minijeu-carte { padding: 3px 2px; gap: 2px; }
   #minijeux-corps .minijeu-nom { font-size: .7rem; line-height: 1.1; }
+}
+/* Téléphone en paysage (v10.85, 19 tuiles) : 7 colonnes au lieu de 6, pour garder 3 rangées sans défiler. */
+@media (max-height: 520px) and (orientation: landscape) {
+  #minijeux-corps .minijeux-liste { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
+  #minijeux-corps .minijeu-ico { font-size: 1.25rem; }
+  #minijeux-corps .minijeu-nom { font-size: .62rem; }
 }
 /* Très petit téléphone (320 px) : 4 colonnes au lieu de 3, pour que 13 tuiles tiennent sans défiler. */
 @media (max-height: 600px) and (max-width: 360px) {

@@ -10,7 +10,8 @@
   // Cadres de réglages et de mini-jeux dont le contenu peut dépasser la hauteur (ils défilaient ou étaient coupés avant la v10.63).
   // Pas les cartes de question (#tour) : une carte avec une carte géographique ou une image qui remplit la largeur ne rétrécit pas avec un zoom
   // (sa hauteur suit sa largeur) ; elles se règlent par leur propre CSS (hauteur maximale en dvh).
-  var SELECTEURS = ['#reglages-baby', '.avec-rail .packs', '#sons-phon', '#minijeu-corps'];
+  // v10.85 : la liste des mini-jeux aussi (19 tuiles : sur petit écran, les dernières rangées étaient coupées sous le cadre).
+  var SELECTEURS = ['#reglages-baby', '.avec-rail .packs', '#sons-phon', '#minijeu-corps', '#minijeux-corps'];
   var ZOOM_MIN = 0.4; // en dessous, le texte serait illisible : le cadre reste coupé plutôt que plus petit
   // Ligne 592 (30/11/2026) : en paysage (844×390, 667×375) et en carré (480×480), un relevé de ~2 000 cartes a trouvé des questions
   // qui dépassaient de l'encadré du tour (Relier les paires, Classer, Remettre dans l'ordre, Relier les drapeaux, bulles…) : il fallait
