@@ -2758,6 +2758,21 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Attrape le chiffre » (v10.63) : 10 chiffres + « Au hasard » sur 5 colonnes, au lieu des 7 / 6 colonnes des 26 lettres. */
 .mj-chiffres .rep-touches { grid-template-columns: repeat(5, 1fr); }
 .mj-chiffres .rep-touche:not(.rep-hasard) { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+/* « Les bulles » (v10.65) : bulles rondes numérotées dans la zone de jeu de la Chasse aux lettres ; taille (--d) et couleur (--teinte) suivent le rang. */
+.mjb-regle { margin: 0 auto; max-width: 34em; text-align: center; font-weight: 700; font-size: clamp(.95rem, 3.8cqw, 1.1rem); }
+.mjb-bulle { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: var(--d); height: var(--d); transform: translate(-50%, -50%);
+  display: grid; place-items: center; padding: 0; border-radius: 50%; cursor: pointer; font: 800 calc(var(--d) * .42)/1 system-ui, sans-serif;
+  border: 2px solid hsl(var(--teinte) 60% 32%); color: hsl(var(--teinte) 75% 16%);
+  background: radial-gradient(circle at 32% 30%, #fff 0 16%, hsl(var(--teinte) 90% 86%) 55%, hsl(var(--teinte) 70% 64%)); }
+.mjb-bulle:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.mjb-entre { animation: mjb-entre .25s ease-out; }
+.mjb-eclate { animation: mjb-eclate .22s ease-out forwards; pointer-events: none; }
+.mjb-eclate-vite { visibility: hidden; pointer-events: none; }
+.mjb-secoue { animation: mjb-secoue .4s; }
+@keyframes mjb-entre { from { transform: translate(-50%, -50%) scale(.4); opacity: 0; } }
+@keyframes mjb-eclate { to { transform: translate(-50%, -50%) scale(1.35); opacity: 0; } }
+@keyframes mjb-secoue { 0%, 100% { translate: 0 0; } 25% { translate: -8px 0; } 75% { translate: 8px 0; } }
+@media (prefers-reduced-motion: reduce) { .mjb-entre, .mjb-eclate, .mjb-secoue { animation: none; } }
 
 /* ---------- Paramètres › Sons (v10.61, demande du 26/11/2026) : curseurs de volume et vibration à 4 niveaux ---------- */
 .sons-reglage { display: grid; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }

@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.66', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu « Les bulles » : éclate les 10 bulles dans l’ordre, du plus petit chiffre au plus grand. Quand tu as tout éclaté, 10 nouvelles bulles arrivent, avec des chiffres de plus en plus grands (jusqu’à 20, puis 30…). Une minute, 3 cœurs, 1 point par bulle, et ton record est gardé."
+  ] },
   { v: '10.65', date: '2026-11-30', changes: [
     "Course aux étoiles : il suffit maintenant de 30 bonnes réponses (au lieu de 50). Étoile de bronze à 10, d’argent à 20, d’or à 30 ; tu regagnes une vie à 10 et à 20. Les anciens records de temps (50 réponses) sont remis à zéro."
   ] },
