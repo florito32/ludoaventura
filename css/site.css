@@ -2748,6 +2748,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 @keyframes rep-monte { to { opacity: 0; transform: translate(-50%, -190%); } }
 .rep-depart { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; background: rgb(0 0 0 / .35); color: #fff; font: 800 clamp(2.5rem, 16cqw, 5rem) "Rockwell", "Roboto Slab", Georgia, serif; }
 @media (prefers-reduced-motion: reduce) { .rep-entre, .rep-fb { animation: none; } }
+/* « Attrape le chiffre » (v10.63) : 10 chiffres + « Au hasard » sur 5 colonnes, au lieu des 7 / 6 colonnes des 26 lettres. */
+.mj-chiffres .rep-touches { grid-template-columns: repeat(5, 1fr); }
+.mj-chiffres .rep-touche:not(.rep-hasard) { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 
 /* ---------- Paramètres › Sons (v10.61, demande du 26/11/2026) : curseurs de volume et vibration à 4 niveaux ---------- */
 .sons-reglage { display: grid; gap: 6px; min-width: 0; border: 0; margin: 0; padding: 0; }
