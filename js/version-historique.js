@@ -2,9 +2,14 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '10.75', date: '2026-11-30', changes: [
+  { v: '10.76', date: '2026-11-30', changes: [
     "Téléphone en paysage et écran carré : les questions qui dépassaient de l’écran tiennent maintenant sans défiler (Relier les paires, Classer, Remettre dans l’ordre, Relier les drapeaux, bulles, doigts…). La carte rétrécit juste ce qu’il faut ; si elle devait devenir trop petite pour être lue, elle défile comme avant.",
     "En paysage, « Écouter » et « Voir le mot » sont côte à côte, ce qui laisse la place au clavier des voyelles et des consonnes ; les réponses longues du quiz de la carte du monde s’écrivent un peu plus petit."
+  ] },
+  { v: '10.75', date: '2026-11-30', changes: [
+    "Aventure des multiplications : l’aventure ne s’arrête plus qu’à 0 cœur. Une barrière te bloque 4 caisses après la bonne tant que tu ne l’as pas cassée ; dès que c’est fait, le nombre à trouver change et de nouvelles caisses arrivent sur la droite. Après 5 nombres, le niveau est fini : un rond noir se referme sur ton personnage puis se rouvre sur le niveau suivant, et tu gagnes un cœur (3 au plus).",
+    "Aventure : décors tirés au hasard à chaque niveau (10 thèmes comme Chevalier, Égypte, Far West, Viking… × 8 teintes comme Bleu, Rose, Jaune…), sol de la couleur de la teinte, graphismes beaucoup plus travaillés (grotte dans les trous, caisses en bois, personnage animé, torches, étincelles). Le trou est 2 fois moins large.",
+    "Aventure : plus on avance, plus c’est dur (niveaux 1 à 5 : tables jusqu’à ×10 ; 6 à 10 : jusqu’à ×20 ; ensuite : l’autre nombre entre 20 et 30). Le score est le nombre de bonnes caisses cassées ; 2 étoiles à ramasser par niveau s’ajoutent aux 10 étoiles de la partie."
   ] },
   { v: '10.74', date: '2026-11-30', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Le chiffre qui manque » (une suite de quatre chiffres avec un trou, touche le chiffre qui manque sur le pavé de 1 à 10)."

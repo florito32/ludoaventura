@@ -41,7 +41,9 @@ def etoiles(page):
 def aventure(page):
     page.locator('.mj-aventure [data-table="3"]').click()  # une table de multiplication
     page.locator('[data-jouer]').click()
-    page.wait_for_timeout(1500)
+    page.wait_for_timeout(2600)  # la bannière « Niveau 1 » disparaît
+    page.keyboard.down('ArrowRight'); page.wait_for_timeout(500); page.keyboard.up('ArrowRight')
+    page.wait_for_timeout(600)
 
 def quiz(page):
     page.locator('#quiz-lancer').click()

@@ -132,6 +132,7 @@ test('Course aux étoiles : « Arrêter la partie » ne rapporte rien, le retour
 });
 
 /* ---------- Aventure des multiplications ---------- */
+// v10.72 (30/11/2026) : aventure sans fin (nombre à trouver qui change, barrière, rond noir entre les niveaux, difficulté par paliers, étoiles).
 const jeu = (page) => page.evaluate(() => window.__mjAventure.etat());
 async function demarrerAventure(page) {
   await ouvrir(page, 'Aventure des multiplications');
@@ -140,16 +141,23 @@ async function demarrerAventure(page) {
   await page.locator('[data-jouer]').click();
   await expect.poll(async () => (await jeu(page)).statut).toBe('playing');
 }
-// Place le personnage sous la caisse i, attend qu'il soit posé, puis saute.
-async function casser(page, i) {
+// Place le personnage sous la caisse i, attend qu'il soit posé, puis saute jusqu'à ce que « fait » soit vrai.
+async function frapper(page, i, fait) {
   await page.evaluate((n) => window.__mjAventure.placerSous(n), i);
   await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
   await page.keyboard.down('Space');
-  await expect.poll(async () => (await jeu(page)).caisses[i].broken, { timeout: 3000 }).toBe(true);
+  await expect.poll(fait, { timeout: 4000 }).toBe(true);
   await page.keyboard.up('Space');
 }
+const casser = (page, i) => frapper(page, i, async () => (await jeu(page)).caisses[i].broken);
+async function casserBonne(page) {   // casse la bonne caisse du moment ; attend que le score monte
+  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken);
+  expect(i).toBeGreaterThanOrEqual(0);
+  await frapper(page, i, async () => (await jeu(page)).score === s.score + 1);
+}
+const finirNiveau = async (page) => { for (let m = 0; m < 5; m++) await casserBonne(page); };
 
-test('Aventure : le nombre à trouver, 1 caisse sur 3 lui correspond, tout tient à l’écran @smoke', async ({ page }) => {
+test('Aventure : nombre à trouver, une seule bonne caisse, barrière après 4 caisses, trous de 40 px, tout tient à l’écran @smoke', async ({ page }) => {
   const erreurs = []; page.on('pageerror', (e) => erreurs.push(e.message));
   await accueil(page);
   await ouvrir(page, 'Aventure des multiplications');
@@ -158,10 +166,17 @@ test('Aventure : le nombre à trouver, 1 caisse sur 3 lui correspond, tout tient
   await page.locator('[data-jouer]').click();
   const s = await jeu(page);
   await expect(page.locator('[data-cible]')).toHaveText(String(s.cible));
-  expect(s.caisses.filter((b) => b.correct).length * 3).toBe(s.caisses.length);
+  await expect(page.locator('[data-mj-niveau]')).toHaveText('1');
+  const bonnes = s.caisses.map((b, i) => (b.correct ? i : -1)).filter((i) => i >= 0);
+  expect(bonnes.length).toBe(1);                       // une seule bonne caisse par manche
+  expect(s.caisses.length).toBe(bonnes[0] + 5);        // puis 4 caisses : la barrière est derrière la 4e
+  expect(s.barriere.x).toBeGreaterThan(s.caisses[s.caisses.length - 1].x);
+  expect(s.barriere.x).toBeLessThan(s.caisses[s.caisses.length - 1].x + 130);
+  expect(s.trouW).toBe(40);
+  for (const t of s.trous) expect(t.w).toBe(40);
   for (const b of s.caisses) expect(b.a * b.b === s.cible).toBe(b.correct);
+  expect(s.theme).toBeTruthy(); expect(s.teinte).toBeTruthy();
   // Le canvas est bien dessiné (pas vide) et le nombre est sous le jeu.
-  // Le premier dessin arrive à l'image suivante (requestAnimationFrame) : on attend au lieu de lire tout de suite (test instable en CI, 25/11).
   await expect.poll(() => page.locator('[data-canvas]').evaluate((c) => { const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4000) if (d[i + 3]) n++; return n; })).toBeGreaterThan(0);
   const [cv, cible] = [await page.locator('[data-canvas]').boundingBox(), await page.locator('.mj-cible').boundingBox()];
   expect(cible.y).toBeGreaterThanOrEqual(cv.y + cv.height - 1);
@@ -169,22 +184,125 @@ test('Aventure : le nombre à trouver, 1 caisse sur 3 lui correspond, tout tient
   expect(erreurs).toEqual([]);
 });
 
-test('Aventure : casser les bonnes caisses puis le drapeau = niveau réussi, +10 étoiles @smoke', async ({ page }) => {
+test('Aventure : la barrière bloque le joueur ; la bonne caisse change le nombre, fait apparaître de nouvelles caisses à droite et lève la barrière @smoke', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  const s = await jeu(page), derniere = s.caisses.length - 1;
+  // Avant la bonne caisse cassée : on court vers la barrière sans pouvoir la franchir.
+  await page.evaluate((x) => window.__mjAventure.placerA(x, 60), s.barriere.x - 70);
+  await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
+  await page.keyboard.down('ArrowRight');
+  await page.waitForTimeout(900);
+  await page.keyboard.up('ArrowRight');
+  const bloque = await jeu(page);
+  expect(bloque.joueur.x + 20).toBeLessThanOrEqual(s.barriere.x + 0.5);
+  expect(bloque.joueur.x + 20).toBeGreaterThan(s.barriere.x - 6);
+  // On casse la bonne caisse.
+  await casserBonne(page);
+  const apres = await jeu(page);
+  expect(apres.score).toBe(1);
+  expect(apres.cible).not.toBe(s.cible);
+  expect(apres.manche).toBe(1);
+  expect(apres.caisses.length).toBeGreaterThan(s.caisses.length);
+  for (const b of apres.caisses.slice(s.caisses.length)) expect(b.x).toBeGreaterThan(s.barriere.x);
+  expect(apres.barriere.x).toBeGreaterThan(s.barriere.x);
+  expect(apres.caisses.filter((b) => !b.broken && b.correct && b.x > s.barriere.x).length).toBe(1);
+  await expect(page.locator('[data-score]')).toHaveText('1');
+  await expect(page.locator('[data-cible]')).toHaveText(String(apres.cible));
+  // L'ancienne barrière est ouverte : on passe de l'autre côté.
+  await page.evaluate((x) => window.__mjAventure.placerA(x, 60), s.barriere.x - 40);
+  await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => (await jeu(page)).joueur.x, { timeout: 4000 }).toBeGreaterThan(s.barriere.x + 30);
+  await page.keyboard.up('ArrowRight');
+  expect(derniere).toBeGreaterThan(0);
+});
+
+test('Aventure : 5 bonnes caisses = niveau 2, un cœur de plus (3 au plus), décor tiré au hasard @smoke', async ({ page }) => {
+  await accueil(page);                     // mouvement réduit : pas de rond noir, le niveau change d’un coup
+  await demarrerAventure(page);
+  const s0 = await jeu(page);
+  const faux = s0.caisses.findIndex((b) => !b.correct);
+  await casser(page, faux);
+  expect((await jeu(page)).coeurs).toBe(2);
+  await finirNiveau(page);
+  await expect.poll(async () => (await jeu(page)).niveau).toBe(2);
+  const s = await jeu(page);
+  expect(s.coeurs).toBe(3); expect(s.score).toBe(5); expect(s.manche).toBe(0);
+  expect(s.statut).toBe('playing');
+  await expect(page.locator('[data-mj-niveau]')).toHaveText('2');
+  await expect(page.locator('[data-score]')).toHaveText('5');
+  // Troisième niveau avec 3 cœurs : on ne dépasse pas 3.
+  await finirNiveau(page);
+  await expect.poll(async () => (await jeu(page)).niveau).toBe(3);
+  expect((await jeu(page)).coeurs).toBe(3);
+  expect(await debordements(page)).toEqual([]);
+});
+
+test('Aventure : entre deux niveaux, un rond noir se referme sur le personnage puis se rouvre @smoke', async ({ page }) => {
+  await accueil(page);
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await demarrerAventure(page);
+  for (let m = 0; m < 4; m++) await casserBonne(page);
+  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken);
+  await page.evaluate((n) => window.__mjAventure.placerSous(n), i);
+  await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await jeu(page)).iris, { intervals: [30], timeout: 4000 }).toBe('ferme');
+  await page.keyboard.up('Space');
+  expect((await jeu(page)).statut).toBe('iris');
+  // Le coin de l'écran est noir quand le rond est refermé.
+  await expect.poll(() => page.locator('[data-canvas]').evaluate((c) => { const d = c.getContext('2d').getImageData(2, 2, 1, 1).data; return d[0] + d[1] + d[2] === 0 && d[3] === 255; }), { intervals: [30], timeout: 3000 }).toBe(true);
+  await expect.poll(async () => (await jeu(page)).iris, { intervals: [30], timeout: 3000 }).toBe('ouvre');
+  expect((await jeu(page)).niveau).toBe(2);
+  await expect.poll(async () => (await jeu(page)).statut, { timeout: 3000 }).toBe('playing');
+});
+
+test('Aventure : difficulté par paliers (1-10, puis jusqu’à 20, puis 20-30)', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  const bornes = async (n) => {
+    let max = 0, sup10 = 0, sup20 = 0;
+    for (let k = 0; k < 3; k++) {
+      await page.evaluate((x) => window.__mjAventure.allerAuNiveau(x), n);
+      const s = await jeu(page);
+      expect(s.palier).toBe(n <= 5 ? 0 : n <= 10 ? 1 : 2);
+      for (const b of s.caisses) {
+        const [p, g] = [Math.min(b.a, b.b), Math.max(b.a, b.b)];
+        expect(p).toBeLessThanOrEqual(10);
+        max = Math.max(max, g); if (g > 10) sup10++; if (g >= 20) sup20++;
+        if (n >= 11) expect(g).toBeGreaterThanOrEqual(20);
+      }
+    }
+    return { max, sup10, sup20 };
+  };
+  expect((await bornes(5)).max).toBeLessThanOrEqual(10);
+  const p1 = await bornes(6); expect(p1.max).toBeLessThanOrEqual(20); expect(p1.sup10).toBeGreaterThan(0);
+  const p1b = await bornes(10); expect(p1b.max).toBeLessThanOrEqual(20);
+  const p2 = await bornes(11); expect(p2.max).toBeLessThanOrEqual(30); expect(p2.sup20).toBeGreaterThan(0);
+});
+
+test('Aventure : 2 étoiles à ramasser par niveau, ajoutées aux 10 étoiles de la partie', async ({ page }) => {
   await accueil(page);
   const avant = await compte(page);
   await demarrerAventure(page);
-  const s = await jeu(page);
-  const bonnes = s.caisses.map((b, i) => (b.correct ? i : -1)).filter((i) => i >= 0);
-  for (const i of bonnes) await casser(page, i);
-  await expect(page.locator('[data-trouvees]')).toHaveText(String(bonnes.length));
-  expect((await jeu(page)).coeurs).toBe(3);
-  await page.evaluate(() => window.__mjAventure.placerAuDrapeau());
-  await page.keyboard.down('ArrowRight');
-  await expect(page.locator('.minijeu-fin')).toContainText('+10 étoiles', { timeout: 8000 });
-  await page.keyboard.up('ArrowRight');
-  await expect(page.locator('.minijeu-fin')).toContainText('Tu as trouvé les ' + bonnes.length + ' caisses');
-  expect((await compte(page)) - avant).toBe(10);
-  expect(await debordements(page)).toEqual([]);
+  await page.evaluate(() => window.__mjAventure.allerAuNiveau(1));   // les étoiles apparaissent avec la manche concernée
+  let total = 0;
+  for (let m = 0; m < 5; m++) {
+    const e = (await jeu(page)).etoilesNiveau; total = e.length;
+    if (e.length && !e.some((x) => x.prise)) break;
+    await casserBonne(page);
+  }
+  const e = (await jeu(page)).etoilesNiveau.find((x) => !x.prise);
+  expect(total).toBeGreaterThan(0);
+  await page.evaluate((x) => window.__mjAventure.placerA(x.x - 10, x.y - 15), e);
+  await expect.poll(async () => (await jeu(page)).etoiles).toBe(1);
+  await expect(page.locator('[data-etoiles]')).toHaveText('1');
+  // On perd la partie avec 3 mauvaises caisses : 10 étoiles + 1 ramassée.
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  for (const i of fausses) await casser(page, i);
+  await expect(page.locator('.minijeu-fin')).toContainText('+11 étoiles', { timeout: 8000 });
+  expect((await compte(page)) - avant).toBe(11);
 });
 
 test('Aventure : 3 mauvaises caisses = plus de cœurs, +10 étoiles quand même ; Rejouer relance', async ({ page }) => {
@@ -200,6 +318,17 @@ test('Aventure : 3 mauvaises caisses = plus de cœurs, +10 étoiles quand même 
   await page.locator('#minijeu-rejouer').click();
   await expect(page.locator('[data-ecran="choix"]')).toBeVisible(); // retour au choix des tables : nouvelle partie
   await expect(page.locator('.minijeu-fin')).toHaveCount(0);
+});
+
+test('Aventure : le score est le nombre de bonnes caisses cassées (affiché à la fin)', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  await casserBonne(page); await casserBonne(page);
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  for (const i of fausses) await casser(page, i);
+  await expect(page.locator('.minijeu-fin')).toContainText('Tu as cassé 2 bonnes caisses', { timeout: 8000 });
+  await expect(page.locator('.minijeu-bravo')).toContainText('Bravo');
+  expect(await debordements(page)).toEqual([]);
 });
 
 test('Aventure : le bouton retour arrête le jeu sans étoiles, le clavier ne bouge plus rien', async ({ page }) => {
