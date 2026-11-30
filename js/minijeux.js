@@ -34,7 +34,8 @@
     { id: 'alphabet', nom: 'Alphabet dans l’ordre', icone: '🔤', module: 'MJAlphabet', aide: 'Éclate les bulles dans l’ordre de l’alphabet, de la première lettre à la dernière, puis d’autres arrivent. 1 minute, 3 cœurs.' },
     { id: 'compte', nom: 'Compte les objets', icone: '🧮', module: 'MJCompte', aide: 'Compte les objets (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' },
     { id: 'manque', nom: 'Le chiffre qui manque', icone: '❓', module: 'MJManque', aide: 'Trouve le chiffre qui manque dans une suite de quatre chiffres (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'ordre', nom: 'Du plus petit au plus grand', icone: '📶', module: 'MJOrdre', aide: 'Touche les quatre chiffres (de 1 à 10) du plus petit au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' }
+    { id: 'ordre', nom: 'Du plus petit au plus grand', icone: '📶', module: 'MJOrdre', aide: 'Touche les quatre chiffres (de 1 à 10) du plus petit au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' },
+    { id: 'plus', nom: 'Où y en a-t-il le plus ?', icone: '⚖️', module: 'MJPlus', aide: 'Deux paniers : touche celui qui contient le plus d’objets (de 1 à 10). 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 

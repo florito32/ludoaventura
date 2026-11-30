@@ -2804,6 +2804,16 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
 .mjm-case.mjm-trou { border-style: dashed; background: transparent; color: #b71c1c; }
+/* « Où y en a-t-il le plus ? » (v10.78) : deux grands paniers-boutons côte à côte (l'un sous l'autre en écran étroit et haut) ; les objets sont rangés en grille. */
+.mjp-corps { display: flex; flex-direction: column; min-height: 0; }
+.mjp-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 3cqw, 20px); padding: clamp(4px, 1.5cqw, 12px); }
+.mjp-panier { display: grid; place-items: center; min-height: 0; min-width: 0; padding: 4px; border: var(--contour, 2px) solid var(--encre); border-radius: 20px; background: #fffaf0; color: var(--encre); font-family: inherit; cursor: pointer; container-type: size; }
+.mjp-panier:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.mjp-grille { display: grid; grid-template-columns: repeat(var(--c), 1fr); grid-template-rows: repeat(var(--l), 1fr); width: 100%; height: 100%; place-items: center; pointer-events: none; }
+.mjp-objet { font-size: min(calc(70cqw / var(--c)), calc(70cqh / var(--l)), 4rem); line-height: 1; user-select: none; }
+.mjp-panier.mjp-juste { background: #c8e6c9; border-color: #2e7d32; }
+.mjp-panier:disabled.mjp-faux { opacity: .35; cursor: default; }
+@media (max-aspect-ratio: 3/4) { .mjp-aire { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
 .mjo-corps { display: flex; flex-direction: column; min-height: 0; }
 .mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
