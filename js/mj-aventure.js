@@ -1,8 +1,12 @@
-// Mini-jeu « Aventure des multiplications » (v10.44, demande du 24/11/2026) : jeu de plateforme 2D repris du dépôt
-// florito32/minijeux (multiplication/aventure), dessiné avec la charte d'Aventura (décor de jour, contours bruns,
-// caisses parchemin). Le personnage court et saute ; on casse les caisses en les frappant par en dessous. Un tiers des caisses
-// porte une multiplication égale au « nombre à trouver ». Le drapeau s'ouvre quand toutes les bonnes caisses sont cassées.
-// Partie gagnée (drapeau) ou perdue (0 cœur) : le mode Mini-jeux (js/minijeux.js) donne les étoiles d'Aventura.
+// Mini-jeu « Aventure des multiplications » (v10.44, repris du dépôt florito32/minijeux) : jeu de plateforme 2D. Le personnage court
+// et saute ; on casse les caisses en les frappant par en dessous.
+// v10.72 (demande du 30/11/2026) : aventure SANS FIN. Chaque « manche » propose un nombre à trouver et une rangée de caisses : une seule
+// donne ce nombre. Tant qu'elle n'est pas cassée, une barrière (4 caisses plus loin) empêche d'avancer. Dès qu'elle est cassée, un nouveau
+// nombre apparaît, de nouvelles caisses surgissent sur la droite et l'aventure continue. Après 5 manches le niveau est fini : un rond noir
+// se referme sur le personnage puis se rouvre sur le niveau suivant (nouveau décor : un thème × une teinte, tirés au hasard). On gagne un
+// cœur par niveau (3 au plus) ; la partie s'arrête à 0 cœur. Niveaux 1 à 5 : chiffre × 1 à 10 ; 6 à 10 : chiffre × 1 à 20 ; 11 et plus :
+// chiffre × 20 à 30. Score = nombre de bonnes caisses cassées. Chaque niveau cache 2 étoiles à ramasser (en plus des 10 étoiles de la partie).
+// Décors : js/mj-aventure-themes.js ; dessins (sol, trou, caisses, personnage…) : js/mj-aventure-dessin.js.
 (function () {
   'use strict';
 
@@ -11,20 +15,14 @@
   var GROUND = 200;                // hauteur du sol
   var GRAVITY = 1500, JUMP_V = 540, RUN_MAX = 170;
   var ACCEL_GROUND = 1400, ACCEL_AIR = 900, FRICTION = 1600;
-  var COEURS = 3, BOX_W = 52, BOX_H = 30, NB_CAISSES = 12; // 12 caisses → 4 bonnes (1 sur 3)
+  var COEURS = 3, BOX_W = 52, BOX_H = 30;
+  var TROU_W = 40;                 // largeur d'un trou (80 avant la v10.72)
+  var ESPACE = 130;                // distance entre deux caisses
+  var MANCHES = 5;                 // manches (= nombres à trouver) par niveau
+  var BARRIERE_W = 16, BARRIERE_H = 130; // trop haute pour être sautée (saut ≈ 97)
+  var ETOILES_PAR_NIVEAU = 2;
   var CLE_TABLES = 'ludoaventura-mj-aventure-tables-v1';
-  var WORLD_W = 2600;
-  var GROUNDS = [[0, 900], [980, 1720], [1800, 2600]];        // deux trous à sauter
-  var BLOCKS = [{ x: 560, y: 160, w: 100, h: 40 }, { x: 1300, y: 160, w: 110, h: 40 }, { x: 2060, y: 160, w: 100, h: 40 }]; // marches
-  var SLOTS = [   // emplacements des caisses : « base » = surface sur laquelle se tient le joueur en dessous
-    { x: 200, base: GROUND }, { x: 340, base: GROUND }, { x: 584, base: 160 }, { x: 770, base: GROUND },
-    { x: 1060, base: GROUND }, { x: 1180, base: GROUND }, { x: 1329, base: 160 }, { x: 1510, base: GROUND },
-    { x: 1640, base: GROUND }, { x: 1900, base: GROUND }, { x: 2084, base: 160 }, { x: 2270, base: GROUND }
-  ];
-  var FLAG_X = 2480;
-  // Charte Aventura (css/site.css) : encre brune pour les contours, parchemin, rouge / jaune / bleu, vert prairie.
-  var ENC = '#3b2a1e', PARCHEMIN = '#f6eedb', LW = 2.25;
-  var POLICE = '"Rockwell", "Roboto Slab", Georgia, serif';
+  var T = window.MJAventureThemes, D = window.MJAventureDessin;
 
   function charger() {
     try { var s = JSON.parse(localStorage.getItem(CLE_TABLES)); if (Array.isArray(s)) return s.filter(function (n) { return n >= 1 && n <= 10; }); } catch (e) { /* stockage bloqué */ }
@@ -32,46 +30,50 @@
   }
   function garder(t) { try { localStorage.setItem(CLE_TABLES, JSON.stringify(t)); } catch (e) { /* sans importance */ } }
   function melanger(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  // Toutes les multiplications possibles avec les tables choisies (table de 7 : 7×1…7×10 et 1×7…10×7).
-  function paires(tbls) {
-    var l = [];
-    for (var a = 1; a <= 10; a++) for (var b = 1; b <= 10; b++) if (tbls.indexOf(a) >= 0 || tbls.indexOf(b) >= 0) l.push([a, b]);
+  function entier(a, b) { return a + Math.floor(Math.random() * (b - a + 1)); }
+  function reduit() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+
+  // Palier de difficulté : on ne redescend jamais. Niveaux 1-5 → 0, 6-10 → 1, 11 et plus → 2.
+  function palierDe(niveau) { return Math.min(2, Math.floor((niveau - 1) / 5)); }
+  // Multiplications possibles : un chiffre des tables choisies × un nombre (1-10, puis 1-20, puis 20-30).
+  function paires(tbls, palier) {
+    var bMin = palier === 2 ? 20 : 1, bMax = palier === 0 ? 10 : palier === 1 ? 20 : 30, l = [];
+    tbls.forEach(function (a) { for (var b = bMin; b <= bMax; b++) l.push([a, b]); });
     return l;
   }
   // Nouveau nombre à trouver : on préfère ceux qui s'obtiennent de plusieurs façons (caisses plus variées).
-  function choisirCible(tbls, avant) {
+  function choisirCible(pool, avant) {
     var nb = {};
-    paires(tbls).forEach(function (pr) { var p = pr[0] * pr[1]; nb[p] = (nb[p] || 0) + 1; });
+    pool.forEach(function (pr) { var p = pr[0] * pr[1]; nb[p] = (nb[p] || 0) + 1; });
     var tous = Object.keys(nb).map(Number);
     var varies = tous.filter(function (p) { return nb[p] >= 2 && p !== avant; });
-    var pool = varies.length ? varies : tous.filter(function (p) { return p !== avant; });
-    if (!pool.length) pool = tous;
-    return pool[Math.floor(Math.random() * pool.length)];
+    var liste = varies.length ? varies : tous.filter(function (p) { return p !== avant; });
+    if (!liste.length) liste = tous;
+    return liste[Math.floor(Math.random() * liste.length)];
   }
-  // Exactement 1 caisse sur 3 donne le nombre cible.
-  function fabriquerCaisses(but, nombre, tbls) {
-    var nBonnes = Math.round(nombre / 3), nFausses = nombre - nBonnes, bonnes = [], proches = [], loin = [];
-    paires(tbls).forEach(function (pr) {
+  // n multiplications dont une seule donne « but » (à l'indice « bonne »). Les autres sont plutôt proches du but (pièges).
+  function tirerPaires(pool, but, n, bonne) {
+    var ok = [], proches = [], loin = [], seuil = Math.max(12, but * 0.25);
+    pool.forEach(function (pr) {
       var p = pr[0] * pr[1];
-      if (p === but) bonnes.push(pr); else if (Math.abs(p - but) <= 15) proches.push(pr); else loin.push(pr);
+      if (p === but) ok.push(pr); else if (Math.abs(p - but) <= seuil) proches.push(pr); else loin.push(pr);
     });
-    melanger(bonnes); melanger(proches); melanger(loin);
-    var tirage = [], i;
-    for (i = 0; i < nBonnes; i++) tirage.push({ paire: bonnes[i % bonnes.length], correct: true });
-    var fausses = proches.concat(loin);
-    for (i = 0; i < nFausses; i++) tirage.push({ paire: fausses[i % fausses.length], correct: false });
-    melanger(tirage);
-    return SLOTS.slice(0, nombre).map(function (s, k) {
-      return { a: tirage[k].paire[0], b: tirage[k].paire[1], correct: tirage[k].correct, broken: false, x: s.x, y: s.base - 30 - 24 - BOX_H, w: BOX_W, h: BOX_H };
-    });
+    melanger(ok); melanger(proches); melanger(loin);
+    var fausses = proches.slice(0, Math.ceil((n - 1) * 0.65)).concat(loin).concat(proches.slice(Math.ceil((n - 1) * 0.65)));
+    var r = [], k = 0;
+    for (var i = 0; i < n; i++) {
+      var pr = i === bonne ? ok[0] : fausses[(k++) % fausses.length];
+      r.push(Math.random() < 0.5 ? [pr[0], pr[1]] : [pr[1], pr[0]]); // « 3×7 » ou « 7×3 »
+    }
+    return r;
   }
 
-  // hote : l'élément qui reçoit le jeu ; opts.fini(gagne, ligneHtml) est appelé une seule fois, à la fin d'une partie.
+  // hote : l'élément qui reçoit le jeu ; opts.fini(gagne, ligneHtml, etoilesBonus) est appelé une seule fois, à la fin d'une partie.
   function monter(hote, opts) {
     var h = '<section class="mj-jeu mj-aventure">' +
       '<div data-ecran="choix">' +
         '<h3>Choisis tes tables</h3>' +
-        '<p class="mj-regle">Cours et saute, puis casse par en dessous les caisses dont la multiplication donne le nombre à trouver. Quand tu les as toutes, rejoins le drapeau. Tu as 3 cœurs : une mauvaise caisse ou une chute en coûte un.</p>' +
+        '<p class="mj-regle">Cours et saute, puis casse par en dessous la caisse dont la multiplication donne le nombre à trouver : une barrière te bloque tant que tu ne l’as pas trouvée. Ensuite le nombre change et l’aventure continue, niveau après niveau, de plus en plus dure. Tu as 3 cœurs : une mauvaise caisse ou une chute en coûte un, et tu en regagnes un à chaque niveau. Ramasse aussi les étoiles !</p>' +
         '<div class="mj-puces" role="group" aria-label="Tables de multiplication">';
     for (var n = 1; n <= 10; n++) h += '<button type="button" class="mj-puce" data-table="' + n + '" aria-pressed="false">' + n + '</button>';
     h += '</div><button type="button" class="mj-lien" data-toutes>Toutes</button>' +
@@ -79,7 +81,7 @@
         '<button type="button" class="btn btn-principal" data-jouer disabled>Jouer</button>' +
       '</div>' +
       '<div data-ecran="jeu" hidden>' +
-        '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p>Caisses : <strong data-trouvees>0</strong> / <strong data-a-trouver>4</strong></p></div>' +
+        '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p>Niveau <strong data-mj-niveau>1</strong> · Score <strong data-score>0</strong> · ★ <strong data-etoiles>0</strong></p></div>' +
         '<canvas class="mj-canvas" data-canvas width="400" height="240" tabindex="0" role="img" ' +
           'aria-label="Le niveau : un petit personnage court et saute sous des caisses marquées d’une multiplication.">Ce jeu a besoin d’un navigateur récent.</canvas>' +
         '<p class="mj-cible">Nombre à trouver : <strong data-cible>?</strong></p>' +
@@ -100,31 +102,52 @@
     var btnJouer = $('[data-jouer]'), btnToutes = $('[data-toutes]'), aide = $('[data-aide]');
 
     /* ---------- État ---------- */
-    var tables = charger(), statut = 'choix';   // choix | playing | won | lost
-    var caisses = [], joueur, camX = 0, coeurs = COEURS, trouvees = 0, aTrouver = 0, cible = 0;
-    var particules = [], flottants = [], astuce = 0, dernierSur = { x: 60, y: GROUND - 30 };
+    var tables = charger(), statut = 'choix';   // choix | playing | iris | lost
+    var niveau = 1, score = 0, etoilesPrises = 0, coeurs = COEURS, cible = 0;
+    var monde = null, joueur, camX = 0, ambiance = null, pal = null, iris = null, banniere = null;
+    var particules = [], flottants = [], dernierSur = { x: 60, y: GROUND - 30 };
     var entree = { left: false, right: false, jump: false }, tampon = 0, coyote = 0;
-    var actif = true, raf = 0, dernier = 0, attente = [], fini = false, observateur = null;
+    var actif = true, raf = 0, dernier = 0, temps = 0, attente = [], fini = false, observateur = null;
 
     function annoncer(t) { $('[data-live]').textContent = t; }
     function apres(fn, ms) { var t = setTimeout(fn, ms); attente.push(t); }
     function majHud() {
       var s = ''; for (var i = 0; i < COEURS; i++) s += '<span' + (i >= coeurs ? ' class="perdu"' : '') + '>♥</span>';
       var c = $('[data-coeurs]'); c.innerHTML = s; c.setAttribute('aria-label', 'Vies : ' + coeurs + ' sur ' + COEURS);
-      $('[data-trouvees]').textContent = trouvees; $('[data-a-trouver]').textContent = aTrouver;
+      $('[data-mj-niveau]').textContent = niveau; $('[data-score]').textContent = score; $('[data-etoiles]').textContent = etoilesPrises;
+      $('[data-cible]').textContent = cible || '?';
     }
-    function nouveauNiveau() {
-      // Sans table choisie (aperçu derrière l'écran de choix), on prépare un niveau avec toutes les tables.
-      var tbls = tables.length ? tables : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
-      cible = choisirCible(tbls, cible);
-      caisses = fabriquerCaisses(cible, NB_CAISSES, tbls);
-      aTrouver = caisses.filter(function (b) { return b.correct; }).length;
-      trouvees = 0; coeurs = COEURS;
+    function tablesActives() { return tables.length ? tables : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
+    function sensDe(c) { return c.a + ' × ' + c.b + ' = ' + (c.a * c.b); }
+
+    /* ---------- Fabrication du niveau, manche après manche ---------- */
+    function construireNiveau() {
+      ambiance = T.tirer(null, null, ambiance); pal = T.palette(ambiance.teinte, false);   // sol de la couleur de la teinte
+      var manchesEtoile = melanger([0, 1, 2, 3, 4]).slice(0, ETOILES_PAR_NIVEAU);
+      monde = { trous: [], marches: [], caisses: [], barrieres: [], etoiles: [], manche: 0, prochainX: 240, manchesEtoile: manchesEtoile };
       joueur = { x: 60, y: GROUND - 30, w: 20, h: 30, vx: 0, vy: 0, onGround: true, face: 1, anim: 0, hurt: 0 };
       dernierSur = { x: 60, y: GROUND - 30 };
       camX = 0; particules = []; flottants = [];
-      $('[data-cible]').textContent = cible;
+      nouvelleManche();
+    }
+    // Une manche : un nombre à trouver, c + 5 caisses (une bonne à l'indice c, puis 4 autres), la barrière derrière la 4e.
+    function nouvelleManche() {
+      var pool = paires(tablesActives(), palierDe(niveau)), bonne = entier(2, 5), nb = bonne + 5, x0 = monde.prochainX;
+      cible = choisirCible(pool, cible);
+      var tirage = tirerPaires(pool, cible, nb, bonne), genre = [], k;
+      for (k = 0; k < nb; k++) genre.push(k > 0 && !genre[k - 1] && Math.random() < 0.3);   // true = sur une marche
+      for (k = 0; k < nb; k++) {
+        var x = x0 + k * ESPACE, base = genre[k] ? 160 : GROUND;
+        if (genre[k]) monde.marches.push({ x: x - 24, y: 160, w: 100, h: 40 });
+        monde.caisses.push({ a: tirage[k][0], b: tirage[k][1], broken: false, x: x, y: base - 30 - 24 - BOX_H, w: BOX_W, h: BOX_H, age: 0, apparue: false });
+        if (k >= 1 && k < nb - 1 && !genre[k] && !genre[k + 1] && Math.random() < 0.32) monde.trous.push({ x: x + 88, w: TROU_W });
+      }
+      var bx = x0 + (nb - 1) * ESPACE + BOX_W + 34;
+      monde.barrieres.push({ x: bx, w: BARRIERE_W, actif: true, ouverture: 0, cible: cible });
+      if (monde.manchesEtoile.indexOf(monde.manche) >= 0) monde.etoiles.push({ x: x0 + 65, y: GROUND - 62, prise: false });
+      monde.prochainX = bx + BARRIERE_W + 150;
       majHud();
+      if (statut === 'playing') { banniere = { texte: 'Nouveau nombre : ' + cible, t: 1.8 }; annoncer('Nouveau nombre à trouver : ' + cible + '.'); }
     }
 
     /* ---------- Choix des tables ---------- */
@@ -152,40 +175,76 @@
 
     function jouer() {
       if (!tables.length) return;
-      fini = false; nouveauNiveau(); statut = 'playing';
-      montrer('jeu'); redimensionner(); canvas.focus({ preventScroll: true });
-      annoncer('Casse les caisses qui font ' + cible + '.');
+      fini = false; niveau = 1; score = 0; etoilesPrises = 0; coeurs = COEURS; iris = null; ambiance = null; cible = 0;
+      statut = 'playing'; construireNiveau();
+      banniere = { texte: 'Niveau 1', t: 1.8 };
+      majHud(); montrer('jeu'); redimensionner(); canvas.focus({ preventScroll: true });
+      annoncer('Niveau 1. Casse la caisse qui fait ' + cible + '.');
     }
-    function terminer(gagne) {
-      statut = gagne ? 'won' : 'lost';
+    function terminer() {
+      statut = 'lost'; iris = null;
       entree.left = entree.right = entree.jump = false;
-      annoncer(gagne ? 'Niveau réussi !' : 'Plus de cœurs.');
+      annoncer('Plus de cœurs. Score : ' + score + '.');
       apres(function () {
         if (fini) return; fini = true;
-        opts.fini(gagne, gagne ? 'Tu as trouvé les ' + aTrouver + ' caisses qui font ' + cible + '.' : 'Il te manquait ' + (aTrouver - trouvees) + (aTrouver - trouvees > 1 ? ' caisses' : ' caisse') + ' à trouver.');
+        var ligne = 'Tu as cassé <strong>' + score + '</strong> bonne' + (score > 1 ? 's' : '') + ' caisse' + (score > 1 ? 's' : '') + ' et atteint le niveau <strong>' + niveau + '</strong>.' +
+          (etoilesPrises ? ' Tu as ramassé <strong>' + etoilesPrises + '</strong> étoile' + (etoilesPrises > 1 ? 's' : '') + ' en plus.' : '');
+        opts.fini(score > 0, ligne, etoilesPrises);
       }, 900);
     }
-    function perdreCoeur() { coeurs--; joueur.hurt = 1; majHud(); if (coeurs <= 0) terminer(false); }
+    function perdreCoeur() { coeurs--; joueur.hurt = 1; majHud(); if (coeurs <= 0) terminer(); }
+
+    // Fin du niveau : rond noir qui se referme sur le personnage, puis nouveau niveau qui s'ouvre en rond (sans animation si l'on préfère moins de mouvement).
+    function finNiveau() {
+      entree.left = entree.right = entree.jump = false;
+      annoncer('Niveau ' + niveau + ' terminé !');
+      if (reduit()) { changerNiveau(); return; }
+      statut = 'iris'; iris = { phase: 'ferme', t: 0 };
+    }
+    function changerNiveau() {
+      coeurs = Math.min(COEURS, coeurs + 1); niveau++;
+      var ancien = palierDe(niveau - 1);
+      construireNiveau();
+      var plusDur = palierDe(niveau) > ancien;
+      banniere = { texte: 'Niveau ' + niveau, sous: plusDur ? 'Les multiplications sont plus dures !' : '', t: 2.2 };
+      majHud(); annoncer('Niveau ' + niveau + '. Nombre à trouver : ' + cible + '.' + (plusDur ? ' Les multiplications sont plus dures.' : ''));
+    }
 
     /* ---------- Physique et collisions ---------- */
     function solides() {
-      var l = GROUNDS.map(function (g) { return { x: g[0], y: GROUND, w: g[1] - g[0], h: 200 }; }).concat(BLOCKS);
-      caisses.forEach(function (b) { if (!b.broken) l.push({ x: b.x, y: b.y, w: b.w, h: b.h, box: b }); });
+      var l = [], x = -200, tr = monde.trous.slice().sort(function (a, b) { return a.x - b.x; });
+      tr.forEach(function (t) { l.push({ x: x, y: GROUND, w: t.x - x, h: 200 }); x = t.x + t.w; });
+      l.push({ x: x, y: GROUND, w: 1e6, h: 200 });
+      monde.marches.forEach(function (b) { l.push(b); });
+      monde.barrieres.forEach(function (b) { if (b.actif) l.push({ x: b.x, y: GROUND - BARRIERE_H, w: b.w, h: BARRIERE_H }); });
+      monde.caisses.forEach(function (b) { if (!b.broken) l.push({ x: b.x, y: b.y, w: b.w, h: b.h, box: b }); });
       return l;
     }
     function chevauche(a, b) { return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y; }
+    function gerbe(x, y, n, couleurs, etincelles) {
+      for (var i = 0; i < n; i++) {
+        var etin = etincelles && i % 2;
+        particules.push({ x: x, y: y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 300 - 60, vie: 0.9, vie0: 0.9, couleur: couleurs[i % couleurs.length], t: etin ? 2.5 + Math.random() * 2 : 3 + Math.random() * 4, type: etin ? 'etincelle' : 'carre' });
+      }
+    }
     function frapper(b) {
       b.broken = true;
-      var cx = b.x + b.w / 2, cy = b.y + b.h / 2;
-      for (var i = 0; i < 10; i++) particules.push({ x: cx, y: cy, vx: (Math.random() - .5) * 260, vy: -Math.random() * 300 - 60, vie: 0.9, couleur: b.correct ? '#ffe600' : '#d8c7a0', t: 3 + Math.random() * 4 });
-      var calc = b.a + ' × ' + b.b + ' = ' + (b.a * b.b);
-      if (b.correct) {
-        trouvees++; flottants.push({ x: cx, y: b.y, texte: '✓ ' + calc, couleur: '#1f7a3a', t: 1.4 });
-        annoncer('Bravo ! ' + calc + '. Caisses trouvées : ' + trouvees + ' sur ' + aTrouver + '.'); majHud();
+      var cx = b.x + b.w / 2, cy = b.y + b.h / 2, calc = sensDe(b), bonne = b.a * b.b === cible;   // juste par rapport au nombre à trouver du moment
+      if (bonne) {
+        gerbe(cx, cy, 22, ['#ffe600', '#fff7b0', '#ffc400', '#ffffff'], true);
+        score++; flottants.push({ x: cx, y: b.y, texte: '✓ ' + calc, couleur: '#1f7a3a', t: 1.4 });
+        annoncer('Bravo ! ' + calc + '. Score : ' + score + '.');
+        monde.barrieres.forEach(function (br) { br.actif = false; });
+        if (monde.manche + 1 < MANCHES) { monde.manche++; nouvelleManche(); } else { majHud(); finNiveau(); }
+        majHud();
       } else {
+        gerbe(cx, cy, 10, ['#d8c7a0', '#b8814a'], false);
         flottants.push({ x: cx, y: b.y, texte: '✗ ' + calc, couleur: '#a8161b', t: 1.4 });
         annoncer('Raté : ' + calc + ', pas ' + cible + '. Tu perds un cœur.'); perdreCoeur();
       }
+    }
+    function surSolSur(p) {   // point de reprise : jamais au bord d'un trou
+      return monde.trous.every(function (t) { return p.x + p.w + 6 < t.x || p.x - 6 > t.x + t.w; });
     }
 
     function pas(dt) {
@@ -200,7 +259,7 @@
       p.vy = Math.min(p.vy + GRAVITY * dt, 900);
 
       var liste = solides();
-      p.x += p.vx * dt; p.x = Math.max(0, Math.min(WORLD_W - p.w, p.x));
+      p.x += p.vx * dt; p.x = Math.max(0, p.x);
       liste.forEach(function (s) { if (!chevauche(p, s)) return; if (p.vx > 0) p.x = s.x - p.w; else if (p.vx < 0) p.x = s.x + s.w; p.vx = 0; });
       p.y += p.vy * dt; p.onGround = false;
       var tetes = [];
@@ -214,120 +273,94 @@
         tetes.sort(function (a, b) { return (Math.min(p.x + p.w, b.x + b.w) - Math.max(p.x, b.x)) - (Math.min(p.x + p.w, a.x + a.w) - Math.max(p.x, a.x)); });
         p.y = tetes[0].y + tetes[0].h; p.vy = 60;
         frapper(tetes[0].box);
-        if (statut !== 'playing') return;
+        if (statut !== 'playing' || p !== joueur) return;   // partie finie ou niveau changé d'un coup
       }
-      if (p.onGround) dernierSur = { x: p.x, y: p.y };
+      if (p.onGround && surSolSur(p)) dernierSur = { x: p.x, y: p.y };
       p.anim += Math.abs(p.vx) * dt; p.hurt = Math.max(0, p.hurt - dt);
+      // Étoiles à ramasser
+      monde.etoiles.forEach(function (e) {
+        if (e.prise || Math.abs(e.x - (p.x + p.w / 2)) > p.w / 2 + 9 || e.y < p.y - 9 || e.y > p.y + p.h + 9) return;
+        e.prise = true; etoilesPrises++; majHud();
+        gerbe(e.x, e.y, 14, ['#ffe600', '#fff7b0', '#ffffff'], true);
+        flottants.push({ x: e.x, y: e.y - 8, texte: '+1 ★', couleur: '#b07a00', t: 1.4 }); annoncer('Étoile ramassée : ' + etoilesPrises + '.');
+      });
       // Chute dans un trou : un cœur en moins, retour au dernier endroit sûr.
       if (p.y > H + 40) {
         annoncer('Tu es tombé ! Tu perds un cœur.'); perdreCoeur();
-        p.x = Math.max(0, dernierSur.x - 40 * p.face); p.y = dernierSur.y - 40; p.vx = 0; p.vy = 0;
+        p.x = dernierSur.x; p.y = dernierSur.y - 2; p.vx = 0; p.vy = 0;
         if (statut !== 'playing') return;
       }
-      // Drapeau : il ne s'ouvre que si toutes les bonnes caisses sont cassées.
-      if (p.x + p.w >= FLAG_X) {
-        if (trouvees >= aTrouver) { terminer(true); return; }
-        astuce -= dt;
-        if (astuce <= 0) {
-          var reste = aTrouver - trouvees, msg = 'Encore ' + reste + (reste > 1 ? ' caisses' : ' caisse') + ' à trouver !';
-          flottants.push({ x: FLAG_X, y: GROUND - 140, texte: msg, couleur: '#1c3473', t: 2 }); annoncer(msg); astuce = 2.5;
-        }
-      } else astuce = 0;
-      camX = Math.max(0, Math.min(WORLD_W - W, p.x - W * 0.4));
+      camX = Math.max(0, p.x - W * 0.4);
     }
     function effets(dt) {
       particules.forEach(function (q) { q.x += q.vx * dt; q.y += q.vy * dt; q.vy += GRAVITY * dt; q.vie -= dt; });
       particules = particules.filter(function (q) { return q.vie > 0; });
       flottants.forEach(function (f) { f.t -= dt; f.y -= 22 * dt; });
       flottants = flottants.filter(function (f) { return f.t > 0; });
+      if (banniere) { banniere.t -= dt; if (banniere.t <= 0) banniere = null; }
+      if (!monde) return;
+      monde.caisses.forEach(function (b) { if (b.x < camX + W + 30) { b.apparue = true; } if (b.apparue) b.age += dt; });   // la caisse « pop » quand elle entre dans l'écran
+      monde.barrieres.forEach(function (b) { if (!b.actif && b.ouverture < 1) b.ouverture = Math.min(1, b.ouverture + dt / 0.6); });
     }
 
     /* ---------- Dessin ---------- */
-    function rect(x, y, w, hh, r) {
-      ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + hh, r); ctx.arcTo(x + w, y + hh, x, y + hh, r);
-      ctx.arcTo(x, y + hh, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-    }
-    function trait(lw) { ctx.lineWidth = lw || LW; ctx.strokeStyle = ENC; ctx.lineJoin = 'round'; ctx.stroke(); }
-    function fond() {
-      var g = ctx.createLinearGradient(0, 0, 0, H);
-      g.addColorStop(0, '#8fc8ea'); g.addColorStop(GROUND / H, '#e6f4fb'); g.addColorStop(1, '#e6f4fb');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-      ctx.fillStyle = '#ffe600'; ctx.beginPath(); ctx.arc(335, 46, 20, 0, 7); ctx.fill(); trait();
-      ctx.fillStyle = '#ffffff';
-      for (var i = 0; i < 8; i++) {
-        var x = ((i * 330 - camX * 0.3) % 1200 + 1200) % 1200 - 100, y = 30 + (i % 3) * 22;
-        [[0, 0, 26, 10], [18, -6, 18, 10], [-16, -2, 14, 8]].forEach(function (e) { ctx.beginPath(); ctx.ellipse(x + e[0], y + e[1], e[2], e[3], 0, 0, Math.PI * 2); ctx.fill(); });
-      }
-      // Collines : deux plans qui défilent à des vitesses différentes (parallaxe).
-      [['#3f7a46', 0.12, 50, 70], ['#2f9e5b', 0.25, 34, 55]].forEach(function (c) {
-        ctx.fillStyle = c[0]; ctx.beginPath(); ctx.moveTo(0, GROUND);
-        for (var px = 0; px <= W; px += 6) ctx.lineTo(px, GROUND + 6 - c[2] - 18 * Math.sin((px + camX * c[1]) / c[3]));
-        ctx.lineTo(W, GROUND); ctx.closePath(); ctx.fill(); trait(1.6);
-      });
-    }
-    function monde() {
-      GROUNDS.forEach(function (gr) {
-        var x = gr[0], w = gr[1] - gr[0];
-        ctx.fillStyle = '#9b6233'; ctx.fillRect(x, GROUND, w, H - GROUND);
-        ctx.fillStyle = '#7d4d27';
-        for (var dx = x + 10; dx < x + w - 6; dx += 26) ctx.fillRect(dx, GROUND + 22 + (dx % 3) * 5, 5, 4);
-        ctx.fillStyle = '#2f9e5b'; ctx.fillRect(x, GROUND, w, 11);
-        ctx.beginPath(); ctx.moveTo(x, GROUND); ctx.lineTo(x + w, GROUND); trait();
-        ctx.beginPath(); ctx.moveTo(x, GROUND + 11); ctx.lineTo(x + w, GROUND + 11); trait(1.4);
-      });
-      BLOCKS.forEach(function (b) {   // marches en briques
-        ctx.fillStyle = '#c4572f'; ctx.fillRect(b.x, b.y, b.w, b.h);
-        for (var row = 0; row < b.h / 10; row++) {
-          ctx.beginPath(); ctx.moveTo(b.x, b.y + row * 10); ctx.lineTo(b.x + b.w, b.y + row * 10);
-          for (var cx = b.x + (row % 2 ? 10 : 0); cx < b.x + b.w; cx += 20) { ctx.moveTo(cx, b.y + row * 10); ctx.lineTo(cx, b.y + row * 10 + 10); }
-          trait(1.3);
-        }
-        ctx.beginPath(); ctx.rect(b.x, b.y, b.w, b.h); trait();
-      });
-      // Drapeau : gris tant que toutes les bonnes caisses ne sont pas cassées
-      var ouvert = trouvees >= aTrouver;
-      ctx.fillStyle = ENC; ctx.fillRect(FLAG_X, GROUND - 120, 5, 120);
-      ctx.fillStyle = '#ffe600'; ctx.beginPath(); ctx.arc(FLAG_X + 2.5, GROUND - 122, 6, 0, 7); ctx.fill(); trait(1.6);
-      ctx.fillStyle = ouvert ? '#2f9e5b' : '#c9c2b0';
-      ctx.beginPath(); ctx.moveTo(FLAG_X + 5, GROUND - 116); ctx.lineTo(FLAG_X + 45, GROUND - 104); ctx.lineTo(FLAG_X + 5, GROUND - 92); ctx.closePath(); ctx.fill(); trait(1.8);
-      ctx.fillStyle = ouvert ? '#ffffff' : ENC; ctx.font = '800 12px ' + POLICE; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
-      ctx.fillText(ouvert ? '✓' : (aTrouver - trouvees), FLAG_X + 18, GROUND - 100);
-    }
-    function dessinerCaisse(b) {
-      ctx.fillStyle = PARCHEMIN; rect(b.x, b.y, b.w, b.h, 5); ctx.fill(); trait();
-      var txt = b.a + '×' + b.b, taille = 15;
-      ctx.fillStyle = ENC; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      do { ctx.font = '800 ' + taille + 'px ' + POLICE; taille--; } while (ctx.measureText(txt).width > b.w - 10 && taille > 8);
-      ctx.fillText(txt, b.x + b.w / 2, b.y + b.h / 2 + 1); ctx.textBaseline = 'alphabetic';
-    }
-    // Le personnage : petit aventurier à chapeau rouge, vêtement vert, contours bruns.
-    function dessinerJoueur() {
-      var p = joueur;
-      if (p.hurt > 0 && Math.floor(p.hurt * 12) % 2) return;   // clignote quand il est touché
-      var cx = p.x + p.w / 2, f = p.face, jambe = p.onGround && Math.abs(p.vx) > 5 ? Math.sin(p.anim / 6) * 3 : 0;
-      ctx.fillStyle = '#1d2433'; ctx.fillRect(cx - 7 + jambe, p.y + p.h - 6, 6, 6); ctx.fillRect(cx + 1 - jambe, p.y + p.h - 6, 6, 6);
-      ctx.fillStyle = '#2f9e5b'; rect(p.x - 1, p.y + 10, p.w + 2, p.h - 15, 6); ctx.fill(); trait(1.8);
-      ctx.fillStyle = '#f1c9a0'; ctx.beginPath(); ctx.arc(cx, p.y + 7, 8, 0, 7); ctx.fill(); trait(1.8);
-      ctx.fillStyle = '#e3262a'; ctx.beginPath(); ctx.ellipse(cx, p.y + 2, 10, 5, 0, Math.PI, 0); ctx.fill(); trait(1.6);
-      ctx.fillStyle = ENC; ctx.fillRect(cx + f * 3 - 1, p.y + 6, 2, 3);
-    }
     function dessiner() {
       ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-      fond(); ctx.save(); ctx.translate(-Math.round(camX), 0);
-      monde(); caisses.forEach(function (b) { if (!b.broken) dessinerCaisse(b); });
-      particules.forEach(function (q) { ctx.fillStyle = q.couleur; ctx.fillRect(q.x, q.y, q.t, q.t); });
-      dessinerJoueur();
-      ctx.textAlign = 'center'; ctx.font = '800 13px ' + POLICE; ctx.lineWidth = 3; ctx.lineJoin = 'round';
+      T.dessinerFond(ctx, W, H, GROUND, camX, ambiance.theme, ambiance.teinte, false, temps);
+      ctx.save(); ctx.translate(-Math.round(camX), 0);
+      var xa = camX - 12, xb = camX + W + 12, x = xa, i;
+      monde.trous.slice().sort(function (a, b) { return a.x - b.x; }).forEach(function (t) {   // sol en tronçons entre les trous
+        if (t.x + t.w < xa || t.x > xb) return;
+        if (t.x > x) segment(x, t.x);
+        x = Math.max(x, t.x + t.w);
+      });
+      if (x < xb) segment(x, xb);
+      monde.trous.forEach(function (t) { if (t.x + t.w >= xa && t.x <= xb) D.trou(ctx, pal, t, GROUND, H, temps); });
+      monde.marches.forEach(function (m) { if (m.x + m.w >= xa && m.x <= xb) D.marche(ctx, pal, m, temps); });
+      monde.barrieres.forEach(function (b) { if (b.x + 40 >= xa && b.x - 40 <= xb) D.barriere(ctx, pal, b, b.cible, GROUND, temps); });
+      monde.etoiles.forEach(function (e) { if (!e.prise) D.etoile(ctx, e, temps); });
+      monde.caisses.forEach(function (b) { if (!b.broken && b.x + b.w >= xa && b.x <= xb) D.caisse(ctx, pal, b, temps); });
+      D.joueur(ctx, pal, joueur, temps, joueur.y < H ? GROUND : 0);
+      for (i = 0; i < particules.length; i++) D.particule(ctx, particules[i]);
+      ctx.textAlign = 'center'; ctx.font = '800 13px ' + D.POLICE; ctx.lineWidth = 3; ctx.lineJoin = 'round';
       flottants.forEach(function (f) { ctx.globalAlpha = Math.min(1, f.t * 2); ctx.strokeStyle = '#ffffff'; ctx.strokeText(f.texte, f.x, f.y); ctx.fillStyle = f.couleur; ctx.fillText(f.texte, f.x, f.y); });
       ctx.globalAlpha = 1; ctx.restore();
+      D.poussieres(ctx, pal, W, H, camX, temps);
+      D.vignette(ctx, W, H);
+      if (banniere) {
+        var a = Math.min(1, banniere.t * 2), dy = (1 - Math.min(1, (2.2 - banniere.t) * 6)) * -10;
+        ctx.globalAlpha = a; ctx.textAlign = 'center'; ctx.lineJoin = 'round'; ctx.lineWidth = 5; ctx.strokeStyle = '#3b2a1e'; ctx.fillStyle = '#fff7b0';
+        ctx.font = '800 24px ' + D.POLICE; ctx.strokeText(banniere.texte, W / 2, 62 + dy); ctx.fillText(banniere.texte, W / 2, 62 + dy);
+        if (banniere.sous) { ctx.font = '800 13px ' + D.POLICE; ctx.lineWidth = 4; ctx.strokeText(banniere.sous, W / 2, 82 + dy); ctx.fillStyle = '#ffffff'; ctx.fillText(banniere.sous, W / 2, 82 + dy); }
+        ctx.globalAlpha = 1;
+      }
+      if (iris) dessinerIris();
+    }
+    function segment(a, b) {
+      ctx.save(); ctx.beginPath(); ctx.rect(a, GROUND - 14, b - a, H - GROUND + 16); ctx.clip();
+      D.sol(ctx, pal, a - 8, b + 8, GROUND, H, temps); ctx.restore();
+    }
+    // Rond noir centré sur le personnage : il rétrécit jusqu'à lui (phase « ferme »), puis s'agrandit sur le nouveau niveau (« ouvre »).
+    function dessinerIris() {
+      var cx = joueur.x - camX + joueur.w / 2, cy = joueur.y + joueur.h / 2, rmax = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) + 4;
+      var prog = Math.min(1, iris.t / 0.8), r = iris.phase === 'ferme' ? rmax * Math.pow(1 - prog, 1.6) : rmax * (1 - Math.pow(1 - prog, 2));
+      ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+      ctx.beginPath(); ctx.rect(0, 0, W, H); if (r > 0.5) ctx.arc(cx, cy, r, 0, Math.PI * 2, true);
+      ctx.fillStyle = '#000'; ctx.fill('evenodd');
     }
 
     /* ---------- Boucle de jeu ---------- */
     function image(t) {
       if (!actif) return;
       var dt = Math.min(0.05, (t - dernier) / 1000 || 0); dernier = t;
+      if (!reduit()) temps += dt;   // décor figé si l'on préfère moins de mouvement
       if (statut === 'playing') { var k = Math.ceil(dt / (1 / 120)); for (var i = 0; i < k && statut === 'playing'; i++) pas(dt / k); }
-      if (statut !== 'choix') { effets(dt); dessiner(); }
+      if (statut === 'iris') {
+        iris.t += dt;
+        if (iris.phase === 'ferme' && iris.t >= 0.8) { changerNiveau(); iris = { phase: 'ouvre', t: 0 }; }
+        else if (iris.phase === 'ouvre' && iris.t >= 0.8) { iris = null; if (statut === 'iris') statut = 'playing'; }
+      }
+      if (statut !== 'choix' && monde) { effets(dt); dessiner(); }
       raf = requestAnimationFrame(image);
     }
 
@@ -348,25 +381,31 @@
     });
     btnJouer.addEventListener('click', jouer);
     $('[data-arreter]').addEventListener('click', function () {
-      statut = 'choix'; entree.left = entree.right = entree.jump = false; attente.forEach(clearTimeout); attente = [];
+      statut = 'choix'; iris = null; entree.left = entree.right = entree.jump = false; attente.forEach(clearTimeout); attente = [];
       montrer('choix'); majPuces(); btnJouer.focus({ preventScroll: true });
     });
     if ('ResizeObserver' in window) { observateur = new ResizeObserver(redimensionner); observateur.observe(canvas); }
     window.addEventListener('resize', redimensionner);
 
     majPuces(); montrer('choix');
-    nouveauNiveau(); $('[data-cible]').textContent = '?'; // le nombre est révélé au lancement de la partie
+    construireNiveau(); cible = 0; majHud();   // un niveau déjà prêt derrière l'écran de choix ; le nombre est révélé au lancement
+
     raf = requestAnimationFrame(image);
 
     // Accès pour les tests automatiques.
     window.__mjAventure = {
       etat: function () {
-        return { statut: statut, cible: cible, tables: tables.slice(), coeurs: coeurs, trouvees: trouvees, aTrouver: aTrouver,
+        var bar = monde.barrieres.filter(function (b) { return b.actif; })[0];
+        return { statut: statut, iris: iris ? iris.phase : null, niveau: niveau, palier: palierDe(niveau), score: score, etoiles: etoilesPrises, cible: cible, tables: tables.slice(), coeurs: coeurs,
+          manche: monde.manche, trouW: TROU_W, trous: monde.trous.map(function (t) { return { x: t.x, w: t.w }; }),
+          barriere: bar ? { x: bar.x, w: bar.w } : null, theme: ambiance && ambiance.theme, teinte: ambiance && ambiance.teinte,
           joueur: { x: joueur.x, y: joueur.y, onGround: joueur.onGround },
-          caisses: caisses.map(function (b) { return { a: b.a, b: b.b, correct: b.correct, broken: b.broken }; }) };
+          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, x: b.x, correct: b.a * b.b === cible, broken: b.broken }; }),
+          etoilesNiveau: monde.etoiles.map(function (e) { return { x: e.x, y: e.y, prise: e.prise }; }) };
       },
-      placerSous: function (i) { var b = caisses[i]; joueur.x = b.x + b.w / 2 - joueur.w / 2; joueur.y = b.y + b.h + 2; joueur.vx = 0; joueur.vy = 0; },
-      placerAuDrapeau: function () { joueur.x = FLAG_X - 40; joueur.y = GROUND - 30; joueur.vx = 0; joueur.vy = 0; }
+      placerSous: function (i) { var b = monde.caisses[i]; joueur.x = b.x + b.w / 2 - joueur.w / 2; joueur.y = b.y + b.h + 2; joueur.vx = 0; joueur.vy = 0; },
+      allerAuNiveau: function (n) { niveau = n; construireNiveau(); majHud(); },
+      placerA: function (x, y) { joueur.x = x; joueur.y = y == null ? GROUND - 30 : y; joueur.vx = 0; joueur.vy = 0; }
     };
     return {
       detruire: function () {
