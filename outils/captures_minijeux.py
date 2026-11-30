@@ -72,7 +72,11 @@ def compte(page):
     page.locator('[data-jouer]').click()
     page.wait_for_timeout(4200)  # décompte 3-2-1, puis la première question
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte}
+def manque(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis la première suite
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque}
 
 def main(ids):
     with sync_playwright() as p:
