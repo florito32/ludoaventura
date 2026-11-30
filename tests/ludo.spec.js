@@ -176,3 +176,14 @@ for (const taille of [null, { width: 360, height: 640 }, { width: 915, height: 4
     }
   });
 }
+
+// v10.70 (ligne 589) : sur un écran de 320 px, la bulle de Ludo ne recouvre pas le bouton Paramètres de l'accueil.
+test('accueil 320 px : la bulle de Ludo ne cache pas le bouton Paramètres', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.goto('./');
+  await expect(bulle(page)).toBeVisible();
+  const b = await bulle(page).boundingBox();
+  const r = await page.locator('#btn-parametres').boundingBox();
+  const chevauche = b.x < r.x + r.width && b.x + b.width > r.x && b.y < r.y + r.height && b.y + b.height > r.y;
+  expect(chevauche, 'la bulle cache Paramètres').toBe(false);
+});

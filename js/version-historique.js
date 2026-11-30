@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.70', date: '2026-11-30', changes: [
+    "Accueil sur très petit écran (320 px) : la bulle de Ludo ne cache plus le bouton Paramètres."
+  ] },
   { v: '10.69', date: '2026-11-30', changes: [
     "Course aux étoiles : ton record de temps (30 bonnes réponses) est maintenant unique pour chaque joueur, quelles que soient les tables choisies, et il est gardé en ligne avec ton compte. À la fin, tu vois si tu as battu ton record."
   ] },
