@@ -2804,6 +2804,16 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
 .mjm-case.mjm-trou { border-style: dashed; background: transparent; color: #b71c1c; }
+/* « Où y en a-t-il le plus ? » (v10.78) : deux grands paniers-boutons côte à côte (l'un sous l'autre en écran étroit et haut) ; les objets sont rangés en grille. */
+.mjp-corps { display: flex; flex-direction: column; min-height: 0; }
+.mjp-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(8px, 3cqw, 20px); padding: clamp(4px, 1.5cqw, 12px); }
+.mjp-panier { display: grid; place-items: center; min-height: 0; min-width: 0; padding: 4px; border: var(--contour, 2px) solid var(--encre); border-radius: 20px; background: #fffaf0; color: var(--encre); font-family: inherit; cursor: pointer; container-type: size; }
+.mjp-panier:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.mjp-grille { display: grid; grid-template-columns: repeat(var(--c), 1fr); grid-template-rows: repeat(var(--l), 1fr); width: 100%; height: 100%; place-items: center; pointer-events: none; }
+.mjp-objet { font-size: min(calc(70cqw / var(--c)), calc(70cqh / var(--l)), 4rem); line-height: 1; user-select: none; }
+.mjp-panier.mjp-juste { background: #c8e6c9; border-color: #2e7d32; }
+.mjp-panier:disabled.mjp-faux { opacity: .35; cursor: default; }
+@media (max-aspect-ratio: 3/4) { .mjp-aire { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } }
 /* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
 .mjo-corps { display: flex; flex-direction: column; min-height: 0; }
 .mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
@@ -3005,11 +3015,17 @@ main { min-height: 0; overflow: hidden; }
   body.question-plein:not(.saisie-clavier) .carte-saisie.avec-pave #reponse-joueur { min-height: 28px; font-size: 1.1rem; }
   body.question-plein:not(.saisie-clavier) .carte-piochee .carte-entete .btn { min-height: 28px; }
 }
-/* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (8 mini-jeux, 4 rangées sur 320 px de large). */
-@media (max-height: 680px) {
+/* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (13 mini-jeux depuis v10.78 : 5 rangées sur 320 à 390 px de large). */
+@media (max-height: 900px) and (max-width: 520px), (max-height: 680px) {
   #minijeux-corps .minijeux-intro { margin: 0 0 4px; font-size: .9rem; }
   #minijeux-corps .minijeux-liste { gap: 10px 8px; padding-top: 6px; }
   #minijeux-corps .minijeu-ico { font-size: 1.5rem; }
   #minijeux-corps .minijeu-carte { padding: 3px 2px; gap: 2px; }
   #minijeux-corps .minijeu-nom { font-size: .7rem; line-height: 1.1; }
+}
+/* Très petit téléphone (320 px) : 4 colonnes au lieu de 3, pour que 13 tuiles tiennent sans défiler. */
+@media (max-height: 600px) and (max-width: 360px) {
+  #minijeux-corps .minijeux-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; padding-inline: 4px; }
+  #minijeux-corps .minijeu-ico { font-size: 1.3rem; }
+  #minijeux-corps .minijeu-nom { font-size: .6rem; }
 }
