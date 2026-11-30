@@ -35,7 +35,7 @@ const debordements = (page) => page.evaluate(() => {
   const a = aire.getBoundingClientRect(), rs = [...document.querySelectorAll('.mjb-bulle')].map((b) => ({ r: b.getBoundingClientRect(), t: b.textContent }));
   rs.forEach((o) => {
     if (o.r.left < a.left - 1 || o.r.right > a.right + 1 || o.r.top < a.top - 1 || o.r.bottom > a.bottom + 1) out.push('bulle hors zone : ' + o.t);
-    if (o.r.width < 43) out.push('bulle trop petite : ' + o.t);
+    if (o.r.width < 28) out.push('bulle trop petite : ' + o.t); // v10.63 : 28 px au plus petit (les bulles rétrécissent sur un écran court, sans défilement)
   });
   for (let i = 0; i < rs.length; i++) for (let k = i + 1; k < rs.length; k++) {
     const a1 = rs[i].r, b1 = rs[k].r, d = Math.hypot((a1.left + a1.right - b1.left - b1.right) / 2, (a1.top + a1.bottom - b1.top - b1.bottom) / 2);

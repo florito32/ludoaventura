@@ -2920,8 +2920,8 @@ main { min-height: 0; overflow: hidden; }
   .reglages-joueur .choix-matiere.avec-rail .pack span { min-height: 30px; padding: 3px 8px; font-size: .9rem; }
 }
 /* Questions Baby jeux (attrape, bulles…) en paysage ou écran très court : l'arène et le modèle rétrécissent, la carte tient sans défiler. */
-@media (max-height: 520px) {
-  .baby-arene, .baby-arene.bulles { height: clamp(80px, 25vh, 150px); }
+@media (max-height: 520px) and (min-width: 560px) {
+  .baby-arene:not(.bulles) { height: clamp(80px, 25vh, 150px); }
   .baby-modele { font-size: clamp(1.4rem, 6.5vh, 2rem); }
   .baby-jeton { min-width: 38px; height: 38px; font-size: 1.2rem; }
 }
