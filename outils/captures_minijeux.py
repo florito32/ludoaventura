@@ -104,7 +104,11 @@ def entends(page):
     page.locator('[data-jouer]').click()
     page.wait_for_timeout(4200)  # décompte 3-2-1, puis le bouton 🔊
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends}
+def lmanque(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis la suite de lettres
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque}
 
 def main(ids):
     with sync_playwright() as p:

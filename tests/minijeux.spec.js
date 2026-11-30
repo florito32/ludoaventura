@@ -42,7 +42,7 @@ test('Mini-jeux : la liste, « Qui joue ? », la fabrique à mots et +10 étoile
   await page.locator('#btn-minijeux').click();
   await expect(page.getByRole('heading', { name: 'Mini-jeux' })).toBeVisible();
   const carte = page.locator('.minijeu-carte[data-jeu="fabrique"]');
-  await expect(page.locator('.minijeu-carte')).toHaveCount(17); // La fabrique à mots, Les sons (v10.43), Course aux étoiles, Aventure des multiplications (v10.47), Quiz (v10.51), Chasse aux lettres (v10.54), Attrape le chiffre (v10.63), Les bulles (v10.66), Alphabet dans l'ordre et Compte les objets (v10.72), Le chiffre qui manque (v10.74), Du plus petit au plus grand (v10.76), Où y en a-t-il le plus ? (v10.78), J'en ajoute (v10.79), Les doigts (v10.81), Relier dés et chiffres (v10.82), J'entends le chiffre (v10.83)
+  await expect(page.locator('.minijeu-carte')).toHaveCount(18); // La fabrique à mots, Les sons (v10.43), Course aux étoiles, Aventure des multiplications (v10.47), Quiz (v10.51), Chasse aux lettres (v10.54), Attrape le chiffre (v10.63), Les bulles (v10.66), Alphabet dans l'ordre et Compte les objets (v10.72), Le chiffre qui manque (v10.74), Du plus petit au plus grand (v10.76), Où y en a-t-il le plus ? (v10.78), J'en ajoute (v10.79), Les doigts (v10.81), Relier dés et chiffres (v10.82), J'entends le chiffre (v10.83), La lettre qui manque (v10.84)
   await expect(carte).toContainText('La fabrique à mots');
   await expect(carte).not.toContainText('+10'); // v10.54 : la tuile ne dit que le nom (les étoiles sont dites en haut de l'écran)
   expect(await debordements(page)).toEqual([]);
