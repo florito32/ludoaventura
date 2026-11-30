@@ -17,7 +17,7 @@
   --vert-pion: #2f9e5b;
   --ciel: #8fc8ea;
   --radius: 14px;
-  /* Charte v10.63 (30/11/2026) : bordures « très fin » et ombres de boutons à 1 px. Tout se règle ici. */
+  /* Charte v10.64 (30/11/2026) : bordures « très fin » et ombres de boutons à 1 px. Tout se règle ici. */
   --contour: 1.5px;       /* cadres, cartes, tuiles (avant : 3 px) */
   --contour-fin: 1px;     /* champs, jauges, séparateurs (avant : 2 px) */
   --contour-gras: 2px;    /* gros cadres (avant : 4 px) */
@@ -2770,7 +2770,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .sons-vib input { width: 22px; height: 22px; accent-color: var(--encre); flex: none; }
 .sons-vib .petit { grid-column: 1 / -1; }
 
-/* ---------- Boutons : charte v10.63 (choix de l'utilisateur, 30/11/2026, backlog lignes 575 et 576) ----------
+/* ---------- Boutons : charte v10.64 (choix de l'utilisateur, 30/11/2026, backlog lignes 575 et 576) ----------
    « Bois » (style 5 de la page de test) : Commencer l'aventure, Défi du jour, Mini-jeux.
    « Relief doux » (style 2) : boutons secondaires, bonne / mauvaise réponse, tuiles de mini-jeux, pastille « i ».
    Ombre 1 px, trait 0,5 px, arrondi 30 px, brillance 65 %, grain 45 %.

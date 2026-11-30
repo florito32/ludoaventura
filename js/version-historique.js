@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.64', date: '2026-11-30', changes: [
+    "Nouveau look : les bordures brunes sont beaucoup plus fines partout dans le jeu (cadres, cartes, tuiles, champs, jauges, séparateurs) et les ombres sous les boutons sont réduites à 1 px.",
+    "Nouveaux boutons : « Commencer l’aventure », « Défi du jour » et « Mini-jeux » ont un aspect bois (veines et biseau) ; les boutons secondaires, les bonnes et mauvaises réponses, les tuiles de mini-jeux et les pastilles « i » ont un relief doux avec un reflet."
+  ] },
   { v: '10.63', date: '2026-11-30', changes: [
     "Nouveau mini-jeu « Attrape le chiffre » : comme la Chasse aux lettres, mais avec les chiffres qui se ressemblent (6 et 9, 2 et 5, 3 et 8…). Une minute pour toucher le plus de fois possible le chiffre demandé ; ton record est gardé pour chaque joueur."
   ] },
