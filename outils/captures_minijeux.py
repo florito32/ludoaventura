@@ -57,7 +57,13 @@ def chiffres(page):
     page.locator('[data-jouer]').click()
     page.wait_for_timeout(4200)  # décompte 3-2-1, puis la grille
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres}
+def bulles(page):
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(4200)  # décompte 3-2-1, puis les 10 bulles
+    page.evaluate("() => { const j = window.MJBulles.courant(); j.bulles.slice(0, 3).forEach(b => b.el.click()); }")  # 3 éclatées : on voit le jeu en cours
+    page.wait_for_timeout(400)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles}
 
 def main(ids):
     with sync_playwright() as p:
