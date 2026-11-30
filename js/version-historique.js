@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.75', date: '2026-11-30', changes: [
+    "Téléphone en paysage et écran carré : les questions qui dépassaient de l’écran tiennent maintenant sans défiler (Relier les paires, Classer, Remettre dans l’ordre, Relier les drapeaux, bulles, doigts…). La carte rétrécit juste ce qu’il faut ; si elle devait devenir trop petite pour être lue, elle défile comme avant.",
+    "En paysage, « Écouter » et « Voir le mot » sont côte à côte, ce qui laisse la place au clavier des voyelles et des consonnes ; les réponses longues du quiz de la carte du monde s’écrivent un peu plus petit."
+  ] },
   { v: '10.74', date: '2026-11-30', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Le chiffre qui manque » (une suite de quatre chiffres avec un trou, touche le chiffre qui manque sur le pavé de 1 à 10)."
   ] },

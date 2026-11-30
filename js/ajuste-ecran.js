@@ -12,6 +12,13 @@
   // (sa hauteur suit sa largeur) ; elles se règlent par leur propre CSS (hauteur maximale en dvh).
   var SELECTEURS = ['#reglages-baby', '.avec-rail .packs', '#sons-phon', '#minijeu-corps'];
   var ZOOM_MIN = 0.4; // en dessous, le texte serait illisible : le cadre reste coupé plutôt que plus petit
+  // Ligne 592 (30/11/2026) : en paysage (844×390, 667×375) et en carré (480×480), un relevé de ~2 000 cartes a trouvé des questions
+  // qui dépassaient de l'encadré du tour (Relier les paires, Classer, Remettre dans l'ordre, Relier les drapeaux, bulles…) : il fallait
+  // le faire défiler et le bouton OK cachait des réponses. L'encadré qui montre une carte rétrécit donc lui aussi, sauf si la carte
+  // contient une carte géographique (sa hauteur suit sa largeur : le zoom ne la réduirait pas ; elle a ses propres hauteurs en vh).
+  // Plancher plus haut (0,6) : en dessous, on garde le défilement de l'encadré plutôt qu'une carte coupée ou illisible.
+  var TOUR = '#tour:has(#carte-piochee:not([hidden])):not(:has(.carte-geo))';
+  var TOUR_MIN = 0.6;
   var plan = 0;
 
   function zoomer(cadre, z) {
@@ -20,11 +27,17 @@
   function tient(cadre) { return cadre.scrollHeight <= cadre.clientHeight + 1; }
 
   // Met le contenu du cadre à la plus grande taille qui tient dans sa hauteur ; renvoie le zoom retenu.
-  function ajuster(cadre) {
+  // min : zoom le plus petit permis ; garder : si même au plus petit le contenu ne tient pas, on remet la taille normale et le défilement.
+  function ajuster(cadre, min, garder) {
+    min = min || ZOOM_MIN;
     if (!cadre.classList.contains('sans-defilement')) cadre.classList.add('sans-defilement');
     zoomer(cadre, 1);
     if (tient(cadre) || !cadre.clientHeight) return 1;
-    var bas = ZOOM_MIN, haut = 1;
+    if (garder) {
+      zoomer(cadre, min);
+      if (!tient(cadre)) { zoomer(cadre, 1); cadre.classList.remove('sans-defilement'); return 1; }
+    }
+    var bas = min, haut = 1;
     for (var k = 0; k < 7; k++) {
       var milieu = (bas + haut) / 2;
       zoomer(cadre, milieu);
@@ -34,6 +47,7 @@
     return bas;
   }
 
+  var tourRegle = null; // encadré du tour rétréci : il reprend sa taille quand il ne montre plus de carte (ou une carte géographique)
   function tout() {
     plan = 0;
     var vus = document.querySelectorAll(SELECTEURS.join(','));
@@ -42,6 +56,11 @@
       if (c.closest('[hidden]') || !c.getClientRects().length) continue;
       ajuster(c);
     }
+    var t = null;
+    try { t = document.querySelector(TOUR); } catch (e) { t = null; } // :has() inconnu des vieux navigateurs : le tour défile comme avant
+    if (tourRegle && tourRegle !== t) { zoomer(tourRegle, 1); tourRegle.classList.remove('sans-defilement'); }
+    tourRegle = t;
+    if (t && !t.closest('[hidden]') && t.getClientRects().length) ajuster(t, TOUR_MIN, true);
   }
   var retard = 0;
   function planifier() {
