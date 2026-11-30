@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.65', date: '2026-11-30', changes: [
+    "Course aux étoiles : il suffit maintenant de 30 bonnes réponses (au lieu de 50). Étoile de bronze à 10, d’argent à 20, d’or à 30 ; tu regagnes une vie à 10 et à 20. Les anciens records de temps (50 réponses) sont remis à zéro."
+  ] },
   { v: '10.64', date: '2026-11-30', changes: [
     "Nouveau look : les bordures brunes sont beaucoup plus fines partout dans le jeu (cadres, cartes, tuiles, champs, jauges, séparateurs) et les ombres sous les boutons sont réduites à 1 px.",
     "Nouveaux boutons : « Commencer l’aventure », « Défi du jour » et « Mini-jeux » ont un aspect bois (veines et biseau) ; les boutons secondaires, les bonnes et mauvaises réponses, les tuiles de mini-jeux et les pastilles « i » ont un relief doux avec un reflet."

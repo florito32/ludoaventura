@@ -1,22 +1,22 @@
 // Mini-jeu « Course aux étoiles » (v10.44, demande du 24/11/2026) : repris du dépôt florito32/minijeux (multiplication/etoiles),
 // avec la charte d'Aventura (parchemin, contours et ombres brunes, boutons en relief).
-// Règles : le joueur choisit ses tables (1 à 10), puis trouve 50 bonnes réponses (une multiplication, 3 réponses possibles).
-// Étoiles de bronze, d'argent et d'or à 10, 25 et 50. 3 vies : une erreur en coûte une, on en regagne une à 10 et à 25.
-// Fin de partie (50 réussies ou 0 vie) : le mode Mini-jeux (js/minijeux.js) donne les étoiles d'Aventura. « Arrêter la partie » : rien.
+// Règles : le joueur choisit ses tables (1 à 10), puis trouve 30 bonnes réponses (une multiplication, 3 réponses possibles).
+// Étoiles de bronze, d'argent et d'or à 10, 20 et 30. 3 vies : une erreur en coûte une, on en regagne une à 10 et à 20.
+// Fin de partie (30 réussies ou 0 vie) : le mode Mini-jeux (js/minijeux.js) donne les étoiles d'Aventura. « Arrêter la partie » : rien.
 // Le classement par nom du jeu d'origine n'est pas repris : Aventura a ses pseudos ; seul le meilleur temps de l'appareil est gardé.
 (function () {
   'use strict';
 
-  var BUT = 50;
+  var BUT = 30;
   var ETOILES = [
     { at: 10, label: 'Étoile de bronze', couleur: '#c9833a' },
-    { at: 25, label: 'Étoile d’argent', couleur: '#b8c0cc' },
-    { at: 50, label: 'Étoile d’or', couleur: '#f2b705' }
+    { at: 20, label: 'Étoile d’argent', couleur: '#b8c0cc' },
+    { at: 30, label: 'Étoile d’or', couleur: '#f2b705' }
   ];
   var VIES = 3;
-  var VIE_A = [10, 25];            // paliers qui rendent une vie (3 au maximum)
+  var VIE_A = [10, 20];            // paliers qui rendent une vie (3 au maximum)
   var CLE_TABLES = 'ludoaventura-mj-etoiles-tables-v1';
-  var CLE_RECORD = 'ludoaventura-mj-etoiles-records-v1';
+  var CLE_RECORD = 'ludoaventura-mj-etoiles-records-v2';
   var STAR = '12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6';
 
   function charger(cle, defaut) {
@@ -47,7 +47,7 @@
     var h = '<section class="mj-jeu mj-etoiles">' +
       '<div data-ecran="choix">' +
         '<h3>Choisis tes tables</h3>' +
-        '<p class="mj-regle">Trouve 50 bonnes réponses le plus vite possible : étoile de bronze à 10, d’argent à 25, d’or à 50. Tu as 3 vies : une erreur en coûte une, et tu en regagnes une à 10 et à 25.</p>' +
+        '<p class="mj-regle">Trouve 30 bonnes réponses le plus vite possible : étoile de bronze à 10, d’argent à 20, d’or à 30. Tu as 3 vies : une erreur en coûte une, et tu en regagnes une à 10 et à 20.</p>' +
         '<div class="mj-puces" role="group" aria-label="Tables de multiplication">';
     for (var n = 1; n <= 10; n++) h += '<button type="button" class="mj-puce" data-table="' + n + '" aria-pressed="false">' + n + '</button>';
     h += '</div><button type="button" class="mj-lien" data-toutes>Toutes</button>' +
@@ -125,7 +125,7 @@
       verrou = true;
       if (valeur === question.bonne) {
         score++;
-        if (score >= BUT) arreterMinuteur(); // le chronomètre s'arrête au clic sur la 50e bonne réponse
+        if (score >= BUT) arreterMinuteur(); // le chronomètre s'arrête au clic sur la 30e bonne réponse
         btn.classList.add('bonne');
         elRetour.textContent = '';
         majScore(true);
