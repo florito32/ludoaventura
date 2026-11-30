@@ -2804,6 +2804,16 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
 .mjm-case.mjm-trou { border-style: dashed; background: transparent; color: #b71c1c; }
+/* « Du plus petit au plus grand » : 4 tuiles-boutons (forme des cases du « Chiffre qui manque ») ; une tuile rangée passe au vert et garde son rang. */
+.mjo-corps { display: flex; flex-direction: column; min-height: 0; }
+.mjo-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
+.mjo-tuile { position: relative; color: var(--encre); font-family: inherit; cursor: pointer; padding: 0; }
+.mjo-tuile:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.mjo-tuile.mjo-range { background: #2e7d32; color: #fff; border-color: #1b5e20; cursor: default; }
+.mjo-tuile.mjo-range::after { content: attr(data-rang); position: absolute; top: 4px; right: 6px; font-size: .35em; opacity: .85; }
+.mjo-entre { animation: mjo-entre .25s ease-out; }
+@keyframes mjo-entre { from { transform: scale(.5); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .mjo-entre { animation: none; } }
 .mjc-pave .rep-touche:disabled.mjc-faux { opacity: .35; cursor: default; }
 .mjc-pave .rep-touche.mjc-juste { background: #2e7d32; color: #fff; border-color: #1b5e20; }
 /* « Les bulles » (v10.66) : bulles rondes numérotées dans la zone de jeu de la Chasse aux lettres ; taille (--d) et couleur (--teinte) suivent le rang. */
