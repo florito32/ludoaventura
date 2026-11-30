@@ -3015,11 +3015,17 @@ main { min-height: 0; overflow: hidden; }
   body.question-plein:not(.saisie-clavier) .carte-saisie.avec-pave #reponse-joueur { min-height: 28px; font-size: 1.1rem; }
   body.question-plein:not(.saisie-clavier) .carte-piochee .carte-entete .btn { min-height: 28px; }
 }
-/* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (8 mini-jeux, 4 rangées sur 320 px de large). */
-@media (max-height: 680px) {
+/* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (13 mini-jeux depuis v10.78 : 5 rangées sur 320 à 390 px de large). */
+@media (max-height: 900px) and (max-width: 520px), (max-height: 680px) {
   #minijeux-corps .minijeux-intro { margin: 0 0 4px; font-size: .9rem; }
   #minijeux-corps .minijeux-liste { gap: 10px 8px; padding-top: 6px; }
   #minijeux-corps .minijeu-ico { font-size: 1.5rem; }
   #minijeux-corps .minijeu-carte { padding: 3px 2px; gap: 2px; }
   #minijeux-corps .minijeu-nom { font-size: .7rem; line-height: 1.1; }
+}
+/* Très petit téléphone (320 px) : 4 colonnes au lieu de 3, pour que 13 tuiles tiennent sans défiler. */
+@media (max-height: 600px) and (max-width: 360px) {
+  #minijeux-corps .minijeux-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; padding-inline: 4px; }
+  #minijeux-corps .minijeu-ico { font-size: 1.3rem; }
+  #minijeux-corps .minijeu-nom { font-size: .6rem; }
 }
