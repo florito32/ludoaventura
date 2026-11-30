@@ -22,7 +22,7 @@ async function jouer(page) {
 }
 const de = (page, n) => page.locator('.mjr-de[data-n="' + n + '"]');
 const chiffre = (page, n) => page.locator('.mjr-chiffre[data-n="' + n + '"]');
-const valeurs = (page) => page.evaluate(() => window.MJGrandes.courant().q.des.slice());
+const valeurs = (page) => page.evaluate(() => window.MJGrandes.courant().q.maj.slice());
 // Relie une paire juste (dé puis chiffre).
 async function paire(page, n) { await de(page, n).click(); await chiffre(page, n).click(); }
 // Relie les 4 paires de la question en cours et attend les dés suivants.
