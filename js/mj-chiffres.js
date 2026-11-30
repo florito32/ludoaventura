@@ -126,7 +126,10 @@
     // La zone de jeu prend la place restante de l'écran (au moins 240 px de haut).
     function ajusterHauteur() {
       if (!jeu || !jeu.aire) return;
-      var top = jeu.aire.getBoundingClientRect().top, h = Math.max(240, Math.floor(racine.innerHeight - top - 14));
+      // v10.63 : la place restante s'arrête au bas de la zone de l'écran (#minijeu-corps), pas au bas de la fenêtre : le pied de page
+      // ne doit pas pousser la page (aucun défilement). Plancher abaissé à 120 px pour les très petits écrans.
+      var cadre = jeu.aire.closest('.page-corps'), bas = cadre ? cadre.getBoundingClientRect().bottom : racine.innerHeight,
+          top = jeu.aire.getBoundingClientRect().top, h = Math.max(120, Math.floor(bas - top - 2));
       jeu.aire.style.height = h + 'px';
     }
     function bati() {

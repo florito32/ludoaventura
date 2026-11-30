@@ -2,6 +2,13 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.68', date: '2026-11-30', changes: [
+    "Plus aucun défilement d’écran : sur téléphone, la page ne bouge plus (le bas de page et le bouton Ludo dépassaient sous le jeu). Chaque écran s’adapte à la taille de l’écran : petit écran, petit jeu, mais sans défiler.",
+    "Chasse aux lettres, Attrape le chiffre, Les bulles : la zone de jeu s’arrête au bas de l’écran au lieu de prendre toute la hauteur de la fenêtre.",
+    "Réglages Lettres et Chiffres (deux colonnes en paysage), choix de la matière, liste des mini-jeux, La fabrique à mots, Quiz, Course aux étoiles, Aventure des multiplications, questions Attrape la lettre et pavé numérique : tout tient dans l’écran, en plus petit si besoin.",
+    "Mon compte et Mes coffres (pages longues) défilent seulement dans leur cadre.",
+    "Les bulles : sur un écran court, les bulles rétrécissent ensemble pour tenir dans la zone de jeu sans défilement."
+  ] },
   { v: '10.67', date: '2026-11-30', changes: [
     "Page « Sons et vibration » plus claire : les textes d’aide sont supprimés, chaque réglage a sa ligne (nom à gauche, pourcentage à droite) et la vibration se choisit parmi 4 boutons alignés au lieu de ronds à cocher."
   ] },

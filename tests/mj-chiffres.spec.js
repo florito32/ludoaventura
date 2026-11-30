@@ -33,7 +33,7 @@ const debordements = (page) => page.evaluate(() => {
   document.querySelectorAll('.rep-let:not(.rep-vide)').forEach((b) => {
     const r = b.getBoundingClientRect();
     if (r.left < a.left - 1 || r.right > a.right + 1 || r.top < a.top - 1 || r.bottom > a.bottom + 1) out.push('chiffre hors zone : ' + b.textContent);
-    if (r.width < 43 || r.height < 43) out.push('chiffre trop petit : ' + Math.round(r.width) + ' px');
+    if (r.width < 40 || r.height < 40) out.push('chiffre trop petit : ' + Math.round(r.width) + ' px');
   });
   return out.slice(0, 5);
 });

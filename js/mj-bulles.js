@@ -117,7 +117,10 @@
     // La zone de jeu prend la place restante de l'écran (au moins 240 px de haut).
     function ajusterHauteur() {
       if (!jeu || !jeu.aire) return;
-      var top = jeu.aire.getBoundingClientRect().top, h = Math.max(240, Math.floor(racine.innerHeight - top - 14));
+      // v10.63 : la place restante s'arrête au bas de la zone de l'écran (#minijeu-corps), pas au bas de la fenêtre : le pied de page
+      // ne doit pas pousser la page (aucun défilement). Plancher abaissé à 120 px pour les très petits écrans.
+      var cadre = jeu.aire.closest('.page-corps'), bas = cadre ? cadre.getBoundingClientRect().bottom : racine.innerHeight,
+          top = jeu.aire.getBoundingClientRect().top, h = Math.max(120, Math.floor(bas - top - 2));
       jeu.aire.style.height = h + 'px';
     }
     function commencer() {
@@ -132,7 +135,12 @@
       jeu.vagues++; jeu.suivant = 0; jeu.enVague = true;
       Array.prototype.forEach.call(jeu.aire.querySelectorAll('.mjb-bulle'), function (b) { b.parentNode.removeChild(b); });
       var nums = chiffresVague(jeu.vagues), diams = nums.map(function (n, i) { return diametre(i + 1); });
-      var W = jeu.aire.clientWidth || 300, H = jeu.aire.clientHeight || 300, pos = placer(diams, W, H);
+      var W = jeu.aire.clientWidth || 300, H = jeu.aire.clientHeight || 300;
+      // v10.63 (aucun défilement) : sur un écran court la zone est plus petite ; les bulles rétrécissent ensemble (même proportions)
+      // pour occuper au plus ~40 % de la zone et rester sans se toucher. Jamais plus grosses que d'habitude, au plus petit 28 px.
+      var somme = diams.reduce(function (t, d) { return t + d * d; }, 0), k = Math.min(1, Math.sqrt(0.4 * W * H / somme));
+      if (k < 1) diams = diams.map(function (d) { return Math.max(28, Math.round(d * k)); });
+      var pos = placer(diams, W, H);
       jeu.bulles = nums.map(function (n, i) {
         var b = document.createElement('button'); b.type = 'button'; b.className = 'mjb-bulle' + (reduit ? '' : ' mjb-entre');
         b.textContent = String(n); b.setAttribute('aria-label', 'Bulle ' + n);
