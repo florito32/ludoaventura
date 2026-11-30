@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.81', date: '2026-11-30', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Les doigts » (une ou deux mains montrent de 1 à 10 doigts levés : touche le bon chiffre ; chaque bonne réponse rapporte un point). La liste des mini-jeux tient sur 3 colonnes même sur un téléphone de 360 px."
+  ] },
   { v: '10.80', date: '2026-11-30', changes: [
     "Aventure des multiplications : ton record (bonnes caisses cassées) s’affiche avant de jouer, et chaque partie est enregistrée dans le classement des mini-jeux (« Nouveau record ! », « tu fais mieux que X % des joueurs »)."
   ] },
