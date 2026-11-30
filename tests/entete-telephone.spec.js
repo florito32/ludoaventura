@@ -22,7 +22,7 @@ test('accueil : le compte tient en haut, le défi du jour est sous « Commencer 
   await expect(page.locator('#btn-defi')).toContainText('étoiles ×3');
   // Rectangle bleu (24/11/2026) comme les autres boutons (bordure épaisse, coins arrondis).
   await expect(page.locator('#btn-defi')).toHaveCSS('background-color', 'rgb(28, 52, 115)');
-  await expect(page.locator('#btn-defi')).toHaveCSS('border-top-width', '3px');
+  await expect(page.locator('#btn-defi')).toHaveCSS('border-top-width', /^0?\.[0-9]+px$|^[01](\.[0-9]+)?px$/);
 });
 
 // v10.36 : avec quatre boutons, l'accueil d'un téléphone en paysage doit toujours tenir dans l'écran (échec vu sur la CI).

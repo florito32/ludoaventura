@@ -113,7 +113,7 @@ test('conjugaison : chaque mode est un cadre qui entoure ses propres temps, rang
       colonnes: new Set(t.map((b) => Math.round(b.left))).size, lignes: new Set(t.map((b) => Math.round(b.top))).size, n: t.length };
   }));
   for (const c of cadres) {
-    expect(c.bord).toBeGreaterThanOrEqual(2); // le cadre est visible
+    expect(c.bord).toBeGreaterThanOrEqual(1); // le cadre est visible (v10.63 : trait fin, 1,5 px)
     expect(c.propres).toBe(true);
     expect(c.dedans).toBe(true);
     expect(c.colonnes).toBeLessThanOrEqual(2); // un temps sous l'autre (2 colonnes au plus sur écran bas)
