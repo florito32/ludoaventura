@@ -41,7 +41,7 @@ async function repondreEtoiles(page, juste) {
   await page.locator('.mj-reponse', { hasText: new RegExp('^' + v + '$') }).click();
 }
 
-test('Course aux étoiles : tables, 3 réponses, 50 bonnes réponses, +10 étoiles sans toucher aux niveaux @smoke', async ({ page }) => {
+test('Course aux étoiles : tables, 3 réponses, 30 bonnes réponses, +10 étoiles sans toucher aux niveaux @smoke', async ({ page }) => {
   test.setTimeout(90000);
   const erreurs = []; page.on('pageerror', (e) => erreurs.push(e.message));
   await accueil(page);
@@ -55,10 +55,10 @@ test('Course aux étoiles : tables, 3 réponses, 50 bonnes réponses, +10 étoil
   expect(e0.question.choix).toHaveLength(3);
   expect(e0.question.a === 3 || e0.question.b === 3).toBe(true); // la table choisie
   expect(e0.question.choix).toContain(e0.question.bonne);
-  for (let i = 1; i <= 50; i++) {
+  for (let i = 1; i <= 30; i++) {
     await repondreEtoiles(page, true);
-    if (i < 50) await expect.poll(async () => (await etoiles(page)).score).toBe(i);
-    if (i < 50) await expect.poll(async () => (await etoiles(page)).question.bonne !== undefined && !(await page.locator('.mj-reponse.bonne').count())).toBe(true);
+    if (i < 30) await expect.poll(async () => (await etoiles(page)).score).toBe(i);
+    if (i < 30) await expect.poll(async () => (await etoiles(page)).question.bonne !== undefined && !(await page.locator('.mj-reponse.bonne').count())).toBe(true);
   }
   await expect(page.locator('.minijeu-fin')).toContainText('+10 étoiles', { timeout: 5000 });
   await expect(page.locator('.minijeu-fin')).toContainText('Ton temps');
