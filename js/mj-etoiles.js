@@ -3,7 +3,8 @@
 // Règles : le joueur choisit ses tables (1 à 10), puis trouve 30 bonnes réponses (une multiplication, 3 réponses possibles).
 // Étoiles de bronze, d'argent et d'or à 10, 20 et 30. 3 vies : une erreur en coûte une, on en regagne une à 10 et à 20.
 // Fin de partie (30 réussies ou 0 vie) : le mode Mini-jeux (js/minijeux.js) donne les étoiles d'Aventura. « Arrêter la partie » : rien.
-// Le classement par nom du jeu d'origine n'est pas repris : Aventura a ses pseudos ; seul le meilleur temps de l'appareil est gardé.
+// Record (v10.69, 30/11/2026) : un seul meilleur temps par profil, toutes tables confondues, gardé dans Supabase (jeu « etoiles » de la table
+// commune mj_parties) et recopié sur l'appareil, qui sert seul hors connexion. Le classement par nom du jeu d'origine n'est pas repris : Aventura a ses pseudos.
 (function () {
   'use strict';
 
@@ -16,7 +17,11 @@
   var VIES = 3;
   var VIE_A = [10, 20];            // paliers qui rendent une vie (3 au maximum)
   var CLE_TABLES = 'ludoaventura-mj-etoiles-tables-v1';
-  var CLE_RECORD = 'ludoaventura-mj-etoiles-records-v2';
+  // v3 (30/11/2026, choix de l'utilisateur) : UN SEUL record de temps par profil (v2 : un par nombre de tables, plus utilisé). Le record est aussi
+  // gardé dans Supabase (table commune des mini-jeux : outils/supabase/20261130_mj_parties.sql, jeu « etoiles », temps_ms), l'appareil le recopie.
+  var CLE_RECORD = 'ludoaventura-mj-etoiles-records-v3';
+  var JEU = 'etoiles';
+  var DELAI_BASE = 4000; // au plus 4 s d'attente de la base (record au départ, enregistrement à la fin)
   var STAR = '12,2 14.9,8.6 22,9.3 16.6,14 18.2,21 12,17.3 5.8,21 7.4,14 2,9.3 9.1,8.6';
 
   function charger(cle, defaut) {
@@ -43,6 +48,10 @@
     var tables = charger(CLE_TABLES, []).filter(function (n) { return n >= 1 && n <= 10; });
     var score = 0, vies = VIES, question = null, verrou = false, enCours = false, fini = false;
     var debut = 0, ecoule = 0, minuteur = 0, delaiErreur = 900, attente = [];
+    var profil = (opts && opts.profil) || 'invite', detruit = false;
+    function recordLocal() { var v = Number(charger(CLE_RECORD, {})[profil]); return v > 0 ? v : 0; }
+    function garderRecord(ms) { var r = charger(CLE_RECORD, {}); r[profil] = ms; garder(CLE_RECORD, r); }
+    function texteRecord() { var r = recordLocal(); return r ? 'Ton record : ' + fmt(r) : ''; }
 
     var h = '<section class="mj-jeu mj-etoiles">' +
       '<div data-ecran="choix">' +
@@ -82,8 +91,7 @@
       btnDemarrer.disabled = !tables.length;
       btnToutes.textContent = tables.length === 10 ? 'Aucune' : 'Toutes';
       aide.textContent = tables.length ? 'Tu seras interrogé sur ' + nomTables(tables) + '.' : 'Touche une ou plusieurs tables.';
-      var rec = tables.length && charger(CLE_RECORD, {})[tables.length];
-      $('[data-record]').textContent = rec ? 'Ton meilleur temps avec ' + tables.length + (tables.length > 1 ? ' tables : ' : ' table : ') + fmt(rec) : '';
+      $('[data-record]').textContent = texteRecord();
     }
     puces.forEach(function (p) {
       p.addEventListener('click', function () {
@@ -175,11 +183,39 @@
       majScore(false); majCoeurs(); montrer('jeu'); nouvelleQuestion(); lancerMinuteur();
       var p = elReponses.querySelector('button'); if (p) p.focus({ preventScroll: true });
     }
+    // Le record du profil est lu dans Supabase (si le joueur est connecté) ; le plus petit temps de la base et de l'appareil est gardé.
+    function chargerRecord() {
+      var C = window.Compte; if (!C || !C.rpc) return;
+      Promise.race([C.rpc('record_mj', { p_jeu: JEU, p_joueur: (opts && opts.profil) || '' }), new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })]).then(function (r) {
+        var ms = r && typeof r.temps_ms === 'number' ? r.temps_ms : 0;
+        if (detruit || ms <= 0) return;
+        if (!recordLocal() || ms < recordLocal()) garderRecord(ms);
+        if (!ecrans.choix.hidden) majPuces();
+      }).catch(function () { /* hors connexion : le record de l'appareil suffit */ });
+    }
+    // 30 bonnes réponses : le temps est un record s'il bat le plus petit temps connu (appareil ou base) ; il est enregistré dans Supabase.
     function gagner() {
       if (fini) return; fini = true;
-      var records = charger(CLE_RECORD, {}), cle = tables.length, ancien = records[cle], nouveau = !ancien || ecoule < ancien;
-      if (nouveau) { records[cle] = ecoule; garder(CLE_RECORD, records); }
-      opts.fini(true, 'Ton temps : <strong>' + fmt(ecoule) + '</strong> (' + nomTables(tables) + ')' + (nouveau ? ' — nouveau record !' : ''));
+      var local = recordLocal(), temps = ecoule, C = window.Compte, envoi;
+      if (!local || temps < local) garderRecord(temps); // l'appareil garde déjà le record, même si la base ne répond pas
+      if (C && C.rpc) {
+        envoi = Promise.race([
+          C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: null, p_temps_ms: temps, p_erreurs: VIES - vies, p_variante: tables.join(','), p_joueur: (opts && opts.profil) || '' }),
+          new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })
+        ]).catch(function () { return null; });
+      } else envoi = Promise.resolve(null);
+      envoi.then(function (r) {
+        if (detruit) return;
+        var serveur = r && typeof r.record_avant === 'number' && r.record_avant > 0 ? r.record_avant : 0;
+        var connus = [local, serveur].filter(function (n) { return n > 0; }), ancien = connus.length ? Math.min.apply(null, connus) : 0;
+        var nouveau = !ancien || temps < ancien;
+        garderRecord(nouveau ? temps : ancien);
+        var ligne = 'Ton temps : <strong>' + fmt(temps) + '</strong> (' + nomTables(tables) + ')<br>' +
+          (nouveau ? '<strong>🏅 Nouveau record !</strong>' : 'Ton record : <strong>' + fmt(ancien) + '</strong>');
+        // « Tu fais mieux que X % des joueurs » à partir de 50 %, comme au Quiz (hypothèse à valider).
+        if (r && typeof r.pourcentage === 'number' && r.pourcentage >= 50) ligne += '<br>Félicitations, tu fais mieux que <strong>' + r.pourcentage + ' %</strong> des joueurs !';
+        opts.fini(true, ligne);
+      });
     }
     function perdre() {
       if (fini || ecrans.jeu.hidden) return; fini = true;
@@ -194,6 +230,7 @@
 
     majPuces();
     montrer('choix');
+    chargerRecord();
 
     // Accès pour les tests automatiques.
     window.__mjEtoiles = {
@@ -202,7 +239,7 @@
     };
     return {
       detruire: function () {
-        enCours = false; clearInterval(minuteur); attente.forEach(clearTimeout); attente = []; fini = true;
+        enCours = false; clearInterval(minuteur); attente.forEach(clearTimeout); attente = []; fini = true; detruit = true;
         if (window.__mjEtoiles) delete window.__mjEtoiles;
       }
     };
