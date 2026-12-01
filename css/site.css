@@ -2802,6 +2802,10 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .mj-manque .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
 .mj-lmanque .mjc-pave, .mj-lentends .mjc-pave, .mj-premiere .mjc-pave { grid-template-columns: repeat(4, 1fr); }
 .mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche, .mj-premiere .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
+/* « Voyelle ou consonne » (v10.88) : deux grands boutons sous une grande lettre. */
+.mj-voyelle .mjc-pave { grid-template-columns: repeat(2, 1fr); }
+.mj-voyelle .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
+.mj-voyelle .mjm-case { width: clamp(72px, 30cqw, 150px); font-size: clamp(2.4rem, 16cqw, 5rem); }
 .mjm-suite { display: flex; gap: clamp(6px, 2.4cqw, 16px); justify-content: center; width: 100%; }
 .mjm-case { display: grid; place-items: center; width: clamp(48px, 20cqw, 110px); aspect-ratio: 1; max-height: 70%; border: var(--contour, 2px) solid currentColor; border-radius: 16px;
   background: #fffaf0; font-size: clamp(1.8rem, 9cqw, 3.4rem); font-weight: 700; line-height: 1; }
