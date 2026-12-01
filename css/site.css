@@ -2800,8 +2800,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* « Le chiffre qui manque » (v10.74) : une suite de 4 cases au centre de la zone, au-dessus du même pavé de 1 à 10. */
 .mjm-aire { flex: 1 1 auto; min-height: 0; height: auto; display: grid; place-items: center; }
 .mj-manque .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
-.mj-lmanque .mjc-pave, .mj-lentends .mjc-pave, .mj-syllabes .mjc-pave, .mj-premiere .mjc-pave { grid-template-columns: repeat(4, 1fr); }
-.mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche, .mj-syllabes .mjc-pave .rep-touche, .mj-premiere .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
+.mj-lmanque .mjc-pave, .mj-lentends .mjc-pave, .mj-syllabes .mjc-pave, .mj-ecritures .mjc-pave, .mj-premiere .mjc-pave { grid-template-columns: repeat(4, 1fr); }
+.mj-lmanque .mjc-pave .rep-touche, .mj-lentends .mjc-pave .rep-touche, .mj-syllabes .mjc-pave .rep-touche, .mj-ecritures .mjc-pave .rep-touche, .mj-premiere .mjc-pave .rep-touche { font-size: clamp(1.4rem, 8cqw, 2rem); }
 /* « Voyelle ou consonne » (v10.88) : deux grands boutons sous une grande lettre. */
 .mj-voyelle .mjc-pave { grid-template-columns: repeat(2, 1fr); }
 .mj-voyelle .mjc-pave .rep-touche { font-size: clamp(1.2rem, 6cqw, 1.7rem); }
