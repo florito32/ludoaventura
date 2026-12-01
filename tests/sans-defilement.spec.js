@@ -57,7 +57,7 @@ for (const [w, h] of TAILLES) {
       await page.locator('#btn-minijeux').click();
       await expect(page.locator('.minijeu-carte').first()).toBeVisible();
       expect(await problemes(page), 'liste des mini-jeux').toEqual([]);
-      for (const id of ['fabrique', 'sons', 'etoiles', 'aventure', 'quiz', 'reperes', 'chiffres', 'bulles', 'plus', 'ajoute', 'doigts', 'relier', 'entends', 'lmanque', 'lentends', 'premiere', 'grandes', 'voyelle']) {
+      for (const id of ['fabrique', 'sons', 'etoiles', 'aventure', 'quiz', 'reperes', 'chiffres', 'bulles', 'plus', 'ajoute', 'doigts', 'relier', 'entends', 'lmanque', 'lentends', 'premiere', 'grandes', 'voyelle', 'syllabes']) {
         await page.locator('.minijeu-carte[data-jeu="' + id + '"]').click();
         await quiJoue(page);
         await expect(page.locator('#ecran-minijeu')).toBeVisible();

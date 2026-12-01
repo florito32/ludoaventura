@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.89', date: '2026-12-01', changes: [
+    "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Les syllabes » (la voix dit une syllabe, ba, di, mo… : touche-la parmi quatre ; 🔊 pour la réécouter ; chaque bonne réponse rapporte un point)."
+  ] },
   { v: '10.88', date: '2026-12-01', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Voyelle ou consonne » (une grande lettre s’affiche : touche « Voyelle » ou « Consonne » ; chaque bonne réponse rapporte un point)."
   ] },

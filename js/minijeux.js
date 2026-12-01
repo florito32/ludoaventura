@@ -44,7 +44,8 @@
     { id: 'lentends', nom: 'J’entends la lettre', icone: '🗣️', module: 'MJLEntends', aide: 'Écoute la lettre dite par la voix (🔊 pour la réécouter) et touche-la parmi quatre. 1 minute, 3 cœurs.' },
     { id: 'premiere', nom: 'La première lettre', icone: '🍌', module: 'MJPremiere', aide: 'Regarde l’image : par quelle lettre commence son nom ? Touche-la parmi quatre (🔊 pour écouter le mot). 1 minute, 3 cœurs.' },
     { id: 'grandes', nom: 'Grandes et petites', icone: '🔗', module: 'MJGrandes', aide: 'Touche une MAJUSCULE, puis la minuscule qui lui correspond : A et a, B et b… 1 minute, 3 cœurs.' },
-    { id: 'voyelle', nom: 'Voyelle ou consonne', icone: '🅰️', module: 'MJVoyelle', aide: 'Une lettre s’affiche : est-ce une voyelle (A, E, I, O, U) ou une consonne ? Touche le bon bouton. 1 minute, 3 cœurs.' }
+    { id: 'voyelle', nom: 'Voyelle ou consonne', icone: '🅰️', module: 'MJVoyelle', aide: 'Une lettre s’affiche : est-ce une voyelle (A, E, I, O, U) ou une consonne ? Touche le bon bouton. 1 minute, 3 cœurs.' },
+    { id: 'syllabes', nom: 'Les syllabes', icone: '🗣️', module: 'MJSyllabes', aide: 'Écoute la syllabe dite par la voix (🔊 pour la réécouter) : ba, di, mo… Touche-la parmi quatre. 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 
