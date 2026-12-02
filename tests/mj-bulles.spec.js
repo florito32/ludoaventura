@@ -13,7 +13,7 @@ async function ouvrir(page, cfg = { duree: 60, compte: 0, pauseVague: 0 }, avant
   await creerJoueurs(page, 1);
   if (avantJeu) await avantJeu();
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="bulles"]').click();
+  await page.locator('.minijeu-carte[data-jeu="bulles"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('Les bulles');
 }

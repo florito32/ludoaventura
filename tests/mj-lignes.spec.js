@@ -1,0 +1,165 @@
+// Mini-jeux : la liste en lignes par catégorie, les favoris (étoile) et la recherche (v10.91, demande du 02/12/2026).
+// Une ligne par catégorie (un jeu peut être dans plusieurs) ; téléphone : la ligne défile de droite à gauche, tablette et ordinateur :
+// elle passe à la ligne ; étoile en haut à gauche de la tuile (comme le « i » en haut à droite) → la ligne « Favoris » en premier ;
+// recherche par début de nom, de thème ou de mot-clé.
+const { test, expect } = require('@playwright/test');
+const { rapide, creerJoueurs } = require('./aide');
+
+async function liste(page) {
+  await rapide(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
+  await page.goto('./');
+  await creerJoueurs(page, 1);
+  await page.locator('#btn-minijeux').click();
+  await expect(page.locator('.mj-ligne').first()).toBeVisible();
+}
+const ligne = (page, cat) => page.locator('.mj-ligne[data-cat="' + cat + '"]');
+const noms = (page, cat) => ligne(page, cat).locator('.minijeu-nom').allTextContents();
+const estTelephone = (page) => page.evaluate(() => matchMedia('(max-width: 600px), (max-height: 520px) and (orientation: landscape)').matches);
+
+test('Liste : 11 lignes dans l’ordre validé, un jeu peut figurer dans plusieurs lignes @smoke', async ({ page }) => {
+  await liste(page);
+  const titres = await page.locator('.mj-ligne-titre').allTextContents();
+  expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
+  await expect(page.locator('.mj-ligne[data-cat="favoris"]')).toHaveCount(0); // pas de favori : pas de ligne
+  expect(await noms(page, 'lettres')).toEqual(['La fabrique à mots', 'Chasse aux lettres', 'Alphabet dans l’ordre', 'La lettre qui manque', 'J’entends la lettre', 'La première lettre', 'Grandes et petites', 'Voyelle ou consonne', 'Les syllabes', 'Un son, des écritures']);
+  expect(await ligne(page, 'chiffres').locator('.minijeu-carte').count()).toBe(10);
+  expect(await noms(page, 'multiplication')).toEqual(['Course aux étoiles', 'Aventure des multiplications']);
+  expect(await noms(page, 'calcul')).toContain('Course aux étoiles'); // « Course aux étoiles » : Calcul ET Multiplication
+  expect(await noms(page, 'action')).toEqual(['Aventure des multiplications']);
+  expect(await ligne(page, 'minute').locator('.minijeu-carte').count()).toBe(19);
+  expect(await noms(page, 'attraper')).toEqual(['Chasse aux lettres', 'Attrape le chiffre', 'Les bulles', 'Alphabet dans l’ordre']);
+  expect(await noms(page, 'relier')).toEqual(['Les sons', 'Relier dés et chiffres', 'Grandes et petites']);
+  expect(await noms(page, 'ecouter')).toContain('Les sons');
+  expect(await noms(page, 'phonemes')).toEqual(['La fabrique à mots', 'Les sons', 'Les syllabes', 'Un son, des écritures']);
+  const quiz = await noms(page, 'quiz');
+  expect(quiz[0]).toBe('Quiz Culture générale');
+  expect(quiz).toHaveLength(12);
+  expect(quiz).toContain('Quiz Renaissance');
+  expect(quiz).toContain('Quiz Géo France');
+});
+
+test('Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne @smoke', async ({ page }) => {
+  await liste(page);
+  const rail = ligne(page, 'minute').locator('.mj-rail');
+  const m = await rail.evaluate((e) => ({ sw: e.scrollWidth, cw: e.clientWidth, ox: getComputedStyle(e).overflowX, wrap: getComputedStyle(e).flexWrap }));
+  if (await estTelephone(page)) {
+    expect(m.ox).toBe('auto');
+    expect(m.wrap).toBe('nowrap');
+    expect(m.sw).toBeGreaterThan(m.cw + 20); // 19 tuiles : il faut faire défiler
+    await rail.evaluate((e) => { e.scrollLeft = e.scrollWidth; });
+    expect(await rail.evaluate((e) => e.scrollLeft)).toBeGreaterThan(50);
+    // La page, elle, ne défile pas en largeur.
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  } else {
+    expect(m.wrap).toBe('wrap');
+    expect(m.sw).toBeLessThanOrEqual(m.cw + 1); // aucun défilement horizontal
+    for (const cat of ['lettres', 'chiffres', 'quiz', 'minute']) {
+      const r = ligne(page, cat).locator('.mj-rail');
+      expect(await r.evaluate((e) => e.scrollWidth <= e.clientWidth + 1), cat).toBe(true);
+    }
+  }
+  // La liste défile verticalement dans son cadre, pas la page.
+  const v = await page.locator('#minijeux-corps').evaluate((e) => ({ sh: e.scrollHeight, ch: e.clientHeight, ov: getComputedStyle(e).overflowY }));
+  expect(v.ov).toBe('auto');
+  expect(v.sh).toBeGreaterThan(v.ch);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
+});
+
+test('Favoris : l’étoile (en haut à gauche, comme le « i » en haut à droite) met le jeu en première ligne, et le retire @smoke', async ({ page }) => {
+  await liste(page);
+  const fav = ligne(page, 'lettres').locator('.minijeu-fav[data-fav="reperes"]');
+  const tuile = ligne(page, 'lettres').locator('.minijeu-carte[data-jeu="reperes"]');
+  await expect(fav).toHaveAttribute('aria-pressed', 'false');
+  await expect(fav).toHaveAccessibleName('Mettre Chasse aux lettres en favori');
+  // Position : coin haut gauche de la tuile ; le « i » est en haut à droite.
+  const [t, f, i] = await Promise.all([tuile.boundingBox(), fav.boundingBox(), ligne(page, 'lettres').locator('.minijeu-info[data-info="reperes"]').boundingBox()]);
+  expect(f.x + f.width / 2).toBeLessThan(t.x + t.width / 2);
+  expect(i.x + i.width / 2).toBeGreaterThan(t.x + t.width / 2);
+  expect(f.y + f.height / 2).toBeLessThan(t.y + t.height / 2);
+  expect(f.width).toBeLessThanOrEqual(32);
+  await fav.click();
+  const premiere = page.locator('.mj-ligne').first();
+  await expect(premiere).toHaveAttribute('data-cat', 'favoris');
+  await expect(premiere.locator('.mj-ligne-titre')).toContainText('Favoris');
+  expect(await premiere.locator('.minijeu-nom').allTextContents()).toEqual(['Chasse aux lettres']);
+  // Le jeu est marqué dans toutes ses lignes (lettres, 60 secondes, attraper, favoris).
+  await expect(page.locator('.minijeu-fav[data-fav="reperes"][aria-pressed="true"]')).toHaveCount(4);
+  // Un second favori (un quiz) vient dans la même ligne, dans l'ordre où on les a ajoutés.
+  await ligne(page, 'quiz').locator('.minijeu-fav[data-fav="quiz-histoire-ren"]').click();
+  expect(await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-nom').allTextContents()).toEqual(['Chasse aux lettres', 'Quiz Renaissance']);
+  // Retirer : la ligne se vide, puis disparaît.
+  await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-fav[data-fav="reperes"]').click();
+  expect(await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-nom').allTextContents()).toEqual(['Quiz Renaissance']);
+  await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-fav[data-fav="quiz-histoire-ren"]').click();
+  await expect(page.locator('.mj-ligne[data-cat="favoris"]')).toHaveCount(0);
+});
+
+test('Favoris : gardés après un rechargement de la page ; un clic sur l’étoile ne lance pas le jeu', async ({ page }) => {
+  await liste(page);
+  await ligne(page, 'chiffres').locator('.minijeu-fav[data-fav="bulles"]').click();
+  await expect(page.getByRole('dialog', { name: 'Qui joue ?' })).toHaveCount(0);
+  await expect(page.locator('#ecran-minijeu')).toBeHidden();
+  await page.reload();
+  await page.locator('#btn-minijeux').click();
+  await expect(page.locator('.mj-ligne').first()).toHaveAttribute('data-cat', 'favoris');
+  expect(await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-nom').allTextContents()).toEqual(['Les bulles']);
+});
+
+test('Recherche : début d’un nom, d’un thème ou d’un mot-clé ; les jeux correspondants s’affichent @smoke', async ({ page }) => {
+  await liste(page);
+  const champ = page.getByRole('searchbox', { name: 'Chercher un jeu' });
+  const trouves = () => page.locator('.mj-trouves .minijeu-nom').allTextContents();
+  // Un thème : les jeux de multiplication.
+  await champ.fill('multi');
+  expect((await trouves()).sort()).toEqual(['Aventure des multiplications', 'Course aux étoiles']);
+  await expect(page.locator('.mj-ligne')).toHaveCount(0); // les lignes laissent la place aux résultats
+  // Le début d'un nom, sans accent ni majuscule.
+  await champ.fill('ECOUT');
+  expect(await trouves()).toContain('J’entends le chiffre');
+  await champ.fill('bul'); // « Les bulles » et « Alphabet dans l’ordre » (mot-clé : bulles)
+  expect(await trouves()).toEqual(['Les bulles', 'Alphabet dans l’ordre']);
+  // Un mot-clé : « maths » (ni le nom ni la catégorie du jeu), et plusieurs mots à la fois.
+  await champ.fill('maths');
+  expect(await trouves()).toContain('Course aux étoiles');
+  await champ.fill('quiz hist');
+  expect((await trouves()).length).toBe(8); // Culture générale + 7 périodes d'Histoire
+  await champ.fill('60');
+  expect((await trouves()).length).toBe(19);
+  // Aucun résultat : un message, pas de jeu.
+  await champ.fill('zzzz');
+  await expect(page.locator('.mj-aucun')).toContainText('Aucun jeu');
+  // Effacer : les lignes reviennent.
+  await champ.fill('');
+  await expect(page.locator('.mj-ligne').first()).toBeVisible();
+  await expect(page.locator('.mj-aucun')).toHaveCount(0);
+});
+
+test('Recherche : un résultat se joue comme une tuile de la liste et l’étoile y marche aussi', async ({ page }) => {
+  await liste(page);
+  await page.getByRole('searchbox', { name: 'Chercher un jeu' }).fill('bulles');
+  await page.locator('.mj-trouves .minijeu-fav[data-fav="bulles"]').click();
+  await expect(page.locator('.mj-trouves .minijeu-fav[data-fav="bulles"]')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('searchbox', { name: 'Chercher un jeu' })).toHaveValue('bulles'); // le texte tapé reste
+  await page.locator('.mj-trouves .minijeu-carte[data-jeu="bulles"]').click();
+  await expect(page.getByRole('dialog', { name: 'Qui joue ?' })).toBeVisible();
+});
+
+test('Aucun débordement : tuiles, étoiles et pastilles « i » restent dans l’écran', async ({ page }) => {
+  await liste(page);
+  const tel = await estTelephone(page);
+  const sorties = await page.evaluate((tel) => {
+    const w = innerWidth, out = [];
+    if (document.documentElement.scrollWidth > w + 1) out.push('page large');
+    document.querySelectorAll('.mj-ligne .minijeu-case').forEach((c) => {
+      if (tel && c.closest('.mj-rail').scrollWidth > c.closest('.mj-rail').clientWidth + 1) return; // téléphone : le reste se découvre en faisant défiler
+      const r = c.getBoundingClientRect(), f = c.querySelector('.minijeu-fav').getBoundingClientRect(), i = c.querySelector('.minijeu-info').getBoundingClientRect();
+      if (r.right > w + 1 || f.left < -1 || i.right > w + 1) out.push('hors écran : ' + c.textContent.trim());
+      const n = c.querySelector('.minijeu-nom');
+      if (n.scrollWidth > n.clientWidth + 1) out.push('nom coupé : ' + n.textContent);
+    });
+    return out;
+  }, tel);
+  expect(sorties).toEqual([]);
+});

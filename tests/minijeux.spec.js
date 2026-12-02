@@ -21,7 +21,7 @@ async function jouerFabrique(page) {
 const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
-  document.querySelectorAll('.ecran:not([hidden]) button').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push((e.textContent || '').trim().slice(0, 20)); });
+  document.querySelectorAll('.ecran:not([hidden]) button').forEach((e) => { if (e.closest('.mj-rail') && e.closest('.mj-rail').scrollWidth > e.closest('.mj-rail').clientWidth + 1) return; /* v10.91 : ligne à faire défiler sur téléphone */ const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push((e.textContent || '').trim().slice(0, 20)); });
   return out.slice(0, 5);
 });
 
@@ -41,8 +41,8 @@ test('Mini-jeux : la liste, « Qui joue ? », la fabrique à mots et +10 étoile
   const avant = await compte(page);
   await page.locator('#btn-minijeux').click();
   await expect(page.getByRole('heading', { name: 'Mini-jeux' })).toBeVisible();
-  const carte = page.locator('.minijeu-carte[data-jeu="fabrique"]');
-  await expect(page.locator('.minijeu-carte')).toHaveCount(24); // La fabrique à mots, Les sons (v10.43), Course aux étoiles, Aventure des multiplications (v10.47), Quiz (v10.51), Chasse aux lettres (v10.54), Attrape le chiffre (v10.63), Les bulles (v10.66), Alphabet dans l'ordre et Compte les objets (v10.72), Le chiffre qui manque (v10.74), Du plus petit au plus grand (v10.76), Où y en a-t-il le plus ? (v10.78), J'en ajoute (v10.79), Les doigts (v10.81), Relier dés et chiffres (v10.82), J'entends le chiffre (v10.83), La lettre qui manque (v10.84), J'entends la lettre (v10.85), La première lettre (v10.86), Grandes et petites (v10.87), Voyelle ou consonne (v10.88), Les syllabes (v10.89), Un son, des écritures (v10.90)
+  const carte = page.locator('.minijeu-carte[data-jeu="fabrique"]').first();
+  expect(await page.locator('.minijeu-carte').evaluateAll((l) => new Set(l.map((e) => e.dataset.jeu)).size)).toBe(35); // 23 jeux + 12 quiz par thème (v10.91) ; un jeu peut être dans plusieurs lignes
   await expect(carte).toContainText('La fabrique à mots');
   await expect(carte).not.toContainText('+10'); // v10.54 : la tuile ne dit que le nom (les étoiles sont dites en haut de l'écran)
   expect(await debordements(page)).toEqual([]);
@@ -80,7 +80,7 @@ test('Mini-jeux : le bouton retour revient à la liste sans étoiles, la liste r
   await accueil(page);
   const avant = await compte(page);
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="fabrique"]').click();
+  await page.locator('.minijeu-carte[data-jeu="fabrique"]').first().click();
   await quiJoue(page);
   await page.locator('#minijeu-retour').click(); // partie abandonnée : rien gagné
   await expect(page.locator('.minijeu-carte').first()).toBeVisible();

@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.91', date: '2026-12-02', changes: [
+    "Mini-jeux : la liste est rangée en lignes par catégorie (Lettres, Chiffres, Quiz, Calcul, Multiplication, Écouter, Sons et phonèmes, 60 secondes, Attraper, Action, Relier) ; un jeu peut être dans plusieurs lignes. Sur téléphone, chaque ligne défile de droite à gauche.",
+    "Une étoile en haut à gauche de chaque tuile met le jeu en favori : la ligne « Favoris » passe en premier.",
+    "Le Quiz est éclaté : « Quiz Culture générale » (tous les thèmes), un quiz par période d’Histoire et un par famille de Géographie. La préparation ne demande plus que le niveau de 1 à 10, puis « Valider » lance le quiz.",
+    "Une barre de recherche trouve les jeux par début de nom, de thème ou de mot-clé."
+  ] },
   { v: '10.90', date: '2026-12-01', changes: [
     "Nouveau mini-jeu d’une minute, 3 cœurs, avec record : « Un son, des écritures » (la voix dit un son, in, an, o… : touche une façon de l’écrire parmi quatre, IN, AIN, UN… ; 🔊 pour le réécouter ; chaque bonne réponse rapporte un point)."
   ] },

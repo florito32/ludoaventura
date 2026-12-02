@@ -100,7 +100,7 @@ const compte = (page) => page.evaluate(() => { const e = JSON.parse(localStorage
 async function lancerSons(page, jeu) {
   await page.locator('#btn-minijeux').click();
   await page.evaluate((id) => { const L = window.Phonemes.JEUX; const g = L.filter((x) => x.id === id); L.length = 0; g.forEach((x) => L.push(x)); }, jeu);
-  await page.locator('.minijeu-carte[data-jeu="sons"]').click();
+  await page.locator('.minijeu-carte[data-jeu="sons"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#ecran-minijeu')).toBeVisible();
   await expect(page.locator('#titre-minijeu')).toHaveText('Les sons');
@@ -129,7 +129,7 @@ async function fin(page, avant) {
 test('Mini-jeux : « Les sons » est dans la liste (tuile : le nom seulement, v10.54) @smoke', async ({ page }) => {
   await accueil(page);
   await page.locator('#btn-minijeux').click();
-  const carte = page.locator('.minijeu-carte[data-jeu="sons"]');
+  const carte = page.locator('.minijeu-carte[data-jeu="sons"]').first();
   await expect(carte).toContainText('Les sons');
   await expect(carte).not.toContainText('+10');
   await sansDebordement(page);

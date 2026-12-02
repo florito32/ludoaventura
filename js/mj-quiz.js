@@ -8,6 +8,7 @@
 //    tourne et la question suivante arrive toute seule ;
 //  - fin de partie : score, enregistré dans Supabase (table quiz_parties, fonction enregistrer_quiz, outils/supabase/20261124_quiz_scores.sql)
 //    par matière, sous-matière et niveau ; si le joueur fait mieux que la moitié des autres joueurs du même quiz, une phrase de félicitations.
+// v10.91 : une tuile par thème impose matière et thème (option « quiz ») : la préparation ne demande que le niveau ; « Culture générale » = tous les thèmes.
 // Le mode Mini-jeux (js/minijeux.js) lance ce module : window.MJQuiz.monter(hote, { profil, fini(gagne, ligneHtml) }) → { detruire() }.
 (function (racine) {
   'use strict';
@@ -26,6 +27,9 @@
     ];
   }
 
+  // « Culture générale » (v10.91) : les questions viennent de tous les thèmes des quiz (Histoire et Géographie pour l'instant), moitié-moitié.
+  var CULTURE = { id: 'culture', nom: 'Culture générale', sous: [{ id: 'general', nom: 'Tous les thèmes' }] };
+
   function nbQuestions(niveau) { return niveau <= 5 ? 10 : 15; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function melanger(l) { var a = l.slice(), j, t; for (var i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
@@ -36,8 +40,13 @@
   function signature(c) {
     return [c.jeu, c.consigne, c.sujet || '', c.verte ? JSON.stringify(c.verte) : '', (c.indicesQuiz || []).join('/'), c.bonne].join('|');
   }
+  // sous = null : tous les thèmes de la matière. matiere « culture » : moitié Histoire, moitié Géographie, tous thèmes.
   function tirer(S, matiere, sous, niveau, n) {
-    var jeux = S.JEUX.filter(function (j) { return j.matiere === matiere && j.famille === sous; }).map(function (j) { return j.id; });
+    if (matiere === 'culture') {
+      var h = Math.ceil(n / 2);
+      return melanger(tirer(S, 'histoire', null, niveau, h).concat(tirer(S, 'geographie', null, niveau, n - h))).slice(0, n);
+    }
+    var jeux = S.JEUX.filter(function (j) { return j.matiere === matiere && (sous === null ? !!j.famille : j.famille === sous); }).map(function (j) { return j.id; });
     var bas = (niveau - 1) * 10 + 1, haut = niveau * 10, vus = {}, liste = [];
     [0, 5, 10, 25, 50, 100].forEach(function (large) {
       if (liste.length >= n) return;
@@ -77,11 +86,25 @@
     var partie = null; // { matiere, sous, niveau, cartes, k, score, fin (échéance), verrou }
     var reduit = racine.matchMedia && racine.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    function nomMatiere(id) { return matieres().filter(function (m) { return m.id === id; })[0]; }
+    function nomMatiere(id) { return id === 'culture' ? CULTURE : matieres().filter(function (m) { return m.id === id; })[0]; }
+    // v10.91 : une tuile du mode Mini-jeux impose la matière et le thème (opts.quiz = { matiere, sous }) ; seul le niveau reste à choisir.
+    var fixe = opts.quiz && nomMatiere(opts.quiz.matiere) ? opts.quiz : null;
     function nomSous(m, id) { var s = (m ? m.sous : []).filter(function (x) { return x.id === id; })[0]; return s ? s.nom : id; }
 
     // ----- Choix de la matière, de la sous-matière et du niveau -----
+    function choixNiveau() {
+      var m = nomMatiere(fixe.matiere);
+      var h = '<section class="quiz quiz-choix quiz-niveau-seul"><p class="quiz-theme">' + esc(m.id === 'culture' ? m.nom : m.nom + ' › ' + nomSous(m, fixe.sous)) + '</p>' +
+        '<fieldset class="defi-choix"><legend>Niveau (1 à 10)</legend><div class="packs quiz-niveaux">';
+      for (var n = 1; n <= 10; n++) {
+        h += '<label class="pack"><input type="radio" name="quiz-niveau" value="' + n + '"' + (n === dernier.niveau ? ' checked' : '') + '><span>' + n + '</span></label>';
+      }
+      h += '</div></fieldset><p class="quiz-info" id="quiz-info" role="status"></p><button type="button" class="btn btn-principal" id="quiz-lancer">Valider</button></section>';
+      hote.innerHTML = h;
+      info();
+    }
     function choix() {
+      if (fixe) { choixNiveau(); return; }
       var ms = matieres(), m = nomMatiere(dernier.matiere) || ms[0];
       var sous = dernier.sous[m.id] || (m.sous[0] && m.sous[0].id);
       var h = '<section class="quiz quiz-choix"><fieldset class="defi-choix"><legend>Matière</legend><div class="packs">';
@@ -107,6 +130,7 @@
     }
     function lireChoix() {
       var f = function (nom) { var x = hote.querySelector('input[name="' + nom + '"]:checked'); return x ? x.value : null; };
+      if (fixe) { dernier.niveau = Number(f('quiz-niveau')) || 1; return; }
       var m = nomMatiere(f('quiz-matiere')) || matieres()[0];
       dernier.matiere = m.id;
       dernier.sous[m.id] = f('quiz-sous') || (m.sous[0] && m.sous[0].id);
@@ -127,10 +151,10 @@
 
     // ----- Une partie -----
     function demarrer() {
-      var m = nomMatiere(dernier.matiere), sous = dernier.sous[m.id], n = nbQuestions(dernier.niveau);
-      var cartes = S ? tirer(S, m.id, sous, dernier.niveau, n) : [];
+      var m = fixe ? nomMatiere(fixe.matiere) : nomMatiere(dernier.matiere), sous = fixe ? fixe.sous : dernier.sous[m.id], n = nbQuestions(dernier.niveau);
+      var cartes = S ? tirer(S, m.id, m.id === 'culture' ? null : sous, dernier.niveau, n) : [];
       if (cartes.length < n) { // ne devrait pas arriver : assez de questions dans chaque sous-matière
-        hote.querySelector('#quiz-info').textContent = 'Pas assez de questions pour ce quiz : choisis une autre période ou un autre niveau.';
+        hote.querySelector('#quiz-info').textContent = 'Pas assez de questions pour ce quiz : choisis un autre niveau.';
         return;
       }
       partie = { matiere: m.id, sous: sous, niveau: dernier.niveau, cartes: cartes, k: 0, score: 0, fin: 0, verrou: false };
@@ -224,7 +248,7 @@
       envoi.then(function (r) {
         if (!vivant) return;
         var m = nomMatiere(p.matiere);
-        var ligne = '<span class="quiz-contexte">' + esc(m.nom) + ' › ' + esc(nomSous(m, p.sous)) + ' › niveau ' + p.niveau + '</span><br>' +
+        var ligne = '<span class="quiz-contexte">' + esc(m.nom) + (m.id === 'culture' ? '' : ' › ' + esc(nomSous(m, p.sous))) + ' › niveau ' + p.niveau + '</span><br>' +
           'Ton score : <strong class="quiz-score">' + p.score + ' / ' + total + '</strong>';
         var f = phrase(r && typeof r.pourcentage === 'number' ? r.pourcentage : null);
         if (f) ligne += '<br><strong class="quiz-felicitations">' + esc(f) + '</strong>';

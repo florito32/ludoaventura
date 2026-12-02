@@ -13,7 +13,7 @@ async function ouvrir(page, cfg = { duree: 60, delai: 2, compte: 0 }, avantJeu =
   await creerJoueurs(page, 1);
   if (avantJeu) await avantJeu();
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="chiffres"]').click();
+  await page.locator('.minijeu-carte[data-jeu="chiffres"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('Attrape le chiffre');
 }

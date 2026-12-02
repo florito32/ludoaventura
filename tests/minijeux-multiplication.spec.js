@@ -15,13 +15,14 @@ const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
   document.querySelectorAll('.ecran:not([hidden]) button, .ecran:not([hidden]) canvas').forEach((e) => {
+    if (e.closest('.mj-rail') && e.closest('.mj-rail').scrollWidth > e.closest('.mj-rail').clientWidth + 1) return; // v10.91 : ligne à faire défiler sur téléphone
     const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push((e.textContent || e.tagName).trim().slice(0, 20));
   });
   return out.slice(0, 5);
 });
 async function ouvrir(page, nom) {
   if (await page.locator('#btn-minijeux').isVisible()) await page.locator('#btn-minijeux').click(); // déjà sur la liste sinon
-  await page.locator('.minijeu-carte', { hasText: nom }).click();
+  await page.locator('.minijeu-carte', { hasText: nom }).first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText(nom);
 }
@@ -47,7 +48,7 @@ test('Course aux étoiles : tables, 3 réponses, 30 bonnes réponses, +10 étoil
   await accueil(page);
   const avant = await compte(page);
   await page.locator('#btn-minijeux').click();
-  await expect(page.locator('.minijeu-carte', { hasText: 'Course aux étoiles' })).not.toContainText('+10');
+  await expect(page.locator('.minijeu-carte', { hasText: 'Course aux étoiles' }).first()).not.toContainText('+10');
   expect(await debordements(page)).toEqual([]);
   await demarrerEtoiles(page, [3]);
   expect(await debordements(page)).toEqual([]);

@@ -12,7 +12,7 @@ async function ouvrir(page, cfg = { duree: 60, compte: 0, pauseVague: 0 }, avant
   await creerJoueurs(page, 1);
   if (avantJeu) await avantJeu();
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="alphabet"]').click();
+  await page.locator('.minijeu-carte[data-jeu="alphabet"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('Alphabet dans l’ordre');
 }
