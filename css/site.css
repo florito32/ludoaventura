@@ -2196,9 +2196,6 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .minijeu-img { display: block; width: 100%; height: auto; }
 .minijeu-carte:hover { filter: brightness(1.05); }
 .minijeu-carte:active { transform: translateY(1px); }
-/* Tuile de quiz par thème : le nom du thème est écrit dans la bande blanche sous le « ? ». */
-.minijeu-theme { position: absolute; left: 6%; right: 6%; bottom: 8%; display: flex; align-items: center; justify-content: center; height: 20%; text-align: center; color: var(--encre);
-  font-weight: 800; font-size: calc(var(--t) * .085); line-height: 1.05; overflow-wrap: anywhere; pointer-events: none; }
 /* La pastille « i » : ronde, fond rouge, « i » blanc, sur le coin haut droit de la tuile ; la zone à toucher dépasse de 10 px tout autour. */
 .minijeu-info { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * .845); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 calc(var(--t) * .13)/1 Georgia, "Times New Roman", serif; cursor: pointer; }

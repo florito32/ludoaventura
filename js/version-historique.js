@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.99', date: '2026-12-02', changes: [
+    "Tuiles des mini-jeux : un seul « i » et une seule étoile par tuile. Les images avaient un « i » dessiné dans le coin qui faisait doublon avec le vrai bouton ; il est effacé des 24 tuiles.",
+    "Quiz : les 12 nouvelles tuiles illustrées (Culture générale, Préhistoire, Antiquité, Moyen Âge, Renaissance, Temps modernes, XIXe siècle, XXe siècle, Géo Cartes, Géo France, Géo Monde, Géo Nature) remplacent la tuile commune ; le nom du thème est dans l\u2019image. Leur étoile et leur « i » dessinés sont effacés : seuls les vrais boutons restent."
+  ] },
   { v: '10.98', date: '2026-12-02', changes: [
     "Vrai parchemin (image fournie le 02/12, bords déchirés) à la place de la couleur unie sur les grandes surfaces : fenêtres, cartes des écrans (Mon compte, Défi du jour…) et blocs de préparation. Les petits éléments (boutons, cases, pastilles) gardent la couleur unie pour rester lisibles.",
     "Accueil : « Commencer l’aventure », « Défi du jour » (étoiles ×3) et « Mini-jeux » deviennent trois panneaux en bois illustrés (images fournies le 02/12) ; le texte reste lu par les lecteurs d’écran.",
