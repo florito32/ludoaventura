@@ -3124,4 +3124,31 @@ main { min-height: 0; overflow: hidden; }
   body.question-plein:not(.saisie-clavier) .carte-saisie.avec-pave #reponse-joueur { min-height: 28px; font-size: 1.1rem; }
   body.question-plein:not(.saisie-clavier) .carte-piochee .carte-entete .btn { min-height: 28px; }
 }
+
+/* ---------- v10.94 (demande du 02/12/2026) : vrai parchemin et panneaux en bois ---------- */
+/* Vrai parchemin (img/parchemin.webp, bords déchirés) sur les GRANDES surfaces : fenêtres, cartes des écrans, blocs de préparation.
+   Cadre en « border-image » : les coins et bords déchirés gardent leur forme, le centre s'étire.
+   Les petits éléments (boutons, cases, pastilles, champs) gardent la couleur unie --parchemin pour rester lisibles. */
+.fin, .version-dialog, .carte-page, .bloc:not(.tour) {
+  /* Épaisseur de bordure d'origine conservée (aucun changement de mise en page) ; le parchemin est dessiné par-dessus, dans la marge intérieure. */
+  border-style: solid; border-color: transparent; border-image: url("../img/parchemin.webp") 30 fill / 10px / 0 stretch;
+  border-radius: 0; box-shadow: none;
+  background-color: var(--parchemin); background-clip: padding-box; /* repli si l'image ne charge pas */
+}
+/* La carte du tour garde son liseré de couleur (couleur du joueur) : texture en fond, sans border-image. */
+.bloc.tour { background: url("../img/parchemin.webp") center / cover no-repeat var(--parchemin); }
+
+/* Boutons de l'accueil : panneaux en bois illustrés (img/accueil/panneau-*.webp), texte dans l'image + texte masqué pour les lecteurs d'écran. */
+.btn-panneau {
+  display: block; width: 100%; padding: 0; border: 0; background: none; cursor: pointer; line-height: 0;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)); transition: transform .08s ease, filter .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-panneau img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; }
+.btn-panneau:hover { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)) brightness(1.07); }
+.btn-panneau:active { transform: translateY(2px) scale(.99); }
+.btn-panneau:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; border-radius: 12px; }
+@media (max-height: 480px) and (min-aspect-ratio: 3/2) {
+  /* téléphone en paysage : trois panneaux plus étroits pour tenir en hauteur */
+  .accueil-actions .btn-panneau { width: min(100%, 23vh * 4.4); align-self: flex-end; }
 }

@@ -20,8 +20,8 @@ test('accueil : le compte tient en haut, le défi du jour est sous « Commencer 
   // Le défi garde son nom pour les lecteurs d'écran et annonce ses étoiles ×3.
   await expect(page.locator('#btn-defi')).toHaveAccessibleName(/Défi du jour/);
   await expect(page.locator('#btn-defi')).toContainText('étoiles ×3');
-  // Rectangle bleu (24/11/2026) comme les autres boutons (bordure épaisse, coins arrondis).
-  await expect(page.locator('#btn-defi')).toHaveCSS('background-color', 'rgb(28, 52, 115)');
+  // v10.94 : panneau en bois bleu illustré (image), sans bordure CSS.
+  await expect(page.locator('#btn-defi img')).toHaveAttribute('src', /panneau-defi/);
   await expect(page.locator('#btn-defi')).toHaveCSS('border-top-width', /^0?\.[0-9]+px$|^[01](\.[0-9]+)?px$/);
 });
 

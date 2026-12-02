@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.98', date: '2026-12-02', changes: [
+    "Vrai parchemin (image fournie le 02/12, bords déchirés) à la place de la couleur unie sur les grandes surfaces : fenêtres, cartes des écrans (Mon compte, Défi du jour…) et blocs de préparation. Les petits éléments (boutons, cases, pastilles) gardent la couleur unie pour rester lisibles.",
+    "Accueil : « Commencer l’aventure », « Défi du jour » (étoiles ×3) et « Mini-jeux » deviennent trois panneaux en bois illustrés (images fournies le 02/12) ; le texte reste lu par les lecteurs d’écran.",
+    "Correction : une accolade en trop à la fin de la feuille de style faisait ignorer la première règle ajoutée après elle."
+  ] },
   { v: '10.97', date: '2026-12-02', changes: [
     "Préparation de partie refaite : un seul écran, sans les onglets Matière / Exercice / Niveau. Chaque matière est un gros bouton illustré (Maths, Français, Géographie, Histoire, Lettres).",
     "« Et plus précisément : » apparaît sous la matière avec les boutons illustrés de l\u2019exercice (Chiffres, Calcul mental, Problèmes, Quiz, Normal, Orthographe, Conjugaison, Grammaire).",
