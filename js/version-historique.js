@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.1', date: '2026-12-02', changes: [
+    "Tuiles des mini-jeux : le liseré beige qui dépassait dans les deux angles du bas est enlevé sur les 36 tuiles.",
+    "Téléphone : l\u2019étoile « favori » n\u2019est plus coupée à gauche quand on fait défiler une ligne de tuiles."
+  ] },
   { v: '11.0', date: '2026-12-02', changes: [
     "Parchemin : deux images fournies le 02/12 (vertical et horizontal) à la place de l’ancienne. Chaque surface (fenêtre, carte, bloc) prend le vertical si elle est plus haute que large (téléphone, tablette debout), l’horizontal sinon : plus d’étirement d’un format à l’autre.",
     "Bords du parchemin nettoyés (fond blanc retiré proprement, plus de liseré clair autour) ; le parchemin reste fixe, c’est le contenu qui défile dedans."

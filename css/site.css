@@ -2225,7 +2225,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .minijeu-fav:active { transform: scale(.92); }
 .quiz-theme { margin: 0 0 8px; font-weight: 800; font-size: 1.1rem; text-align: center; }
 @media (max-width: 600px), (max-height: 520px) and (orientation: landscape) {
-  .mj-ligne .mj-rail { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-right: 28px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+  .mj-ligne .mj-rail { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-right: 28px; scroll-padding-inline: 16px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .mj-ligne .mj-rail::-webkit-scrollbar { display: none; }
   .mj-ligne .minijeu-case { scroll-snap-align: start; }
