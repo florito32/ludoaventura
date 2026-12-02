@@ -48,8 +48,9 @@ test.describe('contenu des baby jeux', () => {
         const c = B.generer(id, {});
         const morceaux = V.preparer(c.oral);
         const cible = id === 'son-ecritures' ? c.son : c.bonne.toLowerCase();
-        const seuls = morceaux.filter((m) => m.texte.replace(/[.!?…,\s]/g, '').toLowerCase() === cible);
-        expect(seuls.length, `${id} : « ${c.oral} » doit dire « ${cible} » dans un morceau à part`).toBeGreaterThanOrEqual(1);
+        const dit = V.groupeLu(cible); // v11.1 : une syllabe est dite comme un mot de même son (fo → faux), pas épelée
+        const seuls = morceaux.filter((m) => m.texte.replace(/[.!?…,\s]/g, '').toLowerCase() === dit.toLowerCase());
+        expect(seuls.length, `${id} : « ${c.oral} » doit dire « ${dit} » dans un morceau à part`).toBeGreaterThanOrEqual(1);
         for (const m of seuls) expect(m.vitesse).toBeLessThan(0.8); // lecture lente
       }
     }
