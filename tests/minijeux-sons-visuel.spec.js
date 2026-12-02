@@ -146,7 +146,7 @@ test('Fenêtre « i » : à l’ouverture, c’est déjà la capture du bon jeu 
       return ouvrir.apply(this, arguments);
     };
   });
-  const suite = ['fabrique', 'sons', 'quiz', 'sons', 'reperes'];
+  const suite = ['fabrique', 'sons', 'quiz-culture', 'sons', 'reperes'];
   for (const id of suite) {
     await page.locator('.minijeu-info[data-info="' + id + '"]').first().click();
     await expect(page.locator('#minijeu-info')).toBeVisible();
@@ -156,7 +156,7 @@ test('Fenêtre « i » : à l’ouverture, c’est déjà la capture du bon jeu 
   const o = await page.evaluate(() => window.__ouvertures);
   expect(o.length).toBe(suite.length);
   o.forEach((x, k) => {
-    expect(x.src, 'ouverture ' + (k + 1)).toBe('img/minijeux/' + suite[k] + '.webp'); // pas l'image d'avant
+    expect(x.src, 'ouverture ' + (k + 1)).toBe('img/minijeux/' + (suite[k] === 'quiz-culture' ? 'quiz' : suite[k]) + '.webp'); // pas l'image d'avant (les quiz partagent la capture « quiz »)
     expect(x.pret, 'ouverture ' + (k + 1) + ' : image pas encore chargée').toBe(true);
   });
 });

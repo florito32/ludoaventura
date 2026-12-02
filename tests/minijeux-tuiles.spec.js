@@ -63,7 +63,7 @@ test('Pastille « i » : fenêtre avec le nom, l’explication et la capture du 
   for (const j of jeux) {
     await page.locator('.minijeu-info[data-info="' + j.id + '"]').first().click();
     await expect(fenetre).toBeVisible();
-    await expect(page.getByRole('dialog', { name: j.nom })).toBeVisible();
+    await expect(page.getByRole('dialog', { name: j.titre || j.nom })).toBeVisible();
     await expect(fenetre.locator('#minijeu-info-texte')).toHaveText(j.aide);
     const img = fenetre.locator('#minijeu-info-img');
     await expect(img).toHaveAttribute('alt', /Capture d’écran de /);
