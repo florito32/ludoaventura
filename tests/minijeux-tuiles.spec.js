@@ -89,7 +89,7 @@ test('Tuiles : aucune image ne contient de pastille dessinée (« i » olive ou 
       await expect(cases.nth(k).locator('.minijeu-fav')).toHaveCount(1);
     }
   }
-  // Coin haut droit de chaque image (là où un « i » dessiné se verrait) : pas d'olive ni de rouge de pastille, hors du bouton du code.
+  // Coin haut droit de chaque image : pas de pastille olive dessinée.
   const mauvais = await page.evaluate(async (liste) => {
     const out = [];
     for (const src of liste) {
@@ -97,17 +97,17 @@ test('Tuiles : aucune image ne contient de pastille dessinée (« i » olive ou 
       const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
       const g = c.getContext('2d'); g.drawImage(im, 0, 0);
       const w = c.width, h = c.height;
-      // zones sous le bouton « i » du code (x de 84,5 % à 100 %, y de 0 à 13,5 % de la largeur) : ignorée ; on regarde en dessous et à gauche
-      const zones = [[0.84, 0.14, 1, 0.26], [0.80, 0, 0.845, 0.14], [0, 0.14, 0.16, 0.26], [0.16, 0, 0.2, 0.14]];
+      // coin haut droit de l'image (là où le « i » olive était dessiné), sans tenir compte du bouton du code posé par-dessus
+      const zones = [[0.8, 0, 1, 0.2]];
       for (const [x0, y0, x1, y1] of zones) {
         const d = g.getImageData(Math.round(x0 * w), Math.round(y0 * w), Math.max(1, Math.round((x1 - x0) * w)), Math.max(1, Math.round((y1 - y0) * w))).data;
         let olive = 0, total = 0;
         for (let i = 0; i < d.length; i += 4) {
           if (d[i + 3] < 200) continue; total++;
           const r = d[i], gg = d[i + 1], b = d[i + 2];
-          if (Math.abs(r - gg) < 40 && b < r - 45 && r > 90 && r < 200 && gg > 100 && gg < 210) olive++; // vert olive de la pastille
+          if (Math.abs(r - gg) < 22 && gg >= r - 8 && b < r * 0.6 && r > 90 && r < 200) olive++; // vert olive de la pastille (R ≈ V, bleu faible) ; le sable du désert (R > V) n'en fait pas partie
         }
-        if (total && olive / total > 0.2) { out.push(src + ' zone ' + x0 + ',' + y0); break; }
+        if (total && olive / total > 0.05) { out.push(src + ' zone ' + x0 + ',' + y0); break; }
       }
     }
     return out;
