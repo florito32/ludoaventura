@@ -2,6 +2,18 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.96', date: '2026-12-02', changes: [
+    "La version n\u2019apparaît plus que dans Paramètres › Aide : elle a quitté le pied de page et le plateau de jeu.",
+    "Accueil sur téléphone : les boutons Mini-jeux, Défi et Aventure sont remontés pour que le bouton plein écran ne passe plus dessus.",
+    "Mini-jeux : la phrase « choisis un jeu et gagne 10 étoiles » est retirée.",
+    "« Qui joue ? » au lancement d\u2019un mini-jeu : le libellé « Joueur 1 · pion rouge » au-dessus du nom est supprimé."
+=======
+  { v: '10.96', date: '2026-12-02', changes: [
+    "Vrai parchemin (image fournie le 02/12, bords déchirés) à la place de la couleur unie sur les grandes surfaces : fenêtres, cartes des écrans (Mon compte, Défi du jour…) et blocs de préparation. Les petits éléments (boutons, cases, pastilles) gardent la couleur unie pour rester lisibles.",
+    "Accueil : « Commencer l’aventure », « Défi du jour » (étoiles ×3) et « Mini-jeux » deviennent trois panneaux en bois illustrés (images fournies le 02/12) ; le texte reste lu par les lecteurs d’écran.",
+    "Correction : une accolade en trop à la fin de la feuille de style faisait ignorer la première règle ajoutée après elle."
+>>>>>>> 89cd8cc (Vrai parchemin et panneaux en bois sur l'accueil (v10.94))
+  ] },
   { v: '10.95', date: '2026-12-02', changes: [
     "Nouveau fond vert feuillage (fougères, lierre, herbes) derrière tous les écrans du jeu, sauf la scène peinte de l’accueil. Le bandeau vert du pied de page devient transparent."
   ] },

@@ -12,11 +12,10 @@ test('Charte : variables fines, boutons bois et relief doux, mini-jeux sans déb
   await expect(racine).toHaveCSS('--contour', '1.5px');
   await expect(racine).toHaveCSS('--contour-fin', '1px');
   await expect(racine).toHaveCSS('--ombre', '1px');
-  // « Commencer l'aventure » : bois (texture en fond), trait fin, ombre de 1 px
-  const bois = await page.locator('#btn-commencer').evaluate((e) => { const s = getComputedStyle(e); return { trait: parseFloat(s.borderTopWidth), fond: s.backgroundImage, ombre: s.boxShadow }; });
+  // v10.94 : « Commencer l'aventure » est un panneau en bois illustré (image), sans trait ni fond CSS.
+  const bois = await page.locator('#btn-commencer').evaluate((e) => { const s = getComputedStyle(e); return { trait: parseFloat(s.borderTopWidth), img: !!e.querySelector('img[src*="panneau-commencer"]') }; });
   expect(bois.trait).toBeLessThanOrEqual(1);
-  expect(bois.fond).toContain('url(');
-  expect(bois.ombre).toContain('1px');
+  expect(bois.img).toBe(true);
   // v10.91 : le bouton « Didacticiel » (relief doux) n'est plus sur l'accueil.
   // Plus aucun contour de 3 px sur les boutons de l'accueil
   for (const id of ['#btn-commencer', '#btn-defi', '#btn-minijeux']) {

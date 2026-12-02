@@ -259,6 +259,7 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 635 | Préparation : utiliser les boutons illustrés fournis (matières, Calcul mental, Problèmes, Quiz, Normal) et ajouter « Et plus précisément : » pour séparer | fait à valider (page de test v1.1) — boutons-images réglables (D, les 4 ou aucun) | ✅ local (4 formats) + CI |
 | 636 | Boutons illustrés manquants : Orthographe, Conjugaison, Grammaire (même style que les autres) | fait à valider (page de test v1.2) — les 3 images fournies le 02/12 sont intégrées | ✅ local (4 formats) + CI |
 | 637 | Mettre dans le jeu l'apparence de préparation retenue (D + boutons illustrés) | question en attente — attend la validation de la page de test (ligne 634). Hypothèse : réglages avancés (signes, nombres) après, en option | — |
+<<<<<<< HEAD
 | 638 | Demande du 02/12/2026 (10 h 16) : relier les 24 nouvelles tuiles illustrées aux mini-jeux, améliorer la qualité des images (recadrage, ×2 Lanczos, netteté, coins arrondis, WebP) | fait à valider (v10.94) — tests passés (tuiles, mj-lignes, 544 tests mini-jeux) | — |
 | 639 | Idem : choix validés — aperçu 148 px, pastille « i » rouge 22 % de la largeur, « A tuile entière » pour les 24 jeux ; défilement horizontal par ligne de catégorie (déjà en place, v10.91) | fait à valider (v10.94) — tests passés | — |
 | 640 | Hypothèses à valider : tuiles des 12 quiz = illustration du Quiz + nom du thème ; 124 px sur téléphone ; étoile favori de la taille du « i » | fait à valider (v10.94) — tests passés | — |
@@ -267,3 +268,12 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 643 | Mini-jeux : enlever la phrase « choisir un jeu et gagner 10 étoiles » | fait à valider (v10.94) — tests passés |
 | 644 | « Qui joue ? » d'un mini-jeu : supprimer « Joueur 1 · pion rouge » au-dessus du nom (hypothèse à valider : conservé à l'étape 1 de la préparation) | fait à valider (v10.94) — tests passés |
 | 645 | Demande du 02/12/2026 (12 h 12) : nouveau fond vert feuillage (Gemini_Generated_Image_d3mml…, dossier Téléchargements) intégré partout | fait à valider (v10.95) — choix : tous les écrans ; hypothèse : l'accueil garde sa scène peinte ; pied de page transparent ; tests passés (tests/fond-vert.spec.js, 4 formats) | ✅ local (4 formats) + CI |
+=======
+| 638 | Demande du 02/12/2026 (10 h 16) : relier les 24 nouvelles tuiles illustrées aux mini-jeux, améliorer la qualité des images (recadrage, ×2 Lanczos, netteté, coins arrondis, WebP) | fait à valider (v10.93) — tests passés (tuiles, mj-lignes, 544 tests mini-jeux) | — |
+| 639 | Idem : choix validés — aperçu 148 px, pastille « i » rouge 22 % de la largeur, « A tuile entière » pour les 24 jeux ; défilement horizontal par ligne de catégorie (déjà en place, v10.91) | fait à valider (v10.93) — tests passés | — |
+| 640 | Hypothèses à valider : tuiles des 12 quiz = illustration du Quiz + nom du thème ; 124 px sur téléphone ; étoile favori de la taille du « i » | fait à valider (v10.93) — tests passés | — |
+| 641 | Demande du 02/12/2026 (12 h 09) : remplacer la couleur « parchemin » des graphismes du jeu par un vrai parchemin (image fournie) | fait à valider (v10.94) — tests passés (nouveau test parchemin-panneaux-v10-94, 4 formats d'écran) | — |
+| 642 | Idem : page d'accueil, remplacer les trois boutons par les nouvelles cases (panneaux en bois rouge « Commencer l'aventure », bleu « Défi du jour · étoiles ×3 », jaune « Mini-jeux ») | fait à valider (v10.94) — tests passés ; 3 anciens tests mis à jour (couleur CSS → image) | — |
+| 643 | Hypothèses à valider : parchemin sur les grandes surfaces seulement (choix de l'utilisateur) ; cadre « border-image » (bords déchirés conservés, centre étiré) ; texte des panneaux dans l'image (« x3 » écrit tel que sur l'image) | fait à valider (v10.94) — tests passés | — |
+| 644 | Tâche planifiée de reprise du backlog (toutes les 2 h, demandée par CLAUDE.md) : création refusée par le système de permissions le 02/12/2026 | question en attente — à autoriser ou à créer par l'utilisateur | — |
+>>>>>>> 89cd8cc (Vrai parchemin et panneaux en bois sur l'accueil (v10.94))

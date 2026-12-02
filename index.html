@@ -18,6 +18,7 @@
   <!-- Les illustrations de l'accueil sont chargées en priorité. -->
   <link rel="preload" as="image" href="img/fond.webp" type="image/webp">
   <link rel="preload" as="image" href="img/arche.webp" type="image/webp">
+  <link rel="preload" as="image" href="img/accueil/panneau-commencer.webp" type="image/webp">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -195,11 +196,12 @@
       <img class="calque perso" src="img/perso.webp" alt="Ludo, ton guide, un aventurier au sac à dos" width="495" height="1065">
       <img class="calque herbe" src="img/herbe.webp" alt="" width="531" height="779">
       <div class="accueil-actions">
-        <button type="button" class="btn btn-principal" id="btn-commencer">Commencer l'aventure</button>
+        <!-- v10.94 (demande du 02/12/2026) : les trois boutons de l'accueil sont des panneaux en bois illustrés (img/accueil/) ; le texte reste lisible par les lecteurs d'écran. -->
+        <button type="button" class="btn-panneau" id="btn-commencer"><img src="img/accueil/panneau-commencer.webp" alt="" width="640" height="144"><span class="visually-hidden">Commencer l'aventure</span></button>
         <!-- Défi du jour (v10.36, demande du 24/11/2026) : sous « Commencer l'aventure », dans un rectangle ; on y choisit seulement ses profils (js/defi-jour.js). -->
-        <button type="button" class="btn btn-bleu btn-defi" id="btn-defi"><span class="bd-ligne"><svg class="ico" aria-hidden="true"><use href="#i-defi"/></svg>Défi du jour</span><small class="bd-sous"><svg class="ico" aria-hidden="true"><use href="#i-etoile"/></svg>étoiles ×3</small></button>
+        <button type="button" class="btn-panneau" id="btn-defi"><img src="img/accueil/panneau-defi.webp" alt="" width="640" height="152"><span class="visually-hidden">Défi du jour, étoiles ×3</span></button>
         <!-- Mini-jeux (v10.41, js/minijeux.js) : on choisit un petit jeu et son profil, sans plateau ; 10 étoiles par partie terminée. -->
-        <button type="button" class="btn btn-baby" id="btn-minijeux"><span aria-hidden="true">🎮</span> Mini-jeux</button>
+        <button type="button" class="btn-panneau" id="btn-minijeux"><img src="img/accueil/panneau-minijeux.webp" alt="" width="640" height="145"><span class="visually-hidden">Mini-jeux</span></button>
         <!-- v10.91 (demande du 02/12/2026) : plus de bouton « Didacticiel avec Ludo » sur l'accueil. Le didacticiel démarre tout seul
              au premier lancement et montre la pastille de Ludo, en bas à gauche de chaque page (js/ludo.js). -->
       </div>
