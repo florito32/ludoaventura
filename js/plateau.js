@@ -324,6 +324,7 @@
       return '<label class="pack pack-suivre"><input type="radio" name="suivre" value="' + m.id + '"' + (partie.suivi[a] === m.id ? ' checked' : '') + '>' +
         '<span><b>' + m.nom + '</b></span></label>';
     }).join('');
+    if (window.Selecteur) window.Selecteur.maj(); // v10.92 : boutons illustrés des matières (js/selecteur.js)
     $('reglages-titre').innerHTML = '<img src="' + actif.image + '" alt="" width="200" height="220">' +
       esc(nomDe(a)) + ' (Joueur ' + (a + 1) + ') : quelle matière ?';
     $('btn-memes-reglages').hidden = true;

@@ -177,9 +177,9 @@ test('Lettres et Chiffres : matières de « Personnaliser », sans niveau, avec 
   await expect(page.locator('input[name="matiere"]')).toHaveCount(6);
   await expect(page.locator('#matieres label', { hasText: /^Lettres$/ })).toBeVisible();
   await expect(page.locator('#matieres label', { hasText: /^Chiffres$/ })).toBeVisible();
-  // Lettres : pas d'onglet « Niveau » (ni niveau de 1 à 10) ; « Valider » mène aux réglages.
+  // Lettres : pas de niveau (ni de 1 à 10) ; « Valider » mène aux réglages.
   await cocher(page, '#matieres', 'lettres');
-  await expect(page.locator('.onglet[data-etape="niveau"]')).toBeHidden();
+  await expect(page.locator('#reglage-niveau-prog')).toBeHidden(); // v10.92 : plus d'onglets, la rangée du niveau est cachée
   await expect(page.locator('#reglage-niveau-prog')).toBeHidden();
   await valider(page);
   await expect(page.locator('#reglages-baby')).toBeVisible();
