@@ -60,8 +60,8 @@ test('Téléphone : chaque ligne défile de droite à gauche ; tablette et ordin
       expect(await r.evaluate((e) => e.scrollWidth <= e.clientWidth + 1), cat).toBe(true);
     }
   }
-  // La liste défile verticalement dans son cadre, pas la page.
-  const v = await page.locator('#minijeux-corps').evaluate((e) => ({ sh: e.scrollHeight, ch: e.clientHeight, ov: getComputedStyle(e).overflowY }));
+  // La liste défile verticalement dans son cadre, pas la page. v11.2 : le cadre est la carte parchemin (fixe), plus le corps de la page.
+  const v = await page.locator('#minijeux-corps .carte-page.minijeux').evaluate((e) => ({ sh: e.scrollHeight, ch: e.clientHeight, ov: getComputedStyle(e).overflowY }));
   expect(v.ov).toBe('auto');
   expect(v.sh).toBeGreaterThan(v.ch);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight + 1)).toBe(true);
