@@ -139,6 +139,9 @@
       couper(p).forEach(function (m) { morceaux.push(m); });
     });
     return morceaux.map(function (m, i) {
+      // Groupe de lettres seul, en minuscules (« fo. », « fga. ») : dit comme un mot, pas épelé.
+      var seul = /^([a-zà-ÿœ]{2,})([.!?…]+)$/.exec(m), court = false;
+      if (seul) { court = seul[1].length <= 3; m = groupeLu(seul[1]) + seul[2]; }
       var question = /\?$/.test(m);
       return {
         texte: m,
@@ -146,9 +149,54 @@
         hauteur: question ? 1.08 : (i % 2 ? 1.03 : 1),
         // Un peu plus lent que la normale pour les enfants, et encore un peu plus quand il y a des nombres.
         // Un tout petit morceau (« U. », « mi. », « in. ») est une lettre, une syllabe ou un son à faire entendre : plus lent.
-        vitesse: m.replace(/[.!?…,\s]/g, '').length <= 3 ? 0.7 : /\d/.test(m) ? 0.85 : 0.92
+        vitesse: court || m.replace(/[.!?…,\s]/g, '').length <= 3 ? 0.7 : /\d/.test(m) ? 0.85 : 0.92
       };
     });
+  }
+
+
+  // ---------- Groupes de lettres (syllabes, mots inventés) ----------
+  // v11.1 (demande du 02/12/2026) : une syllabe (« fo ») ou un mot inventé (« fga ») est lu comme un mot, jamais épelé.
+  // Les voix épellent les petits mots qu'elles ne connaissent pas (« F, O »). Deux remèdes, appliqués seulement à un morceau
+  // en minuscules qui est un groupe de lettres seul (pas aux vrais mots dans une phrase) :
+  //  1. une syllabe (consonne + voyelle) est remplacée par un vrai mot qui se prononce pareil (fo → « faux », mo → « mot ») ;
+  //  2. deux consonnes qui ne se prononcent pas ensemble en français sont séparées par un « e » muet (fga → « fega »).
+  // Hypothèse à valider à l'oreille : l'écriture seule ne dit rien du son réel sur chaque appareil, voir backlog.
+  var HOMOPHONES = {
+    ba: 'bas', bo: 'beau', di: 'dit', do: 'dos', fi: 'fit', fo: 'faux', fu: 'fut', li: 'lit', lo: 'lot', mi: 'mie', mo: 'mot',
+    ni: 'nid', no: 'nos', pa: 'pas', pi: 'pie', po: 'pot', ra: 'rat', ri: 'riz', ro: 'rot', ru: 'rue', so: 'sot',
+    ta: 'tas', to: 'tôt', vi: 'vie', vo: 'veau'
+  };
+  // Paires de consonnes qui se prononcent ensemble en français (br, tr, ch, gn…, ou « r », « l », « s »… suivi d'une consonne).
+  var PAIRE_OK = /^(?:[bcdfgpvtk][lr]|ch|ph|th|gn|sh|qu|ps|pn|s[cpktmnlqbdf]|[rlnm][bcdfgjklmnpqrstvxz]|ct|pt|cs|ts|ck|ng|nc|bs|bt|ds|dm|xp|xc|xt|pf)$/;
+  var CONSONNES = 'bcdfghjklmnpqrstvwxz';
+
+  // Sépare par un « e » muet les consonnes qui ne vont pas ensemble. Après c et g, le « e » ne doit pas les adoucir : k, gue.
+  // ch, ph, th, gn, sh, qu comptent pour une seule consonne ; r, l, n, s, t peuvent précéder « ch » (tch, sch, nch).
+  function casser(suite) {
+    var unites = suite.match(/ch|ph|th|gn|sh|qu|./g), sortie = unites[0];
+    for (var i = 1; i < unites.length; i++) {
+      var a = unites[i - 1], b = unites[i], ok;
+      if (a === b) ok = true;
+      else if (b.length === 2) ok = /^[rlnst]$/.test(a);                    // tch, sch, nch, rch, lch
+      else if (a.length === 2) ok = /^[rl]$/.test(b);                       // chr, thr, phl…
+      else ok = PAIRE_OK.test(a + b);
+      if (!ok) {
+        if (a.length === 2) sortie += 'e';                                    // digraphe : che, phe…
+        else sortie = sortie.slice(0, -1) + (a === 'c' ? 'ke' : a === 'g' ? 'gue' : a + 'e');
+      }
+      sortie += b;
+    }
+    return sortie;
+  }
+
+  // Texte d'un groupe de lettres tel qu'il doit être dit. Tout ce qui n'est pas un groupe de lettres est rendu tel quel.
+  function groupeLu(groupe) {
+    var t = String(groupe == null ? '' : groupe).trim();
+    var m = t.toLocaleLowerCase('fr-FR');
+    if (!/^[a-zà-ÿœ]{2,}$/.test(m)) return t;
+    if (HOMOPHONES[m]) return HOMOPHONES[m];
+    return m.replace(new RegExp('[' + CONSONNES + ']{2,}', 'g'), casser);
   }
 
   // ---------- Lecture ----------
@@ -239,7 +287,7 @@
   }
 
   var Voix = {
-    disponible: disponible, lire: lire, dire: dire, taire: taire, preparer: preparer, meilleureVoix: meilleureVoix, noteVoix: noteVoix,
+    disponible: disponible, lire: lire, dire: dire, taire: taire, preparer: preparer, meilleureVoix: meilleureVoix, noteVoix: noteVoix, groupeLu: groupeLu,
     texteCarte: texteCarte, phraseExemple: phraseExemple, dernier: ''
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Voix; // tests Node
