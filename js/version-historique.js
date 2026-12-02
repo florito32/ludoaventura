@@ -2,9 +2,14 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '11.2', date: '2026-12-02', changes: [
+  { v: '11.3', date: '2026-12-02', changes: [
     "Page « Mini-jeux » : le parchemin reste fixe à la taille de l’écran et la liste des jeux défile à l’intérieur (avant : une carte de plus de 2 000 px qui défilait avec le parchemin et le déformait)."
   ] },
+  { v: '11.2', date: '2026-12-02', changes: [
+    "Nouveau didacticiel : Ludo parle dans une bulle BD dont la queue part de sa bouche ; la zone à toucher reste en clair, le reste est sous un voile sombre (62 %) qui bloque les touches.",
+    "Il démarre après la création du compte : personnaliser « Joueur 1 », « Créer un joueur » pour jouer à plusieurs, jauges des matières et « Évaluer », étoiles, coffres, puis les trois boutons de l’accueil.",
+    "Ancien didacticiel de Ludo retiré ; la pastille de Ludo garde l’aide par écran."
+  ]},
   { v: '11.1', date: '2026-12-02', changes: [
     "Tuiles des mini-jeux : le liseré beige qui dépassait dans les deux angles du bas est enlevé sur les 36 tuiles.",
     "Téléphone : l\u2019étoile « favori » n\u2019est plus coupée à gauche quand on fait défiler une ligne de tuiles."
