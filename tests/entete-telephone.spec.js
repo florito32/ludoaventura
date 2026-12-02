@@ -7,14 +7,14 @@ const { test, expect } = require('@playwright/test');
 test('accueil : le compte tient en haut, le défi du jour est sous « Commencer », sans débordement ; aucun nombre @smoke', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
   await page.goto('./');
-  for (const id of ['btn-compte', 'btn-parametres', 'btn-defi', 'btn-commencer', 'btn-minijeux', 'btn-didacticiel']) await expect(page.locator('#' + id)).toBeInViewport({ ratio: 1 });
+  for (const id of ['btn-compte', 'btn-parametres', 'btn-defi', 'btn-commencer', 'btn-minijeux']) await expect(page.locator('#' + id)).toBeInViewport({ ratio: 1 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   // Le défi du jour n'est plus dans la barre du haut.
   await expect(page.locator('.accueil-haut #btn-defi')).toHaveCount(0);
   await expect(page.locator('#btn-etoiles-haut, #btn-coffre-haut, #accueil-total, #defi-badge')).toHaveCount(0);
   expect(await page.locator('.accueil-haut').innerText()).not.toMatch(/\d/);
-  // Ordre des boutons : Commencer, Défi du jour, Mini-jeux, Didacticiel ; aucun ne chevauche le suivant.
-  const ids = ['btn-commencer', 'btn-defi', 'btn-minijeux', 'btn-didacticiel'];
+  // Ordre des boutons : Commencer, Défi du jour, Mini-jeux (v10.91 : plus de « Didacticiel ») ; aucun ne chevauche le suivant.
+  const ids = ['btn-commencer', 'btn-defi', 'btn-minijeux'];
   const b = await page.evaluate((ids) => ids.map((id) => document.getElementById(id).getBoundingClientRect().toJSON()), ids);
   for (let i = 0; i < b.length - 1; i++) expect(b[i].bottom).toBeLessThanOrEqual(b[i + 1].top + 1);
   // Le défi garde son nom pour les lecteurs d'écran et annonce ses étoiles ×3.
@@ -28,10 +28,10 @@ test('accueil : le compte tient en haut, le défi du jour est sous « Commencer 
 // v10.36 : avec quatre boutons, l'accueil d'un téléphone en paysage doit toujours tenir dans l'écran (échec vu sur la CI).
 test.describe('téléphone en paysage', () => {
   test.use({ viewport: { width: 915, height: 412 }, isMobile: true, hasTouch: true });
-  test('accueil : les quatre boutons sont entièrement visibles', async ({ page }, info) => {
+  test('accueil : les trois boutons sont entièrement visibles', async ({ page }, info) => {
     test.skip(info.project.name !== 'telephone', 'un seul format suffit');
     await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
     await page.goto('./');
-    for (const id of ['btn-commencer', 'btn-defi', 'btn-minijeux', 'btn-didacticiel']) await expect(page.locator('#' + id)).toBeInViewport({ ratio: 1 });
+    for (const id of ['btn-commencer', 'btn-defi', 'btn-minijeux']) await expect(page.locator('#' + id)).toBeInViewport({ ratio: 1 });
   });
 });

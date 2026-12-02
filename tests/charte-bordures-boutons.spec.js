@@ -17,12 +17,9 @@ test('Charte : variables fines, boutons bois et relief doux, mini-jeux sans déb
   expect(bois.trait).toBeLessThanOrEqual(1);
   expect(bois.fond).toContain('url(');
   expect(bois.ombre).toContain('1px');
-  // « Didacticiel » : relief doux (dégradé), trait fin
-  const doux = await page.locator('#btn-didacticiel').evaluate((e) => { const s = getComputedStyle(e); return { trait: parseFloat(s.borderTopWidth), fond: s.backgroundImage }; });
-  expect(doux.trait).toBeLessThanOrEqual(1);
-  expect(doux.fond).toContain('linear-gradient');
+  // v10.91 : le bouton « Didacticiel » (relief doux) n'est plus sur l'accueil.
   // Plus aucun contour de 3 px sur les boutons de l'accueil
-  for (const id of ['#btn-commencer', '#btn-defi', '#btn-minijeux', '#btn-didacticiel']) {
+  for (const id of ['#btn-commencer', '#btn-defi', '#btn-minijeux']) {
     const w = await page.locator(id).evaluate((e) => parseFloat(getComputedStyle(e).borderTopWidth));
     expect(w, id).toBeLessThan(2);
   }
