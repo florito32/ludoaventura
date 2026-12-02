@@ -3118,7 +3118,8 @@ main { min-height: 0; overflow: hidden; }
    Cadre en « border-image » : les coins et bords déchirés gardent leur forme, le centre s'étire.
    Les petits éléments (boutons, cases, pastilles, champs) gardent la couleur unie --parchemin pour rester lisibles. */
 .fin, .version-dialog, .carte-page, .bloc:not(.tour) {
-  border: 14px solid transparent; border-image: url("../img/parchemin.webp") 30 fill / 14px / 0 stretch;
+  /* Épaisseur de bordure d'origine conservée (aucun changement de mise en page) ; le parchemin est dessiné par-dessus, dans la marge intérieure. */
+  border-style: solid; border-color: transparent; border-image: url("../img/parchemin.webp") 30 fill / 10px / 0 stretch;
   border-radius: 0; box-shadow: none;
   background-color: var(--parchemin); background-clip: padding-box; /* repli si l'image ne charge pas */
 }
