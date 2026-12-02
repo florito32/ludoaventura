@@ -23,6 +23,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var ETOILES = 10; // par partie terminée, gagnée ou perdue
   var IMAGES = 'img/minijeux/'; // une capture d'écran par jeu : <id>.webp
+  var TUILES = 'img/minijeux/tuiles/'; // la tuile illustrée de chaque jeu : <id>.webp (v10.92, planche fournie par l'utilisateur le 02/12/2026)
   var JEUX = [
     { id: 'fabrique', nom: 'La fabrique à mots', icone: '🏭', cats: ['lettres', 'ecouter', 'phonemes'], mots: 'mots écrire lire syllabes lettres sons écouter', aide: 'Fabrique des mots avec des lettres et des sons, puis écoute-les.' },
     { id: 'sons', nom: 'Les sons', icone: '👂', cats: ['ecouter', 'phonemes', 'relier'], mots: 'phonèmes sons écouter oreille mots', aide: 'Complète, trie, relie : trouve les sons des mots (phonèmes).' },
@@ -75,14 +76,14 @@
   var NOMS_COURTS = { xix: 'XIXe siècle' }; // « Révolution et XIXe siècle » est trop long pour une tuile
   (function quizParThemes() {
     var H = window.Histoire, G = window.Geographie;
-    JEUX.push({ id: 'quiz-culture', nom: 'Quiz Culture générale', icone: '🧠', module: 'MJQuiz', quiz: { matiere: 'culture', sous: 'general' }, capture: 'quiz',
+    JEUX.push({ id: 'quiz-culture', nom: 'Quiz Culture générale', icone: '🧠', module: 'MJQuiz', quiz: { matiere: 'culture', sous: 'general' }, capture: 'quiz', tuile: 'quiz-theme', libelle: 'Culture générale',
       cats: ['quiz'], mots: 'culture générale tous les thèmes histoire géographie questions',
       aide: 'Des questions de tous les thèmes des quiz (Histoire et Géographie), 10 ou 15 questions, 15 secondes pour répondre. Tu choisis seulement ton niveau de 1 à 10.' });
     [['histoire', 'Histoire', H], ['geographie', 'Géo', G]].forEach(function (m) {
       (m[2] ? m[2].FAMILLES : []).forEach(function (f) {
         var court = NOMS_COURTS[f.id] || f.nom, gros = m[0] === 'histoire' ? 'Histoire' : 'Géographie';
         JEUX.push({ id: 'quiz-' + m[0] + '-' + f.id, nom: 'Quiz ' + (m[0] === 'histoire' ? '' : 'Géo ') + court, titre: 'Quiz ' + gros + ' : ' + f.nom, icone: f.icone, module: 'MJQuiz',
-          quiz: { matiere: m[0], sous: f.id }, capture: 'quiz', cats: ['quiz'], mots: gros.toLowerCase() + ' ' + f.nom.toLowerCase() + ' questions culture',
+          quiz: { matiere: m[0], sous: f.id }, capture: 'quiz', tuile: 'quiz-theme', libelle: (m[0] === 'histoire' ? '' : 'Géo ') + court, cats: ['quiz'], mots: gros.toLowerCase() + ' ' + f.nom.toLowerCase() + ' questions culture',
           aide: gros + ' : ' + f.nom + '. 10 ou 15 questions, 15 secondes pour répondre. Tu choisis seulement ton niveau de 1 à 10.' });
       });
     });
@@ -109,9 +110,13 @@
     return k < 0; // vrai = vient d'être ajouté
   }
 
+  // v10.92 : la tuile est une image (nom du jeu compris, tuile « A » validée pour les 24 jeux le 02/12/2026) ; le nom reste dans le bouton pour les
+  // lecteurs d'écran. Les tuiles de quiz par thème n'ont pas leur dessin : elles reprennent la tuile Quiz sans son mot (j.tuile) et écrivent le thème (j.libelle).
   function tuile(j, fav) {
-    return '<div class="minijeu-case"><button type="button" class="minijeu-carte" data-jeu="' + j.id + '"><span class="minijeu-ico" aria-hidden="true">' + j.icone + '</span>' +
-      '<span class="minijeu-nom">' + esc(j.nom) + '</span></button>' +
+    return '<div class="minijeu-case"><button type="button" class="minijeu-carte" data-jeu="' + j.id + '">' +
+      '<img class="minijeu-img" src="' + TUILES + (j.tuile || j.id) + '.webp" alt="" width="400" height="308" decoding="async">' +
+      (j.libelle ? '<span class="minijeu-theme" aria-hidden="true">' + esc(j.libelle) + '</span>' : '') +
+      '<span class="visually-hidden minijeu-nom">' + esc(j.nom) + '</span></button>' +
       '<button type="button" class="minijeu-fav" data-fav="' + j.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + (fav ? 'Retirer ' : 'Mettre ') + esc(j.titre || j.nom) + (fav ? ' des favoris' : ' en favori') + '">' +
       '<span aria-hidden="true">' + (fav ? '★' : '☆') + '</span></button>' +
       '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button></div>';

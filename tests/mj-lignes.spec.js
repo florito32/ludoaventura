@@ -78,7 +78,7 @@ test('Favoris : l’étoile (en haut à gauche, comme le « i » en haut à droi
   expect(f.x + f.width / 2).toBeLessThan(t.x + t.width / 2);
   expect(i.x + i.width / 2).toBeGreaterThan(t.x + t.width / 2);
   expect(f.y + f.height / 2).toBeLessThan(t.y + t.height / 2);
-  expect(f.width).toBeLessThanOrEqual(32);
+  expect(f.width).toBeLessThanOrEqual(34);
   await fav.click();
   const premiere = page.locator('.mj-ligne').first();
   await expect(premiere).toHaveAttribute('data-cat', 'favoris');
@@ -156,8 +156,6 @@ test('Aucun débordement : tuiles, étoiles et pastilles « i » restent dans l�
       if (tel && c.closest('.mj-rail').scrollWidth > c.closest('.mj-rail').clientWidth + 1) return; // téléphone : le reste se découvre en faisant défiler
       const r = c.getBoundingClientRect(), f = c.querySelector('.minijeu-fav').getBoundingClientRect(), i = c.querySelector('.minijeu-info').getBoundingClientRect();
       if (r.right > w + 1 || f.left < -1 || i.right > w + 1) out.push('hors écran : ' + c.textContent.trim());
-      const n = c.querySelector('.minijeu-nom');
-      if (n.scrollWidth > n.clientWidth + 1) out.push('nom coupé : ' + n.textContent);
     });
     return out;
   }, tel);

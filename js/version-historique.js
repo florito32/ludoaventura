@@ -2,11 +2,15 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '10.93', date: '2026-12-02', changes: [
+  { v: '10.94', date: '2026-12-02', changes: [
     "La version n\u2019apparaît plus que dans Paramètres › Aide : elle a quitté le pied de page et le plateau de jeu.",
     "Accueil sur téléphone : les boutons Mini-jeux, Défi et Aventure sont remontés pour que le bouton plein écran ne passe plus dessus.",
     "Mini-jeux : la phrase « choisis un jeu et gagne 10 étoiles » est retirée.",
     "« Qui joue ? » au lancement d\u2019un mini-jeu : le libellé « Joueur 1 · pion rouge » au-dessus du nom est supprimé."
+  ] },
+  { v: '10.93', date: '2026-12-02', changes: [
+    "Mini-jeux : chaque jeu a maintenant sa tuile illustrée (planche fournie le 02/12) à la place de l’icône et du nom : image entière de 148 px de large (124 px sur téléphone), avec une pastille « i » rouge en haut à droite et l’étoile des favoris en haut à gauche.",
+    "Les 12 quiz par thème reprennent l’illustration du Quiz avec le nom du thème écrit dessus."
   ] },
   { v: '10.92', date: '2026-12-02', changes: [
     "Accueil épuré : la version n\u2019y est plus (elle est dans Paramètres › Aide, cliquable pour l\u2019auteur) et le pied de page de l\u2019accueil disparaît : plus de place en bas de l\u2019écran.",
