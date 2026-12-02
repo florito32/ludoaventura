@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.94', date: '2026-12-02', changes: [
+    "Vrai parchemin (image fournie le 02/12, bords déchirés) à la place de la couleur unie sur les grandes surfaces : fenêtres, cartes des écrans (Mon compte, Défi du jour…) et blocs de préparation. Les petits éléments (boutons, cases, pastilles) gardent la couleur unie pour rester lisibles.",
+    "Accueil : « Commencer l’aventure », « Défi du jour » (étoiles ×3) et « Mini-jeux » deviennent trois panneaux en bois illustrés (images fournies le 02/12) ; le texte reste lu par les lecteurs d’écran.",
+    "Correction : une accolade en trop à la fin de la feuille de style faisait ignorer la première règle ajoutée après elle."
+  ] },
   { v: '10.93', date: '2026-12-02', changes: [
     "Mini-jeux : chaque jeu a maintenant sa tuile illustrée (planche fournie le 02/12) à la place de l’icône et du nom : image entière de 148 px de large (124 px sur téléphone), avec une pastille « i » rouge en haut à droite et l’étoile des favoris en haut à gauche.",
     "Les 12 quiz par thème reprennent l’illustration du Quiz avec le nom du thème écrit dessus."

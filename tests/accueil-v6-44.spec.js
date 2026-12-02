@@ -2,7 +2,7 @@
 // plus d'encadré « Un jeu éducatif d'aventure, à jouer en équipe », puis (24/11/2026) plus de « Partie rapide solo » et « Défi du jour » en bleu.
 const { test, expect } = require('@playwright/test');
 
-test('accueil : pas d’accroche, pas de partie rapide, « Défi du jour » bleu, tout tient dans l’écran', async ({ page }) => {
+test('accueil : pas d’accroche, pas de partie rapide, « Défi du jour » en panneau bleu, tout tient dans l’écran', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
   await page.goto('./');
   await expect(page.locator('#btn-commencer')).toBeVisible();
@@ -13,8 +13,8 @@ test('accueil : pas d’accroche, pas de partie rapide, « Défi du jour » bleu
   await expect(page.locator('#btn-rapide, #ecran-rapide')).toHaveCount(0);
   const b = page.locator('#btn-defi');
   await expect(b).toBeVisible();
-  await expect(b).toHaveCSS('background-color', 'rgb(28, 52, 115)');
-  await expect(b).toHaveCSS('color', 'rgb(255, 255, 255)');
+  // v10.94 : le bouton est un panneau en bois bleu illustré (img/accueil/panneau-defi.webp), plus une couleur CSS.
+  await expect(b.locator('img')).toHaveAttribute('src', /panneau-defi/);
   const r = await b.boundingBox();
   const h = page.viewportSize().height;
   expect(r.y + r.height).toBeLessThanOrEqual(h);
