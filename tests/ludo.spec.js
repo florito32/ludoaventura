@@ -3,6 +3,9 @@
 const { test, expect } = require('@playwright/test');
 const A = require('./aide');
 
+// Ici, c'est le premier lancement qu'on teste : Ludo ne s'est pas encore présenté (la configuration le suppose présenté pour les autres tests).
+test.use({ storageState: { cookies: [], origins: [] } });
+
 const bulle = (page) => page.locator('#ludo-bulle');
 const texte = (page) => page.locator('#ludo-texte');
 

@@ -8,7 +8,12 @@ module.exports = defineConfig({
   testDir: './tests',
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? 'github' : 'list',
-  use: { baseURL: BASE_URL, browserName: 'chromium' },
+  // v10.91 : au premier lancement, le didacticiel démarre seul et parle pendant la préparation. Pour tous les tests, Ludo s'est
+  // déjà présenté (localStorage « ludo-vu ») ; tests/ludo.spec.js choisit l'inverse (storageState vide) pour tester ce premier lancement.
+  use: {
+    baseURL: BASE_URL, browserName: 'chromium',
+    storageState: { cookies: [], origins: [{ origin: new URL(BASE_URL).origin, localStorage: [{ name: 'ludo-vu', value: '1' }] }] },
+  },
   projects: [
     { name: 'telephone', use: { ...devices['Pixel 7'] } },
     { name: 'telephone-carre', use: { viewport: { width: 480, height: 480 }, isMobile: true, hasTouch: true } },

@@ -76,7 +76,7 @@ test('les étoiles volantes arrivent sur le bouton « Mon compte »', async ({ p
     const r = s.getBoundingClientRect(); a.play();
     ok({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
   }));
-  const cible = centre(await page.locator('#btn-compte .ico').boundingBox());
+  const cible = centre(await page.locator('#btn-compte > .ico').boundingBox());
   expect(Math.abs(arrivee.x - cible.x)).toBeLessThan(12);
   expect(Math.abs(arrivee.y - cible.y)).toBeLessThan(12);
 });

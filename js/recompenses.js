@@ -428,7 +428,7 @@
     if (!vol) return;
     // v10.30 : plus de compteur sur l'accueil (ligne 453) : les étoiles filent vers le bouton du compte, où on les retrouve
     // dans la carte de chaque joueur.
-    var accueil = $('ecran-accueil'), cible = document.querySelector('#btn-compte .ico');
+    var accueil = $('ecran-accueil'), cible = document.querySelector('#btn-compte > .ico');
     if (!accueil || accueil.hidden || !cible) { finirGain(); return; }
     var n = vol.n;
     // « ⭐ +19 étoiles » au centre de l'écran, comme sur l'écran de fin, sans l'encadré.
