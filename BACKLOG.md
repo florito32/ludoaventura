@@ -259,3 +259,7 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 635 | Préparation : utiliser les boutons illustrés fournis (matières, Calcul mental, Problèmes, Quiz, Normal) et ajouter « Et plus précisément : » pour séparer | fait à valider (page de test v1.1) — boutons-images réglables (D, les 4 ou aucun) | ✅ local (4 formats) + CI |
 | 636 | Boutons illustrés manquants : Orthographe, Conjugaison, Grammaire (même style que les autres) | fait à valider (page de test v1.2) — les 3 images fournies le 02/12 sont intégrées | ✅ local (4 formats) + CI |
 | 637 | Mettre dans le jeu l'apparence de préparation retenue (D + boutons illustrés) | question en attente — attend la validation de la page de test (ligne 634). Hypothèse : réglages avancés (signes, nombres) après, en option | — |
+| 638 | La version ne doit apparaître que dans Paramètres (plus sur le plateau ni ailleurs) | fait à valider (v10.93) — tests passés |
+| 639 | Accueil téléphone : remonter un peu Mini-jeux, Défi, Aventure (le bouton plein écran passe dessus) | fait à valider (v10.93) — tests passés |
+| 640 | Mini-jeux : enlever la phrase « choisir un jeu et gagner 10 étoiles » | fait à valider (v10.93) — tests passés |
+| 641 | « Qui joue ? » d'un mini-jeu : supprimer « Joueur 1 · pion rouge » au-dessus du nom (hypothèse à valider : conservé à l'étape 1 de la préparation) | fait à valider (v10.93) — tests passés |

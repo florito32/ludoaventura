@@ -114,7 +114,8 @@ main:focus { outline: none; }
   .arche { left: 4%; width: 92%; top: auto; bottom: 39%; }
   .perso { left: 2%; width: 56%; top: auto; bottom: -14%; }
   .herbe { left: -6%; width: 34%; }
-  .accueil-actions { right: 4%; bottom: 5%; width: 54%; }
+  /* v10.93 : relevés au-dessus du bouton plein écran (fixe, en bas à droite : 8 px + 38 px) qui passait sur « Mini-jeux ». */
+  .accueil-actions { right: 4%; bottom: max(5%, calc(56px + env(safe-area-inset-bottom))); width: 54%; }
 }
 
 /* ---------- Préparation de la partie ----------
@@ -1195,7 +1196,6 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
   .tour .carte-tableau { font-size: .85rem; line-height: 1.25; padding: 4px 10px; margin-top: 4px; }
   .tour .carte-reponse { margin-bottom: 4px !important; line-height: 1.25; }
   body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 0 env(safe-area-inset-bottom); font-size: .72rem; }
-  body:has(#ecran-plateau:not([hidden])) .version-badge { min-height: 24px; padding: 0 8px; }
 }
 /* Questions en paysage peu haut, écran de moins de 900 px (844×390, 667×375) (ligne 592 du backlog, 30/11/2026) :
    « Écouter » et « Voir le mot » côte à côte (comme au-delà de 900 px), pour que le clavier des voyelles / consonnes tienne sans défiler. */
@@ -1417,6 +1417,8 @@ body:has(#ecran-preparation:not([hidden])) .pied, body:has(#ecran-plateau:not([h
   width: 46px; height: 46px; padding: 0; border-radius: 50%; cursor: pointer;
   background: var(--parchemin); border: var(--contour) solid #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .35);
 }
+/* v10.93 : « Qui joue ? » (mini-jeux, défi, partie rapide) : plus d'étiquette « Joueur 1 · pion rouge » au-dessus du nom. */
+.fenetre-joueurs .cj-etiq { display: none; }
 .ludo-bouton img { display: block; width: 100%; height: 100%; border-radius: 50%; }
 .ludo-bouton:hover { scale: 1.06; }
 .ludo-bouton.parle { border-color: var(--jaune); }
@@ -2181,8 +2183,6 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 }
 
 /* ---------- Mini-jeux (v10.41, js/minijeux.js) : la liste, puis le jeu et son résultat ---------- */
-.minijeux-intro { margin: 0 0 12px; text-align: center; font-size: 1.05rem; }
-.minijeux-intro .ico { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
 /* v10.54 (demande du 25/11/2026) : de petites tuiles (icône + nom) avec une pastille « i » rouge à côté, pour en voir beaucoup d'un coup. */
 .minijeu-case { position: relative; width: 88px; flex: none; }
 .minijeu-carte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; width: 100%; min-height: 88px; padding: 8px 4px;
@@ -2647,7 +2647,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* Accueil sur écran large et peu haut (téléphone en paysage) : cinq boutons compacts, plus larges, pour tenir dans l'écran (v10.36). */
 @media (max-height: 480px) and (min-aspect-ratio: 3/2) {
-  .accueil-actions { width: 62%; right: 2%; bottom: 3%; gap: 5px; }
+  .accueil-actions { width: 62%; right: 2%; bottom: max(3%, calc(56px + env(safe-area-inset-bottom))); gap: 5px; }
   .accueil-actions .btn { min-height: 38px; padding: 3px 8px; font-size: .9rem; border-width: var(--contour-fin); box-shadow: 0 var(--ombre) 0 var(--encre); }
   .accueil-actions .btn-defi { flex-direction: row; gap: 8px; }
   .accueil-actions .btn-defi .ico { width: 1.3em; height: 1.3em; }

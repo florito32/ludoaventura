@@ -283,7 +283,7 @@
     // La pastille de Ludo (v10.91 : visible aussi sur l'accueil) n'est jamais cachée non plus par sa propre bulle.
     if (bouton.getClientRects().length) zones.push({ r: bouton.getBoundingClientRect(), poids: 100000 });
     // « Tout sélectionner » (v6.27) reste toujours visible : sur petit écran, c'est le moyen sûr de choisir sans que la bulle gêne.
-    var actions = '.accueil-actions .btn, .etape:not([hidden]) .etape-actions .btn, .etape:not([hidden]) .cj-parcours-btn, .etape:not([hidden]) .btn-valider-bandeau, .etape:not([hidden]) .btn-tout, #tour-actions .btn, #carte-saisie, .barre .btn-retour, .version-badge';
+    var actions = '.accueil-actions .btn, .etape:not([hidden]) .etape-actions .btn, .etape:not([hidden]) .cj-parcours-btn, .etape:not([hidden]) .btn-valider-bandeau, .etape:not([hidden]) .btn-tout, #tour-actions .btn, #carte-saisie, .barre .btn-retour';
     document.querySelectorAll(actions).forEach(function (el) {
       if (el.getClientRects().length) zones.push({ r: el.getBoundingClientRect(), poids: 1000 });
     });

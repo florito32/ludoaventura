@@ -149,8 +149,7 @@
   }
   var recherche = ''; // texte tapé, gardé quand on revient à la liste
   function liste() {
-    var h = '<section class="carte-page minijeux"><p class="minijeux-intro">Choisis un mini-jeu. À chaque partie terminée, tu gagnes ' +
-      ETOILES + ' ' + ico('i-etoile', 'ico-gain') + ' étoiles, sans rien changer à ton niveau.</p>' +
+    var h = '<section class="carte-page minijeux">' + // v10.93 : la phrase « Choisis un mini-jeu… gagnes 10 étoiles » est retirée
       '<div class="mj-recherche"><label for="mj-recherche" class="mj-recherche-etiquette">Chercher un jeu</label>' +
       '<input type="search" id="mj-recherche" class="mj-recherche-champ" placeholder="Un nom, un thème, un mot-clé…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(recherche) + '"></div>' +
       '<div id="mj-contenu" class="mj-contenu"></div></section>';
