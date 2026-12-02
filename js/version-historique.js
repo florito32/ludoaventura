@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.96', date: '2026-12-02', changes: [
+    "Mini-jeux : les catégories (Lettres, Chiffres, Quiz…) sont séparées par des bandes de fond alternées, vert puis ocre, avec 16 px entre deux bandes et des titres plus grands (1,4 rem), pour voir à quelles tuiles va chaque titre."
+  ] },
   { v: '10.95', date: '2026-12-02', changes: [
     "Nouveau fond vert feuillage (fougères, lierre, herbes) derrière tous les écrans du jeu, sauf la scène peinte de l’accueil. Le bandeau vert du pied de page devient transparent."
   ] },
