@@ -774,5 +774,5 @@
   function rpc(nom, corps) {
     return jeton().then(function (j) { return j ? appel('/rest/v1/rpc/' + nom, { methode: 'POST', jeton: j, corps: corps || {} }) : null; });
   }
-  window.Compte = Object.assign(C, { synchroniser: synchroniser, session: function () { return session; }, invite: invite, etat: etat, rpc: rpc });
+  window.Compte = Object.assign(C, { synchroniser: synchroniser, session: function () { return session; }, invite: invite, reel: reel, etat: etat, rpc: rpc });
 })(typeof window !== 'undefined' ? window : globalThis);
