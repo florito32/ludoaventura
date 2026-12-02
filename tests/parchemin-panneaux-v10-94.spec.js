@@ -42,17 +42,38 @@ test('vrai parchemin : image sur les fenêtres, les cartes et les blocs ; couleu
   await page.locator('#btn-defi').click(); // fenêtre « Défi du jour » (dialog.fin)
   const fenetre = page.locator('#fenetre-defi');
   await expect(fenetre).toBeVisible();
-  expect(await fenetre.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain('parchemin.webp');
+  expect(await fenetre.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain('parchemin-');
   await fenetre.getByRole('button', { name: 'Annuler' }).click();
 
   await page.locator('#btn-commencer').click(); // bloc de préparation (fieldset.bloc)
   const bloc = page.locator('#ecran-preparation .bloc.etape:not([hidden])').first();
   await expect(bloc).toBeVisible();
-  expect(await bloc.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain('parchemin.webp');
+  expect(await bloc.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain('parchemin-');
   // l'image du parchemin est bien servie
-  const rep = await page.request.get('img/parchemin.webp');
-  expect(rep.ok()).toBe(true);
+  for (const f of ['img/parchemin-h.webp', 'img/parchemin-v.webp']) expect((await page.request.get(f)).ok(), f).toBe(true);
   // les petits éléments (pastilles de l'en-tête) n'ont pas l'image
   expect(await page.locator('#btn-parametres, .btn-retour').first().evaluate((e) => getComputedStyle(e).borderImageSource)).toBe('none');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
+
+// v10.99 : parchemin vertical sur les surfaces plus hautes que larges (téléphone, tablette debout), horizontal sinon ; jamais étiré d'un format à l'autre.
+test('parchemin : vertical ou horizontal selon la forme de la surface, bords sans défilement de l\'image', async ({ page }) => {
+  await accueil(page);
+  await page.locator('#btn-commencer').click();
+  const bloc = page.locator('#ecran-preparation .bloc.etape:not([hidden])').first();
+  await expect(bloc).toBeVisible();
+  const r = await bloc.boundingBox();
+  const attendu = r.width < r.height * 1.02 ? 'v' : 'h';
+  await expect(bloc).toHaveAttribute('data-parchemin', attendu);
+  expect(await bloc.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain(attendu === 'v' ? 'parchemin-v.webp' : 'parchemin-h.webp');
+  // l'image du parchemin ne bouge pas quand le contenu défile : elle est portée par la bordure de la surface, pas par son contenu
+  expect(await bloc.evaluate((e) => getComputedStyle(e).backgroundAttachment)).not.toBe('local');
+});
+
+test('parchemin : les fenêtres reçoivent aussi un format vertical ou horizontal', async ({ page }) => {
+  await accueil(page);
+  await page.locator('#btn-defi').click();
+  const fenetre = page.locator('#fenetre-defi');
+  await expect(fenetre).toBeVisible();
+  await expect(fenetre).toHaveAttribute('data-parchemin', /^[vh]$/);
 });
