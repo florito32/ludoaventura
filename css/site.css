@@ -2183,18 +2183,20 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 /* ---------- Mini-jeux (v10.41, js/minijeux.js) : la liste, puis le jeu et son résultat ---------- */
 .minijeux-intro { margin: 0 0 12px; text-align: center; font-size: 1.05rem; }
 .minijeux-intro .ico { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
-/* v10.54 (demande du 25/11/2026) : de petites tuiles (icône + nom) avec une pastille « i » rouge à côté, pour en voir beaucoup d'un coup. */
-.minijeu-case { position: relative; width: 88px; flex: none; }
-.minijeu-carte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; width: 100%; min-height: 88px; padding: 8px 4px;
-  border-radius: 16px; border: var(--contour) solid var(--encre); background: var(--jaune); color: var(--encre); box-shadow: 0 var(--ombre) 0 var(--encre); font: inherit; cursor: pointer; }
+/* v10.92 (demande du 02/12/2026) : tuiles illustrées (images 200 × 154 avec le nom du jeu) ; --t = largeur de la tuile (148 px, validée par l'utilisateur ; 124 px
+   sur téléphone, où les lignes défilent). La pastille « i » (rouge, 22 % de la largeur, validée) est sur le coin haut droit, l'étoile « favori » sur le coin haut gauche. */
+.minijeu-case { --t: 148px; position: relative; width: var(--t); flex: none; }
+.minijeu-carte { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 13%; background: none; box-shadow: none; font: inherit; line-height: 0; cursor: pointer; }
+.minijeu-img { display: block; width: 100%; height: auto; }
 .minijeu-carte:hover { filter: brightness(1.05); }
-.minijeu-carte:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--encre); }
-.minijeu-ico { font-size: 2rem; line-height: 1; flex: none; }
-.minijeu-nom { font-weight: 800; font-size: .78rem; line-height: 1.15; max-width: 100%; hyphens: auto; overflow-wrap: break-word; }
-/* La pastille « i » : ronde, fond rouge, « i » blanc, posée sur le coin haut droit de la tuile ; la zone à toucher fait 44 px. */
-.minijeu-info { position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
-  border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
-.minijeu-info::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.minijeu-carte:active { transform: translateY(1px); }
+/* Tuile de quiz par thème : le nom du thème est écrit dans la bande blanche sous le « ? ». */
+.minijeu-theme { position: absolute; left: 6%; right: 6%; bottom: 8%; display: flex; align-items: center; justify-content: center; height: 20%; text-align: center; color: var(--encre);
+  font-weight: 800; font-size: calc(var(--t) * .085); line-height: 1.05; overflow-wrap: anywhere; pointer-events: none; }
+/* La pastille « i » : ronde, fond rouge, « i » blanc, sur le coin haut droit de la tuile ; la zone à toucher dépasse de 10 px tout autour. */
+.minijeu-info { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * .845); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 calc(var(--t) * .13)/1 Georgia, "Times New Roman", serif; cursor: pointer; }
+.minijeu-info::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
 .minijeu-info:hover { filter: brightness(1.1); }
 /* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, une étoile « favori » en haut à gauche de chaque tuile (comme le « i » en haut à droite)
    et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
@@ -2207,11 +2209,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .carte-page.minijeux { padding-inline: 8px; } /* sans cela, la ligne s'élargit à son contenu au lieu de défiler */
 .mj-ligne { margin: 0 0 4px; }
 .mj-ligne-titre { margin: 0; padding: 0 12px; font-size: 1.1rem; text-align: left; }
-.mj-rail { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 8px 8px; }
+.mj-rail { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 14px 8px; }
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
-.minijeu-fav { position: absolute; top: -9px; left: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
-  border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 1rem/1 system-ui, sans-serif; cursor: pointer; }
-.minijeu-fav::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.minijeu-fav { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * -.065); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 calc(var(--t) * .13)/1 system-ui, sans-serif; cursor: pointer; }
+.minijeu-fav::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
 .minijeu-fav[aria-pressed="true"] { background: #ffd23f; }
 .minijeu-fav:hover { filter: brightness(1.05); }
 .minijeu-fav:active { transform: scale(.92); }
@@ -2221,9 +2223,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .mj-ligne .mj-rail::-webkit-scrollbar { display: none; }
   .mj-ligne .minijeu-case { scroll-snap-align: start; }
-  .minijeu-nom { font-size: .72rem; }
-  .minijeu-ico { font-size: 1.7rem; }
-  .minijeu-carte { min-height: 80px; }
+  .minijeu-case { --t: 124px; }
   .mj-ligne-titre { font-size: 1rem; }
 }
 
@@ -2991,16 +2991,15 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .btn-principal:active, .btn-bleu:active, .btn-baby:active {
   box-shadow: inset 0 2px 0 rgb(255 255 255 / .4), inset 0 -3px 0 rgb(0 0 0 / .28), 0 0 0 var(--encre);
 }
-.btn-secondaire, .btn-bonne, .btn-mauvaise, .minijeu-carte, .minijeu-info {
+.btn-secondaire, .btn-bonne, .btn-mauvaise, .minijeu-info {
   --col: #fff; --col-l: color-mix(in srgb, var(--col) 72%, white); --col-d: color-mix(in srgb, var(--col) 58%, black);
   border: var(--bouton-trait) solid var(--col-d); border-radius: var(--bouton-rayon);
   background-image: linear-gradient(rgb(255 255 255 / .49), transparent 55%), linear-gradient(var(--col-l), var(--col));
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 var(--ombre) 1.6px rgb(0 0 0 / .3);
 }
 .btn-bonne { --col: #1f7a3a; }
-.minijeu-carte { --col: var(--jaune); border-radius: 22px; }
 .minijeu-info { --col: var(--rouge); border-radius: 50%; }
-.btn-secondaire:active, .btn-bonne:active, .btn-mauvaise:active, .minijeu-carte:active {
+.btn-secondaire:active, .btn-bonne:active, .btn-mauvaise:active {
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 0 0 rgb(0 0 0 / .3);
 }
 
