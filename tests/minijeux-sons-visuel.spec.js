@@ -146,9 +146,9 @@ test('Fenêtre « i » : à l’ouverture, c’est déjà la capture du bon jeu 
       return ouvrir.apply(this, arguments);
     };
   });
-  const suite = ['fabrique', 'sons', 'quiz', 'sons', 'reperes'];
+  const suite = ['fabrique', 'sons', 'quiz-culture', 'sons', 'reperes'];
   for (const id of suite) {
-    await page.locator('.minijeu-info[data-info="' + id + '"]').click();
+    await page.locator('.minijeu-info[data-info="' + id + '"]').first().click();
     await expect(page.locator('#minijeu-info')).toBeVisible();
     await page.locator('#minijeu-info-fermer').click();
     await expect(page.locator('#minijeu-info')).toBeHidden();
@@ -156,7 +156,7 @@ test('Fenêtre « i » : à l’ouverture, c’est déjà la capture du bon jeu 
   const o = await page.evaluate(() => window.__ouvertures);
   expect(o.length).toBe(suite.length);
   o.forEach((x, k) => {
-    expect(x.src, 'ouverture ' + (k + 1)).toBe('img/minijeux/' + suite[k] + '.webp'); // pas l'image d'avant
+    expect(x.src, 'ouverture ' + (k + 1)).toBe('img/minijeux/' + (suite[k] === 'quiz-culture' ? 'quiz' : suite[k]) + '.webp'); // pas l'image d'avant (les quiz partagent la capture « quiz »)
     expect(x.pret, 'ouverture ' + (k + 1) + ' : image pas encore chargée').toBe(true);
   });
 });
@@ -174,7 +174,7 @@ test('Capture de « Les sons » : le jeu corrigé (boutons larges), pas l’anci
   const r = await request.get('img/minijeux/sons.webp');
   expect(r.status()).toBe(200);
   await accueil(page);
-  await page.locator('.minijeu-info[data-info="sons"]').click();
+  await page.locator('.minijeu-info[data-info="sons"]').first().click();
   const img = page.locator('#minijeu-info-img');
   await expect.poll(() => img.evaluate((e) => e.complete && e.naturalWidth > 0)).toBe(true);
   // Ouvre la capture dans un canvas : sur la ligne du premier bouton de gauche, la part de « parchemin » (fond de la carte) doit

@@ -2184,8 +2184,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .minijeux-intro { margin: 0 0 12px; text-align: center; font-size: 1.05rem; }
 .minijeux-intro .ico { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
 /* v10.54 (demande du 25/11/2026) : de petites tuiles (icône + nom) avec une pastille « i » rouge à côté, pour en voir beaucoup d'un coup. */
-.minijeux-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 18px 10px; justify-items: center; padding: 8px 8px 0; }
-.minijeu-case { position: relative; width: 100%; max-width: 112px; }
+.minijeu-case { position: relative; width: 88px; flex: none; }
 .minijeu-carte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; width: 100%; min-height: 88px; padding: 8px 4px;
   border-radius: 16px; border: var(--contour) solid var(--encre); background: var(--jaune); color: var(--encre); box-shadow: 0 var(--ombre) 0 var(--encre); font: inherit; cursor: pointer; }
 .minijeu-carte:hover { filter: brightness(1.05); }
@@ -2195,8 +2194,39 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 /* La pastille « i » : ronde, fond rouge, « i » blanc, posée sur le coin haut droit de la tuile ; la zone à toucher fait 44 px. */
 .minijeu-info { position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
-.minijeu-info::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.minijeu-info::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
 .minijeu-info:hover { filter: brightness(1.1); }
+/* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, une étoile « favori » en haut à gauche de chaque tuile (comme le « i » en haut à droite)
+   et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
+.mj-recherche { display: grid; justify-items: center; gap: 4px; margin: 0 8px 8px; }
+.mj-recherche-etiquette { font-weight: 800; font-size: .9rem; }
+.mj-recherche-champ { width: 100%; max-width: 420px; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border: var(--contour) solid var(--encre); border-radius: 22px; background: #fff; color: var(--encre); font: inherit; font-size: 1rem; }
+.mj-recherche-champ:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
+.minijeux, .mj-contenu, .mj-ligne { min-width: 0; max-width: 100%; }
+#ecran-minijeux { max-width: 1400px; } /* ordinateur : Lettres, Chiffres et Quiz (12 tuiles) tiennent sur une seule ligne */
+.carte-page.minijeux { padding-inline: 8px; } /* sans cela, la ligne s'élargit à son contenu au lieu de défiler */
+.mj-ligne { margin: 0 0 4px; }
+.mj-ligne-titre { margin: 0; padding: 0 12px; font-size: 1.1rem; text-align: left; }
+.mj-rail { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 8px 8px; }
+.mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
+.minijeu-fav { position: absolute; top: -9px; left: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
+  border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 1rem/1 system-ui, sans-serif; cursor: pointer; }
+.minijeu-fav::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.minijeu-fav[aria-pressed="true"] { background: #ffd23f; }
+.minijeu-fav:hover { filter: brightness(1.05); }
+.minijeu-fav:active { transform: scale(.92); }
+.quiz-theme { margin: 0 0 8px; font-weight: 800; font-size: 1.1rem; text-align: center; }
+@media (max-width: 600px), (max-height: 520px) and (orientation: landscape) {
+  .mj-ligne .mj-rail { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-right: 28px; scroll-snap-type: x proximity; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
+  .mj-ligne .mj-rail::-webkit-scrollbar { display: none; }
+  .mj-ligne .minijeu-case { scroll-snap-align: start; }
+  .minijeu-nom { font-size: .72rem; }
+  .minijeu-ico { font-size: 1.7rem; }
+  .minijeu-carte { min-height: 80px; }
+  .mj-ligne-titre { font-size: 1rem; }
+}
+
 .minijeu-info:active { transform: scale(.92); }
 .minijeu-info-fenetre { max-height: calc(100dvh - 24px); overflow-y: auto; }
 .minijeu-info-fenetre h2 { margin-top: 0; }
@@ -2215,7 +2245,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .minijeu-bravo { margin: 0; font-size: 1.5rem; font-weight: 800; }
 .minijeu-resultat { margin: 0; font-size: 1.2rem; }
 .minijeu-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .minijeu-carte:active, .minijeu-info:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .minijeu-carte:active, .minijeu-info:active, .minijeu-fav:active { transform: none; } }
 
 /* ---------- v10.13 (demande du 18/11/2026) : Histoire et Géographie présentées comme les temps de la conjugaison ----------
    Un cadre par famille : son nom et « Tout » en haut, ses jeux l'un sous l'autre. js/plateau.js (rangerSavoir) range les
@@ -2986,11 +3016,8 @@ main { min-height: 0; overflow: hidden; }
 .page > .barre { flex: none; }
 .page-corps { flex: 1; min-height: 0; align-content: start; overflow: hidden; }
 #ecran-compte .page-corps, #ecran-coffres .page-corps { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
-/* Liste des mini-jeux : les tuiles se partagent la hauteur disponible. */
-#minijeux-corps { grid-template-rows: auto minmax(0, 1fr); }
-#minijeux-corps .minijeux-liste { min-height: 0; grid-auto-rows: minmax(0, 1fr); align-content: stretch; }
-#minijeux-corps .minijeu-case { max-height: 120px; }
-#minijeux-corps .minijeu-carte { min-height: 0; height: 100%; }
+/* Liste des mini-jeux (v10.91) : des lignes par catégorie ; la liste défile DANS son cadre (verticalement), jamais la page. */
+#ecran-minijeux .page-corps { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; }
 /* Pied de page plus bas sur les petits écrans (le bouton Ludo reste dedans). */
 @media (max-height: 720px) {
   .page { padding-bottom: 3px; }
@@ -3086,23 +3113,4 @@ main { min-height: 0; overflow: hidden; }
   body.question-plein:not(.saisie-clavier) .carte-saisie.avec-pave #reponse-joueur { min-height: 28px; font-size: 1.1rem; }
   body.question-plein:not(.saisie-clavier) .carte-piochee .carte-entete .btn { min-height: 28px; }
 }
-/* Liste des mini-jeux sur écran court : icônes, noms et espaces plus petits (13 mini-jeux depuis v10.78 : 5 rangées sur 320 à 390 px de large). */
-@media (max-height: 900px) and (max-width: 520px), (max-height: 680px) {
-  #minijeux-corps .minijeux-intro { margin: 0 0 4px; font-size: .9rem; }
-  #minijeux-corps .minijeux-liste { gap: 10px 8px; padding-top: 6px; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); } /* v10.81 : 3 colonnes dès 300 px de large (15 tuiles) */
-  #minijeux-corps .minijeu-ico { font-size: 1.5rem; }
-  #minijeux-corps .minijeu-carte { padding: 3px 2px; gap: 2px; }
-  #minijeux-corps .minijeu-nom { font-size: .7rem; line-height: 1.1; }
-}
-/* Téléphone en paysage (v10.85, 19 tuiles) : 7 colonnes au lieu de 6, pour garder 3 rangées sans défiler. */
-@media (max-height: 520px) and (orientation: landscape) {
-  #minijeux-corps .minijeux-liste { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); gap: 6px; }
-  #minijeux-corps .minijeu-ico { font-size: 1.25rem; }
-  #minijeux-corps .minijeu-nom { font-size: .62rem; }
-}
-/* Très petit téléphone (320 px) : 4 colonnes au lieu de 3, pour que 13 tuiles tiennent sans défiler. */
-@media (max-height: 600px) and (max-width: 360px) {
-  #minijeux-corps .minijeux-liste { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 6px; padding-inline: 4px; }
-  #minijeux-corps .minijeu-ico { font-size: 1.3rem; }
-  #minijeux-corps .minijeu-nom { font-size: .6rem; }
 }

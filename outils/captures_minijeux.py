@@ -146,7 +146,7 @@ def main(ids):
               const l = J.duCompte(); if (l.length === 1 && l[0].nom === 'Joueur 1') J.renommer(c.etat, l[0].id, A[0].nom);
               localStorage.setItem(window.Etoiles.CLE, JSON.stringify(c.etat)); }""")
             page.locator('#btn-minijeux').click()
-            page.locator('.minijeu-carte[data-jeu="%s"]' % jeu).click()
+            page.locator('.minijeu-carte[data-jeu="%s"]' % ('quiz-culture' if jeu == 'quiz' else jeu)).first.click()  # v10.91 : la capture « quiz » est commune aux 12 tuiles de quiz
             qui_joue(page)
             ETAPES[jeu](page)
             png = page.screenshot()  # le haut de l'écran (390 × 640), sans défiler

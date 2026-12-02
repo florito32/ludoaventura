@@ -18,7 +18,7 @@ async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu =
   await creerJoueurs(page, 1);
   if (avantJeu) await avantJeu();
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="syllabes"]').click();
+  await page.locator('.minijeu-carte[data-jeu="syllabes"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('Les syllabes');
 }

@@ -12,7 +12,7 @@ async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu =
   await creerJoueurs(page, 1);
   if (avantJeu) await avantJeu();
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="plus"]').click();
+  await page.locator('.minijeu-carte[data-jeu="plus"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('Où y en a-t-il le plus ?');
 }

@@ -1,5 +1,6 @@
 // Mini-jeu « Quiz » Histoire / Géographie (v10.51, demande du 24/11/2026, backlog ligne 520).
-// Choix matière + sous-matière + niveau 1 à 10 ; 10 questions (niveaux 1 à 5) ou 15 (niveaux 6 à 10) ; 4 réponses dont une bonne ;
+// v10.91 (demande du 02/12/2026) : un quiz par thème (tuiles du mode Mini-jeux) ; la préparation ne demande que le niveau.
+// Niveau 1 à 10 ; 10 questions (niveaux 1 à 5) ou 15 (niveaux 6 à 10) ; 4 réponses dont une bonne ;
 // 15 s par question ; vert / rouge, pause de 3 s, page qui se tourne ; score ; enregistrement Supabase et phrase de félicitations.
 const { test, expect } = require('@playwright/test');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
@@ -17,13 +18,13 @@ async function ouvrir(page, { pause = 40, duree = null, reduit = true } = {}) {
   // Supabase simulé : on garde les appels et on répond avec le pourcentage voulu.
   await page.evaluate(() => { window.__appels = []; window.__pct = 80; window.Compte.rpc = (nom, corps) => { window.__appels.push([nom, corps]); return Promise.resolve(window.__pct === null ? null : { joueurs: 5, battus: 4, pourcentage: window.__pct }); }; });
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="quiz"]').click();
-  await quiJoue(page);
-  await expect(page.locator('#titre-minijeu')).toHaveText('Quiz');
 }
+const SOUS = { 'Préhistoire': 'pre', 'Antiquité': 'ant', 'Moyen Âge': 'mag', 'Renaissance': 'ren', 'XXe siècle': 'xx', France: 'france', Monde: 'monde' };
+// Ouvre la tuile du quiz (matière + thème) puis ne choisit que le niveau ; « Valider » n'est pas cliqué (c'est #quiz-lancer).
 async function choisir(page, matiere, sous, niveau) {
-  await page.getByRole('radio', { name: matiere, exact: true }).check();
-  await page.getByRole('radio', { name: sous, exact: true }).check();
+  const id = matiere === 'Culture générale' ? 'quiz-culture' : 'quiz-' + (matiere === 'Histoire' ? 'histoire' : 'geographie') + '-' + SOUS[sous];
+  await page.locator('.minijeu-carte[data-jeu="' + id + '"]').first().click();
+  await quiJoue(page);
   await page.getByRole('radio', { name: String(niveau), exact: true }).check();
 }
 const bonneDe = (page, k) => page.evaluate((k) => { const c = window.MJQuiz.courant().cartes[k]; return c.options.indexOf(c.bonne); }, k);
@@ -44,13 +45,16 @@ const debordements = (page) => page.evaluate(() => {
   return out.slice(0, 5);
 });
 
-test('Quiz : Histoire et Géographie seulement ; 7 périodes ou 4 familles ; niveaux 1 à 10 ; 10 ou 15 questions @smoke', async ({ page }) => {
+test('Quiz : une tuile par thème ; la préparation ne demande que le niveau (1 à 10) ; 10 ou 15 questions @smoke', async ({ page }) => {
   await ouvrir(page);
-  await expect(page.locator('input[name="quiz-matiere"]')).toHaveCount(2);
-  await expect(page.getByRole('radio', { name: 'Histoire', exact: true })).toBeChecked();
-  await expect(page.getByRole('radio', { name: 'Maths' })).toHaveCount(0);
-  await expect(page.getByRole('radio', { name: 'Français' })).toHaveCount(0);
-  await expect(page.locator('input[name="quiz-sous"]')).toHaveCount(7);
+  // La ligne « Quiz » : Culture générale, 7 périodes d'Histoire, 4 familles de Géographie.
+  await expect(page.locator('.mj-ligne[data-cat="quiz"] .minijeu-carte')).toHaveCount(12);
+  await expect(page.locator('.mj-ligne[data-cat="quiz"] .minijeu-carte').first()).toContainText('Quiz Culture générale');
+  await expect(page.locator('.minijeu-carte[data-jeu="quiz"]')).toHaveCount(0); // l'ancienne tuile unique n'existe plus
+  await choisir(page, 'Histoire', 'Renaissance', 1);
+  await expect(page.locator('#titre-minijeu')).toHaveText('Quiz Histoire : Renaissance');
+  await expect(page.locator('input[name="quiz-matiere"]')).toHaveCount(0); // ni matière ni thème à choisir
+  await expect(page.locator('input[name="quiz-sous"]')).toHaveCount(0);
   await expect(page.locator('input[name="quiz-niveau"]')).toHaveCount(10);
   await expect(page.locator('#quiz-info')).toContainText('10 questions');
   await expect(page.locator('#quiz-info')).toContainText('15 secondes');
@@ -58,11 +62,37 @@ test('Quiz : Histoire et Géographie seulement ; 7 périodes ou 4 familles ; niv
   await expect(page.locator('#quiz-info')).toContainText('10 questions');
   await page.getByRole('radio', { name: '6', exact: true }).check();
   await expect(page.locator('#quiz-info')).toContainText('15 questions');
-  await page.getByRole('radio', { name: 'Géographie', exact: true }).check();
-  await expect(page.locator('input[name="quiz-sous"]')).toHaveCount(4);
   // Pas de plateau, pas de préparation d'aventure.
   await expect(page.getByRole('heading', { name: 'Le plateau' })).toBeHidden();
   expect(await debordements(page)).toEqual([]);
+  // « Valider » lance directement le quiz.
+  await page.locator('#quiz-lancer').click();
+  await expect(page.locator('#quiz-num')).toHaveText('Question 1 / 15');
+});
+
+test('Quiz Culture générale : questions de tous les thèmes (Histoire et Géographie) ; score enregistré en « culture »', async ({ page }) => {
+  await ouvrir(page, { pause: 40 });
+  await choisir(page, 'Culture générale', null, 2);
+  await expect(page.locator('#titre-minijeu')).toHaveText('Quiz Culture générale');
+  await page.locator('#quiz-lancer').click();
+  const n = await jouer(page, true);
+  expect(n).toBe(10);
+  await expect(page.locator('.quiz-score')).toHaveText('10 / 10');
+  const appel = await page.evaluate(() => window.__appels[0]);
+  expect(appel[0]).toBe('enregistrer_quiz');
+  expect(appel[1]).toMatchObject({ p_matiere: 'culture', p_sous_matiere: 'general', p_niveau: 2, p_score: 10 });
+});
+
+test('Quiz Culture générale : les questions mélangent Histoire et Géographie (5 et 5)', async ({ page }) => {
+  await ouvrir(page);
+  await choisir(page, 'Culture générale', null, 3);
+  await page.locator('#quiz-lancer').click();
+  const comptes = await page.evaluate(() => {
+    const c = {};
+    window.MJQuiz.courant().cartes.forEach((q) => { const m = window.Savoirs.JEUX.filter((j) => j.id === q.jeu)[0].matiere; c[m] = (c[m] || 0) + 1; });
+    return c;
+  });
+  expect(comptes).toEqual({ histoire: 5, geographie: 5 });
 });
 
 test('Quiz niveau 1 : 10 questions, 4 réponses, tout juste = 10 / 10, enregistré par matière, sous-matière et niveau @smoke', async ({ page }) => {
@@ -94,9 +124,9 @@ test('Quiz niveau 6 : 15 questions, score sur 15 ; la phrase n’apparaît pas s
   await expect(page.locator('.minijeu-fin')).toContainText('0 / 15');
   await expect(page.locator('.quiz-felicitations')).toHaveCount(0);
   expect((await page.evaluate(() => window.__appels))[0][1]).toMatchObject({ p_matiere: 'geographie', p_sous_matiere: 'monde', p_niveau: 6, p_score: 0 });
-  // Rejouer : retour au choix, qui garde la matière, la sous-matière et le niveau.
+  // Rejouer : retour au choix du niveau, qui garde le niveau (le thème est celui de la tuile).
   await page.locator('#minijeu-rejouer').click();
-  await expect(page.getByRole('radio', { name: 'Monde', exact: true })).toBeChecked();
+  await expect(page.locator('#titre-minijeu')).toHaveText('Quiz Géographie : Monde');
   await expect(page.getByRole('radio', { name: '6', exact: true })).toBeChecked();
   // Sans réponse de la base (hors ligne, personne de connecté) : le score s'affiche quand même.
   await page.evaluate(() => { window.__pct = null; });
