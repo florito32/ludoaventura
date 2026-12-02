@@ -3123,17 +3123,22 @@ main { min-height: 0; overflow: hidden; }
 }
 
 /* ---------- v10.94 (demande du 02/12/2026) : vrai parchemin et panneaux en bois ---------- */
-/* Vrai parchemin (img/parchemin.webp, bords déchirés) sur les GRANDES surfaces : fenêtres, cartes des écrans, blocs de préparation.
-   Cadre en « border-image » : les coins et bords déchirés gardent leur forme, le centre s'étire.
+/* Vrai parchemin sur les GRANDES surfaces : fenêtres, cartes des écrans, blocs de préparation.
+   Deux images (v10.99) : img/parchemin-h.webp (horizontal) et img/parchemin-v.webp (vertical). js/parchemin.js pose data-parchemin="v" ou "h"
+   selon la forme de chaque surface (plus haute que large = vertical) : le parchemin n'est jamais étiré d'un format à l'autre.
+   Le parchemin reste fixe : si le contenu dépasse, c'est le contenu qui défile dans la surface, jamais l'image.
+   Cadre en « border-image » : les bords déchirés gardent leur forme, le centre s'étire un peu.
    Les petits éléments (boutons, cases, pastilles, champs) gardent la couleur unie --parchemin pour rester lisibles. */
 .fin, .version-dialog, .carte-page, .bloc:not(.tour) {
   /* Épaisseur de bordure d'origine conservée (aucun changement de mise en page) ; le parchemin est dessiné par-dessus, dans la marge intérieure. */
-  border-style: solid; border-color: transparent; border-image: url("../img/parchemin.webp") 30 fill / 10px / 0 stretch;
+  border-style: solid; border-color: transparent; border-image: url("../img/parchemin-h.webp") 24 fill / 10px / 0 stretch;
   border-radius: 0; box-shadow: none;
-  background-color: var(--parchemin); background-clip: padding-box; /* repli si l'image ne charge pas */
+  background-color: var(--parchemin); background-clip: content-box; /* repli si l'image ne charge pas ; jamais sous les bords déchirés */
 }
-/* La carte du tour garde son liseré de couleur (couleur du joueur) : texture en fond, sans border-image. */
-.bloc.tour { background: url("../img/parchemin.webp") center / cover no-repeat var(--parchemin); }
+:is(.fin, .version-dialog, .carte-page, .bloc:not(.tour))[data-parchemin="v"] { border-image-source: url("../img/parchemin-v.webp"); border-image-slice: 20 fill; }
+/* La carte du tour garde son liseré de couleur (couleur du joueur) : texture en fond (recadrée, jamais étirée), sans border-image. */
+.bloc.tour { background: url("../img/parchemin-h.webp") center / cover no-repeat var(--parchemin); }
+.bloc.tour[data-parchemin="v"] { background-image: url("../img/parchemin-v.webp"); }
 
 /* Boutons de l'accueil : panneaux en bois illustrés (img/accueil/panneau-*.webp), texte dans l'image + texte masqué pour les lecteurs d'écran. */
 .btn-panneau {
