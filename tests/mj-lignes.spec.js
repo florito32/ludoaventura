@@ -161,3 +161,20 @@ test('Aucun débordement : tuiles, étoiles et pastilles « i » restent dans l�
   }, tel);
   expect(sorties).toEqual([]);
 });
+
+test('Séparateurs : fonds alternés (vert, ocre), 16 px entre deux lignes, titre à 1,4 rem, sans débordement', async ({ page }) => {
+  await liste(page);
+  const r = await page.evaluate(() => {
+    const ls = [...document.querySelectorAll('.mj-ligne')];
+    const fonds = ls.map((l) => getComputedStyle(l).backgroundColor);
+    const ecarts = ls.slice(1).map((l, i) => Math.round(l.getBoundingClientRect().top - ls[i].getBoundingClientRect().bottom));
+    const titre = parseFloat(getComputedStyle(document.querySelector('.mj-ligne-titre')).fontSize) / parseFloat(getComputedStyle(document.documentElement).fontSize);
+    return { fonds, ecarts, titre: Math.round(titre * 100) / 100, debord: document.documentElement.scrollWidth > innerWidth };
+  });
+  expect(r.fonds.length).toBeGreaterThan(5);
+  r.fonds.forEach((f, i) => { if (i > 0) expect(f).not.toBe(r.fonds[i - 1]); }); // deux lignes voisines n'ont jamais le même fond
+  expect(r.fonds[0]).toBe(r.fonds[2]);
+  r.ecarts.forEach((e) => expect(e).toBeGreaterThanOrEqual(15));
+  expect(r.titre).toBe(1.4);
+  expect(r.debord).toBe(false);
+});
