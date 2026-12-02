@@ -115,6 +115,47 @@ test('Tuiles : aucune image ne contient de pastille dessinée (« i » olive ou 
   expect(mauvais).toEqual([]);
 });
 
+// v11.1 (demande du 02/12/2026) : plus de liseré beige qui dépasse dans les angles du bas des tuiles.
+test('Tuiles : angles du bas sans liseré beige (peu de pixels opaques dans le coin 30 × 30)', async ({ page }) => {
+  await liste(page);
+  const srcs = [...new Set(await page.evaluate(() => window.Minijeux.JEUX.map((j) => 'img/minijeux/tuiles/' + (j.tuile || j.id) + '.webp')))];
+  const trop = await page.evaluate(async (liste) => {
+    const out = [];
+    for (const src of liste) {
+      const im = new Image(); im.src = src; await im.decode();
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      for (const x of [0, c.width - 30]) {
+        const d = g.getImageData(x, c.height - 30, 30, 30).data; let n = 0;
+        for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++;
+        if (n > 350) out.push(src + ' ' + (x ? 'droite' : 'gauche') + ' ' + n); // avant : 387 à 587 ; après : 155 à 293
+      }
+    }
+    return out;
+  }, srcs);
+  expect(trop).toEqual([]);
+});
+
+// v11.1 (demande du 02/12/2026) : téléphone, la ligne défile et la tuile se cale au bord gauche ; l'étoile « favori » dépasse de 8 px à gauche de la tuile
+// et était coupée. Chaque tuile, une fois calée, doit avoir son étoile entière dans la ligne.
+test('Téléphone : l’étoile « favori » n’est jamais coupée à gauche quand une tuile se cale au bord de la ligne', async ({ page }) => {
+  await liste(page);
+  const coupees = await page.evaluate(async () => {
+    const bad = [];
+    for (const [ri, rail] of [...document.querySelectorAll('.mj-rail')].entries()) {
+      if (rail.scrollWidth <= rail.clientWidth + 1) continue; // grands écrans : la ligne passe à la ligne, rien à défiler
+      for (const [k, cs] of [...rail.querySelectorAll('.minijeu-case')].entries()) {
+        cs.scrollIntoView({ inline: 'start', block: 'nearest', behavior: 'instant' });
+        await new Promise((r) => setTimeout(r, 100));
+        const R = rail.getBoundingClientRect(), f = cs.querySelector('.minijeu-fav').getBoundingClientRect();
+        if (f.left < R.left - 0.5) bad.push(ri + ':' + k + ' ' + Math.round(f.left - R.left));
+      }
+    }
+    return bad;
+  });
+  expect(coupees).toEqual([]);
+});
+
 test('Pastille « i » : fenêtre avec le nom, l’explication et la capture du jeu, sans lancer la partie @smoke', async ({ page }) => {
   await liste(page);
   const jeux = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom, titre: j.titre, aide: j.aide })));
