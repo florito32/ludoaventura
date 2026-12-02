@@ -1,4 +1,4 @@
-// v10.94 (demande du 02/12/2026) : nouveau fond vert feuillage derrière les écrans du jeu.
+// v10.95 (demande du 02/12/2026) : nouveau fond vert feuillage derrière les écrans du jeu.
 //  - l'image img/fond-vert.webp est le fond fixe de la page (derrière le contenu) ;
 //  - elle se charge vraiment (pas de fichier manquant) ;
 //  - aucun débordement horizontal sur la préparation de partie, aux 4 formats.
