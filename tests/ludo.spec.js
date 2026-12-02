@@ -1,7 +1,10 @@
-// Ludo, le guide (v6.9) : présentation au premier démarrage, didacticiel (bulle + flèche rouge),
-// aide quand on touche Ludo pendant une partie.
+// Ludo, le guide (v6.9) : didacticiel (bulle + flèche rouge) qui démarre seul au premier lancement (v10.91 : sa première bulle
+// montre la pastille de Ludo, en bas à gauche), aide quand on touche Ludo pendant une partie.
 const { test, expect } = require('@playwright/test');
 const A = require('./aide');
+
+// Ici, c'est le premier lancement qu'on teste : Ludo ne s'est pas encore présenté (la configuration le suppose présenté pour les autres tests).
+test.use({ storageState: { cookies: [], origins: [] } });
 
 const bulle = (page) => page.locator('#ludo-bulle');
 const texte = (page) => page.locator('#ludo-texte');
@@ -29,33 +32,61 @@ async function bulleSansBouton(page) {
   }
 }
 
-test('premier démarrage : Ludo se présente, « Non merci » ne le remontre plus', async ({ page }) => {
+test('premier démarrage : le didacticiel démarre seul et montre la pastille de Ludo ; « Arrêter le guide » ne le remontre plus', async ({ page }) => {
   await page.goto('./');
   await expect(texte(page)).toContainText('je suis Ludo');
-  await expect(page.locator('#ludo-fleche')).toBeHidden();
-  await page.getByRole('button', { name: 'Non merci' }).click();
+  await expect(texte(page)).toContainText('en bas à gauche de chaque page');
+  await expect(page.locator('#ludo-bouton')).toBeVisible();
+  // v10.91 : la pastille est montrée soit par la flèche rouge, soit (écran où il y a la place) par la queue de la bulle, posée juste au-dessus.
+  if ((await bulle(page).getAttribute('data-queue')) === 'bas-gauche') {
+    const b = await bulle(page).boundingBox(), l = await page.locator('#ludo-bouton').boundingBox();
+    expect(b.y + b.height, 'bulle au-dessus de la pastille').toBeLessThanOrEqual(l.y);
+    expect(l.x + l.width / 2, 'pastille sous la queue').toBeLessThan(b.x + b.width);
+    await expect(page.locator('#ludo-fleche')).toBeHidden();
+  } else {
+    await flecheSur(page, '#ludo-bouton');
+  }
+  // v10.91 : plus de bouton « Didacticiel avec Ludo » sur l'accueil.
+  await expect(page.getByRole('button', { name: 'Didacticiel avec Ludo' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Arrêter le guide' }).click();
   await expect(bulle(page)).toBeHidden();
   await page.reload();
   await page.waitForTimeout(500);
   await expect(bulle(page)).toBeHidden();
-  // Le bouton de l'accueil relance le didacticiel.
-  await page.getByRole('button', { name: 'Didacticiel avec Ludo' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('ludo-vu'))).toBe('1');
+});
+
+test('premier démarrage : la bulle ne gêne pas Paramètres ; elle revient à l’accueil', async ({ page }) => {
+  await page.goto('./');
+  await expect(bulle(page)).toBeVisible();
+  await page.locator('#btn-parametres').click();
+  await expect(page.locator('#ecran-compte')).toBeVisible();
+  await expect(bulle(page)).toBeHidden();
+  await expect(page.locator('#ludo-fleche')).toBeHidden();
+  await page.locator('#ecran-compte [data-retour-accueil]').click();
+  await expect(page.locator('#ecran-accueil')).toBeVisible();
+  await expect(texte(page)).toContainText('Commencer l’aventure'); // la pastille est déjà présentée : le didacticiel reprend à l'étape suivante
+});
+
+test('premier démarrage : « On y va » passe à « Commencer l’aventure »', async ({ page }) => {
+  await page.goto('./');
+  await page.getByRole('button', { name: 'On y va' }).click();
   await expect(texte(page)).toContainText('Commencer l’aventure');
   await flecheSur(page, '#btn-commencer');
 });
 
-test('premier démarrage : « Commencer l’aventure » sans répondre referme la présentation', async ({ page }) => {
+test('premier démarrage : « Commencer l’aventure » sans lire la bulle fait passer le didacticiel à l’étape suivante', async ({ page }) => {
   await page.goto('./');
   await expect(bulle(page)).toBeVisible();
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
-  await expect(bulle(page)).toBeHidden();
+  await expect(texte(page)).toContainText('Suivre ma progression');
   await expect(page.locator('#ludo-bouton')).toBeVisible();
 });
 
 test('didacticiel : préparation et premier tour, flèche et bulle à chaque étape @smoke', async ({ page }) => {
   await A.rapide(page);
   await page.goto('./');
-  await page.getByRole('button', { name: 'Oui, guide-moi' }).click();
+  await page.getByRole('button', { name: 'On y va' }).click();
   await flecheSur(page, '#btn-commencer');
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
 
@@ -116,6 +147,8 @@ test('didacticiel : préparation et premier tour, flèche et bulle à chaque ét
 });
 
 test('pendant une partie : toucher Ludo donne l’aide de l’étape, qui se referme une fois l’action faite', async ({ page }) => {
+  // Premier démarrage déjà passé (sinon le didacticiel automatique, v10.91, parlerait pendant la préparation).
+  await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
   await A.lancerPartie(page, { joueurs: 2 });
   const ludo = page.getByRole('button', { name: /Ludo, ton guide/ });
   await expect(ludo).toBeVisible();
@@ -143,7 +176,7 @@ test('pendant une partie : toucher Ludo donne l’aide de l’étape, qui se ref
 
 test('didacticiel : continue après un rechargement de la page', async ({ page }) => {
   await page.goto('./');
-  await page.getByRole('button', { name: 'Oui, guide-moi' }).click();
+  await page.getByRole('button', { name: 'On y va' }).click();
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
   await expect(texte(page)).toContainText('Suivre ma progression');
   await page.reload();
@@ -159,7 +192,7 @@ for (const taille of [null, { width: 360, height: 640 }, { width: 915, height: 4
     if (taille) await page.setViewportSize(taille);
     await page.goto('./');
     for (const etape of ['presentation', 'didacticiel']) {
-      if (etape === 'didacticiel') await page.getByRole('button', { name: 'Oui, guide-moi' }).click();
+      if (etape === 'didacticiel') await page.getByRole('button', { name: 'On y va' }).click();
       await expect(bulle(page)).toBeVisible();
       await page.waitForTimeout(300);
       const m = await page.evaluate(() => {
@@ -189,6 +222,9 @@ test('écran de 320 px : la bulle de Ludo ne cache ni « Mon compte » ni « Par
     const chevauche = b.x < r.x + r.width && b.x + b.width > r.x && b.y < r.y + r.height && b.y + b.height > r.y;
     expect(chevauche, 'la bulle cache ' + id).toBe(false);
   }
+  // v10.91 : elle ne cache pas non plus la pastille de Ludo (en bas à gauche).
+  const l = await page.locator('#ludo-bouton').boundingBox();
+  expect(b.x < l.x + l.width && b.x + b.width > l.x && b.y < l.y + l.height && b.y + b.height > l.y, 'la bulle cache la pastille de Ludo').toBe(false);
   // Le rouage se touche sans fermer la bulle.
   await page.locator('#btn-parametres').click({ trial: true });
   await ctx.close();

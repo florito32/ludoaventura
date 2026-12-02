@@ -68,6 +68,15 @@
   function majAccueil() {
     var badge = $('defi-badge');
     if (badge) badge.hidden = true;
+    // v10.91 (demande du 02/12/2026) : un petit coffre qui remue dans l'angle de « Mon compte » dès qu'un joueur du compte a un coffre
+    // à ouvrir (du jour, de niveau ou méga). Aucun nombre ; sans coffre à ouvrir, il n'apparaît pas.
+    var coffre = $('compte-coffre'), aide = $('compte-coffre-aide');
+    if (coffre) {
+      var l = joueurs(), attend = (l.length ? l.map(function (j) { return compte.pourJoueur(j.id); }) : [compte])
+        .some(function (v) { return v && v.coffresAOuvrir().length > 0; });
+      coffre.hidden = !attend;
+      if (aide) aide.hidden = !attend;
+    }
   }
 
   // ---------- Fenêtre d'ouverture d'un coffre ----------
@@ -419,7 +428,7 @@
     if (!vol) return;
     // v10.30 : plus de compteur sur l'accueil (ligne 453) : les étoiles filent vers le bouton du compte, où on les retrouve
     // dans la carte de chaque joueur.
-    var accueil = $('ecran-accueil'), cible = document.querySelector('#btn-compte .ico');
+    var accueil = $('ecran-accueil'), cible = document.querySelector('#btn-compte > .ico');
     if (!accueil || accueil.hidden || !cible) { finirGain(); return; }
     var n = vol.n;
     // « ⭐ +19 étoiles » au centre de l'écran, comme sur l'écran de fin, sans l'encadré.

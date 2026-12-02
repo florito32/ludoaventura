@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.92', date: '2026-12-02', changes: [
+    "Accueil épuré : la version n\u2019y est plus (elle est dans Paramètres › Aide, cliquable pour l\u2019auteur) et le pied de page de l\u2019accueil disparaît : plus de place en bas de l\u2019écran.",
+    "Le bouton « Didacticiel avec Ludo » quitte l\u2019accueil. Au tout premier lancement, le didacticiel démarre seul : Ludo montre sa pastille, en bas à gauche de chaque page (accueil compris), et dit de la toucher quand on a besoin d\u2019aide.",
+    "« Mon compte » : un petit coffre qui remue apparaît dans l\u2019angle de la pastille quand un coffre attend d\u2019être ouvert ; sans coffre à ouvrir, rien n\u2019apparaît.",
+    "Sur téléphone, le bonhomme de « Mon compte » est maintenant bien au centre de la pastille."
+  ] },
   { v: '10.91', date: '2026-12-02', changes: [
     "Mini-jeux : la liste est rangée en lignes par catégorie (Lettres, Chiffres, Quiz, Calcul, Multiplication, Écouter, Sons et phonèmes, 60 secondes, Attraper, Action, Relier) ; un jeu peut être dans plusieurs lignes. Sur téléphone, chaque ligne défile de droite à gauche.",
     "Une étoile en haut à gauche de chaque tuile met le jeu en favori : la ligne « Favoris » passe en premier.",

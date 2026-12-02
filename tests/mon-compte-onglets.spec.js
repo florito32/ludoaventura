@@ -438,5 +438,5 @@ test('Aide : le détail de la version (historique) n’apparaît que pour l’ad
   await page.locator('#btn-parametres').click();
   await page.locator('#onglet-aide').click();
   await expect(page.locator('#aide-version')).toHaveText(/^v\d+\.\d+$/);
-  await expect(page.locator('.version-badge')).toHaveCount(1); // le badge cliquable (historique) du pied de page, pour lui seul
+  await expect(page.locator('#panneau-aide .version-badge')).toHaveCount(1); // le badge cliquable (historique), pour lui seul (v10.91 : dans Aide, plus sur l'accueil)
 });

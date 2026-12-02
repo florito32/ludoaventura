@@ -181,6 +181,9 @@
       <button type="button" class="pastille pastille-compte" id="btn-compte">
         <svg class="ico" aria-hidden="true"><use href="#i-compte"/></svg>
         <span id="compte-pastille-texte">Mon compte</span><span class="visually-hidden" id="compte-pastille-aide"> : mes profils</span>
+        <!-- v10.91 (demande du 02/12/2026) : un petit coffre qui remue dans l'angle de la pastille quand un coffre attend d'être ouvert
+             (js/recompenses.js → majAccueil) ; sans coffre à ouvrir, rien n'apparaît. -->
+        <span class="compte-coffre" id="compte-coffre" hidden aria-hidden="true"><svg class="ico coffre-jour" aria-hidden="true"><use href="#i-coffre"/></svg></span><span class="visually-hidden" id="compte-coffre-aide" hidden> : un coffre t’attend</span>
       </button>
       <button type="button" class="pastille pastille-parametres" id="btn-parametres">
         <svg class="ico" aria-hidden="true"><use href="#i-rouage"/></svg>
@@ -197,8 +200,8 @@
         <button type="button" class="btn btn-bleu btn-defi" id="btn-defi"><span class="bd-ligne"><svg class="ico" aria-hidden="true"><use href="#i-defi"/></svg>Défi du jour</span><small class="bd-sous"><svg class="ico" aria-hidden="true"><use href="#i-etoile"/></svg>étoiles ×3</small></button>
         <!-- Mini-jeux (v10.41, js/minijeux.js) : on choisit un petit jeu et son profil, sans plateau ; 10 étoiles par partie terminée. -->
         <button type="button" class="btn btn-baby" id="btn-minijeux"><span aria-hidden="true">🎮</span> Mini-jeux</button>
-        <!-- Didacticiel : Ludo (l'aventurier de l'accueil) guide la préparation et le premier tour (js/ludo.js). -->
-        <button type="button" class="btn btn-secondaire" id="btn-didacticiel">Didacticiel avec Ludo</button>
+        <!-- v10.91 (demande du 02/12/2026) : plus de bouton « Didacticiel avec Ludo » sur l'accueil. Le didacticiel démarre tout seul
+             au premier lancement et montre la pastille de Ludo, en bas à gauche de chaque page (js/ludo.js). -->
       </div>
     </div>
   </section>
@@ -419,7 +422,8 @@
             <a class="btn btn-secondaire aide-lien" href="https://www.ludo-aventura.fr/pages/mentions-legales" target="_blank" rel="noopener">Mentions légales <span class="visually-hidden">(s’ouvre dans un nouvel onglet)</span></a>
             <button type="button" class="btn btn-secondaire aide-lien" id="btn-credits" aria-haspopup="dialog">Crédits</button>
           </div>
-          <p class="petit">Version du jeu : <strong id="aide-version"></strong></p>
+          <!-- v10.91 : la version a quitté l'accueil. Pour tous : le numéro ; pour l'administrateur : le numéro devient le bouton de l'historique (js/version.js). -->
+          <p class="petit">Version du jeu : <strong id="aide-version"></strong><span data-version data-remplace="aide-version"></span></p>
         </section>
       </div>
       <!-- Contact (v10.58, demande du 26/11/2026) : un seul outil, le formulaire de la boutique ludo-aventura.fr (page « Contact »).

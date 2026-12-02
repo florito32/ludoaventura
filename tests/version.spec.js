@@ -16,12 +16,16 @@ test('un joueur (invité ou autre compte) ne voit pas la version @smoke', async 
   await expect(page.locator('.version-badge')).toHaveCount(0);
 });
 
-test('le compte de l\'auteur voit la version et ouvre l\'historique au clic @smoke', async ({ page }) => {
-  await page.addInitScript((s) => { try { localStorage.setItem('ludoaventura-session', JSON.stringify(s)); } catch (e) { /* */ } }, session('FBorel64@gmail.com'));
+test('le compte de l\'auteur voit la version dans Paramètres › Aide (plus sur l\'accueil) et ouvre l\'historique au clic @smoke', async ({ page }) => {
+  await page.addInitScript((s) => { try { localStorage.setItem('ludoaventura-session', JSON.stringify(s)); localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } }, session('FBorel64@gmail.com'));
   await page.goto('./');
-  const badge = page.locator('.version-badge');
-  await badge.scrollIntoViewIfNeeded();
+  // v10.91 (demande du 02/12/2026) : l'accueil n'a plus de pied de page, donc plus de version.
+  await expect(page.locator('#ecran-accueil .version-badge, .pied p')).toBeHidden();
+  await page.locator('#btn-parametres').click();
+  await page.locator('#onglet-aide').click();
+  const badge = page.locator('#panneau-aide .version-badge');
   await expect(badge).toBeVisible();
+  await expect(page.locator('#aide-version')).toBeHidden(); // le badge prend la place du numéro simple
   await expect(badge).toHaveText(/^v\d+\.\d+ — historique des versions$/);
 
   await badge.click();

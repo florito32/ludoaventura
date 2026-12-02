@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '10.91';
+  var VERSION = '10.92';
 
   // L'historique (ce qui a changé à chaque version) est dans js/version-historique.js, chargé au premier clic.
 
@@ -48,6 +48,9 @@
     var admin = estAdmin();
     slots.forEach(function (slot) {
       slot.hidden = !admin;
+      // v10.91 : dans Paramètres › Aide, le badge de l'administrateur prend la place du numéro simple (data-remplace = id de ce numéro).
+      var remplace = slot.getAttribute('data-remplace') && document.getElementById(slot.getAttribute('data-remplace'));
+      if (remplace) remplace.hidden = admin;
       if (!admin || slot.querySelector('.version-badge')) return;
       var btn = document.createElement('button');
       btn.type = 'button';
