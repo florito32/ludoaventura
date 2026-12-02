@@ -266,3 +266,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 642 | Accueil téléphone : remonter un peu Mini-jeux, Défi, Aventure (le bouton plein écran passe dessus) | fait à valider (v10.94) — tests passés |
 | 643 | Mini-jeux : enlever la phrase « choisir un jeu et gagner 10 étoiles » | fait à valider (v10.94) — tests passés |
 | 644 | « Qui joue ? » d'un mini-jeu : supprimer « Joueur 1 · pion rouge » au-dessus du nom (hypothèse à valider : conservé à l'étape 1 de la préparation) | fait à valider (v10.94) — tests passés |
+| 645 | Demande du 02/12/2026 (12 h 12) : nouveau fond vert feuillage (Gemini_Generated_Image_d3mml…, dossier Téléchargements) intégré partout | fait à valider (v10.95) — choix : tous les écrans ; hypothèse : l'accueil garde sa scène peinte ; pied de page transparent ; tests passés (tests/fond-vert.spec.js, 4 formats) | ✅ local (4 formats) + CI |
