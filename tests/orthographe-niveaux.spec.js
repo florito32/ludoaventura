@@ -76,7 +76,8 @@ test('le niveau d\'orthographe se choisit sur l\'écran de la matière, et Exper
     return Math.max(document.documentElement.scrollHeight - innerHeight, c.scrollHeight - c.clientHeight);
   });
   expect(deborde).toBeLessThanOrEqual(1);
-  const boutons = await page.locator('#niveau-prog .pack span').evaluateAll((l) => l.some((e) => e.scrollWidth > e.clientWidth + 1));
+  // v10.95 : le niveau est une rangée de 10 étoiles ; elle doit tenir dans la largeur de l'écran.
+  const boutons = await page.locator('#niveau-prog').evaluate((e) => e.scrollWidth > e.clientWidth + 1);
   expect(boutons).toBe(false);
   await valider(page);
   // Thèmes puis questions, comme avant.

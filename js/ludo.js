@@ -104,7 +104,7 @@
         texte: 'Choisis ton aventure. Chacune a son objectif à atteindre ensemble avant d’arriver au volcan (pierres à tailler, épées à forger…). Puis « Lancer la partie ».' };
     }
     // Étape 2 : la matière, puis ses réglages (un écran ou deux selon la matière).
-    // v10.13 : « Valider » du dernier bandeau déroulant s'il est ouvert, sinon celui du bas ; les niveaux se choisissent via leur onglet.
+    // v10.92 : un seul écran ; « Valider » est celui du bas ; la rangée du niveau (étoiles) est montrée par Selecteur.onglet('niveau').
     valider = (window.Selecteur && window.Selecteur.boutonValider()) || $('btn-valider-reglages');
     var ongletNiveau = window.Selecteur && window.Selecteur.onglet('niveau');
     var mat = p.matiere[p.actif];
