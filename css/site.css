@@ -3154,3 +3154,35 @@ main { min-height: 0; overflow: hidden; }
   /* téléphone en paysage : trois panneaux plus étroits pour tenir en hauteur */
   .accueil-actions .btn-panneau { width: min(100%, 23vh * 4.4); align-self: flex-end; }
 }
+
+/* ---------- Didacticiel de Ludo (v10.99, js/didacticiel.js) ----------
+   Réglages choisis sur la page de test du 02/12/2026 : voile noir à 62 % (zone à toucher en clair), bulle BD à trait de 2 px
+   dont la queue part de la bouche de Ludo, flèche pleine jaune qui pulse, Ludo à gauche (150 px au plus). */
+.dida { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.dida[hidden] { display: none; }
+.dida-bloc { position: absolute; pointer-events: auto; }
+.dida-bloc[hidden] { display: none; }
+.dida-trou { position: absolute; pointer-events: none; transition: left .3s ease, top .3s ease, width .3s ease, height .3s ease; }
+.dida.sans-transition .dida-trou { transition: none; }
+.dida-queue { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.dida-ludo { position: absolute; bottom: 0; overflow: hidden; pointer-events: none; }
+.dida-ludo img { display: block; width: 100%; height: auto; }
+.dida-ludo.droite img { transform: scaleX(-1); }
+.dida-fleche { position: absolute; pointer-events: none; filter: drop-shadow(0 3px 2px rgb(0 0 0 / .45)); }
+.dida-fleche-anim { width: 100%; height: 100%; transform-origin: 50% 50%; animation: ludo-pulse .7s ease-in-out infinite alternate; }
+.dida-bulle { position: absolute; pointer-events: auto; box-sizing: border-box; background: #fffdf6; color: var(--encre);
+  border: 2px solid var(--encre); border-radius: 18px; padding: 10px 14px 12px; box-shadow: 4px 5px 0 rgb(0 0 0 / .25); max-width: calc(100vw - 16px); }
+.dida-bulle.apparait { animation: dida-apparait .25s ease-out; }
+@keyframes dida-apparait { from { opacity: 0; } to { opacity: 1; } }
+.dida-nom { margin: 0 0 2px; font: 800 .75rem/1 system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; color: #a11d1d; }
+.dida-texte { margin: 0; font-weight: 650; font-size: 17px; line-height: 1.3; }
+.dida-bulle.petit .dida-texte { font-size: 15px; line-height: 1.25; }
+.dida-reste { color: transparent; }
+.dida-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.dida-bas { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.dida-compteur { font-size: .78rem; font-weight: 800; opacity: .7; }
+.dida-actions { display: flex; gap: 6px; }
+.dida-actions .btn { min-height: 38px; padding: 4px 12px; font-size: .88rem; }
+.dida-actions .btn[hidden] { display: none; }
+.dida-bulle.petit .dida-bas { margin-top: 6px; }
+@media (prefers-reduced-motion: reduce) { .dida-fleche-anim, .dida-bulle.apparait { animation: none; } .dida-trou { transition: none; } }

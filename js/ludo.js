@@ -1,26 +1,15 @@
-// Ludo, le guide du jeu (v6.9) : l'aventurier au sac à dos de l'accueil.
-//  - Premier démarrage (v10.91, demande du 02/12/2026) : le didacticiel démarre tout seul sur l'accueil. Sa première bulle
-//    montre, avec la flèche rouge, la pastille au visage de Ludo, en bas à gauche de chaque page : « touche-moi si tu as
-//    besoin d'aide ». Il n'y a plus de bouton « Didacticiel » sur l'accueil.
-//  - Didacticiel : à chaque écran, une bulle de BD explique l'étape et une flèche rouge, qui grandit
-//    et rétrécit, montre où toucher ; il guide la préparation et le premier tour complet, puis se retire.
-//  - Hors didacticiel : Ludo attend en bas à gauche (pastille ; pied de page, sauf sur l'accueil qui n'en a plus) ; un toucher
-//    sur lui donne l'aide de l'étape en cours (bulle + flèche) ; « Compris » ou l'action faite referme la bulle.
+// Ludo, le guide du jeu (v6.9) : l'aventurier au sac à dos, en pastille ronde en bas à gauche de chaque page.
+//  - v10.99 (demande du 02/12/2026) : le didacticiel du premier lancement (compte, joueur, étoiles, coffres, trois boutons de
+//    l'accueil) est refait dans js/didacticiel.js : Ludo y parle avec une bulle qui part de sa bouche, sur un fond voilé.
+//  - Ici, l'aide à la demande : un toucher sur Ludo donne l'aide de l'étape en cours (bulle + flèche rouge) ; « Compris » ou
+//    l'action faite referme la bulle. L'aide couvre la préparation de la partie et le plateau.
 // Ludo lit l'état de la partie (window.Aventura.partie, js/plateau.js) sans le modifier.
 (function () {
   'use strict';
 
   var $ = function (id) { return document.getElementById(id); };
-  var CLE_VU = 'ludo-vu';      // localStorage : Ludo s'est déjà présenté (premier démarrage passé)
-  var CLE_TUTO = 'ludo-tuto';  // sessionStorage : didacticiel en cours (survit à un rechargement) ; 'pastille' = première bulle pas encore lue
-
-  function lire(stock, cle) { try { return window[stock].getItem(cle); } catch (e) { return null; } }
-  function ecrire(stock, cle, v) {
-    try { if (v === null) window[stock].removeItem(cle); else window[stock].setItem(cle, v); } catch (e) { /* stockage bloqué */ }
-  }
-
-  // mode : null (bulle fermée), 'tuto' (didacticiel), 'aide' (toucher sur Ludo), 'fin' (fin du didacticiel)
-  var etat = { mode: null, cle: null, touche: false, choix: null, pastille: false };
+  // mode : null (bulle fermée) ou 'aide' (toucher sur Ludo)
+  var etat = { mode: null, cle: null, touche: false, choix: null };
 
   // ---------- Éléments : bouton de Ludo (pied de page), bulle, flèche ----------
   var bouton = document.createElement('button');
@@ -71,11 +60,6 @@
   // par défaut (la flèche passe sur « Valider » dès que le joueur y a touché).
   function contexte() {
     var p = partie(), ecran = ecranVisible();
-    // v10.91 : première bulle du premier démarrage : la pastille de Ludo (en bas à gauche de chaque page).
-    if (etat.mode === 'tuto' && etat.pastille && ecran === 'ecran-accueil') {
-      return { cle: 'pastille', cible: bouton,
-        texte: 'Salut, je suis Ludo ! Touche-moi, en bas à gauche de chaque page, pour de l’aide.' };
-    }
     if (!p || !ecran) return null;
     if (ecran === 'ecran-accueil') {
       return { cle: 'accueil', cible: $('btn-commencer'),
@@ -234,11 +218,7 @@
     etat.cle = c.cle;
     etat.touche = false;
     etat.choix = c.choix || null;
-    var boutons = etat.mode === 'tuto'
-      ? [['Arrêter le guide', 'btn-secondaire', arreterTuto]]
-      : [['Compris', 'btn-principal', fermer]];
-    if (etat.mode === 'tuto' && c.cle === 'pastille') boutons.unshift(['On y va', 'btn-principal', pastilleVue]);
-    montrerBulle(c.texte, boutons);
+    montrerBulle(c.texte, [['Compris', 'btn-principal', fermer]]);
   }
 
   // Cible de la flèche : la zone de choix tant que le joueur n'y a pas touché, ensuite le bouton.
@@ -251,7 +231,7 @@
   // Place la flèche sur la cible et la bulle là où elle ne cache ni la cible ni la flèche.
   function placer() {
     if (bulle.hidden) return;
-    var c = etat.mode === 'tuto' || etat.mode === 'aide' ? contexte() : null;
+    var c = etat.mode === 'aide' ? contexte() : null;
     var cible = c && c.cle === etat.cle ? cibleActuelle(c) : null;
     var vw = window.innerWidth, vh = window.innerHeight;
     // Zones à ne pas cacher, avec leur poids : flèche et boutons d'action jamais, la cible le moins possible,
@@ -337,18 +317,6 @@
         }
       });
       largeurBulle(largeur);
-      // v10.91 : bulle de la pastille (premier démarrage) : de préférence au-dessus de la pastille, la queue de la bulle pointant
-      // sur elle (la flèche rouge est alors inutile). Sur les écrans trop étroits, ce coin est pris par les boutons : la bulle reste
-      // dans le ciel et la flèche rouge montre la pastille.
-      if (etat.mode === 'tuto' && etat.cle === 'pastille' && bouton.getClientRects().length) {
-        var bp = bouton.getBoundingClientRect();
-        [Math.min(250, largeur), largeur].forEach(function (l) {
-          largeurBulle(l);
-          var hb = bulle.offsetHeight;
-          candidats.push({ left: 8, top: bp.top - hb - 14, largeur: l, h: hb, queue: 'bas-gauche', sansFleche: true });
-        });
-        largeurBulle(largeur);
-      }
     } else {
       // Ailleurs : au-dessus du petit Ludo du pied de page de préférence, sinon ailleurs sur l'écran.
       var b = bouton.getBoundingClientRect();
@@ -365,69 +333,19 @@
       k.top = Math.min(Math.max(k.top, 8), vh - hk - 8);
       var boite = { left: k.left, right: k.left + l, top: k.top, bottom: k.top + hk };
       var cout = 0;
-      zones.forEach(function (z) { if (!(k.sansFleche && z === zoneFleche)) cout += commun(boite, z.r) * z.poids; });
+      zones.forEach(function (z) { cout += commun(boite, z.r) * z.poids; });
       if (cout < meilleur - 1) { meilleur = cout; choix = k; } // à égalité, l'ordre de préférence l'emporte
     });
     largeurBulle(choix.largeur || largeur);
     bulle.style.left = choix.left + 'px';
     bulle.style.top = choix.top + 'px';
     bulle.dataset.queue = choix.queue || '';
-    if (choix.sansFleche) fleche.hidden = true; // la queue de la bulle montre la pastille
   }
 
   // ---------- Modes ----------
-  // v10.91 : au tout premier lancement, le didacticiel démarre seul par la bulle qui montre la pastille de Ludo.
-  function lancerTuto(avecPastille) {
-    ecrire('localStorage', CLE_VU, '1');
-    ecrire('sessionStorage', CLE_TUTO, avecPastille ? 'pastille' : '1');
-    etat.mode = 'tuto';
-    etat.pastille = !!avecPastille;
-    etat.cle = null;
-    suivre();
-  }
-
-  // « On y va » : la bulle de la pastille est lue, le didacticiel continue (« Commencer l'aventure »…).
-  function pastilleVue() {
-    etat.pastille = false;
-    ecrire('sessionStorage', CLE_TUTO, '1');
-    etat.cle = null;
-    suivre();
-  }
-
-  function arreterTuto() {
-    ecrire('sessionStorage', CLE_TUTO, null);
-    etat.pastille = false;
-    fermer();
-  }
-
-  // Le didacticiel s'arrête après le premier tour complet (dé lancé, joueur suivant ou fin de partie).
-  function premierTourFini() {
-    var p = partie();
-    return p && p.regles && ecranVisible() === 'ecran-plateau' && p.regles.historique.length >= 1 &&
-      (p.regles.etape === 'piocher' || p.regles.etape === 'fin');
-  }
-
-  function finTuto() {
-    ecrire('sessionStorage', CLE_TUTO, null);
-    etat.mode = 'fin';
-    etat.cle = null;
-    fleche.hidden = true;
-    montrerBulle('Bravo, tu sais jouer ! Continue jusqu’au volcan. Si tu as besoin d’aide, touche-moi, en bas à gauche.', [
-      ['Compris', 'btn-principal', fermer]
-    ]);
-  }
-
   // Suit l'état du jeu : nouvelle bulle quand l'étape change (didacticiel), fermeture de l'aide une fois l'action faite.
   function suivre() {
-    if (etat.mode === 'tuto') {
-      if (etat.pastille && ecranVisible() !== 'ecran-accueil') pastilleVue(); // parti de l'accueil sans lire : on passe à la suite
-      if (premierTourFini()) { finTuto(); return; }
-      var c = contexte();
-      if (c && c.cle !== etat.cle) montrerEtape(c);
-      else if (!c && !bulle.hidden) { // v10.91 : écran sans étape de didacticiel (Paramètres, Mon compte…) : la bulle s'efface, elle revient au retour
-        bulle.hidden = true; fleche.hidden = true; bouton.classList.remove('parle'); etat.cle = null;
-      } else placer();
-    } else if (etat.mode === 'aide') {
+    if (etat.mode === 'aide') {
       var a = contexte();
       if (!a || a.cle !== etat.cle) fermer(); else placer();
     } else if (!bulle.hidden) {
@@ -437,8 +355,8 @@
 
   // Toucher Ludo : aide de l'étape en cours (ou rappel de l'étape pendant le didacticiel).
   function aider() {
-    if (etat.mode === 'tuto') { var t = contexte(); if (t) montrerEtape(t); return; }
-    if (etat.mode === 'aide' || etat.mode === 'fin') { fermer(); return; }
+    if (window.Didacticiel && window.Didacticiel.actif()) return; // le didacticiel parle déjà : Ludo ne double pas sa bulle
+    if (etat.mode === 'aide' && !bulle.hidden) { fermer(); return; }
     var c = contexte();
     if (!c) return;
     etat.mode = 'aide';
@@ -459,23 +377,12 @@
   }, true);
   document.addEventListener('change', function () { setTimeout(suivre, 0); }, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && !bulle.hidden) {
-      if (etat.mode === 'tuto') arreterTuto(); else fermer();
-    }
+    if (e.key === 'Escape' && !bulle.hidden) fermer();
   });
   window.addEventListener('resize', placer);
 
   // L'état du jeu change au fil des touchers et des animations : on le relit régulièrement (léger).
   setInterval(suivre, 250);
 
-  // Démarrage : didacticiel en cours (page rechargée), ou didacticiel automatique au tout premier lancement.
-  var enCours = lire('sessionStorage', CLE_TUTO);
-  if (enCours) { etat.mode = 'tuto'; etat.pastille = enCours === 'pastille'; suivre(); }
-  else if (!lire('localStorage', CLE_VU) && ecranVisible() === 'ecran-accueil') {
-    // Laisse l'accueil se dessiner avant que Ludo ne parle.
-    if (document.readyState === 'complete') lancerTuto(true);
-    else window.addEventListener('load', function () { if (etat.mode === null && ecranVisible() === 'ecran-accueil') lancerTuto(true); });
-  }
-
-  window.Ludo = { contexte: contexte, lancer: lancerTuto, aider: aider, fermer: fermer, etat: etat };
+  window.Ludo = { contexte: contexte, aider: aider, fermer: fermer, etat: etat };
 })();
