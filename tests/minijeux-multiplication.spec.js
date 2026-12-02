@@ -21,7 +21,7 @@ const debordements = (page) => page.evaluate(() => {
 });
 async function ouvrir(page, nom) {
   if (await page.locator('#btn-minijeux').isVisible()) await page.locator('#btn-minijeux').click(); // déjà sur la liste sinon
-  await page.locator('.minijeu-carte', { hasText: nom }).click();
+  await page.locator('.minijeu-carte', { hasText: nom }).first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText(nom);
 }
@@ -47,7 +47,7 @@ test('Course aux étoiles : tables, 3 réponses, 30 bonnes réponses, +10 étoil
   await accueil(page);
   const avant = await compte(page);
   await page.locator('#btn-minijeux').click();
-  await expect(page.locator('.minijeu-carte', { hasText: 'Course aux étoiles' })).not.toContainText('+10');
+  await expect(page.locator('.minijeu-carte', { hasText: 'Course aux étoiles' }).first()).not.toContainText('+10');
   expect(await debordements(page)).toEqual([]);
   await demarrerEtoiles(page, [3]);
   expect(await debordements(page)).toEqual([]);

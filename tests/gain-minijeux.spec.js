@@ -25,7 +25,7 @@ async function finirFabrique(page) {
 }
 async function lancerFabrique(page) {
   await page.locator('#btn-minijeux').click();
-  await page.locator('.minijeu-carte[data-jeu="fabrique"]').click();
+  await page.locator('.minijeu-carte[data-jeu="fabrique"]').first().click();
   await quiJoue(page);
 }
 const total = (page) => page.evaluate(() => JSON.parse(localStorage.getItem('ludoaventura-etoiles')).total);

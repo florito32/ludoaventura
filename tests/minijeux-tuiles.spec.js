@@ -28,16 +28,17 @@ const debordements = (page) => page.evaluate(() => {
 test('Mini-jeux : de petites tuiles (icône + nom), une pastille « i » ronde à fond rouge à côté de chacune @smoke', async ({ page }) => {
   await liste(page);
   const jeux = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom })));
-  await expect(page.locator('.minijeu-carte')).toHaveCount(jeux.length);
-  await expect(page.locator('.minijeu-info')).toHaveCount(jeux.length);
+  // v10.91 : un jeu peut figurer dans plusieurs lignes ; chacun est au moins une fois dans la liste.
+  const ids = await page.locator('.minijeu-carte').evaluateAll((l) => [...new Set(l.map((e) => e.dataset.jeu))]);
+  expect(ids.sort()).toEqual(jeux.map((j) => j.id).sort());
   for (const j of jeux) {
-    const tuile = page.locator('.minijeu-carte[data-jeu="' + j.id + '"]');
+    const tuile = page.locator('.minijeu-carte[data-jeu="' + j.id + '"]').first();
     await expect(tuile).toHaveText(new RegExp('^\\s*\\S*\\s*' + j.nom.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*$')); // l'icône et le nom, rien d'autre
     await expect(tuile).not.toContainText('+10');
     const t = await tuile.boundingBox();
     expect(t.width).toBeLessThanOrEqual(130); // petite tuile : on en voit beaucoup d'un coup
     expect(t.height).toBeLessThanOrEqual(110);
-    const i = page.locator('.minijeu-info[data-info="' + j.id + '"]');
+    const i = page.locator('.minijeu-info[data-info="' + j.id + '"]').first();
     await expect(i).toHaveText('i');
     await expect(i).toHaveAccessibleName(/Comment on joue à .+ \?/);
     const style = await i.evaluate((e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { fond: s.backgroundColor, texte: s.color, rond: s.borderRadius, l: Math.round(r.width), h: Math.round(r.height) }; });
@@ -47,19 +48,19 @@ test('Mini-jeux : de petites tuiles (icône + nom), une pastille « i » ronde �
     expect(style.l).toBe(style.h);
     expect(style.l).toBeLessThanOrEqual(32);
   }
-  // Plusieurs tuiles sur la même rangée, quel que soit le format.
-  const hauts = await page.locator('.minijeu-carte').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
+  // Plusieurs tuiles sur la même ligne, quel que soit le format (même si certaines sont à faire défiler sur téléphone).
+  const hauts = await page.locator('.mj-ligne[data-cat="lettres"] .minijeu-carte').evaluateAll((l) => l.map((e) => Math.round(e.getBoundingClientRect().top)));
   expect(hauts.filter((h) => h === hauts[0]).length).toBeGreaterThanOrEqual(3);
   expect(await debordements(page)).toEqual([]);
 });
 
 test('Pastille « i » : fenêtre avec le nom, l’explication et la capture du jeu, sans lancer la partie @smoke', async ({ page }) => {
   await liste(page);
-  const jeux = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom, aide: j.aide })));
+  const jeux = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom, titre: j.titre, aide: j.aide })));
   const fenetre = page.locator('#minijeu-info');
   await expect(fenetre).toBeHidden();
   for (const j of jeux) {
-    await page.locator('.minijeu-info[data-info="' + j.id + '"]').click();
+    await page.locator('.minijeu-info[data-info="' + j.id + '"]').first().click();
     await expect(fenetre).toBeVisible();
     await expect(page.getByRole('dialog', { name: j.nom })).toBeVisible();
     await expect(fenetre.locator('#minijeu-info-texte')).toHaveText(j.aide);
@@ -80,24 +81,24 @@ test('Pastille « i » : fenêtre avec le nom, l’explication et la capture du 
 test('Fenêtre « i » : se ferme avec Échap et avec un clic à côté ; la tuile lance toujours le jeu', async ({ page }) => {
   await liste(page);
   const fenetre = page.locator('#minijeu-info');
-  await page.locator('.minijeu-info[data-info="fabrique"]').click();
+  await page.locator('.minijeu-info[data-info="fabrique"]').first().click();
   await expect(fenetre).toBeVisible();
   await expect(fenetre.locator('h2')).toHaveText('La fabrique à mots');
   await expect(fenetre.locator('#minijeu-info-texte')).toHaveText('Fabrique des mots avec des lettres et des sons, puis écoute-les.');
   await page.keyboard.press('Escape');
   await expect(fenetre).toBeHidden();
-  await page.locator('.minijeu-info[data-info="sons"]').click();
+  await page.locator('.minijeu-info[data-info="sons"]').first().click();
   await expect(fenetre).toBeVisible();
   await fenetre.evaluate((e) => e.click()); // clic sur le fond grisé (la cible est la fenêtre elle-même)
   await expect(fenetre).toBeHidden();
-  await page.locator('.minijeu-carte[data-jeu="fabrique"]').click();
+  await page.locator('.minijeu-carte[data-jeu="fabrique"]').first().click();
   await quiJoue(page);
   await expect(page.locator('#titre-minijeu')).toHaveText('La fabrique à mots');
 });
 
 test('Chaque mini-jeu a sa capture d’écran (img/minijeux/<id>.webp)', async ({ page, request }) => {
   await liste(page);
-  const ids = await page.evaluate(() => window.Minijeux.JEUX.map((j) => j.id));
+  const ids = await page.evaluate(() => [...new Set(window.Minijeux.JEUX.map((j) => j.capture || j.id))]); // les quiz partagent la capture « quiz »
   for (const id of ids) {
     const r = await request.get('img/minijeux/' + id + '.webp');
     expect(r.status(), 'capture manquante : python3 outils/captures_minijeux.py ' + id).toBe(200);

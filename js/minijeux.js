@@ -13,7 +13,8 @@
 // Liste (v10.54, demande du 25/11/2026) : une petite tuile par jeu (icône + nom, rien d'autre : les 10 étoiles sont dites en haut de
 // l'écran) avec, à côté, une pastille « i » rouge qui ouvre une fenêtre : nom du jeu, explication (champ « aide ») et capture d'écran
 // de la partie (img/minijeux/<id>.webp, faite par outils/captures_minijeux.py). Ça vaut pour tous les jeux de JEUX, y compris les futurs.
-// Pour en ajouter un : une ligne dans JEUX (+ sa capture : python3 outils/captures_minijeux.py <id>), et soit sa fonction de départ dans DEPARTS (elle rend { carte, titre… }), soit un champ
+// v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec étoile « favori » et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
+// Pour en ajouter un : une ligne dans JEUX (avec « cats » et « mots ») (+ sa capture : python3 outils/captures_minijeux.py <id>), et soit sa fonction de départ dans DEPARTS (elle rend { carte, titre… }), soit un champ
 // « module » : un script qui expose window.X.monter(hote, { fini(gagne, ligneHtml) }) et rend { detruire() }.
 (function () {
   'use strict';
@@ -23,35 +24,69 @@
   var ETOILES = 10; // par partie terminée, gagnée ou perdue
   var IMAGES = 'img/minijeux/'; // une capture d'écran par jeu : <id>.webp
   var JEUX = [
-    { id: 'fabrique', nom: 'La fabrique à mots', icone: '🏭', aide: 'Fabrique des mots avec des lettres et des sons, puis écoute-les.' },
-    { id: 'sons', nom: 'Les sons', icone: '👂', aide: 'Complète, trie, relie : trouve les sons des mots (phonèmes).' },
-    { id: 'etoiles', nom: 'Course aux étoiles', icone: '⭐', module: 'MJEtoiles', aide: 'Choisis la bonne réponse parmi trois, gagne des étoiles et bats ton record.' },
-    { id: 'aventure', nom: 'Aventure des multiplications', icone: '🏃', module: 'MJAventure', aide: 'Cours, saute et casse la caisse qui donne le nombre à trouver : il change à chaque fois et l’aventure ne s’arrête que quand tu n’as plus de cœur.' },
-    { id: 'quiz', nom: 'Quiz', icone: '❓', module: 'MJQuiz', aide: 'Histoire et Géographie : 10 ou 15 questions, 15 secondes pour répondre, un niveau de 1 à 10 à choisir.' },
-    { id: 'reperes', nom: 'Chasse aux lettres', icone: '🔎', module: 'MJReperes', aide: 'Trouve le plus de fois possible la lettre demandée en une minute : b ou d, m ou n…' },
-    { id: 'chiffres', nom: 'Attrape le chiffre', icone: '🎲', module: 'MJChiffres', aide: 'Trouve le plus de fois possible le chiffre demandé en une minute : 6 ou 9, 2 ou 5, 3 ou 8…' },
-    { id: 'bulles', nom: 'Les bulles', icone: '🫧', module: 'MJBulles', aide: 'Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand, puis d’autres arrivent. 10 niveaux (de 1 à 10 jusqu’à de 1 à 100), 1 minute, 3 cœurs.' },
-    { id: 'alphabet', nom: 'Alphabet dans l’ordre', icone: '🔤', module: 'MJAlphabet', aide: 'Éclate les bulles dans l’ordre de l’alphabet, de la première lettre à la dernière, puis d’autres arrivent. 1 minute, 3 cœurs.' },
-    { id: 'compte', nom: 'Compte les objets', icone: '🧮', module: 'MJCompte', aide: 'Compte les objets (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' },
-    { id: 'manque', nom: 'Le chiffre qui manque', icone: '❓', module: 'MJManque', aide: 'Trouve le chiffre qui manque dans une suite de quatre chiffres (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'ordre', nom: 'Du plus petit au plus grand', icone: '📶', module: 'MJOrdre', aide: 'Touche les quatre chiffres (de 1 à 10) du plus petit au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' },
-    { id: 'plus', nom: 'Où y en a-t-il le plus ?', icone: '⚖️', module: 'MJPlus', aide: 'Deux paniers : touche celui qui contient le plus d’objets (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'ajoute', nom: 'J’en ajoute', icone: '➕', module: 'MJAjoute', aide: 'Tu as quelques objets et on t’en donne encore : combien en as-tu en tout ? Touche le bon chiffre (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'doigts', nom: 'Les doigts', icone: '✋', module: 'MJDoigts', aide: 'Compte les doigts levés (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' },
-    { id: 'relier', nom: 'Relier dés et chiffres', icone: '🎲', module: 'MJRelier', aide: 'Touche un dé, puis le chiffre qui dit combien il a de points (de 1 à 6). 1 minute, 3 cœurs.' },
-    { id: 'entends', nom: 'J’entends le chiffre', icone: '👂', module: 'MJEntends', aide: 'Écoute le chiffre dit par la voix (🔊 pour le réécouter) et touche-le (de 1 à 10). 1 minute, 3 cœurs.' },
-    { id: 'lmanque', nom: 'La lettre qui manque', icone: '🔡', module: 'MJLManque', aide: 'Trouve la lettre qui manque dans une suite de quatre lettres de l’alphabet. 1 minute, 3 cœurs.' },
-    { id: 'lentends', nom: 'J’entends la lettre', icone: '🗣️', module: 'MJLEntends', aide: 'Écoute la lettre dite par la voix (🔊 pour la réécouter) et touche-la parmi quatre. 1 minute, 3 cœurs.' },
-    { id: 'premiere', nom: 'La première lettre', icone: '🍌', module: 'MJPremiere', aide: 'Regarde l’image : par quelle lettre commence son nom ? Touche-la parmi quatre (🔊 pour écouter le mot). 1 minute, 3 cœurs.' },
-    { id: 'grandes', nom: 'Grandes et petites', icone: '🔗', module: 'MJGrandes', aide: 'Touche une MAJUSCULE, puis la minuscule qui lui correspond : A et a, B et b… 1 minute, 3 cœurs.' },
-    { id: 'voyelle', nom: 'Voyelle ou consonne', icone: '🅰️', module: 'MJVoyelle', aide: 'Une lettre s’affiche : est-ce une voyelle (A, E, I, O, U) ou une consonne ? Touche le bon bouton. 1 minute, 3 cœurs.' },
-    { id: 'syllabes', nom: 'Les syllabes', icone: '🗣️', module: 'MJSyllabes', aide: 'Écoute la syllabe dite par la voix (🔊 pour la réécouter) : ba, di, mo… Touche-la parmi quatre. 1 minute, 3 cœurs.' },
-    { id: 'ecritures', nom: 'Un son, des écritures', icone: '✏️', module: 'MJEcritures', aide: 'Écoute le son dit par la voix (🔊 pour le réécouter) : in, an, o… Touche une façon de l’écrire parmi quatre : IN, AIN, UN… 1 minute, 3 cœurs.' }
+    { id: 'fabrique', nom: 'La fabrique à mots', icone: '🏭', cats: ['lettres', 'ecouter', 'phonemes'], mots: 'mots écrire lire syllabes lettres sons écouter', aide: 'Fabrique des mots avec des lettres et des sons, puis écoute-les.' },
+    { id: 'sons', nom: 'Les sons', icone: '👂', cats: ['ecouter', 'phonemes', 'relier'], mots: 'phonèmes sons écouter oreille mots', aide: 'Complète, trie, relie : trouve les sons des mots (phonèmes).' },
+    { id: 'etoiles', nom: 'Course aux étoiles', icone: '⭐', cats: ['calcul', 'multiplication'], mots: 'multiplication tables calcul mathématiques maths réponse choix', module: 'MJEtoiles', aide: 'Choisis la bonne réponse parmi trois, gagne des étoiles et bats ton record.' },
+    { id: 'aventure', nom: 'Aventure des multiplications', icone: '🏃', cats: ['calcul', 'multiplication', 'action'], mots: 'multiplication tables calcul mathématiques maths plateforme saut course cœurs', module: 'MJAventure', aide: 'Cours, saute et casse la caisse qui donne le nombre à trouver : il change à chaque fois et l’aventure ne s’arrête que quand tu n’as plus de cœur.' },
+    { id: 'reperes', nom: 'Chasse aux lettres', icone: '🔎', cats: ['lettres', 'minute', 'attraper'], mots: 'b d m n lettres repérer observer chercher attraper', module: 'MJReperes', aide: 'Trouve le plus de fois possible la lettre demandée en une minute : b ou d, m ou n…' },
+    { id: 'chiffres', nom: 'Attrape le chiffre', icone: '🎲', cats: ['chiffres', 'minute', 'attraper'], mots: 'chiffres 6 9 repérer observer chercher attraper nombres', module: 'MJChiffres', aide: 'Trouve le plus de fois possible le chiffre demandé en une minute : 6 ou 9, 2 ou 5, 3 ou 8…' },
+    { id: 'bulles', nom: 'Les bulles', icone: '🫧', cats: ['chiffres', 'minute', 'attraper'], mots: 'bulles éclater ordre nombres chiffres attraper', module: 'MJBulles', aide: 'Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand, puis d’autres arrivent. 10 niveaux (de 1 à 10 jusqu’à de 1 à 100), 1 minute, 3 cœurs.' },
+    { id: 'alphabet', nom: 'Alphabet dans l’ordre', icone: '🔤', cats: ['lettres', 'minute', 'attraper'], mots: 'bulles éclater alphabet ordre lettres attraper', module: 'MJAlphabet', aide: 'Éclate les bulles dans l’ordre de l’alphabet, de la première lettre à la dernière, puis d’autres arrivent. 1 minute, 3 cœurs.' },
+    { id: 'compte', nom: 'Compte les objets', icone: '🧮', cats: ['chiffres', 'calcul', 'minute'], mots: 'compter dénombrer objets nombres maths mathématiques', module: 'MJCompte', aide: 'Compte les objets (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' },
+    { id: 'manque', nom: 'Le chiffre qui manque', icone: '❓', cats: ['chiffres', 'minute'], mots: 'suite nombres chiffres manquant trou maths mathématiques', module: 'MJManque', aide: 'Trouve le chiffre qui manque dans une suite de quatre chiffres (de 1 à 10). 1 minute, 3 cœurs.' },
+    { id: 'ordre', nom: 'Du plus petit au plus grand', icone: '📶', cats: ['chiffres', 'minute'], mots: 'ranger classer petit grand nombres chiffres maths mathématiques', module: 'MJOrdre', aide: 'Touche les quatre chiffres (de 1 à 10) du plus petit au plus grand, puis d’autres arrivent. 1 minute, 3 cœurs.' },
+    { id: 'plus', nom: 'Où y en a-t-il le plus ?', icone: '⚖️', cats: ['chiffres', 'calcul', 'minute'], mots: 'comparer plus moins paniers nombres maths mathématiques', module: 'MJPlus', aide: 'Deux paniers : touche celui qui contient le plus d’objets (de 1 à 10). 1 minute, 3 cœurs.' },
+    { id: 'ajoute', nom: 'J’en ajoute', icone: '➕', cats: ['chiffres', 'calcul', 'minute'], mots: 'addition ajouter additionner calcul maths mathématiques', module: 'MJAjoute', aide: 'Tu as quelques objets et on t’en donne encore : combien en as-tu en tout ? Touche le bon chiffre (de 1 à 10). 1 minute, 3 cœurs.' },
+    { id: 'doigts', nom: 'Les doigts', icone: '✋', cats: ['chiffres', 'minute'], mots: 'compter mains doigts nombres maths', module: 'MJDoigts', aide: 'Compte les doigts levés (de 1 à 10) et touche le bon chiffre. 1 minute, 3 cœurs.' },
+    { id: 'relier', nom: 'Relier dés et chiffres', icone: '🎲', cats: ['chiffres', 'minute', 'relier'], mots: 'dés chiffres relier maths mathématiques', module: 'MJRelier', aide: 'Touche un dé, puis le chiffre qui dit combien il a de points (de 1 à 6). 1 minute, 3 cœurs.' },
+    { id: 'entends', nom: 'J’entends le chiffre', icone: '👂', cats: ['chiffres', 'ecouter', 'minute'], mots: 'écouter voix chiffres nombres', module: 'MJEntends', aide: 'Écoute le chiffre dit par la voix (🔊 pour le réécouter) et touche-le (de 1 à 10). 1 minute, 3 cœurs.' },
+    { id: 'lmanque', nom: 'La lettre qui manque', icone: '🔡', cats: ['lettres', 'minute'], mots: 'suite alphabet lettres manquante trou', module: 'MJLManque', aide: 'Trouve la lettre qui manque dans une suite de quatre lettres de l’alphabet. 1 minute, 3 cœurs.' },
+    { id: 'lentends', nom: 'J’entends la lettre', icone: '🗣️', cats: ['lettres', 'ecouter', 'minute'], mots: 'écouter voix lettres alphabet', module: 'MJLEntends', aide: 'Écoute la lettre dite par la voix (🔊 pour la réécouter) et touche-la parmi quatre. 1 minute, 3 cœurs.' },
+    { id: 'premiere', nom: 'La première lettre', icone: '🍌', cats: ['lettres', 'ecouter', 'minute'], mots: 'image mot première lettre écouter', module: 'MJPremiere', aide: 'Regarde l’image : par quelle lettre commence son nom ? Touche-la parmi quatre (🔊 pour écouter le mot). 1 minute, 3 cœurs.' },
+    { id: 'grandes', nom: 'Grandes et petites', icone: '🔗', cats: ['lettres', 'minute', 'relier'], mots: 'majuscules minuscules relier lettres', module: 'MJGrandes', aide: 'Touche une MAJUSCULE, puis la minuscule qui lui correspond : A et a, B et b… 1 minute, 3 cœurs.' },
+    { id: 'voyelle', nom: 'Voyelle ou consonne', icone: '🅰️', cats: ['lettres', 'minute'], mots: 'voyelles consonnes lettres grammaire', module: 'MJVoyelle', aide: 'Une lettre s’affiche : est-ce une voyelle (A, E, I, O, U) ou une consonne ? Touche le bon bouton. 1 minute, 3 cœurs.' },
+    { id: 'syllabes', nom: 'Les syllabes', icone: '🗣️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'syllabe écouter voix sons lire', module: 'MJSyllabes', aide: 'Écoute la syllabe dite par la voix (🔊 pour la réécouter) : ba, di, mo… Touche-la parmi quatre. 1 minute, 3 cœurs.' },
+    { id: 'ecritures', nom: 'Un son, des écritures', icone: '✏️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'son écritures orthographe écouter voix lire', module: 'MJEcritures', aide: 'Écoute le son dit par la voix (🔊 pour le réécouter) : in, an, o… Touche une façon de l’écrire parmi quatre : IN, AIN, UN… 1 minute, 3 cœurs.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function ico(id, cl) { return '<svg class="ico ' + (cl || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  // ---------- Les lignes (catégories) ----------
+  // v10.91 (demande du 02/12/2026) : la liste est faite de lignes, une par catégorie ; un jeu peut être dans plusieurs lignes
+  // (champ « cats » de JEUX). Sur téléphone une ligne défile de droite à gauche ; sur tablette et ordinateur elle passe à la ligne.
+  // Les lignes « Favoris » (étoile de chaque tuile) et « Quiz » sont fabriquées ; les mots-clés « mots » ne servent qu'à la recherche.
+  var CATEGORIES = [
+    { id: 'lettres', nom: 'Lettres', icone: '🔤' },
+    { id: 'chiffres', nom: 'Chiffres', icone: '🔢' },
+    { id: 'quiz', nom: 'Quiz', icone: '❓' },
+    { id: 'calcul', nom: 'Calcul', icone: '➕' },
+    { id: 'multiplication', nom: 'Multiplication', icone: '✖️' },
+    { id: 'ecouter', nom: 'Écouter', icone: '👂' },
+    { id: 'phonemes', nom: 'Sons et phonèmes', icone: '🔊' },
+    { id: 'minute', nom: '60 secondes', icone: '⏱️' },
+    { id: 'attraper', nom: 'Attraper', icone: '👆' },
+    { id: 'action', nom: 'Action', icone: '🏃' },
+    { id: 'relier', nom: 'Relier', icone: '🔗' }
+  ];
+  var FAVORIS = { id: 'favoris', nom: 'Favoris', icone: '⭐' };
+  // Quiz éclatés (v10.91) : « Quiz Culture générale » (tous les thèmes), puis un quiz par période d'Histoire et par famille de Géographie.
+  // Chaque tuile ouvre une préparation qui ne demande que le niveau (1 à 10), puis la partie (js/mj-quiz.js, option « quiz »).
+  var NOMS_COURTS = { xix: 'XIXe siècle' }; // « Révolution et XIXe siècle » est trop long pour une tuile
+  (function quizParThemes() {
+    var H = window.Histoire, G = window.Geographie;
+    JEUX.push({ id: 'quiz-culture', nom: 'Quiz Culture générale', icone: '🧠', module: 'MJQuiz', quiz: { matiere: 'culture', sous: 'general' }, capture: 'quiz',
+      cats: ['quiz'], mots: 'culture générale tous les thèmes histoire géographie questions',
+      aide: 'Des questions de tous les thèmes des quiz (Histoire et Géographie), 10 ou 15 questions, 15 secondes pour répondre. Tu choisis seulement ton niveau de 1 à 10.' });
+    [['histoire', 'Histoire', H], ['geographie', 'Géo', G]].forEach(function (m) {
+      (m[2] ? m[2].FAMILLES : []).forEach(function (f) {
+        var court = NOMS_COURTS[f.id] || f.nom, gros = m[0] === 'histoire' ? 'Histoire' : 'Géographie';
+        JEUX.push({ id: 'quiz-' + m[0] + '-' + f.id, nom: 'Quiz ' + (m[0] === 'histoire' ? '' : 'Géo ') + court, titre: 'Quiz ' + gros + ' : ' + f.nom, icone: f.icone, module: 'MJQuiz',
+          quiz: { matiere: m[0], sous: f.id }, capture: 'quiz', cats: ['quiz'], mots: gros.toLowerCase() + ' ' + f.nom.toLowerCase() + ' questions culture',
+          aide: gros + ' : ' + f.nom + '. 10 ou 15 questions, 15 secondes pour répondre. Tu choisis seulement ton niveau de 1 à 10.' });
+      });
+    });
+  })();
   function jeuDe(id) { return JEUX.filter(function (j) { return j.id === id; })[0] || null; }
   function nomJoueur(id) {
     var J = window.Joueurs, j = J && R && J.trouver(R.compte.etat, id);
@@ -59,15 +94,77 @@
   }
 
   // ---------- La liste ----------
+  // Favoris : les identifiants des jeux marqués d'une étoile, gardés sur cet appareil (clé « ludoaventura-mj-favoris »).
+  var CLE_FAVORIS = 'ludoaventura-mj-favoris';
+  function lireFavoris() {
+    try { var l = JSON.parse(localStorage.getItem(CLE_FAVORIS) || '[]'); return Array.isArray(l) ? l.filter(function (id) { return !!jeuDe(id); }) : []; } catch (e) { return []; }
+  }
+  function ecrireFavoris(l) { try { localStorage.setItem(CLE_FAVORIS, JSON.stringify(l)); } catch (e) { /* stockage interdit : les favoris restent en mémoire */ memoire = l; } }
+  var memoire = null; // repli si le stockage est interdit
+  function favoris() { return memoire || lireFavoris(); }
+  function basculerFavori(id) {
+    var l = favoris(), k = l.indexOf(id);
+    if (k >= 0) l.splice(k, 1); else l.push(id);
+    memoire = null; ecrireFavoris(l);
+    return k < 0; // vrai = vient d'être ajouté
+  }
+
+  function tuile(j, fav) {
+    return '<div class="minijeu-case"><button type="button" class="minijeu-carte" data-jeu="' + j.id + '"><span class="minijeu-ico" aria-hidden="true">' + j.icone + '</span>' +
+      '<span class="minijeu-nom">' + esc(j.nom) + '</span></button>' +
+      '<button type="button" class="minijeu-fav" data-fav="' + j.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + (fav ? 'Retirer ' : 'Mettre ') + esc(j.titre || j.nom) + (fav ? ' des favoris' : ' en favori') + '">' +
+      '<span aria-hidden="true">' + (fav ? '★' : '☆') + '</span></button>' +
+      '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button></div>';
+  }
+  function ligne(cat, jeux, fav) {
+    return '<section class="mj-ligne" data-cat="' + cat.id + '" aria-labelledby="mj-t-' + cat.id + '"><h3 class="mj-ligne-titre" id="mj-t-' + cat.id + '"><span aria-hidden="true">' + cat.icone + '</span> ' + esc(cat.nom) + '</h3>' +
+      '<div class="mj-rail" role="group" aria-label="' + esc(cat.nom) + '">' + jeux.map(function (j) { return tuile(j, fav.indexOf(j.id) >= 0); }).join('') + '</div></section>';
+  }
+  // Recherche : minuscules, sans accents ; chaque mot tapé doit être le début d'un mot du nom, d'un mot-clé ou d'une catégorie du jeu.
+  function mots(t) { return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').split(/[^a-z0-9]+/).filter(Boolean); }
+  function nomsCats(j) { return (j.cats || []).map(function (id) { var c = CATEGORIES.filter(function (x) { return x.id === id; })[0]; return c ? c.nom : ''; }).join(' '); }
+  function trouver(requete) {
+    var q = mots(requete);
+    if (!q.length) return [];
+    return JEUX.filter(function (j) {
+      var foin = mots(j.nom + ' ' + (j.titre || '') + ' ' + (j.mots || '') + ' ' + nomsCats(j));
+      return q.every(function (m) { return foin.some(function (w) { return w.indexOf(m) === 0; }); });
+    });
+  }
+  function resultats(requete, fav) {
+    var l = trouver(requete);
+    if (!l.length) return '<p class="mj-aucun" role="status">Aucun jeu ne correspond à « ' + esc(requete.trim()) + ' ». Essaie un autre mot : lettres, chiffres, quiz, multiplication…</p>';
+    return '<p class="mj-nombre" role="status">' + l.length + (l.length > 1 ? ' jeux trouvés' : ' jeu trouvé') + '</p><div class="mj-rail mj-trouves" role="group" aria-label="Jeux trouvés">' +
+      l.map(function (j) { return tuile(j, fav.indexOf(j.id) >= 0); }).join('') + '</div>';
+  }
+  function corps() {
+    var fav = favoris(), h = '';
+    var f = fav.map(jeuDe).filter(Boolean);
+    if (f.length) h += ligne(FAVORIS, f, fav);
+    CATEGORIES.forEach(function (c) {
+      var l = JEUX.filter(function (j) { return j.cats && j.cats.indexOf(c.id) >= 0; });
+      if (l.length) h += ligne(c, l, fav);
+    });
+    return h;
+  }
+  var recherche = ''; // texte tapé, gardé quand on revient à la liste
   function liste() {
     var h = '<section class="carte-page minijeux"><p class="minijeux-intro">Choisis un mini-jeu. À chaque partie terminée, tu gagnes ' +
-      ETOILES + ' ' + ico('i-etoile', 'ico-gain') + ' étoiles, sans rien changer à ton niveau.</p><div class="minijeux-liste" role="group" aria-label="Mini-jeux">';
-    JEUX.forEach(function (j) {
-      h += '<div class="minijeu-case"><button type="button" class="minijeu-carte" data-jeu="' + j.id + '"><span class="minijeu-ico" aria-hidden="true">' + j.icone + '</span>' +
-        '<span class="minijeu-nom">' + esc(j.nom) + '</span></button>' +
-        '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.nom) + ' ?"><span aria-hidden="true">i</span></button></div>';
-    });
-    $('minijeux-corps').innerHTML = h + '</div></section>';
+      ETOILES + ' ' + ico('i-etoile', 'ico-gain') + ' étoiles, sans rien changer à ton niveau.</p>' +
+      '<div class="mj-recherche"><label for="mj-recherche" class="mj-recherche-etiquette">Chercher un jeu</label>' +
+      '<input type="search" id="mj-recherche" class="mj-recherche-champ" placeholder="Un nom, un thème, un mot-clé…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(recherche) + '"></div>' +
+      '<div id="mj-contenu" class="mj-contenu"></div></section>';
+    $('minijeux-corps').innerHTML = h;
+    contenu();
+  }
+  // Remplit la zone sous la recherche : les lignes, ou les jeux trouvés. Garde le défilement (page et lignes) quand on ajoute un favori.
+  function contenu() {
+    var zone = $('mj-contenu'), page = $('minijeux-corps'), haut = page.scrollTop, rails = {};
+    zone.querySelectorAll('.mj-ligne').forEach(function (l) { rails[l.dataset.cat] = l.querySelector('.mj-rail').scrollLeft; });
+    var fav = favoris();
+    zone.innerHTML = mots(recherche).length ? resultats(recherche, fav) : corps();
+    zone.querySelectorAll('.mj-ligne').forEach(function (l) { if (rails[l.dataset.cat]) l.querySelector('.mj-rail').scrollLeft = rails[l.dataset.cat]; });
+    page.scrollTop = haut;
   }
 
   // ---------- Une partie ----------
@@ -108,13 +205,13 @@
     if (!j || (!DEPARTS[idJeu] && !(j.module && window[j.module]))) return;
     rendre(); demonter();
     etat = { jeu: j, profil: idProfil || null, carte: DEPARTS[idJeu] ? DEPARTS[idJeu](jeuForce) : null, inst: null, fini: false };
-    $('titre-minijeu').textContent = j.nom;
+    $('titre-minijeu').textContent = j.titre || j.nom;
     window.Aventura.afficher('ecran-minijeu');
     if (j.module) { // jeu à lui seul (étoiles, aventure) : il se dessine lui-même dans l'écran et dit quand il est fini
       $('minijeu-corps').innerHTML = '<section class="carte-page minijeu"><p class="minijeu-qui">' + (etat.profil && nomJoueur(etat.profil) ? esc(nomJoueur(etat.profil)) + ' joue' : '') +
         '</p><div class="minijeu-jeu" id="minijeu-jeu"></div></section>';
       var moi = etat;
-      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, fini: function (gagne, ligne, bonus) { if (etat === moi) terminer(gagne, null, null, false, ligne, bonus); } });
+      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, quiz: j.quiz, fini: function (gagne, ligne, bonus) { if (etat === moi) terminer(gagne, null, null, false, ligne, bonus); } });
       return;
     }
     dessiner();
@@ -191,22 +288,29 @@
     var f = $('minijeu-info');
     if (!f || !j) return;
     var n = ++ouverture;
-    $('minijeu-info-titre').textContent = j.nom;
+    $('minijeu-info-titre').textContent = j.titre || j.nom;
     $('minijeu-info-texte').textContent = j.aide;
     var img = $('minijeu-info-img');
-    img.alt = 'Capture d’écran de ' + j.nom + ' : une partie en cours';
+    img.alt = 'Capture d’écran de ' + (j.titre || j.nom) + ' : une partie en cours';
     function ouvrir() { if (n === ouverture && !f.open) f.showModal(); }
-    if (f.open) { img.src = IMAGES + j.id + '.webp'; return; }
-    img.src = IMAGES + j.id + '.webp'; // fenêtre fermée : le changement d'image ne se voit pas
+    if (f.open) { img.src = IMAGES + (j.capture || j.id) + '.webp'; return; }
+    img.src = IMAGES + (j.capture || j.id) + '.webp'; // fenêtre fermée : le changement d'image ne se voit pas
     if (img.decode) img.decode().then(ouvrir, ouvrir); else ouvrir(); // image introuvable : on ouvre quand même (texte seul)
   }
   $('minijeux-corps').addEventListener('click', function (e) {
     var i = e.target.closest('.minijeu-info');
     if (i) { expliquer(jeuDe(i.dataset.info)); return; }
+    var f = e.target.closest('.minijeu-fav');
+    if (f) { basculerFavori(f.dataset.fav); contenu(); var re = $('minijeux-corps').querySelector('.minijeu-fav[data-fav="' + f.dataset.fav + '"]'); if (re) re.focus({ preventScroll: true }); return; }
     var b = e.target.closest('.minijeu-carte');
     if (!b) return;
     // « Qui joue ? » : un seul profil, pour recevoir les étoiles.
     window.Aventura.demanderJoueurs(1, function (sl) { lancer(b.dataset.jeu, sl && sl[0]); });
+  });
+  $('minijeux-corps').addEventListener('input', function (e) {
+    if (e.target.id !== 'mj-recherche') return;
+    recherche = e.target.value;
+    contenu();
   });
   $('minijeu-info-fermer').addEventListener('click', function () { $('minijeu-info').close(); });
   $('minijeu-info').addEventListener('click', function (e) { if (e.target === this) this.close(); }); // clic sur le fond grisé
@@ -227,5 +331,5 @@
   document.addEventListener('aventura-ecran', function (e) { if (e.detail !== 'ecran-minijeu') { rendre(); demonter(); } if (e.detail === 'ecran-minijeux') liste(); });
   if (!$('ecran-minijeux').hidden) liste();
 
-  window.Minijeux = { JEUX: JEUX, ETOILES: ETOILES, carte: function () { return etat && etat.carte; }, lancer: lancer }; // carte() et lancer() : pour les tests et les captures
+  window.Minijeux = { JEUX: JEUX, CATEGORIES: CATEGORIES, ETOILES: ETOILES, trouver: trouver, carte: function () { return etat && etat.carte; }, lancer: lancer }; // carte() et lancer() : pour les tests et les captures
 })();
