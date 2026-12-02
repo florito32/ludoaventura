@@ -14,7 +14,7 @@ test.describe('préparation du texte et choix de la voix', () => {
     expect(textes('Remets les lettres dans l’ordre :')).toEqual(['Remets les lettres dans l’ordre.']);
     expect(textes('Quelle est la nature du mot « chat » dans la phrase : le chat dort.'))
       .toEqual(['Quelle est la nature du mot, chat, dans la phrase… le chat dort.']);
-    expect(textes('ba')).toEqual(['ba.']);
+    expect(textes('ba')).toEqual(['bas.']); // v11.1 : une syllabe est dite comme un mot, voir le test « groupes de lettres »
     expect(V.preparer('')).toEqual([]);
   });
 
@@ -37,6 +37,29 @@ test.describe('préparation du texte et choix de la voix', () => {
     // Très longue phrase : coupée à une virgule (Chrome coupe les lectures trop longues).
     const longue = Array.from({ length: 30 }, (_, i) => 'élément ' + i).join(', ');
     for (const x of V.preparer(longue)) expect(x.texte.length).toBeLessThanOrEqual(180);
+  });
+
+  // v11.1 (demande du 02/12/2026, backlog ligne 666) : syllabes et mots inventés lus comme des mots, jamais épelés (« F, O »).
+  test('groupes de lettres : une syllabe devient un vrai mot de même son, deux consonnes impossibles sont séparées par un « e »', () => {
+    expect(V.groupeLu('fo')).toBe('faux');
+    expect(V.groupeLu('FO')).toBe('faux');
+    expect(V.groupeLu('mo')).toBe('mot');
+    expect(V.groupeLu('fga')).toBe('fega');
+    expect(V.groupeLu('gfa')).toBe('guefa');
+    expect(V.groupeLu('cfa')).toBe('kefa');
+    expect(V.groupeLu('kbr')).toBe('kebr');
+    // Les vrais mots et les sons ne changent pas.
+    for (const mot of ['chat', 'cheval', 'arbre', 'psy', 'tchou', 'ou', 'on', 'in', 'la', 'ma', 'bravo', 'gnome']) expect(V.groupeLu(mot)).toBe(mot);
+    // Les 44 syllabes du jeu : jamais deux consonnes de suite, donc jamais un « e » ajouté ; toutes se lisent comme un mot.
+    for (const c of 'bdflmnprstv') for (const v of 'aiou') expect(V.groupeLu(c + v)).toMatch(/^[a-zô]{2,4}$/);
+    // Dans une phrase : « Touche la syllabe. fo. fo. » → chaque syllabe est un morceau dit lentement, comme un mot.
+    const m = V.preparer('Touche la syllabe. fo. fo.');
+    expect(m.map((x) => x.texte)).toEqual(['Touche la syllabe.', 'faux.', 'faux.']);
+    expect(m[1].vitesse).toBe(0.7);
+    // Une lettre en majuscule (« B. ») et un vrai mot dans une phrase ne sont pas touchés.
+    expect(textes('Touche la lettre. B. B.')).toEqual(['Touche la lettre.', 'B.', 'B.']);
+    expect(textes('Le chat dort.')).toEqual(['Le chat dort.']);
+    expect(textes('fga')).toEqual(['fega.']);
   });
 
   test('voix : fr-FR « Natural » > Premium > Enhanced > Google > Microsoft classique > autre français ; jamais une voix étrangère', () => {
@@ -116,4 +139,28 @@ test('sans voix française sur l\'appareil : la langue fr-FR est demandée, sans
   await page.evaluate(() => window.Voix.lire('Bonjour : ça marche ?'));
   const lu = await page.evaluate(() => window.__lu);
   expect(lu).toEqual([{ text: 'Bonjour… ça marche?', lang: 'fr-FR', voix: undefined, rate: 0.92, pitch: 1.08 }]);
+});
+
+// v11.1 : de bout en bout, ce que la voix reçoit pour une syllabe du mini-jeu et pour un mot inventé de la fabrique à mots.
+test('syllabes et fabrique à mots : la voix reçoit un mot à lire, pas des lettres à épeler', async ({ page }) => {
+  await voixEspion(page, VOIX);
+  await page.goto('./');
+  const r = await page.evaluate(() => {
+    const lu = () => window.__lu.map((u) => u.text);
+    const syllabes = {};
+    window.MJSyllabes.SYLL.forEach((s, n) => { window.Voix.lire(window.MJSyllabes.oral(n)); syllabes[s] = lu(); });
+    window.Voix.lire(window.Baby.motLu({ pieces: ['F', 'G', 'A'] }));
+    const fga = lu();
+    window.Voix.lire(window.Baby.motLu({ pieces: ['F', 'O'] }));
+    return { syllabes, fga, fo: lu() };
+  });
+  expect(r.fga).toEqual(['fega.']);       // mot inventé : « FGA » ne s'épelle plus
+  expect(r.fo).toEqual(['faux.']);        // fabrique : « FO » se lit comme un mot
+  expect(r.syllabes.fo).toEqual(['Touche la syllabe.', 'faux.', 'faux.']);
+  expect(Object.keys(r.syllabes).length).toBe(44);
+  for (const t of Object.values(r.syllabes)) {  // chaque syllabe : la consigne, puis la même forme dite deux fois
+    expect(t.length).toBe(3);
+    expect(t[1]).toBe(t[2]);
+    expect(t[1]).toMatch(/^[a-zô]{2,4}\.$/);
+  }
 });

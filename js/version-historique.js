@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.2', date: '2026-12-02', changes: [
+    "Voix : les syllabes (« Les syllabes ») et les mots inventés de « La fabrique à mots » sont lus comme des mots, plus épelés. « fo » est dit « faux », « mo » « mot » ; deux consonnes qui ne se prononcent pas ensemble (« fga ») sont séparées par un « e » muet (« fega »). L\u2019écriture à l\u2019écran ne change pas."
+  ] },
   { v: '11.1', date: '2026-12-02', changes: [
     "Tuiles des mini-jeux : le liseré beige qui dépassait dans les deux angles du bas est enlevé sur les 36 tuiles.",
     "Téléphone : l\u2019étoile « favori » n\u2019est plus coupée à gauche quand on fait défiler une ligne de tuiles."
