@@ -58,9 +58,9 @@ test('Mini-jeux (v10.92) : tuiles illustrées (image avec le nom), une pastille 
   expect(await debordements(page)).toEqual([]);
 });
 
-test('Tuiles illustrées : chaque tuile affiche une image chargée ; les quiz par thème écrivent leur thème sur la tuile Quiz sans son mot', async ({ page, request }) => {
+test('Tuiles illustrées : chaque tuile affiche une image chargée ; les 12 quiz ont chacun leur tuile (nom dans l’image) et un seul « i » et une seule étoile', async ({ page, request }) => {
   await liste(page);
-  const tuiles = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom, src: 'img/minijeux/tuiles/' + (j.tuile || j.id) + '.webp', libelle: j.libelle || '' })));
+  const tuiles = await page.evaluate(() => window.Minijeux.JEUX.map((j) => ({ id: j.id, nom: j.nom, src: 'img/minijeux/tuiles/' + (j.tuile || j.id) + '.webp' })));
   for (const src of [...new Set(tuiles.map((t) => t.src))]) {
     const r = await request.get(src);
     expect(r.status(), 'tuile manquante : ' + src).toBe(200);
@@ -68,18 +68,51 @@ test('Tuiles illustrées : chaque tuile affiche une image chargée ; les quiz pa
   }
   const quiz = tuiles.filter((t) => t.id.startsWith('quiz-'));
   expect(quiz).toHaveLength(12);
+  expect(new Set(quiz.map((q) => q.src)).size, 'chaque quiz a sa propre image').toBe(12); // planche du 02/12/2026 : le nom du thème est dans l'image
   for (const q of quiz) {
-    expect(q.src, q.id).toBe('img/minijeux/tuiles/quiz-theme.webp');
     const tuile = page.locator('.minijeu-carte[data-jeu="' + q.id + '"]').first();
     await tuile.scrollIntoViewIfNeeded();
-    await expect(tuile.locator('.minijeu-theme')).toHaveText(q.libelle);
-    await expect(tuile).toHaveAccessibleName(q.nom); // le libellé écrit sur la tuile est caché aux lecteurs d'écran : le nom complet suffit
-    const [c, l] = await Promise.all([tuile.boundingBox(), tuile.locator('.minijeu-theme').boundingBox()]);
-    expect(l.x).toBeGreaterThanOrEqual(c.x - 1); expect(l.x + l.width).toBeLessThanOrEqual(c.x + c.width + 1); // le thème reste dans la tuile
-    expect(l.y + l.height).toBeLessThanOrEqual(c.y + c.height + 1);
-    const t = await tuile.locator('.minijeu-theme').evaluate((e) => e.scrollHeight <= e.clientHeight + 2);
-    expect(t, 'thème coupé : ' + q.libelle).toBe(true);
+    await expect(tuile.locator('.minijeu-theme')).toHaveCount(0); // plus de texte posé par-dessus l'image
+    await expect(tuile).toHaveAccessibleName(q.nom);
   }
+});
+
+// v10.99 (demande du 02/12/2026) : les images ne dessinent ni « i » ni étoile (ils faisaient doublon avec les vrais boutons) ; on ne voit qu'un « i » et qu'une étoile par tuile.
+test('Tuiles : aucune image ne contient de pastille dessinée (« i » olive ou rouge, étoile), seuls les boutons du code s’affichent', async ({ page }) => {
+  await liste(page);
+  const ids = await page.evaluate(() => window.Minijeux.JEUX.map((j) => j.id));
+  for (const id of ids) {
+    const cases = page.locator('.minijeu-case:has(.minijeu-carte[data-jeu="' + id + '"])');
+    const n = await cases.count();
+    for (let k = 0; k < n; k++) {
+      await expect(cases.nth(k).locator('.minijeu-info')).toHaveCount(1);
+      await expect(cases.nth(k).locator('.minijeu-fav')).toHaveCount(1);
+    }
+  }
+  // Coin haut droit de chaque image (là où un « i » dessiné se verrait) : pas d'olive ni de rouge de pastille, hors du bouton du code.
+  const mauvais = await page.evaluate(async (liste) => {
+    const out = [];
+    for (const src of liste) {
+      const im = new Image(); im.src = src; await im.decode();
+      const c = document.createElement('canvas'); c.width = im.naturalWidth; c.height = im.naturalHeight;
+      const g = c.getContext('2d'); g.drawImage(im, 0, 0);
+      const w = c.width, h = c.height;
+      // zones sous le bouton « i » du code (x de 84,5 % à 100 %, y de 0 à 13,5 % de la largeur) : ignorée ; on regarde en dessous et à gauche
+      const zones = [[0.84, 0.14, 1, 0.26], [0.80, 0, 0.845, 0.14], [0, 0.14, 0.16, 0.26], [0.16, 0, 0.2, 0.14]];
+      for (const [x0, y0, x1, y1] of zones) {
+        const d = g.getImageData(Math.round(x0 * w), Math.round(y0 * w), Math.max(1, Math.round((x1 - x0) * w)), Math.max(1, Math.round((y1 - y0) * w))).data;
+        let olive = 0, total = 0;
+        for (let i = 0; i < d.length; i += 4) {
+          if (d[i + 3] < 200) continue; total++;
+          const r = d[i], gg = d[i + 1], b = d[i + 2];
+          if (Math.abs(r - gg) < 40 && b < r - 45 && r > 90 && r < 200 && gg > 100 && gg < 210) olive++; // vert olive de la pastille
+        }
+        if (total && olive / total > 0.2) { out.push(src + ' zone ' + x0 + ',' + y0); break; }
+      }
+    }
+    return out;
+  }, [...new Set(await page.evaluate(() => window.Minijeux.JEUX.map((j) => 'img/minijeux/tuiles/' + (j.tuile || j.id) + '.webp')))]);
+  expect(mauvais).toEqual([]);
 });
 
 test('Pastille « i » : fenêtre avec le nom, l’explication et la capture du jeu, sans lancer la partie @smoke', async ({ page }) => {
