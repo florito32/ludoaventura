@@ -18,6 +18,7 @@ const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
   document.querySelectorAll('.minijeu-case').forEach((c) => {
+    const rail = c.closest('.mj-rail'); if (rail && rail.scrollWidth > rail.clientWidth + 1) return; // v10.91 : téléphone, ligne à faire défiler
     const r = c.getBoundingClientRect(), b = c.querySelector('.minijeu-info').getBoundingClientRect(), n = c.querySelector('.minijeu-nom');
     if (r.right > w + 1 || r.left < -1 || b.right > w + 1 || b.left < -1) out.push('hors écran : ' + c.textContent.trim());
     if (n.scrollWidth > n.clientWidth + 1) out.push('nom coupé : ' + n.textContent);

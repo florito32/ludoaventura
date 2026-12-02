@@ -124,9 +124,9 @@ test('Quiz niveau 6 : 15 questions, score sur 15 ; la phrase n’apparaît pas s
   await expect(page.locator('.minijeu-fin')).toContainText('0 / 15');
   await expect(page.locator('.quiz-felicitations')).toHaveCount(0);
   expect((await page.evaluate(() => window.__appels))[0][1]).toMatchObject({ p_matiere: 'geographie', p_sous_matiere: 'monde', p_niveau: 6, p_score: 0 });
-  // Rejouer : retour au choix, qui garde la matière, la sous-matière et le niveau.
+  // Rejouer : retour au choix du niveau, qui garde le niveau (le thème est celui de la tuile).
   await page.locator('#minijeu-rejouer').click();
-  await expect(page.getByRole('radio', { name: 'Monde', exact: true })).toBeChecked();
+  await expect(page.locator('#titre-minijeu')).toHaveText('Quiz Géographie : Monde');
   await expect(page.getByRole('radio', { name: '6', exact: true })).toBeChecked();
   // Sans réponse de la base (hors ligne, personne de connecté) : le score s'affiche quand même.
   await page.evaluate(() => { window.__pct = null; });

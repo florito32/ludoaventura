@@ -21,7 +21,7 @@ async function jouerFabrique(page) {
 const debordements = (page) => page.evaluate(() => {
   const w = window.innerWidth, out = [];
   if (document.documentElement.scrollWidth > w + 1) out.push('page large : ' + document.documentElement.scrollWidth + ' > ' + w);
-  document.querySelectorAll('.ecran:not([hidden]) button').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push((e.textContent || '').trim().slice(0, 20)); });
+  document.querySelectorAll('.ecran:not([hidden]) button').forEach((e) => { if (e.closest('.mj-rail') && e.closest('.mj-rail').scrollWidth > e.closest('.mj-rail').clientWidth + 1) return; /* v10.91 : ligne à faire défiler sur téléphone */ const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push((e.textContent || '').trim().slice(0, 20)); });
   return out.slice(0, 5);
 });
 

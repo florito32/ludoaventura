@@ -30,7 +30,7 @@ test('Liste : 11 lignes dans l’ordre validé, un jeu peut figurer dans plusieu
   expect(await noms(page, 'action')).toEqual(['Aventure des multiplications']);
   expect(await ligne(page, 'minute').locator('.minijeu-carte').count()).toBe(19);
   expect(await noms(page, 'attraper')).toEqual(['Chasse aux lettres', 'Attrape le chiffre', 'Les bulles', 'Alphabet dans l’ordre']);
-  expect(await noms(page, 'relier')).toEqual(['Relier dés et chiffres', 'Grandes et petites', 'Les sons']);
+  expect(await noms(page, 'relier')).toEqual(['Les sons', 'Relier dés et chiffres', 'Grandes et petites']);
   expect(await noms(page, 'ecouter')).toContain('Les sons');
   expect(await noms(page, 'phonemes')).toEqual(['La fabrique à mots', 'Les sons', 'Les syllabes', 'Un son, des écritures']);
   const quiz = await noms(page, 'quiz');

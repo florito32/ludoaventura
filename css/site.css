@@ -2177,7 +2177,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .minijeux-intro { margin: 0 0 12px; text-align: center; font-size: 1.05rem; }
 .minijeux-intro .ico { width: 1.1em; height: 1.1em; vertical-align: -.15em; }
 /* v10.54 (demande du 25/11/2026) : de petites tuiles (icône + nom) avec une pastille « i » rouge à côté, pour en voir beaucoup d'un coup. */
-.minijeu-case { position: relative; width: 96px; flex: none; }
+.minijeu-case { position: relative; width: 88px; flex: none; }
 .minijeu-carte { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; width: 100%; min-height: 88px; padding: 8px 4px;
   border-radius: 16px; border: var(--contour) solid var(--encre); background: var(--jaune); color: var(--encre); box-shadow: 0 var(--ombre) 0 var(--encre); font: inherit; cursor: pointer; }
 .minijeu-carte:hover { filter: brightness(1.05); }
@@ -2187,7 +2187,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 /* La pastille « i » : ronde, fond rouge, « i » blanc, posée sur le coin haut droit de la tuile ; la zone à toucher fait 44 px. */
 .minijeu-info { position: absolute; top: -9px; right: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 1rem/1 Georgia, "Times New Roman", serif; cursor: pointer; }
-.minijeu-info::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.minijeu-info::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
 .minijeu-info:hover { filter: brightness(1.1); }
 /* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, une étoile « favori » en haut à gauche de chaque tuile (comme le « i » en haut à droite)
    et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
@@ -2200,11 +2200,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { display: none; }
 .carte-page.minijeux { padding-inline: 8px; } /* sans cela, la ligne s'élargit à son contenu au lieu de défiler */
 .mj-ligne { margin: 0 0 4px; }
 .mj-ligne-titre { margin: 0; padding: 0 12px; font-size: 1.1rem; text-align: left; }
-.mj-rail { display: flex; flex-wrap: wrap; gap: 14px 12px; padding: 14px 8px 8px; }
+.mj-rail { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 8px 8px; }
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
 .minijeu-fav { position: absolute; top: -9px; left: -9px; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 1rem/1 system-ui, sans-serif; cursor: pointer; }
-.minijeu-fav::after { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.minijeu-fav::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
 .minijeu-fav[aria-pressed="true"] { background: #ffd23f; }
 .minijeu-fav:hover { filter: brightness(1.05); }
 .minijeu-fav:active { transform: scale(.92); }
