@@ -3154,3 +3154,8 @@ main { min-height: 0; overflow: hidden; }
   /* téléphone en paysage : trois panneaux plus étroits pour tenir en hauteur */
   .accueil-actions .btn-panneau { width: min(100%, 23vh * 4.4); align-self: flex-end; }
 }
+
+/* v11.2 (demande du 02/12/2026) : page « Mini-jeux ». Le parchemin est fixe à la taille de l'écran (jamais une carte de 2 000 px qui défile et se déforme) :
+   c'est la carte qui défile à l'intérieur, l'image du parchemin reste en place. */
+#ecran-minijeux .page-corps { display: flex; flex-direction: column; overflow: hidden; }
+#ecran-minijeux .carte-page.minijeux { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
