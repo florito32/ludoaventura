@@ -504,19 +504,20 @@
              Les choix sont « entourés » (pas de case à cocher visible, v5.6). -->
         <div class="etape-corps reglages-joueur" id="reglages-joueur">
           <!-- Premier écran de l'étape 3 : la matière (Mathématiques, ou Français puis Orthographe / Conjugaison). -->
-          <!-- v10.13 (demande du 18/11/2026) : onglets à gauche (js/selecteur.js), un seul bandeau déroulant ouvert à droite
-               (la rangée .reglage-ligne du choix en cours). Les rangées ci-dessous restent la source de vérité (js/plateau.js). -->
+          <!-- v10.13 (demande du 18/11/2026) : onglets et bandeaux ; remplacés en v10.92 par un seul écran (js/selecteur.js).
+               Les rangées ci-dessous restent la source de vérité (js/plateau.js). -->
           <!-- v10.36 : « Suivre ma progression » : seulement la matière (les questions viennent du niveau enregistré dans le profil). -->
           <div class="reglage choix-suivre" id="choix-suivre" hidden>
             <p class="reglage-titre" id="suivre-titre">Je suis ma progression en :</p>
             <div class="packs" id="suivre-matieres" role="radiogroup" aria-labelledby="suivre-titre"></div>
             <p class="reglage-aide" id="suivre-aide">Les questions seront celles de ton niveau enregistré dans cette matière.</p>
           </div>
-          <div class="reglage choix-matiere avec-rail" id="choix-matiere">
-          <nav class="rail-choix" id="rail-choix" aria-label="Choix de la partie"></nav>
-          <div class="zone-choix" id="zone-choix" aria-live="polite"></div>
+          <!-- v10.92 (demande du 02/12/2026, page de test outils/propositions-preparation.html, apparence D) : plus d'onglets ni de bandeaux,
+               tout tient sur un seul écran : « Ma matière », « Et plus précisément », « Mon niveau » (étoiles). Boutons illustrés : img/preparation/.
+               Les rangées et leurs cases rondes restent la source de vérité (js/plateau.js) ; js/selecteur.js ne fait que l'affichage. -->
+          <div class="reglage choix-matiere ecran-unique" id="choix-matiere">
           <div class="reglage-ligne" id="reglage-matiere">
-            <p class="reglage-titre" id="matiere-titre">Matière</p>
+            <p class="reglage-titre" id="matiere-titre">Ma matière :</p>
             <div class="packs" id="matieres" role="radiogroup" aria-labelledby="matiere-titre">
               <label class="pack"><input type="radio" name="matiere" value="maths"><span>Mathématiques</span></label>
               <label class="pack"><input type="radio" name="matiere" value="francais"><span>Français</span></label>
@@ -529,6 +530,7 @@
               <label class="pack"><input type="radio" name="matiere" value="chiffres"><span>Chiffres</span></label>
             </div>
           </div>
+          <p class="sep-precis" id="sep-precis" hidden>Et plus précisément :</p>
           <div class="reglage-ligne" id="reglage-francais" hidden>
             <p class="reglage-titre" id="francais-titre">En français :</p>
             <div class="packs" id="francais" role="radiogroup" aria-labelledby="francais-titre">
@@ -550,7 +552,7 @@
           <!-- v10.36 : « Personnaliser » : niveau de 1 à 10 = une dizaine de la progression 1-100 (niveau 2 = niveaux 11 à 20).
                Il remplace Facile / Moyen / Difficile / Expert ci-dessous, qui restent dans la page (source de vérité des générateurs) mais cachés. -->
           <div class="reglage-ligne" id="reglage-niveau-prog" hidden>
-            <p class="reglage-titre" id="niveau-prog-titre">Niveau <span>(1 à 10)</span></p>
+            <p class="reglage-titre" id="niveau-prog-titre">Mon niveau : <span>(1 à 10)</span></p>
             <div class="packs niveaux-prog" id="niveau-prog" role="radiogroup" aria-labelledby="niveau-prog-titre"></div>
             <p class="reglage-aide" id="niveau-prog-aide">Chaque niveau regroupe dix niveaux de la progression : le niveau 2, c’est les niveaux 11 à 20.</p>
           </div>

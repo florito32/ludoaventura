@@ -10,22 +10,17 @@ async function rapide(page, { autoDe = 600000, pause = 80 } = {}) {
 // Préparation en écrans successifs (v4.6) : 1 joueurs du compte → 2 cartes → 3 aventure.
 // Le bouton « Valider » visible fait passer au joueur suivant, puis à l'écran suivant.
 async function valider(page) {
-  // v10.13 : à l'écran « matière », le dernier bandeau déroulant ouvert a son propre « Valider » (« Valider mes choix »).
-  const bandeau = page.getByRole('button', { name: 'Valider mes choix' });
-  if (await bandeau.isVisible()) await bandeau.click();
-  else await page.getByRole('button', { name: 'Valider', exact: true }).click();
+  // v10.92 : un seul écran de choix (plus de bandeaux) ; le seul « Valider » est celui du bas.
+  await page.getByRole('button', { name: 'Valider', exact: true }).click();
 }
 
-// v10.13 : à l'écran « matière », les choix sont dans des bandeaux déroulants (un seul ouvert à la fois, js/selecteur.js).
-// ouvrirChoix ouvre celui du conteneur voulu (ex. '#niveau-maths') s'il n'est pas déjà ouvert ; cocher / choisir agissent ensuite.
-const ONGLET_DE = { matieres: 'matiere', francais: 'type', 'type-maths': 'type', 'mode-savoir': 'type', 'niveau-prog': 'niveau', 'nb-signes': 'signes' };
+// v10.92 (demande du 02/12/2026) : à l'écran « matière », tout est sur un seul écran (boutons illustrés, étoiles) : plus de bandeau à ouvrir.
+// ouvrirChoix attend seulement que la rangée voulue soit affichée (elle apparaît dès que la matière la rend utile).
 // v10.36 (demande du 24/11/2026) : Facile / Moyen / Difficile / Expert sont remplacés par un niveau de 1 à 10 (#niveau-prog). Les tests qui
 // parlent encore de « facile »… passent par cette table : facile = niveau 1, moyen = 4, difficile = 6, expert = 9 (js/plateau.js → NIVEAU_DE_PROG).
 const NIVEAU_ANCIEN = { '#niveau-maths': 1, '#niveau-ortho': 1, '#niveau-conj': 1, '#niveau-gram': 1, '#niveau-savoir': 1 };
 const PROG_DE = { facile: 1, moyen: 4, difficile: 6, expert: 9, Facile: 1, Moyen: 4, Difficile: 6, Expert: 9 };
 async function ouvrirChoix(page, conteneur) {
-  if (await page.locator(conteneur).isVisible()) return;
-  await page.locator('.onglet[data-etape="' + ONGLET_DE[conteneur.slice(1)] + '"]').click();
   await page.locator(conteneur).waitFor();
 }
 async function cocher(page, conteneur, valeur, etat = true) {

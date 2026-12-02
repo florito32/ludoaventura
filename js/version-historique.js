@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.97', date: '2026-12-02', changes: [
+    "Préparation de partie refaite : un seul écran, sans les onglets Matière / Exercice / Niveau. Chaque matière est un gros bouton illustré (Maths, Français, Géographie, Histoire, Lettres).",
+    "« Et plus précisément : » apparaît sous la matière avec les boutons illustrés de l\u2019exercice (Chiffres, Calcul mental, Problèmes, Quiz, Normal, Orthographe, Conjugaison, Grammaire).",
+    "Le niveau se choisit en étoiles (1 à 10) : les étoiles jusqu\u2019au niveau choisi se dorent. « Suivre ma progression » a aussi ses boutons illustrés."
+  ] },
   { v: '10.96', date: '2026-12-02', changes: [
     "Mini-jeux : les catégories (Lettres, Chiffres, Quiz…) sont séparées par des bandes de fond alternées, vert puis ocre, avec 16 px entre deux bandes et des titres plus grands (1,4 rem), pour voir à quelles tuiles va chaque titre."
   ] },

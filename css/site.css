@@ -2307,70 +2307,79 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 }
 @container (max-height: 480px) and (min-width: 400px) { #savoir-liste { --c: 4; } }
 @container (max-height: 480px) and (min-width: 600px) { #savoir-liste { --c: 6; } }
-/* ===== v10.13 : choix de la partie en onglets (demande du 18/11/2026, proposition A) =====
-   js/selecteur.js : onglets à gauche, une seule rangée .reglage-ligne ouverte en bandeau à droite de l'onglet cliqué. */
-.reglages-joueur .reglage.choix-matiere.avec-rail {
-  position: relative; display: flex; flex-direction: row; align-items: stretch; justify-content: flex-start;
-  gap: 0; min-height: 100%; --rail-l: 150px;
+/* ===== v10.92 : préparation de la partie sur UN seul écran (demande du 02/12/2026, apparence D de outils/propositions-preparation.html) =====
+   js/selecteur.js ajoute à chaque case son bouton illustré (img/preparation/) et dore les étoiles du niveau ; les cases rondes
+   et leur texte restent dans la page (texte caché à l'œil, lu par les lecteurs d'écran). Tailles : --h-img suit la hauteur ET la largeur
+   de la zone (container-type: size de .reglages-joueur) pour que tout tienne sans faire défiler, du téléphone carré à l'ordinateur. */
+.reglages-joueur .reglage.choix-matiere.ecran-unique {
+  --h-img: clamp(26px, min(calc((100cqh - 7rem) / 6.2), 12.5cqi), 66px);
+  --star: clamp(22px, min(calc(var(--h-img) * .8), 8.4cqi), 46px);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(3px, 1.4cqh, 10px); min-height: 100%; margin: 0;
 }
-.rail-choix {
-  position: relative; flex: none; align-self: flex-start; max-height: 100%; width: clamp(130px, 38cqi, 180px); display: flex; flex-direction: column; gap: 8px;
-  padding: 8px; background: #efe2c4; border-radius: 12px; overflow-y: auto; overflow-x: hidden;
+.reglages-joueur .reglage.choix-matiere.ecran-unique > * { width: 100%; max-width: 760px; }
+.ecran-unique #reglage-matiere { order: 1; }
+.ecran-unique #sep-precis { order: 2; }
+.ecran-unique #reglage-francais, .ecran-unique #reglage-type-maths, .ecran-unique #reglage-mode-savoir { order: 3; }
+.ecran-unique #reglage-niveau-prog, .ecran-unique #reglage-niveau-maths, .ecran-unique #reglage-niveau-ortho, .ecran-unique #reglage-niveau-conj,
+.ecran-unique #reglage-niveau-gram, .ecran-unique #reglage-niveau-savoir { order: 4; }
+.ecran-unique #reglage-nb-signes { order: 5; }
+.reglages-joueur .reglage.choix-matiere.ecran-unique .reglage-ligne { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.reglages-joueur .reglage.choix-matiere.ecran-unique .reglage-ligne[hidden], .ecran-unique .sep-precis[hidden] { display: none; }
+.reglages-joueur .reglage.choix-matiere.ecran-unique .packs { justify-content: center; gap: calc(var(--h-img) * .16) calc(var(--h-img) * .2); }
+.reglages-joueur .reglage.choix-matiere.ecran-unique .reglage-titre {
+  position: static; width: auto; height: auto; overflow: visible; clip-path: none; clip: auto; white-space: normal; margin: 0;
+  font-family: "Rockwell", "Roboto Slab", Georgia, serif; font-weight: 800; font-size: clamp(.9rem, 2.6cqh, 1.1rem); text-align: center;
 }
-.onglet {
-  position: relative; display: flex; align-items: center; gap: 6px; width: 100%; min-height: 44px; padding: 8px 14px 8px 8px;
-  font: inherit; font-size: .95rem; text-align: left; color: var(--encre); cursor: pointer;
-  background: rgba(59, 42, 30, .12); border: var(--contour-fin) solid transparent; border-radius: 10px;
+/* Les titres des exercices sont remplacés par « Et plus précisément : » ; ils restent lus par les lecteurs d'écran. */
+.ecran-unique #francais-titre, .ecran-unique #type-maths-titre, .ecran-unique #mode-savoir-titre {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
-.onglet:hover:not(:disabled) { background: rgba(59, 42, 30, .22); }
-.onglet:disabled { opacity: .45; cursor: not-allowed; }
-.onglet.ouvert { background: var(--encre); color: #fff; }
-.onglet-icone { flex: none; font-size: 1.15em; line-height: 1; }
-.onglet-texte { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.onglet-titre { font-weight: 700; overflow-wrap: break-word; hyphens: auto; }
-.onglet-valeur { font-size: .85em; opacity: .9; overflow-wrap: break-word; hyphens: auto; }
-.onglet-coche { position: absolute; top: 3px; right: 6px; font-size: .7em; font-weight: 800; visibility: hidden; }
-.onglet.fait .onglet-coche { visibility: visible; }
-.zone-choix { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; padding: 12px; text-align: center; color: var(--encre-douce); }
+.ecran-unique .sep-precis { margin: 0; text-align: center; font-weight: 600; font-size: clamp(.9rem, 2.6cqh, 1.05rem); color: var(--encre); }
+.ecran-unique .reglage-aide { font-size: clamp(.72rem, 2.2cqh, .9rem); }
 
-/* Les rangées sont cachées sauf celle qui est ouverte : elle devient un bandeau, choix l'un sous l'autre. */
-.avec-rail > .reglage-ligne { display: none; }
-.avec-rail > .reglage-ligne.ouvert {
-  display: flex; flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: 8px;
-  position: absolute; z-index: 5; left: var(--rail-l); top: 0; width: min(230px, calc(100% - var(--rail-l)));
-  max-height: 100%; padding: 10px; background: #fffaf0; color: var(--encre);
-  border: var(--contour-fin) solid var(--encre); border-radius: 0 14px 14px 0; box-shadow: 4px 6px 18px rgba(59, 42, 30, .28);
-  animation: bandeau-glisse .22s ease both;
+/* Bouton illustré : l'image remplace le texte de la case ; le choix retenu est cerné de brun, un peu plus grand, avec un ✓. */
+.reglages-joueur .reglage .pack.pack-illustre { line-height: 0; }
+.reglages-joueur .reglage .pack.pack-illustre > span {
+  position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
 }
-.avec-rail > .reglage-ligne.ouvert::before {
-  content: ""; position: absolute; left: -9px; top: var(--fleche, 18px); width: 14px; height: 14px; background: #fffaf0;
-  border-left: var(--contour-fin) solid var(--encre); border-bottom: var(--contour-fin) solid var(--encre); transform: rotate(45deg);
+.pack-illustre input, .pack-etoile input { z-index: 2; } /* la case reste au-dessus de l'image : le toucher tombe sur elle */
+.pack-img { display: block; height: var(--h-img); width: auto; max-width: 100%; opacity: .9; user-select: none; -webkit-user-drag: none; pointer-events: none;
+  transition: opacity .15s, transform .15s, filter .15s; }
+.pack-illustre:hover .pack-img { opacity: 1; transform: translateY(-1px); }
+.pack-illustre input:checked + .pack-img {
+  opacity: 1; transform: scale(1.04);
+  filter: drop-shadow(0 0 1px var(--encre)) drop-shadow(0 0 1px var(--encre)) drop-shadow(0 0 3px var(--encre));
 }
-@keyframes bandeau-glisse { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .avec-rail > .reglage-ligne.ouvert { animation: none; } }
-/* Le titre du bandeau reste visible (les règles « écran bas » le masquaient à l'œil). */
-#choix-matiere .reglage-titre { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; margin: 0; font-weight: 800; font-size: .95rem; }
-.avec-rail .packs { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; gap: 0; }
-/* Choix en liste : le choix retenu est écrit en noir, gras, avec un ✓ à droite (demande du 18/11/2026). */
-.reglages-joueur .choix-matiere.avec-rail .pack span {
-  display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 44px; padding: 8px 10px; font-size: 1rem;
-  background: transparent; color: var(--encre); border: 0; border-bottom: 1px solid rgba(59, 42, 30, .25); border-radius: 0; font-weight: 600;
+.pack-illustre:has(input:checked)::after {
+  content: "✓"; position: absolute; top: -6px; right: -5px; width: clamp(15px, calc(var(--h-img) * .4), 24px); height: clamp(15px, calc(var(--h-img) * .4), 24px); border-radius: 50%;
+  background: var(--encre); color: #fff; display: grid; place-items: center; border: 2px solid #fff; font: 800 clamp(.6rem, calc(var(--h-img) * .22), .85rem)/1 system-ui, sans-serif; pointer-events: none;
 }
-.reglages-joueur .choix-matiere.avec-rail .pack:hover span { background: rgba(59, 42, 30, .07); }
-.reglages-joueur .choix-matiere.avec-rail .pack input:checked + span { background: transparent; color: var(--encre); font-weight: 800; }
-.reglages-joueur .choix-matiere.avec-rail .pack input:checked + span::after { content: "✓"; margin-left: 8px; font-weight: 800; }
-.btn-valider-bandeau { width: 100%; margin-top: 4px; }
-/* Un seul « Valider » à l'écran : celui du bas se retire tant que le dernier bandeau (qui a le sien) est ouvert. */
-.valider-masque { display: none; }
-/* Écran peu haut (téléphone carré, paysage) : onglets compacts, le titre et le choix côte à côte, pour que les 4 tiennent sans défiler. */
-@container (max-height: 420px) {
-  .rail-choix { gap: 4px; padding: 6px; }
-  .onglet { min-height: 38px; padding: 4px 14px 4px 6px; font-size: .85rem; gap: 4px; }
-  .onglet-icone { font-size: 1em; }
-  .onglet-texte { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 0 5px; }
-  .avec-rail > .reglage-ligne.ouvert { padding: 8px; gap: 4px; }
-  .reglages-joueur .choix-matiere.avec-rail .pack span { min-height: 38px; padding: 4px 10px; }
+.pack-illustre input:focus-visible + .pack-img { outline: 3px solid var(--rouge); outline-offset: 3px; border-radius: 14px; }
+@media (prefers-reduced-motion: reduce) { .pack-img { transition: none; } }
+
+/* Niveau en étoiles : celles jusqu'au niveau choisi sont dorées, le niveau est écrit dans l'étoile retenue. */
+.reglages-joueur .reglage.choix-matiere.ecran-unique .packs.niveaux-prog { flex-wrap: nowrap; justify-content: center; gap: 0; width: 100%; }
+.reglages-joueur .reglage .niveaux-prog .pack-etoile > span {
+  position: relative; display: grid; place-items: center; min-width: 0; width: calc(var(--star) * 1.04); height: calc(var(--star) * 1.1); min-height: 0;
+  padding: 0; border: 0; border-radius: 0; background: none; color: transparent; font-size: 0; overflow: visible;
 }
+.pack-etoile > span::before {
+  content: "★"; position: absolute; inset: 0; display: grid; place-items: center; font: 400 var(--star)/1 system-ui, "Segoe UI Symbol", sans-serif;
+  color: #e6dcc4; -webkit-text-stroke: 1px #b9a97f; transition: color .15s, transform .15s;
+}
+.pack-etoile.doree > span::before { color: #f5b400; -webkit-text-stroke: 1.2px #8a5a00; }
+.pack-etoile:hover > span::before { transform: scale(1.1); }
+.pack-etoile input:checked + span::before { transform: scale(1.2); }
+.pack-etoile input:checked + span::after {
+  content: attr(data-n); position: absolute; inset: 0; display: grid; place-items: center; font: 800 calc(var(--star) * .36)/1 system-ui, sans-serif; color: var(--encre);
+  margin: 0; padding-top: 2px;
+}
+.pack-etoile input:focus-visible + span { outline: 3px solid var(--rouge); outline-offset: 1px; border-radius: 8px; }
+
+/* « Je suis ma progression » : les matières en boutons illustrés, comme l'écran de la partie personnalisée. */
+.reglages-joueur .reglage.choix-suivre { --h-img: clamp(30px, min(calc((100cqh - 6rem) / 3.6), 12cqi), 74px); }
+.reglages-joueur .choix-suivre .packs { gap: calc(var(--h-img) * .2) calc(var(--h-img) * .25); }
+
 
 /* v10.21 : sur téléphone (zone de jeu sur une colonne), le drapeau d'une question suit la hauteur de la zone de jeu
    (.table est un conteneur, cqh) : la carte tient mieux sous le plateau, la correction n'est plus coupée en bas. */
@@ -3091,11 +3100,6 @@ main { min-height: 0; overflow: hidden; }
   .reglages-joueur .reglages-baby .baby-jeux .pack span { font-size: .72rem; min-height: 24px; padding: 1px 4px; gap: 3px; }
   .reglages-baby .baby-reglages { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
   .reglages-baby .baby-grille.lettres { grid-template-columns: repeat(9, minmax(0, 1fr)); }
-}
-/* Choix de la matière (liste du bandeau) : 2 colonnes et lignes plus basses quand l'écran est peu haut. */
-@media (max-height: 460px) {
-  .avec-rail .packs { display: grid; grid-template-columns: 1fr 1fr; }
-  .reglages-joueur .choix-matiere.avec-rail .pack span { min-height: 30px; padding: 3px 8px; font-size: .9rem; }
 }
 /* Questions Baby jeux (attrape, bulles…) en paysage ou écran très court : l'arène et le modèle rétrécissent, la carte tient sans défiler. */
 @media (max-height: 520px) and (min-width: 560px) {
