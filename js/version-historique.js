@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '10.95', date: '2026-12-02', changes: [
+    "Nouveau fond vert feuillage (fougères, lierre, herbes) derrière tous les écrans du jeu, sauf la scène peinte de l’accueil. Le bandeau vert du pied de page devient transparent."
+  ] },
   { v: '10.94', date: '2026-12-02', changes: [
     "La version n\u2019apparaît plus que dans Paramètres › Aide : elle a quitté le pied de page et le plateau de jeu.",
     "Accueil sur téléphone : les boutons Mini-jeux, Défi et Aventure sont remontés pour que le bouton plein écran ne passe plus dessus.",

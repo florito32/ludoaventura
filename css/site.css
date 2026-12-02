@@ -35,9 +35,15 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  background: var(--vert);
+  background: var(--vert); /* couleur de secours sous l'image de fond (v10.95) */
   color: var(--encre);
   font: 400 1rem/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+/* Fond vert feuillage (v10.95) : image fixe derrière tous les écrans (sauf la scène peinte de l'accueil, qui a son propre décor).
+   Un pseudo-élément fixe plutôt que background-attachment: fixed, ignoré par iOS. cover = centre toujours rempli, bords rognés. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: var(--vert) url("../img/fond-vert.webp") center / cover no-repeat;
 }
 h2, h3 { font-family: "Rockwell", "Roboto Slab", "Georgia", serif; line-height: 1.15; margin: 0; }
 :focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; box-shadow: 0 0 0 6px var(--encre); }
@@ -1114,7 +1120,7 @@ span.gram-bulle.posee { display: inline-flex; align-items: center; cursor: defau
 }
 
 /* ---------- Pied de page + version ---------- */
-.pied { text-align: center; color: #fff; font-size: .9rem; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); background: var(--vert); }
+.pied { text-align: center; color: #fff; font-size: .9rem; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); text-shadow: 0 1px 3px rgb(0 0 0 / .7); } /* v10.95 : transparent, le fond vert passe dessous */
 /* Lien obligatoire vers les mentions légales (LCEN), commun au site ludo-aventura.fr. */
 .pied-lien { color: #fff; text-underline-offset: 2px; }
 /* Petits téléphones : le nom du jeu est déjà en haut de l'écran ; le retirer garde le pied sur une ligne. */
