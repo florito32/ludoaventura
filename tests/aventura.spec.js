@@ -62,15 +62,17 @@ test('plateau : illustration, 6 cases ; le 1er pion part de DÉPART et va sur la
   await expect(page.locator('.pion').nth(1)).toHaveAttribute('data-case', '0');
 });
 
-test('plateau : points à 0 dans l\'encadré en haut à gauche ; plus d\'encadrés joueurs, dés, tas, ambiance', async ({ page }) => {
+test('plateau : points à 0 dans la pastille sous le parchemin ; plus d\'encadrés joueurs, dés, tas, ambiance', async ({ page }) => {
   await lancerPartie(page, { joueurs: 4 });
   await expect(page.locator('#points')).toHaveText('0');
   const boite = await page.locator('#points-plateau').boundingBox();
+  const parch = await page.locator('#parchemin-cadre').boundingBox();
   const plateau = await page.locator('#plateau').boundingBox();
-  // Encadré dans le quart haut-gauche du plateau.
-  expect(boite.x).toBeLessThan(plateau.x + plateau.width * 0.05);
-  expect(boite.y).toBeLessThan(plateau.y + plateau.height * 0.06);
-  expect(boite.x + boite.width).toBeLessThan(plateau.x + plateau.width * 0.6);
+  // v11.18 : la pastille est juste sous le parchemin, au centre-bas du plateau (plus en haut à gauche).
+  expect(boite.y).toBeGreaterThanOrEqual(parch.y + parch.height - 2);
+  expect(boite.y).toBeLessThan(plateau.y + plateau.height * 0.86);
+  expect(boite.x).toBeGreaterThan(plateau.x + plateau.width * 0.36);
+  expect(boite.x + boite.width).toBeLessThan(plateau.x + plateau.width * 0.62);
   for (const absent of ['#joueurs', '#tas', '.de-btn', '.ambiance-btn']) await expect(page.locator(absent)).toHaveCount(0);
 });
 
@@ -89,17 +91,45 @@ test('plateau : pas de défilement horizontal ; le menu remplace « ← Prépara
   await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible();
 });
 
-test('encadré des points horizontal : construction à gauche, points à droite, sans cacher la croix de la prairie', async ({ page }) => {
+test('v11.18 : la flamme remplit le parchemin, la pastille de comptage est dessous, sans cacher les croix', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await lancerPartie(page, { joueurs: 2, aventure: 'Mayas' });
-  const boite = await page.locator('#points-plateau').boundingBox();
-  expect(boite.width).toBeGreaterThan(boite.height); // plus large que haut
+  const parch = await page.locator('#parchemin-cadre').boundingBox();
   const image = await page.locator('#construction').boundingBox();
-  const points = await page.locator('#points').boundingBox();
-  expect(points.x).toBeGreaterThan(image.x + image.width - 2); // les points sont à droite de l'image
-  // La croix de la prairie (case 1) reste dégagée, sur tous les formats.
-  const croix = await page.locator('#cases li').nth(1).boundingBox();
-  const dedans = croix.x >= boite.x && croix.x <= boite.x + boite.width && croix.y >= boite.y && croix.y <= boite.y + boite.height;
-  expect(dedans).toBe(false);
-  expect(boite.y + boite.height).toBeLessThan(croix.y - 10);
+  const pastille = await page.locator('#points-plateau').boundingBox();
+  // La construction remplit le cadre du parchemin (au liseré près) et la pastille est dessous, plus large que haute.
+  expect(image.width).toBeGreaterThan(parch.width * 0.9);
+  expect(image.height).toBeGreaterThan(parch.height * 0.9);
+  expect(pastille.width).toBeGreaterThan(pastille.height * 3);
+  // Le chiffre et la jauge tiennent dans la pastille (rien ne déborde).
+  for (const sel of ['#points', '#jauge']) {
+    const b = await page.locator(sel).boundingBox();
+    expect(b.x).toBeGreaterThanOrEqual(pastille.x - 1);
+    expect(b.x + b.width).toBeLessThanOrEqual(pastille.x + pastille.width + 1);
+  }
+  // Aucune croix (ni DÉPART, ni ARRIVÉE) n'est cachée par le parchemin ou la pastille.
+  for (const li of await page.locator('#cases li').all()) {
+    const c = await li.boundingBox();
+    for (const r of [parch, pastille]) {
+      expect(c.x >= r.x && c.x <= r.x + r.width && c.y >= r.y && c.y <= r.y + r.height).toBe(false);
+    }
+  }
+  // Aucune écriture visible sur le parchemin : titre, unité et nom de l'aventure sont réservés aux lecteurs d'écran.
+  for (const sel of ['#rouleau-nom', '#titre-points', '#objectif-texte']) {
+    const b = await page.locator(sel).boundingBox();
+    expect(b === null || (b.width <= 1 && b.height <= 1)).toBe(true);
+  }
+});
+
+test('v11.18 : quand l\'objectif est atteint, la construction n\'a pas de contour doré', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await lancerPartie(page, { joueurs: 2, aventure: 'Préhistoire' });
+  await page.evaluate(() => { const p = window.Aventura.partie; window.Aventura.majConstruction(p.objectif); });
+  // Toutes les étapes sont construites (flamme complète) …
+  expect(await page.locator('#construction .etape.vue').count()).toBe(await page.locator('#construction .etape').count());
+  // … mais aucune ombre dorée autour de l'image (la classe « complete » reste un simple repère, sans style).
+  const ombre = await page.locator('#construction').evaluate((e) => getComputedStyle(e).boxShadow);
+  expect(ombre).toBe('none');
+  await expect(page.locator('#construction')).toHaveClass(/complete/);
+  expect(await page.locator('#construction').evaluate((e) => getComputedStyle(e).outlineStyle)).toBe('none');
 });

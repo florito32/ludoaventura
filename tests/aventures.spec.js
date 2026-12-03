@@ -78,25 +78,21 @@ test('préparation : 4 choix de joueurs, 10 aventures avec image, objectif mis �
   }
 });
 
-test('plateau : nom et image de l\'aventure sur le rouleau, objectif affiché @smoke', async ({ page }) => {
+test('plateau : nom de l\'aventure (lecteurs d\'écran), icône dans la pastille, objectif affiché @smoke', async ({ page }) => {
   await lancerPartie(page, { joueurs: 3, aventure: 'Mayas' });
   await expect(page.locator('#rouleau-nom')).toHaveText('Mayas');
-  const img = page.locator('#rouleau-img');
-  await expect(img).toHaveAttribute('src', /mayas/);
-  await expect.poll(() => img.evaluate((i) => i.complete && i.naturalWidth > 0)).toBe(true);
+  // v11.18 : plus d'image ni de nom écrits sur le parchemin ; la pastille de comptage porte la forme de l'aventure (pierre maya).
+  await expect(page.locator('#points-icone')).toHaveAttribute('href', '#f-pierre-maya');
   await expect(page.locator('#objectif')).toHaveText('54');
   await expect(page.locator('#objectif-texte')).toHaveText('54 pierres à tailler');
   // Encadré : l'unité de l'aventure, pas « Points de l'équipe » (demande du 09/11/2026).
   await expect(page.locator('#titre-points')).toHaveText('Pierres taillées');
   await expect(page.locator('#points-plateau')).not.toContainText(/point/i);
-  // Le rouleau reste dans le parchemin du plateau.
-  const r = await page.locator('#rouleau').boundingBox();
+  // Le cadre de la construction reste sur le parchemin du plateau.
+  const r = await page.locator('#parchemin-cadre').boundingBox();
   const p = await page.locator('#plateau').boundingBox();
-  expect(r.x).toBeGreaterThan(p.x + p.width * 0.38); // v11.17 : le parchemin blanc des plateaux va de 38,5 à 58 % de la largeur
+  expect(r.x).toBeGreaterThan(p.x + p.width * 0.37); // v11.17 : le parchemin blanc des plateaux va de 38,5 à 58 % de la largeur
   expect(r.x + r.width).toBeLessThan(p.x + p.width * 0.6);
-  // Le nom tient dans le rouleau.
-  const nom = await page.locator('#rouleau-nom').boundingBox();
-  expect(nom.width).toBeLessThanOrEqual(r.width);
 });
 
 test('plateau : autant de pions que de joueurs choisis, à leur couleur', async ({ page }) => {

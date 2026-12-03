@@ -1652,10 +1652,9 @@
     $('plateau-img').src = av.plateau;
     $('plateau').classList.toggle('soir', av.ambiance === 'soir');
 
-    // Rouleau : nom et image de l'aventure à la place de « MISSION ».
-    $('rouleau-img').src = av.image;
-    $('rouleau-img').alt = 'Aventure ' + av.nom;
+    // Parchemin : plus d'écriture dessus (v11.18) ; le nom de l'aventure reste pour les lecteurs d'écran.
     $('rouleau-nom').textContent = av.nom;
+    if (window.Envol) $('points-icone').setAttribute('href', '#' + window.Envol.symbole(av.id)); // forme de l'aventure dans la pastille de comptage
     // Défi du jour (v6.37) : le titre du plateau le rappelle.
     $('titre-plateau').textContent = partie.defi ? (partie.defi.type === 'solo' ? 'Défi solo du jour' : 'Défi en équipe du jour') : partie.rapide ? 'Partie rapide' : 'Le plateau';
     $('titre-points').textContent = av.objet.titre; // « Pierres taillées » plutôt que « Points de l'équipe »
@@ -1663,6 +1662,7 @@
     $('objectif-texte').textContent = libelleObjectif(av, partie.nbJoueurs);
     $('jauge').setAttribute('aria-valuemax', partie.objectif);
     $('construction').innerHTML = window.Constructions.svg(av.id);
+    $('construction').firstChild.setAttribute('preserveAspectRatio', 'xMidYMid slice'); // le dessin remplit le cadre du parchemin
     var vues = partie.etapesVues;
     partie.etapesVues = depart ? 0 : 99; // reprise : pas d'animation « nouvelle étape »
     majConstruction(partie.regles.points);
@@ -1989,7 +1989,7 @@
   // La construction de l'aventure avance avec les points (complète quand l'objectif est atteint).
   function majConstruction(pts) {
     var av = partie.aventure, cst = window.Constructions;
-    var n = cst.CONSTRUCTIONS[av.id].etapes.length;
+    var n = cst.CONSTRUCTIONS[av.id].etapes.length; // nombre d'étapes (pour l'étiquette d'accessibilité)
     var vues = cst.etapesVisibles(av.id, pts, partie.objectif);
     $('construction').querySelectorAll('.etape').forEach(function (g, k) {
       var visible = k < vues;
@@ -1997,7 +1997,7 @@
       if (visible && k >= partie.etapesVues) g.classList.add('nouvelle');
     });
     partie.etapesVues = vues;
-    $('construction').classList.toggle('complete', vues === n);
+    $('construction').classList.toggle('complete', vues === n); // simple repère d'état : plus de contour doré (v11.18)
     $('construction').setAttribute('aria-label', 'Construction de ' + cst.CONSTRUCTIONS[av.id].nom + ' : ' + vues + ' étape' + (vues > 1 ? 's' : '') + ' sur ' + n);
   }
 
