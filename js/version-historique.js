@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.15', date: '2026-12-03', changes: [
+    "Tour de jeu : la carte de la question est maintenant le parchemin lui-même, avec ses bords déchirés, au lieu d’une bulle rectangulaire aux coins arrondis. Même rendu sur téléphone, tablette et ordinateur.",
+    "Le liseré de couleur à gauche disparaît (la couleur du joueur reste sur son portrait et sur le cadre de la question) ; l’ombre suit la forme du parchemin ; « À Léa de jouer » a une pastille claire pour rester lisible."
+  ] },
   { v: '11.14', date: '2026-12-03', changes: [
     "Mini-jeux : les favoris (étoile) sont maintenant rangés dans le compte, comme la progression : on les retrouve en se connectant depuis un ordinateur, une tablette ou un téléphone.",
     "Les favoris gardés jusqu’ici sur un appareil sont repris dans le compte une seule fois ; si deux appareils changent le même favori, le choix le plus récent l’emporte, et un favori retiré ne revient pas.",
