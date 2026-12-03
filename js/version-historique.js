@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.5', date: '2026-12-03', changes: [
+    "Plus jamais deux fois la même question dans une même partie : le jeu retient les questions déjà posées (à tous les joueurs, dans toutes les matières) et en tire une autre. Une même question posée en Quiz, en question ouverte ou en vrai ou faux compte pour une seule.",
+    "Seule exception : si toutes les questions possibles des réglages du joueur ont déjà été posées, une question peut revenir. La mémoire est gardée si on recharge la page et repart à zéro à chaque nouvelle partie."
+  ] },
   { v: '11.4', date: '2026-12-02', changes: [
     "Page « Mini-jeux » : le parchemin reste fixe à la taille de l’écran et la liste des jeux défile à l’intérieur (avant : une carte de plus de 2 000 px qui défilait avec le parchemin et le déformait)."
   ] },
