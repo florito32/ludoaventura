@@ -2729,7 +2729,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .eval-entete[hidden] { display: none; }
 .eval-titre { margin: 0; font-weight: 800; font-size: 1.05rem; }
 .eval-compte { margin: 0; font-weight: 700; color: var(--encre-douce); }
-.eval-pastilles { display: flex; gap: 5px; }
+.eval-pastilles { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; max-width: 100%; }
+.eval-pastilles i.debut-serie { margin-left: 8px; } /* v11.15 : un petit écart entre les séries de 5 questions */
 .eval-pastilles i { width: 14px; height: 14px; border-radius: 50%; border: var(--contour-fin) solid var(--encre); background: #fff; }
 .eval-pastilles i.fait { background: var(--encre); }
 .eval-pastilles i.en-cours { background: #f4c542; }
@@ -2742,6 +2743,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .eval-liste { list-style: none; margin: 10px 0 14px; padding: 0; display: grid; gap: 8px; text-align: left; }
 .eval-liste li { display: flex; justify-content: space-between; gap: 10px; padding: 6px 10px; background: #fff; border: var(--contour-fin) solid var(--parchemin-bord); border-radius: 10px; }
 .eval-liste li.monte strong { color: #1f7a3a; }
+.eval-liste li.serie { background: transparent; border: 0; padding: 4px 2px 0; font-weight: 800; }
 .eval-liste li.demande { display: block; }
 .eval-liste fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 4px; }
 .eval-liste legend { font-weight: 800; padding: 0; margin-bottom: 4px; }

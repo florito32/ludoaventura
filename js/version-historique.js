@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.15', date: '2026-12-03', changes: [
+    "« Évaluer » refait : des séries de 5 questions, un niveau par série. Français 15 questions (orthographe, conjugaison, grammaire), Maths 10 (calcul, problèmes), Histoire 15 (préhistoire + Antiquité ; Moyen Âge + Renaissance + Temps modernes ; XIXe + XXe), Géographie 20 (cartes, France, monde, nature).",
+    "Dans chaque série : questions aux niveaux 25, 50 et 75, puis deux questions au milieu de l’intervalle de réussite (ex. ✓25 ✗50 ✗75 → 37, puis 43 ou 31) ; le niveau trouvé est le milieu de l’intervalle après la 5e réponse (ex. 46).",
+    "Le niveau d’une série est donné à toutes ses sous-matières ; si le joueur est déjà plus haut, il choisit toujours de garder ou de prendre le nouveau niveau."
+  ] },
   { v: '11.14', date: '2026-12-03', changes: [
     "Mini-jeux : les favoris (étoile) sont maintenant rangés dans le compte, comme la progression : on les retrouve en se connectant depuis un ordinateur, une tablette ou un téléphone.",
     "Les favoris gardés jusqu’ici sur un appareil sont repris dans le compte une seule fois ; si deux appareils changent le même favori, le choix le plus récent l’emporte, et un favori retiré ne revient pas.",
