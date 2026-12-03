@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.13', date: '2026-12-03', changes: [
+    "Tour de jeu : la carte de la question est maintenant le parchemin lui-même, avec ses bords déchirés, au lieu d’une bulle rectangulaire aux coins arrondis. Même rendu sur téléphone, tablette et ordinateur.",
+    "Le liseré de couleur à gauche disparaît (la couleur du joueur reste sur son portrait et sur le cadre de la question) ; l’ombre suit la forme du parchemin."
+  ] },
   { v: '11.12', date: '2026-12-03', changes: [
     "Nouvelle page avant la préparation : « Commencer l’aventure » ouvre « Comment veux-tu jouer ? » avec deux panneaux de bois, Solo (bleu) et Multijoueur (vert).",
     "Solo : un seul joueur, à choisir parmi les profils du compte ; après « Suivre ma progression » ou « Personnaliser » et la matière, on va directement au choix de l’aventure, sans revenir à la préparation du joueur.",
