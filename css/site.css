@@ -3142,6 +3142,9 @@ main { min-height: 0; overflow: hidden; }
    L'ombre suit la forme déchirée (drop-shadow) au lieu d'un rectangle. */
 .bloc.tour { background-color: transparent; /* sinon la couleur de secours dépasse des coins déchirés */ filter: drop-shadow(0 3px 4px rgb(0 0 0 / .3)); }
 .table.tour-monte .bloc.tour { filter: drop-shadow(0 -4px 8px rgb(0 0 0 / .35)); }
+/* Le texte posé directement sur le parchemin (« À Léa de jouer », « Tour de jeu ») garde une pastille claire : lisible sur les craquelures de l'image,
+   et l'audit de contraste (axe) le mesure sur du parchemin et non sur le vert du fond. */
+.bloc.tour .tour-joueur p, .bloc.tour h3 { width: fit-content; max-width: 100%; padding: 1px 8px; border-radius: 8px; background: rgb(246 238 219 / .9); }
 
 /* Boutons de l'accueil : panneaux en bois illustrés (img/accueil/panneau-*.webp), texte dans l'image + texte masqué pour les lecteurs d'écran. */
 .btn-panneau {

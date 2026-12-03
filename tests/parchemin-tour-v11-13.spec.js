@@ -26,6 +26,9 @@ test('Tour de jeu : parchemin aux bords irréguliers, sans bulle arrondie ni lis
   expect(s.fond).toBe('none');             // plus d'image de fond recadrée dans une bulle
   expect(await tour.evaluate((e) => getComputedStyle(e).backgroundColor)).toBe('rgba(0, 0, 0, 0)'); // aucune couleur ne dépasse des coins déchirés
   expect(s.gauche).toBe('rgba(0, 0, 0, 0)'); // plus de liseré de couleur à gauche
+  // « À Léa de jouer » a sa pastille claire : le contraste est mesuré sur du parchemin (audit axe), pas sur le vert du fond
+  const fondNom = await page.locator('.tour-joueur > p').evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(fondNom).toMatch(/^rgba\(246, 238, 219, 0\.9\)$/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   const r = await tour.evaluate((e) => e.getBoundingClientRect().toJSON());
   const vp = page.viewportSize();
