@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.14', date: '2026-12-03', changes: [
+    "Tour de jeu : la carte de la question est maintenant le parchemin lui-même, avec ses bords déchirés, au lieu d’une bulle rectangulaire aux coins arrondis. Même rendu sur téléphone, tablette et ordinateur.",
+    "Le liseré de couleur à gauche disparaît (la couleur du joueur reste sur son portrait et sur le cadre de la question) ; l’ombre suit la forme du parchemin ; « À Léa de jouer » a une pastille claire pour rester lisible."
+  ] },
   { v: '11.13', date: '2026-12-03', changes: [
     "« Qui joue ? » : un espace est laissé entre la bulle du joueur et « C’est parti », identique à celui entre « C’est parti » et « Annuler » (10 px, 6 px sur écran peu haut)."
   ] },
