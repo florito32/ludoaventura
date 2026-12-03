@@ -8,6 +8,7 @@ test('fond vert : image chargée, fixe, derrière le contenu, sans débordement 
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* stockage bloqué */ } });
   await page.goto('./');
   await page.locator('#btn-commencer').click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   const fond = await page.evaluate(() => {
     const s = getComputedStyle(document.body, '::before');
     return { position: s.position, z: s.zIndex, image: s.backgroundImage, taille: s.backgroundSize };
