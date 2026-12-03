@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ludoaventura — Bandes des mini-jeux : page de test A / B</title>
+<link rel="icon" href="data:,">
+<style>
+/* Page de test — bandes de fond de la liste des mini-jeux (demande du 03/12/2026).
+   A = le jeu actuel (vert à 14 %, ocre à 12 %). B = tes réglages en direct : couleur et opacité de chaque bande.
+   « Copier mes choix » en bas : colle le texte dans la discussion. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--jaune:#ffe600}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:1px solid var(--encre);border-radius:999px;padding:4px 12px;cursor:pointer;flex:none;min-height:32px}
+.intro{max-width:1240px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.panneau{max-width:1240px;margin:10px auto;padding:12px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px}
+.panneau h2{font-size:1.05rem;margin-bottom:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.action{font:800 .9rem system-ui;background:var(--parchemin);color:var(--encre);border:1px solid var(--encre);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:40px}
+.presets button[aria-pressed=true]{background:var(--encre);color:#fff}
+.action.principal{background:var(--vert);color:#fff;border-color:var(--vert)}
+.reglages{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 22px;margin-top:12px}
+.bande-reglage{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--parchemin-bord);border-radius:10px;min-width:0}
+.bande-reglage h3{font-size:.95rem}
+label.ch{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:700;min-width:0}
+label.ch output{font-weight:400;color:var(--encre-douce)}
+input[type=range]{width:100%;accent-color:var(--vert);min-height:30px}
+input[type=color]{width:100%;height:44px;padding:2px;border:1px solid var(--encre);border-radius:8px;background:#fff;cursor:pointer}
+label.lien{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:.9rem}
+label.lien input{width:22px;height:22px;accent-color:var(--vert)}
+textarea,pre{width:100%;font:inherit;font-size:.9rem;border:1px solid var(--parchemin-bord);border-radius:8px;padding:8px;background:#fffdf6;color:var(--encre)}
+pre{white-space:pre-wrap;margin:8px 0}
+.zone{max-width:1240px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:760px){.zone{grid-template-columns:minmax(0,1fr)}}
+.cote{min-width:0}
+.cote>h2{font-size:1.05rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.pastille{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--encre);color:#fff;font-family:system-ui;flex:none}
+
+/* ---------- La scène : parchemin + bandes, comme la page « Mini-jeux » (css/site.css, .mj-ligne) ---------- */
+.scene{background:var(--vert);padding:12px;border-radius:10px;min-width:0}
+.parchemin{background:var(--parchemin);border:1.5px solid var(--encre);border-radius:14px;padding:12px 8px 4px;min-width:0}
+.parchemin>h3{text-align:center;font-size:1.3rem;margin-bottom:10px}
+/* Réglé par les variables --c1 / --c2 (couleur + opacité de chaque bande) */
+.mj-ligne{margin:0 0 16px;padding:10px 0 4px;border-radius:12px;min-width:0}
+.mj-ligne:nth-of-type(odd){background:var(--c1)}
+.mj-ligne:nth-of-type(even){background:var(--c2)}
+.mj-ligne h4{margin:0;padding:0 12px;font:800 1.4rem "Rockwell","Roboto Slab",Georgia,serif;text-align:left}
+.mj-rail{display:flex;flex-wrap:wrap;gap:10px 12px;padding:12px 12px 8px}
+.tuile{width:82px;text-align:center;font-size:.78rem;font-weight:800;line-height:1.15}
+.tuile span{display:grid;place-items:center;height:62px;margin-bottom:4px;font-size:1.8rem;background:#fff;border:1.5px solid var(--encre);border-radius:14px;box-shadow:0 1px 0 var(--encre)}
+
+dialog{max-width:min(520px,92vw);border:2px solid var(--encre);border-radius:12px;padding:16px;background:var(--parchemin);color:var(--encre)}
+dialog h2{font-size:1.2rem;margin-bottom:8px}
+dialog ul{margin:0 0 12px;padding-left:20px}
+</style>
+</head>
+<body>
+<header class="page">
+  <h1>Bandes des mini-jeux — page de test A / B</h1>
+  <button type="button" id="version" aria-haspopup="dialog">v1.0</button>
+</header>
+
+<div class="intro">
+  <p>Sur la page « Mini-jeux », chaque catégorie (Lettres, Chiffres, Quiz…) est posée sur une bande de fond : verte puis ocre en alternance. À gauche (<b>A</b>) : les bandes actuelles, très transparentes. À droite (<b>B</b>) : tes réglages. Pour chaque bande, choisis la <b>couleur</b> et l'<b>opacité</b> (0 % = invisible, 100 % = couleur pleine).</p>
+  <p>Quand tu es content, clique sur <b>Copier mes choix</b> en bas et colle le texte dans la discussion.</p>
+</div>
+
+<section class="panneau" aria-labelledby="t-reglages">
+  <h2 id="t-reglages">Tes réglages (B)</h2>
+  <div class="presets" id="presets" role="group" aria-label="Préréglages"></div>
+  <div class="reglages">
+    <div class="bande-reglage">
+      <h3>Bandes 1, 3, 5… (vertes aujourd'hui)</h3>
+      <label class="ch"><span>Couleur</span><input type="color" id="coul1" value="#3f7a46"></label>
+      <label class="ch"><span>Opacité <output id="o-op1"></output></span><input type="range" id="op1" min="0" max="100" step="1"></label>
+    </div>
+    <div class="bande-reglage">
+      <h3>Bandes 2, 4, 6… (ocre aujourd'hui)</h3>
+      <label class="ch"><span>Couleur</span><input type="color" id="coul2" value="#b5651d"></label>
+      <label class="ch"><span>Opacité <output id="o-op2"></output></span><input type="range" id="op2" min="0" max="100" step="1"></label>
+    </div>
+  </div>
+  <label class="lien"><input type="checkbox" id="lier"> Même opacité pour les deux bandes (le curseur de gauche règle les deux)</label>
+</section>
+
+<div class="zone">
+  <div class="cote">
+    <h2><span class="pastille">A</span> Actuel</h2>
+    <div class="scene" id="sceneA"></div>
+  </div>
+  <div class="cote">
+    <h2><span class="pastille">B</span> Tes réglages</h2>
+    <div class="scene" id="sceneB"></div>
+  </div>
+</div>
+
+<section class="panneau" aria-labelledby="t-copie">
+  <h2 id="t-copie">Mes choix</h2>
+  <label class="ch"><span>Commentaire (facultatif)</span><textarea id="commentaire" rows="2"></textarea></label>
+  <pre id="sortie" aria-live="polite"></pre>
+  <div><button type="button" class="action principal" id="copier">Copier mes choix</button> <span id="etat" role="status"></span></div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dlg-titre">
+  <h2 id="dlg-titre">Historique des versions</h2>
+  <ul><li><b>v1.0</b> (03/12/2026) — première version : couleur et opacité des deux bandes, préréglages, copie des choix.</li></ul>
+  <button type="button" class="action" id="fermer">Fermer</button>
+</dialog>
+
+<script>
+(function(){
+'use strict';
+/* ---------- Données ---------- */
+var ACTUEL={coul1:'#3f7a46',op1:14,coul2:'#b5651d',op2:12};          /* css/site.css, v10.94 */
+var PRESETS=[
+  {id:'actuel',nom:'Actuel (très transparent)',v:ACTUEL},
+  {id:'doux',nom:'Un peu plus marquées',v:{coul1:'#3f7a46',op1:25,coul2:'#b5651d',op2:22}},
+  {id:'net',nom:'Marquées',v:{coul1:'#3f7a46',op1:40,coul2:'#b5651d',op2:35}},
+  {id:'franc',nom:'Franches',v:{coul1:'#3f7a46',op1:60,coul2:'#b5651d',op2:55}}
+];
+var CATS=[
+  {n:'Lettres',t:[['🔤','Alphabet'],['👂','J’entends'],['🔡','Majuscules'],['🧩','Syllabes'],['✏️','Écritures']]},
+  {n:'Chiffres',t:[['🔢','Bulles'],['🍎','Compte'],['🖐️','Les doigts'],['➕','J’en ajoute'],['⚖️','Le plus']]},
+  {n:'Quiz',t:[['🏰','Histoire'],['🌍','Géographie'],['🔊','Les sons'],['⭐','Étoiles'],['🎲','Aventure']]},
+  {n:'Calcul',t:[['✖️','Tables'],['➗','Partage'],['🧮','Mental'],['⏱️','Chrono'],['🎯','Cible']]}
+];
+var etat={preset:'net',v:Object.assign({},PRESETS[2].v)};
+
+/* ---------- Utilitaires ---------- */
+function rgba(hex,pc){
+  var n=parseInt(hex.slice(1),16);
+  return 'rgba('+(n>>16&255)+', '+(n>>8&255)+', '+(n&255)+', '+(Math.round(pc)/100)+')';
+}
+function scene(el,v){
+  el.style.setProperty('--c1',rgba(v.coul1,v.op1));
+  el.style.setProperty('--c2',rgba(v.coul2,v.op2));
+  if(!el.firstChild){
+    var h='<div class="parchemin"><h3>Mini-jeux</h3>';
+    CATS.forEach(function(c){
+      h+='<section class="mj-ligne"><h4>'+c.n+'</h4><div class="mj-rail">';
+      c.t.forEach(function(t){h+='<div class="tuile"><span aria-hidden="true">'+t[0]+'</span>'+t[1]+'</div>';});
+      h+='</div></section>';
+    });
+    el.innerHTML=h+'</div>';
+  }
+}
+function texte(){
+  var v=etat.v,c=document.getElementById('commentaire').value.trim();
+  return 'Bandes des mini-jeux (page de test v1.0)\n'
+    +'Bandes 1, 3, 5… : couleur '+v.coul1+', opacité '+v.op1+' %  →  '+rgba(v.coul1,v.op1)+'\n'
+    +'Bandes 2, 4, 6… : couleur '+v.coul2+', opacité '+v.op2+' %  →  '+rgba(v.coul2,v.op2)
+    +(c?'\nCommentaire : '+c:'');
+}
+function dessiner(){
+  scene(document.getElementById('sceneA'),ACTUEL);
+  scene(document.getElementById('sceneB'),etat.v);
+  document.getElementById('sortie').textContent=texte();
+}
+function majControles(){
+  ['coul1','coul2'].forEach(function(k){document.getElementById(k).value=etat.v[k];});
+  ['op1','op2'].forEach(function(k){document.getElementById(k).value=etat.v[k];document.getElementById('o-'+k).textContent=etat.v[k]+' %';});
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.id===etat.preset);});
+}
+
+/* ---------- Interface ---------- */
+var pr=document.getElementById('presets');
+PRESETS.forEach(function(p){
+  var b=document.createElement('button');b.type='button';b.textContent=p.nom;b.dataset.id=p.id;
+  b.addEventListener('click',function(){etat.preset=p.id;etat.v=Object.assign({},p.v);majControles();dessiner();});
+  pr.appendChild(b);
+});
+function modifie(k,val){
+  etat.v[k]=val;
+  if(document.getElementById('lier').checked&&(k==='op1'||k==='op2')){etat.v.op1=val;etat.v.op2=val;}
+  etat.preset='perso';majControles();dessiner();
+}
+['coul1','coul2'].forEach(function(k){document.getElementById(k).addEventListener('input',function(e){modifie(k,e.target.value);});});
+['op1','op2'].forEach(function(k){document.getElementById(k).addEventListener('input',function(e){modifie(k,parseFloat(e.target.value));});});
+document.getElementById('lier').addEventListener('change',function(){if(this.checked)modifie('op2',etat.v.op1);});
+document.getElementById('commentaire').addEventListener('input',dessiner);
+document.getElementById('copier').addEventListener('click',function(){
+  var t=texte(),e=document.getElementById('etat');
+  function ok(){e.textContent='Copié ✔ — colle-le dans la discussion.';}
+  function repli(){var s=document.getElementById('sortie'),r=document.createRange();r.selectNodeContents(s);var g=getSelection();g.removeAllRanges();g.addRange(r);
+    try{document.execCommand('copy')?ok():e.textContent='Texte sélectionné : fais « Copier » à la main.';}catch(x){e.textContent='Texte sélectionné : fais « Copier » à la main.';}}
+  try{navigator.clipboard.writeText(t).then(ok,repli);}catch(x){repli();}
+});
+var dlg=document.getElementById('dlg');
+document.getElementById('version').addEventListener('click',function(){dlg.showModal();});
+document.getElementById('fermer').addEventListener('click',function(){dlg.close();});
+majControles();dessiner();
+})();
+</script>
+</body>
+</html>
