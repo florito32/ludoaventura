@@ -126,6 +126,10 @@
     return couper(phrase.slice(0, best + 1)).concat(couper(phrase.slice(best + 2)));
   }
 
+  // Silences (ms) autour de la cible dite deux fois (« Touche la lettre. B. B. ») : à régler à l'oreille.
+  var PAUSE_AVANT_CIBLE = 600;   // entre la consigne et la 1re fois
+  var PAUSE_ENTRE_CIBLES = 900;  // entre la 1re et la 2e fois
+
   // Texte brut → morceaux à dire, chacun avec son intonation : [{ texte, hauteur (pitch), vitesse (rate) }].
   function preparer(texte) {
     var t = prononcer(String(texte == null ? '' : texte));
@@ -138,13 +142,20 @@
       if (!p || /^[.!?…,]+$/.test(p)) return;
       couper(p).forEach(function (m) { morceaux.push(m); });
     });
+    var precedentCourt = false;
     return morceaux.map(function (m, i) {
       // Groupe de lettres seul, en minuscules (« fo. », « fga. ») : dit comme un mot, pas épelé.
       var seul = /^([a-zà-ÿœ]{2,})([.!?…]+)$/.exec(m), court = false;
       if (seul) { court = seul[1].length <= 3; m = groupeLu(seul[1]) + seul[2]; }
       var question = /\?$/.test(m);
+      // v11.5 (demande du 03/12/2026) : la lettre, la syllabe ou le son à trouver est dit à part, un peu après la consigne ;
+      // sa 2e fois arrive encore un peu plus tard (silence en ms avant ce morceau, voir lire()).
+      var tresCourt = court || m.replace(/[.!?…,\s]/g, '').length <= 3;
+      var pause = i > 0 && tresCourt ? (precedentCourt ? PAUSE_ENTRE_CIBLES : PAUSE_AVANT_CIBLE) : 0;
+      precedentCourt = tresCourt;
       return {
         texte: m,
+        pause: pause,
         // Légère variation d'une phrase à l'autre (évite la lecture monotone) ; une question monte un peu.
         hauteur: question ? 1.08 : (i % 2 ? 1.03 : 1),
         // Un peu plus lent que la normale pour les enfants, et encore un peu plus quand il y a des nombres.
@@ -211,17 +222,40 @@
     numeroDire++; // une coupure de dire() encore en attente ne doit pas couper cette lecture
     synthese.cancel();
     if (synthese.paused && synthese.resume) synthese.resume(); // Chrome reste parfois bloqué en pause
-    var voix = meilleureVoix();
-    enCours = morceaux.map(function (m) {
+    var voix = meilleureVoix(), jeton = numeroDire;
+    enCours = [];
+    function creer(m) {
       var u = new racine.SpeechSynthesisUtterance(m.texte);
       u.lang = voix && /^fr-FR$/i.test(String(voix.lang).replace('_', '-')) ? voix.lang : 'fr-FR';
       if (voix) u.voice = voix;
       u.rate = m.vitesse;
       u.volume = racine.Sons ? racine.Sons.volumeVoix() : 1; // v10.61 : volume réglé dans Paramètres › Sons
       u.pitch = m.hauteur;
-      synthese.speak(u); // toutes les phrases sont mises en file d'un coup : pas d'attente entre elles
+      enCours.push(u); // garde la phrase en mémoire (Chrome peut la perdre en route)
       return u;
-    });
+    }
+    // Les morceaux sans silence sont mis en file d'un coup (pas d'attente entre eux). Un morceau précédé d'un silence
+    // (v11.5 : la cible d'un jeu de sons) attend la fin du groupe précédent, puis `pause` ms. Si la voix n'envoie pas
+    // d'événement « end », un minuteur de secours (durée estimée) prend le relais.
+    function groupe(debut) {
+      if (jeton !== numeroDire || debut >= morceaux.length) return;
+      var fin = debut + 1;
+      while (fin < morceaux.length && !morceaux[fin].pause) fin++;
+      var dernier = null;
+      for (var k = debut; k < fin; k++) { dernier = creer(morceaux[k]); synthese.speak(dernier); }
+      if (fin >= morceaux.length) return;
+      var suite = false, pause = morceaux[fin].pause;
+      function continuer() {
+        if (suite || jeton !== numeroDire) return;
+        suite = true;
+        setTimeout(function () { groupe(fin); }, pause);
+      }
+      dernier.onend = continuer; dernier.onerror = continuer;
+      var lettres = 0;
+      for (var q = debut; q < fin; q++) lettres += morceaux[q].texte.length / morceaux[q].vitesse;
+      setTimeout(continuer, 1500 + lettres * 90);
+    }
+    groupe(0);
     return morceaux.length > 0;
   }
 
