@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.9', date: '2026-12-03', changes: [
+    "Nouvelle page de test « Bandes des mini-jeux » (outils/propositions-bandes-minijeux.html) : couleur et opacité de chaque bande réglables en direct, à côté des bandes actuelles. Le jeu lui-même ne change pas encore."
+  ] },
   { v: '11.8', date: '2026-12-03', changes: [
     "Boutons de validation (« Valider », « Lancer la partie », « Commencer à jouer », « Ouvrir le coffre »…) : verts (vert pomme #418320, texte blanc lisible 4,7:1) au lieu de rouges, et centrés dans leur rangée au lieu d’être à droite."
   ] },
