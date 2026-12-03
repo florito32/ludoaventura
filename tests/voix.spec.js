@@ -62,6 +62,16 @@ test.describe('préparation du texte et choix de la voix', () => {
     expect(textes('fga')).toEqual(['fega.']);
   });
 
+  // v11.5 (demande du 03/12/2026) : la cible (lettre, syllabe, son) est séparée de la consigne, et ses 2 fois sont espacées.
+  test('cible dite deux fois : silence avant la 1re fois, un peu plus long entre les deux', () => {
+    const m = V.preparer('Touche la lettre. B. B.');
+    expect(m.map((x) => x.pause)).toEqual([0, 600, 900]);
+    expect(V.preparer('Touche la syllabe. fo. fo.').map((x) => x.pause)).toEqual([0, 600, 900]);
+    expect(V.preparer('Touche une façon d’écrire le son. in. Comme dans lapin.').map((x) => x.pause)).toEqual([0, 600, 0]);
+    // Une phrase ordinaire n'a aucun silence ajouté.
+    expect(V.preparer('Le chat dort. Il fait beau.').map((x) => x.pause)).toEqual([0, 0]);
+  });
+
   test('voix : fr-FR « Natural » > Premium > Enhanced > Google > Microsoft classique > autre français ; jamais une voix étrangère', () => {
     const n = (name, lang = 'fr-FR') => V.noteVoix({ name, lang });
     const ordre = [n('Microsoft Denise Online (Natural) - French (France)'), n('Audrey (Premium)'), n('Thomas (Enhanced)'),
@@ -148,7 +158,8 @@ test('syllabes et fabrique à mots : la voix reçoit un mot à lire, pas des let
   const r = await page.evaluate(() => {
     const lu = () => window.__lu.map((u) => u.text);
     const syllabes = {};
-    window.MJSyllabes.SYLL.forEach((s, n) => { window.Voix.lire(window.MJSyllabes.oral(n)); syllabes[s] = lu(); });
+    // v11.5 : la syllabe est dite un peu après la consigne (lecture en plusieurs temps) : on lit donc les morceaux préparés.
+    window.MJSyllabes.SYLL.forEach((s, n) => { syllabes[s] = window.Voix.preparer(window.MJSyllabes.oral(n)).map((m) => m.texte); });
     window.Voix.lire(window.Baby.motLu({ pieces: ['F', 'G', 'A'] }));
     const fga = lu();
     window.Voix.lire(window.Baby.motLu({ pieces: ['F', 'O'] }));
@@ -163,4 +174,27 @@ test('syllabes et fabrique à mots : la voix reçoit un mot à lire, pas des let
     expect(t[1]).toBe(t[2]);
     expect(t[1]).toMatch(/^[a-zô]{2,4}\.$/);
   }
+});
+
+// v11.5 : sur une vraie lecture (fausse voix qui envoie « end »), les 3 morceaux sont séparés dans le temps.
+test('lecture « Touche la lettre. B. B. » : la cible arrive après un silence, la 2e fois encore plus tard', async ({ page }) => {
+  test.skip(test.info().project.name !== 'ordinateur', 'test de logique : un seul format suffit');
+  await page.addInitScript(() => {
+    window.__t = [];
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        paused: false, getVoices: () => [], addEventListener() {}, resume() {}, cancel() {},
+        speak(u) { window.__t.push({ texte: u.text, t: performance.now() }); setTimeout(() => u.onend && u.onend(), 150); }
+      }
+    });
+  });
+  await page.goto('./');
+  await page.evaluate(() => window.Voix.lire('Touche la lettre. B. B.'));
+  await expect.poll(() => page.evaluate(() => window.__t.length), { timeout: 5000 }).toBe(3);
+  const t = await page.evaluate(() => window.__t);
+  expect(t.map((x) => x.texte)).toEqual(['Touche la lettre.', 'B.', 'B.']);
+  expect(t[1].t - t[0].t).toBeGreaterThanOrEqual(150 + 600 - 30);
+  expect(t[2].t - t[1].t).toBeGreaterThanOrEqual(150 + 900 - 30);
 });

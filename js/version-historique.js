@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.7', date: '2026-12-03', changes: [
+    "Mini-jeux des sons (lettres, syllabes, sons) et Baby jeux : la lettre, la syllabe ou le son à trouver est dit seul, un peu après la consigne (0,6 s), puis une 2e fois un peu plus tard (0,9 s)."
+  ] },
   { v: '11.6', date: '2026-12-03', changes: [
     "Mini-jeux : l’étoile « favori » est plus ronde et plus ludique : dessin à 5 pointes de 60° (avant : le caractère ★, pointes de 36°), pointes et creux arrondis. Étoile vide = contour seul ; favori = pleine sur fond jaune. Réglages choisis par l’utilisateur sur la page de test du 03/12."
   ] },
