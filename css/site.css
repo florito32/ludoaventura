@@ -815,7 +815,6 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
 @keyframes apparait-bas { from { opacity: 0; transform: translate(-50%, 20%); } }
 
 /* ---------- Tour de jeu ---------- */
-.tour { border-left: 10px solid var(--c, var(--encre)); }
 .tour-joueur { display: flex; align-items: center; gap: 10px; }
 .tour-joueur img { width: 56px; height: 62px; border-radius: 10px; border: var(--contour) solid var(--c); background: #fff; }
 .tour-joueur p { margin: 0; font-size: 1.1rem; }
@@ -1172,7 +1171,6 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
   .panneau .tour { flex: 0 1 auto; min-height: 0; overflow: auto; position: relative; }
   /* top: 52px (v10.18) : le bouton Menu, sur le plateau en haut à droite, reste visible et touchable au-dessus de l'encadré élargi. */
   .table.tour-monte .panneau { position: absolute; top: 52px; right: 0; bottom: 0; width: min(100%, 560px); z-index: 6; }
-  .table.tour-monte .tour { box-shadow: -6px 0 18px rgb(0 0 0 / .35); }
 }
 /* Ordinateur seulement (v10.70, demande du 30/11/2026) : le plateau est un peu réduit (92 %) et centré en hauteur,
    au lieu d'être plaqué en haut de l'écran. Tablettes et téléphones (pointeur tactile) : inchangés. */
@@ -1241,7 +1239,6 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
   /* … seulement de la hauteur nécessaire : le haut du plateau reste visible si possible. */
   .table.tour-monte .panneau { position: absolute; left: 0; right: 0; bottom: 0; max-height: calc(100% - 48px); z-index: 6; } /* v10.18 : 48 px de plateau restent visibles en haut (bouton Menu) */
   .table.tour-monte .panneau .tour { flex: 0 1 auto; }
-  .table.tour-monte .tour { box-shadow: 0 -6px 18px rgb(0 0 0 / .35); }
   /* v6.27 : la carte ne dit plus « Carte n° 1 de Léa » : « À Léa de jouer » reste visible, sur une ligne fine (sans portrait). */
   .table.tour-monte .tour-joueur img { display: none; }
   .table.tour-monte .tour-joueur p { font-size: .9rem; line-height: 1.2; }
@@ -3139,16 +3136,21 @@ main { min-height: 0; overflow: hidden; }
    Le parchemin reste fixe : si le contenu dépasse, c'est le contenu qui défile dans la surface, jamais l'image.
    Cadre en « border-image » : les bords déchirés gardent leur forme, le centre s'étire un peu.
    Les petits éléments (boutons, cases, pastilles, champs) gardent la couleur unie --parchemin pour rester lisibles. */
-.fin, .version-dialog, .carte-page, .bloc:not(.tour) {
+.fin, .version-dialog, .carte-page, .bloc {
   /* Épaisseur de bordure d'origine conservée (aucun changement de mise en page) ; le parchemin est dessiné par-dessus, dans la marge intérieure. */
   border-style: solid; border-color: transparent; border-image: url("../img/parchemin-h.webp") 24 fill / 10px / 0 stretch;
   border-radius: 0; box-shadow: none;
   background-color: var(--parchemin); background-clip: content-box; /* repli si l'image ne charge pas ; jamais sous les bords déchirés */
 }
-:is(.fin, .version-dialog, .carte-page, .bloc:not(.tour))[data-parchemin="v"] { border-image-source: url("../img/parchemin-v.webp"); border-image-slice: 20 fill; }
-/* La carte du tour garde son liseré de couleur (couleur du joueur) : texture en fond (recadrée, jamais étirée), sans border-image. */
-.bloc.tour { background: url("../img/parchemin-h.webp") center / cover no-repeat var(--parchemin); }
-.bloc.tour[data-parchemin="v"] { background-image: url("../img/parchemin-v.webp"); }
+:is(.fin, .version-dialog, .carte-page, .bloc)[data-parchemin="v"] { border-image-source: url("../img/parchemin-v.webp"); border-image-slice: 20 fill; }
+/* v11.13 (demande du 03/12/2026) : la carte « Tour de jeu » est le parchemin lui-même, avec ses bords irréguliers (plus de bulle rectangulaire
+   aux coins arrondis, plus de liseré de couleur : la couleur du joueur reste sur son portrait et sur le cadre de la question).
+   L'ombre suit la forme déchirée (drop-shadow) au lieu d'un rectangle. */
+.bloc.tour { background-color: transparent; /* sinon la couleur de secours dépasse des coins déchirés */ filter: drop-shadow(0 3px 4px rgb(0 0 0 / .3)); }
+.table.tour-monte .bloc.tour { filter: drop-shadow(0 -4px 8px rgb(0 0 0 / .35)); }
+/* Le texte posé directement sur le parchemin (« À Léa de jouer », « Tour de jeu ») garde une pastille claire : lisible sur les craquelures de l'image,
+   et l'audit de contraste (axe) le mesure sur du parchemin et non sur le vert du fond. */
+.bloc.tour .tour-joueur p, .bloc.tour h3 { width: fit-content; max-width: 100%; padding: 1px 8px; border-radius: 8px; background: rgb(246 238 219 / .9); }
 
 /* Boutons de l'accueil : panneaux en bois illustrés (img/accueil/panneau-*.webp), texte dans l'image + texte masqué pour les lecteurs d'écran. */
 .btn-panneau {
