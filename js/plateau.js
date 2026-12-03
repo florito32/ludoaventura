@@ -130,6 +130,7 @@
     // Conjugaison (v6.0) : 'matiere' (avec le niveau) → 'modes' (modes, groupes et temps, un seul écran depuis la v6.49).
     sousEtape: 'matiere',
     packs: [[], [], [], []], carte: null,
+    vues: {}, // questions déjà posées dans cette partie, { clé: true } (js/questions-uniques.js, 03/12/2026) : jamais deux fois la même
     types: [[], [], [], []], // types de questions cochés par chaque joueur
     // Matière de chaque joueur (v5.7) : null (pas encore choisie), 'maths' ou 'orthographe' ;
     // francais[i] = vrai si le joueur a touché « Français » (il choisit alors Orthographe…).
@@ -1395,6 +1396,16 @@
     return c;
   }
 
+  // Une question jamais posée dans cette partie (demande du 03/12/2026) : si la carte piochée a déjà été posée (à n'importe quel
+  // joueur, dans n'importe quelle matière), on en pioche une autre, après avoir rendu le tas et les compteurs du joueur.
+  // Seule exception : toutes les questions possibles des réglages du joueur ont déjà été posées (js/questions-uniques.js).
+  function piocherUnique(j) {
+    return window.QuestionsUniques.piocherUnique(partie.vues || (partie.vues = {}), function () { return piocherCarte(j); }, function () {
+      var tas = j.tas.slice(), sous = j.sous ? JSON.parse(JSON.stringify(j.sous)) : j.sous;
+      return function () { j.tas = tas.slice(); j.sous = sous; };
+    });
+  }
+
   // Pioche dans le tas du joueur (tas vide → on remélange toutes ses cartes) et tire au hasard
   // une question parmi les types cochés par le joueur qui ont du sens pour ce mot.
   // Si aucun type coché ne convient à la carte, elle repart sous le tas et on en prend une autre.
@@ -1611,6 +1622,7 @@
       if (partie.defi) window.Recompenses.compte.commencerDefi(partie.defi.type, partie.regles.id, partie.joueurs.map(function (j) { return j.profil; }).filter(Boolean));
     }
     partie.carte = null;
+    partie.vues = {}; // nouvelle partie : aucune question posée
     partie.etapesVues = 0;
     preparerPlateau(true);
     afficher('ecran-plateau');
@@ -1833,7 +1845,7 @@
       // v8.5 (demande du 13/11/2026) : la toute première question de la partie (premier joueur, première croix)
       // s'appelle « Première question ».
       var pioche = function () {
-        partie.carte = piocherCarte(j);
+        partie.carte = piocherUnique(j);
         partie.vue = 'cache'; // nouvelle carte : mot caché
         R.piocher(r);
         montrerCarte(j);
@@ -3014,6 +3026,7 @@
     if (!m || !pr) return;
     annulerMinuteurs();
     // D'abord marquer l'évaluation (plus aucune sauvegarde), puis effacer l'ancienne : un rechargement repart de l'accueil.
+    partie.vues = {}; // une évaluation est une partie : aucune question déjà posée
     partie.eval = { etat: window.Evaluation.nouvelle(), matiere: matiereId, nomMatiere: m.nom, profil: idProfil, nomJoueur: pr.nom, niveau: null };
     try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
     partie.rapide = null; partie.defi = null; partie.avantDefi = null; partie.modif = false;
@@ -3169,7 +3182,7 @@
       d.jeu = {
         aventure: partie.aventure.id, objectif: partie.objectif, regles: partie.regles,
         joueurs: partie.joueurs.map(function (j) { return { id: j.aventurier.id, nom: j.nom, profil: j.profil || null, sousMat: j.sousMat || null, sous: j.sous || null, tas: j.tas.map(carteVersDonnees) }; }),
-        carte: carteVersDonnees(partie.carte), vue: partie.vue || 'cache', etapesVues: partie.etapesVues || 0
+        carte: carteVersDonnees(partie.carte), vue: partie.vue || 'cache', etapesVues: partie.etapesVues || 0, vues: partie.vues
       };
     }
     try { sessionStorage.setItem(CLE, JSON.stringify(d)); } catch (e) { /* stockage indisponible : la partie reste en mémoire */ }
@@ -3243,6 +3256,7 @@
         });
         partie.carte = donneesVersCarte(g.carte);
         partie.etapesVues = g.etapesVues;
+        partie.vues = g.vues || {}; // parties sauvegardées avant cette version : on repart sans mémoire
         preparerPlateau(false);
       }
       if (d.ecran !== 'ecran-plateau' || !d.jeu) {
@@ -3499,7 +3513,7 @@
     }, { once: true });
   });
 
-  window.Aventura = { afficher: afficher, demanderJoueurs: demanderJoueurs, lancerEvaluation: lancerEvaluation, lancerDefi: lancerDefi, piocherCarte: piocherCarte, cases: CASES, route: ROUTE, trajet: trajet, decalages: DECALAGES, partie: partie, cartesDuJoueur: cartesDuJoueur, majConstruction: majConstruction,
+  window.Aventura = { afficher: afficher, demanderJoueurs: demanderJoueurs, lancerEvaluation: lancerEvaluation, lancerDefi: lancerDefi, piocherCarte: piocherCarte, piocherUnique: piocherUnique, cases: CASES, route: ROUTE, trajet: trajet, decalages: DECALAGES, partie: partie, cartesDuJoueur: cartesDuJoueur, majConstruction: majConstruction,
     // Tests : lancer le dé sans attendre le lancer automatique (il n'y a plus de bouton depuis v4.3).
     lancerDe: function () { lancerDe(partie.regles.de); } };
 })();

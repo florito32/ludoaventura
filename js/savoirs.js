@@ -285,12 +285,13 @@
     qcm: function (s, niveau) {
       var x = auHasard(contenu(s, niveau));
       if (s.ouverte && FORMATS_PAIRES[niveau].indexOf('O') >= 0 && !phrase(x[1]) && hasard() < 0.5) {
-        return { format: 'O', consigne: x[0], image: null, sujet: null, attendu: x[1], bonne: affiche(x[1]) };
+        return { format: 'O', consigne: x[0], image: null, sujet: null, attendu: x[1], bonne: affiche(x[1]), cle: 'q|' + x[0] };
       }
       var vrai = hasard() < 0.5, montre = vrai ? x[1] : auHasard(x[2]);
       return {
         format: 'V', consigne: 'Vrai ou faux ?', question: x[0], affirmation: affiche(montre),
-        bonne: vrai ? 'Vrai' : 'Faux', explication: vrai ? '' : 'La bonne réponse : ' + affiche(x[1]) + '.'
+        bonne: vrai ? 'Vrai' : 'Faux', explication: vrai ? '' : 'La bonne réponse : ' + affiche(x[1]) + '.',
+        cle: 'q|' + x[0] // 03/12/2026 : la même question, posée en Quiz, ouverte ou vrai ou faux, compte une seule fois (js/questions-uniques.js)
       };
     },
     // Qui suis-je ? : niveaux = [{ r: réponse, i: [5 indices] }] ; 3 autres réponses de la même série pour choisir.
@@ -361,7 +362,7 @@
       var t = contenu(s, niveau).filter(function (x) { return x[2].length >= 3; });
       if (!t.length) return null;
       var x = auHasard(t);
-      return quiz(x[0], affiche(x[1]), melanger(x[2]).map(affiche));
+      return quiz(x[0], affiche(x[1]), melanger(x[2]).map(affiche), { cle: 'q|' + x[0] });
     },
     // Qui suis-je ? → 3 indices d'un coup, 4 réponses au choix.
     indices: function (s, niveau) {
