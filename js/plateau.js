@@ -1252,13 +1252,15 @@
   }
   // Ce que demande la prochaine carte du joueur i : { matiere, maths | conj | gram | phon | carte, sous: { m, s } }.
   // v10.49 (évaluation) : force = niveau 1 à 100 imposé à la place de celui du profil (null : le niveau du profil, comme avant).
-  function carteSuivie(i, force) {
+  // v11.15 : permis = sous-matières permises (série de l'évaluation) ; null : toutes celles de la matière.
+  function carteSuivie(i, force, permis) {
     var m = partie.suivi[i], W = window.Joueurs;
     function np(mm, ss) { return force != null ? force : niveauProfil(i, mm, ss); }
     // v10.41 : Lettres et Chiffres n'ont ni niveau ni sous-matière : une carte tirée parmi leurs jeux, rien n'est noté dans le profil.
     if (estBaby(m)) return { matiere: m, baby: true, sous: null };
     var subs = W.matiere(m).subs.map(function (x) { return x.id; });
     if (estSavoir(m)) subs = subs.filter(function (f) { return jeuxProposes(m, 'quiz').some(function (x) { return x.famille === f; }); });
+    if (permis) { var gardees = subs.filter(function (f) { return permis.indexOf(f) >= 0; }); subs = gardees.length ? gardees : permis.slice(); }
     var s = subs[Math.floor(Math.random() * subs.length)], niv = force != null ? niveauId(W.niveauDe(force)) : niveauSousMatiere(i, m, s), sous = { m: m, s: s };
     if (m === 'maths') {
       // v10.39 : un calcul dont le niveau de progression (1 à 100) est dans la fenêtre de 5 niveaux du profil (js/progression-calcul.js).
@@ -3005,10 +3007,10 @@
   // (js/evaluation.js). Ni étoiles, ni statistiques, ni point de niveau : seulement la progression trouvée, donnée au profil.
   // Tirée à chaque question parmi les sous-matières de la matière, au niveau demandé (même tirage que « Suivre ma progression »).
   function carteEval(j) {
-    var niv = window.Evaluation.poser(partie.eval.etat);
+    var niv = window.Evaluation.poser(partie.eval.etat), serie = window.Evaluation.serieDe(partie.eval.etat);
     partie.eval.niveau = niv;
     for (var essai = 0; essai < 40; essai++) {
-      var cs = carteSuivie(0, niv), c = null;
+      var cs = carteSuivie(0, niv, serie.subs), c = null; // v11.15 : seulement les sous-matières de la série en cours
       if (cs.carte) c = cs.carte;
       else if (cs.calcul) c = carteCalculProgression(cs.calcul, cs.probleme);
       else if (cs.progression) c = carteFrancaisProgression(j, cs.sous.s, cs.progression);
@@ -3016,13 +3018,13 @@
     }
     return null;
   }
-  // En-tête de l'évaluation : matière, numéro de la question et 10 pastilles.
+  // En-tête de l'évaluation : matière, série en cours, numéro de la question et une pastille par question (v11.15 : séries de 5).
   function enteteEval() {
-    var e = partie.eval, n = window.Evaluation.numero(e.etat) + 1, tot = window.Evaluation.NB_QUESTIONS;
+    var E = window.Evaluation, e = partie.eval, n = E.numero(e.etat) + 1, tot = E.nbQuestions(e.etat);
     $('eval-titre').textContent = 'Évaluation · ' + e.nomMatiere + ' · ' + e.nomJoueur;
-    $('eval-compte').textContent = 'Question ' + n + ' sur ' + tot;
+    $('eval-compte').textContent = 'Question ' + n + ' sur ' + tot + ' · ' + E.serieDe(e.etat, n).nom + ' (' + E.rangDansSerie(e.etat, n) + '/' + E.PAR_SERIE + ')';
     var h = '';
-    for (var k = 0; k < tot; k++) h += '<i class="' + (k < n - 1 ? 'fait' : k === n - 1 ? 'en-cours' : '') + '"></i>';
+    for (var k = 0; k < tot; k++) h += '<i class="' + (k < n - 1 ? 'fait' : k === n - 1 ? 'en-cours' : '') + (k > 0 && k % E.PAR_SERIE === 0 ? ' debut-serie' : '') + '"></i>';
     $('eval-pastilles').innerHTML = h;
     $('eval-entete').hidden = false;
   }
@@ -3032,7 +3034,7 @@
     annulerMinuteurs();
     // D'abord marquer l'évaluation (plus aucune sauvegarde), puis effacer l'ancienne : un rechargement repart de l'accueil.
     partie.vues = {}; // une évaluation est une partie : aucune question déjà posée
-    partie.eval = { etat: window.Evaluation.nouvelle(), matiere: matiereId, nomMatiere: m.nom, profil: idProfil, nomJoueur: pr.nom, niveau: null };
+    partie.eval = { etat: window.Evaluation.nouvelle(matiereId), matiere: matiereId, nomMatiere: m.nom, profil: idProfil, nomJoueur: pr.nom, niveau: null };
     try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
     partie.rapide = null; partie.defi = null; partie.avantDefi = null; partie.modif = false;
     partie.mots = [null, null, null, null];
@@ -3062,18 +3064,26 @@
     var E = window.Evaluation, J = window.Joueurs, e = partie.eval, c = J.compteDeLaPage(), pr = c && J.trouver(c.etat, e.profil), m = J.matiere(e.matiere);
     annulerMinuteurs();
     if (!pr) { retourAccueil(); return; }
-    var trouve = E.progression(e.etat), actuels = {};
+    var series = E.resultatsSeries(e.etat), actuels = {}, plan = [];
     m.subs.forEach(function (s) { actuels[s.id] = J.score(pr, m.id, s.id); });
-    var plan = E.plan(actuels, m.subs, trouve);
+    // Un niveau par série, donné à toutes ses sous-matières (v11.15).
+    series.forEach(function (sr) {
+      var subs = m.subs.filter(function (x) { return sr.subs.indexOf(x.id) >= 0; });
+      sr.plan = E.plan(actuels, subs, sr.niveau);
+      plan = plan.concat(sr.plan);
+    });
     function esc(t) { return String(t).replace(/[&<>"]/g, function (x) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[x]; }); }
-    $('eval-fin-texte').textContent = 'Tu as réussi ' + E.reussies(e.etat) + (E.reussies(e.etat) > 1 ? ' questions' : ' question') + ' sur ' + E.NB_QUESTIONS + '. Ta progression en ' + e.nomMatiere + ' : ' + trouve + ' sur 100 (niveau ' + J.niveauDe(trouve) + ' sur 10).';
+    $('eval-fin-texte').textContent = 'Tu as réussi ' + E.reussies(e.etat) + (E.reussies(e.etat) > 1 ? ' questions' : ' question') + ' sur ' + E.nbQuestions(e.etat) + ' en ' + e.nomMatiere + '.';
     var h = '';
-    plan.forEach(function (p) {
-      if (p.action === 'monte') h += '<li class="monte"><span>' + esc(p.nom) + '</span><strong>' + p.actuel + ' → ' + p.propose + '</strong></li>';
-      else if (p.action === 'egal') h += '<li><span>' + esc(p.nom) + '</span><strong>' + p.actuel + ' (inchangé)</strong></li>';
-      else h += '<li class="demande"><fieldset><legend>' + esc(p.nom) + ' : tu es déjà à ' + p.actuel + '</legend>' +
-        '<label><input type="radio" name="eval-' + p.id + '" value="garder" checked> Garder ' + p.actuel + '</label>' +
-        '<label><input type="radio" name="eval-' + p.id + '" value="prendre"> Passer à ' + p.propose + '</label></fieldset></li>';
+    series.forEach(function (sr) {
+      if (sr.subs.length > 1) h += '<li class="serie"><span>' + esc(sr.nom) + '</span><strong>niveau ' + sr.niveau + ' sur 100</strong></li>'; // une série à plusieurs sous-matières a son titre
+      sr.plan.forEach(function (p) {
+        if (p.action === 'monte') h += '<li class="monte"><span>' + esc(p.nom) + '</span><strong>' + p.actuel + ' → ' + p.propose + '</strong></li>';
+        else if (p.action === 'egal') h += '<li><span>' + esc(p.nom) + '</span><strong>' + p.actuel + ' (inchangé)</strong></li>';
+        else h += '<li class="demande"><fieldset><legend>' + esc(p.nom) + ' : tu es déjà à ' + p.actuel + '</legend>' +
+          '<label><input type="radio" name="eval-' + p.id + '" value="garder" checked> Garder ' + p.actuel + '</label>' +
+          '<label><input type="radio" name="eval-' + p.id + '" value="prendre"> Passer à ' + p.propose + '</label></fieldset></li>';
+      });
     });
     $('eval-fin-liste').innerHTML = h;
     $('eval-fin-ok').onclick = function () {

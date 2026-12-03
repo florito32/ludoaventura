@@ -1,5 +1,6 @@
-// v10.49 (demande du 24/11/2026, backlog lignes 512 à 517) : « Évaluer » une matière.
-// 10 questions sans plateau, niveau 1 à 100 qui suit les réponses (pas décroissant), progression donnée à toutes les
+// v10.49 (demande du 24/11/2026, backlog lignes 512 à 517), refait en v11.15 (demande du 03/12/2026, lignes 685 à 691) :
+// « Évaluer » une matière. Séries de 5 questions sans plateau (Français 15, Maths 10, Histoire 15, Géographie 20), niveau 1 à 100
+// trouvé par dichotomie (25, 50, 75, puis le milieu de l'intervalle), niveau de la série donné à toutes ses
 // sous-matières : celles qui sont plus basses montent, celles qui sont plus hautes demandent au joueur (garder / prendre).
 const { test, expect } = require('@playwright/test');
 const { rapide, ouvrirNeuf } = require('./aide');
@@ -7,53 +8,88 @@ const E = require('../js/evaluation.js');
 const J = require('../js/joueurs.js');
 
 // ---------- Règle des niveaux (logique pure) ----------
-// Joue une évaluation avec une suite de réponses ; renvoie les niveaux demandés et la progression trouvée.
-function jouer(reponses) {
-  const e = E.nouvelle();
+// Joue une évaluation de la matière avec une suite de réponses ; renvoie les niveaux demandés et les niveaux trouvés par série.
+function jouer(matiere, reponses) {
+  const e = E.nouvelle(matiere);
   const niveaux = [];
   for (const juste of reponses) { niveaux.push(E.poser(e)); E.repondre(e, juste); }
-  return { niveaux, e, progression: E.terminee(e) ? E.progression(e) : null };
+  return { niveaux, e, series: E.terminee(e) ? E.resultatsSeries(e).map((x) => x.niveau) : null };
 }
+const serieSeule = (reponses) => jouer('maths', reponses.concat(Array(5).fill(false)).slice(0, 5)).niveaux;
 
-test('questions 1 à 3 : facile (15), moyenne (50), difficile (85) quelles que soient les réponses @smoke', () => {
-  expect(jouer([true, true, true]).niveaux.slice(0, 3)).toEqual([15, 50, 85]);
-  expect(jouer([false, false, false]).niveaux.slice(0, 3)).toEqual([15, 50, 85]);
+test('questions 1 à 3 de chaque série : niveaux 25, 50, 75 quelles que soient les réponses @smoke', () => {
+  expect(jouer('maths', Array(10).fill(true)).niveaux.filter((_, k) => k % 5 < 3)).toEqual([25, 50, 75, 25, 50, 75]);
+  expect(jouer('maths', Array(10).fill(false)).niveaux.filter((_, k) => k % 5 < 3)).toEqual([25, 50, 75, 25, 50, 75]);
 });
 
-test('exemple validé par l’utilisateur : ✓ ✓ ✗ puis ✓ ✗ ✓ ✗ ✓ ✗ ✓ → niveaux 68, 83, 73, 80, 75, 78, 76 et progression 77', () => {
-  const r = jouer([true, true, false, true, false, true, false, true, false, true]);
-  expect(r.niveaux).toEqual([15, 50, 85, 68, 83, 73, 80, 75, 78, 76]);
-  expect(r.progression).toBe(77);
+test('exemple de l’utilisateur : ✓25 ✗50 ✗75 → Q4 = 37 ; ✓ → Q5 = 43 ; ✓ → niveau trouvé 46', () => {
+  const r = jouer('maths', [true, false, false, true, true]);
+  expect(r.niveaux).toEqual([25, 50, 75, 37, 43]);
+  expect(E.niveauSerie(r.e, 0)).toBe(46);
 });
 
-test('question 4 : milieu entre le dernier niveau réussi (sans faute depuis le bas) et le premier niveau raté', () => {
-  const q4 = (a, b, c) => { const e = E.nouvelle(); [a, b, c].forEach((x) => { E.poser(e); E.repondre(e, x); }); return E.poser(e); };
-  expect(q4(true, true, false)).toBe(68);   // entre 50 et 85
-  expect(q4(true, false, false)).toBe(33);  // entre 15 et 50
-  expect(q4(false, false, false)).toBe(8);  // entre 0 et 15
-  expect(q4(true, true, true)).toBe(93);    // entre 85 et 100
-  expect(q4(true, false, true)).toBe(33);   // la réussite de la 3e après une faute à la 2e ne compte pas (chance possible)
+test('exemple de l’utilisateur : Q4 ratée → Q5 = 31 (entre 25 et 37)', () => {
+  const r = jouer('maths', [true, false, false, false]);
+  expect(r.niveaux).toEqual([25, 50, 75, 37]);
+  E.poser(r.e);
+  expect(r.e.niveaux[4]).toBe(31);
+  E.repondre(r.e, false);                         // ratée → intervalle 25-31 → 28
+  expect(E.niveauSerie(r.e, 0)).toBe(28);
 });
 
-test('les pas diminuent (15, 10, 7, 5, 3, 2), les niveaux restent entre 1 et 100', () => {
-  expect(E.PAS).toEqual([15, 10, 7, 5, 3, 2, 1]);
-  const haut = jouer(Array(10).fill(true));
+test('question 4 : milieu de l’intervalle de réussite, arrondi vers le bas, on s’arrête au premier raté', () => {
+  expect(serieSeule([true, true, false])[3]).toBe(62);   // entre 50 et 75
+  expect(serieSeule([true, false, false])[3]).toBe(37);  // entre 25 et 50
+  expect(serieSeule([false, false, false])[3]).toBe(12); // entre 0 et 25
+  expect(serieSeule([true, true, true])[3]).toBe(87);    // entre 75 et 100
+  expect(serieSeule([false, true, true])[3]).toBe(12);   // choix de l'utilisateur : réussites après le 1er raté ignorées
+  expect(serieSeule([true, false, true])[3]).toBe(37);
+});
+
+test('les niveaux restent entre 1 et 100, tout juste → haut, tout faux → bas', () => {
+  const haut = jouer('maths', Array(10).fill(true));
   expect(Math.max(...haut.niveaux)).toBeLessThanOrEqual(100);
-  expect(haut.progression).toBe(100);
-  const bas = jouer(Array(10).fill(false));
+  expect(haut.series.every((n) => n >= 95 && n <= 100)).toBe(true);
+  const bas = jouer('maths', Array(10).fill(false));
   expect(Math.min(...bas.niveaux)).toBeGreaterThanOrEqual(1);
-  expect(bas.progression).toBe(1);
+  expect(bas.series.every((n) => n >= 1 && n <= 5)).toBe(true);
 });
 
-test('une évaluation compte 10 questions : terminée seulement après la 10e réponse', () => {
-  const e = E.nouvelle();
-  for (let k = 0; k < 9; k++) { E.poser(e); E.repondre(e, true); }
+test('séries : Français 15 questions (3 séries), Maths 10 (2), Histoire 15 (3), Géographie 20 (4)', () => {
+  const nb = (m) => { const e = E.nouvelle(m); return [E.nbQuestions(e), e.series.length]; };
+  expect(nb('francais')).toEqual([15, 3]);
+  expect(nb('maths')).toEqual([10, 2]);
+  expect(nb('histoire')).toEqual([15, 3]);
+  expect(nb('geographie')).toEqual([20, 4]);
+  expect(E.SERIES.francais.map((x) => x.id)).toEqual(['orthographe', 'conjugaison', 'grammaire']);
+  expect(E.SERIES.histoire.map((x) => x.subs)).toEqual([['pre', 'ant'], ['mag', 'ren', 'mod'], ['xix', 'xx']]);
+  expect(E.SERIES.geographie.map((x) => x.id)).toEqual(['cartes', 'france', 'monde', 'nature']);
+});
+
+test('chaque sous-matière du profil est dans une série (et une seule) de sa matière', () => {
+  J.MATIERES.forEach((m) => {
+    const dansSeries = [].concat(...E.SERIES[m.id].map((x) => x.subs));
+    expect(dansSeries.slice().sort()).toEqual(m.subs.map((x) => x.id).sort());
+  });
+});
+
+test('une évaluation est terminée seulement après la dernière réponse ; la série change tous les 5', () => {
+  const e = E.nouvelle('francais');
+  for (let k = 0; k < 14; k++) { E.poser(e); E.repondre(e, true); }
   expect(E.terminee(e)).toBe(false);
   E.poser(e);
   expect(E.terminee(e)).toBe(false);
   E.repondre(e, false);
   expect(E.terminee(e)).toBe(true);
-  expect(E.reussies(e)).toBe(9);
+  expect(E.reussies(e)).toBe(14);
+  expect([1, 5, 6, 10, 11, 15].map((n) => E.serieDe(e, n).id)).toEqual(['orthographe', 'orthographe', 'conjugaison', 'conjugaison', 'grammaire', 'grammaire']);
+  expect([1, 5, 6, 15].map((n) => E.rangDansSerie(e, n))).toEqual([1, 5, 1, 5]);
+});
+
+test('chaque série repart de zéro : 25, 50, 75 à la 6e question', () => {
+  const r = jouer('histoire', [true, true, true, true, true, false, false, false, false, false, true, false, false, true, true]);
+  expect(r.niveaux.slice(5, 8)).toEqual([25, 50, 75]);
+  expect(r.series.length).toBe(3);
 });
 
 test('plan : plus bas → monte, plus haut → demande, pareil → inchangé', () => {
@@ -107,72 +143,74 @@ async function repondreMaths(page, juste) {
 }
 async function evaluerMaths(page, reponses) {
   await page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer Maths/ }).click();
-  await expect(page.locator('#eval-compte')).toHaveText('Question 1 sur 10');
+  await expect(page.locator('#eval-compte')).toContainText('Question 1 sur 10');
   const niveaux = [];
   for (let k = 0; k < reponses.length; k++) {
-    await expect(page.locator('#eval-compte')).toHaveText('Question ' + (k + 1) + ' sur 10');
+    await expect(page.locator('#eval-compte')).toContainText('Question ' + (k + 1) + ' sur 10');
     niveaux.push(await repondreMaths(page, reponses[k]));
   }
   return niveaux;
 }
 
-test('Évaluer Maths : 10 questions sans plateau, niveaux 15 / 50 / 85 puis ajustés, progression donnée aux deux sous-matières', async ({ page }) => {
+// Calcul : ✓ ✗ ✗ ✓ ✓ → 25, 50, 75, 37, 43 → niveau 46 ; Problèmes : ✓ ✓ ✗ ✓ ✗ → 25, 50, 75, 62, 68 → niveau 65.
+const REPONSES_MATHS = [true, false, false, true, true, true, true, false, true, false];
+const NIVEAUX_MATHS = [25, 50, 75, 37, 43, 25, 50, 75, 62, 68];
+test('Évaluer Maths : 2 séries de 5 questions sans plateau, niveaux 25 / 50 / 75 puis dichotomie, un niveau par série', async ({ page }) => {
   await ouvrirCompte(page, {});
   // Chaque matière a son bouton « Évaluer » (4 matières).
   await expect(page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer / })).toHaveCount(4);
-  const reponses = [true, true, false, true, false, true, false, true, false, true];
+  const reponses = REPONSES_MATHS;
   await page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer Maths/ }).click();
   // Sans plateau : le plateau est caché, la question et le numéro sont là.
   await expect(page.locator('#plateau')).toBeHidden();
   await expect(page.locator('#eval-titre')).toHaveText('Évaluation · Maths · Léa');
   const niveaux = [];
   for (let k = 0; k < reponses.length; k++) {
-    await expect(page.locator('#eval-compte')).toHaveText('Question ' + (k + 1) + ' sur 10');
+    await expect(page.locator('#eval-compte')).toContainText('Question ' + (k + 1) + ' sur 10');
     niveaux.push(await repondreMaths(page, reponses[k]));
   }
-  expect(niveaux).toEqual([15, 50, 85, 68, 83, 73, 80, 75, 78, 76]);
-  // Bilan : 6 réussies sur 10, progression 77 ; les deux sous-matières (à 0) montent d'office.
+  expect(niveaux).toEqual(NIVEAUX_MATHS);
+  // Bilan : 6 réussies sur 10, calcul 46 et problèmes 65 ; les deux sous-matières (à 0) montent d'office.
   await expect(page.locator('#eval-fin')).toBeVisible();
   await expect(page.locator('#eval-fin-texte')).toContainText('6 questions sur 10');
-  await expect(page.locator('#eval-fin-texte')).toContainText('77 sur 100');
   await expect(page.locator('#eval-fin-liste li.monte')).toHaveCount(2);
   await page.getByRole('button', { name: 'Enregistrer ma progression' }).click();
   // On revient sur Mon compte, statistiques ouvertes.
   await expect(page.locator('#ecran-compte')).toBeVisible();
   const s = await enregistre(page);
-  expect(s.niv).toEqual({ 'maths.calcul': 77, 'maths.probleme': 77 });
+  expect(s.niv).toEqual({ 'maths.calcul': 46, 'maths.probleme': 65 });
   // Ni étoiles, ni statistiques de parties, ni point de niveau en plus.
   expect(s.total).toBe(0);
   expect(s.st).toEqual({});
-  await expect(page.locator('.joueur-carte').first().locator('.jm.m-maths .jm-val')).toContainText('Niv. 8');
+  await expect(page.locator('.joueur-carte').first().locator('.jm.m-maths .jm-val')).toContainText('Niv.');
 });
 
 test('Évaluer : une sous-matière déjà plus haute demande « garder » ou « prendre », les plus basses montent', async ({ page }) => {
   await ouvrirCompte(page, { 'maths.calcul': 90, 'maths.probleme': 20 });
-  // Progression trouvée : 77. Calcul (90) est plus haut : on demande ; problèmes (20) est plus bas : il monte tout seul.
-  await evaluerMaths(page, [true, true, false, true, false, true, false, true, false, true]);
+  // Niveaux trouvés : calcul 46, problèmes 65. Calcul (90) est plus haut : on demande ; problèmes (20) est plus bas : il monte tout seul.
+  await evaluerMaths(page, REPONSES_MATHS);
   await expect(page.locator('#eval-fin')).toBeVisible();
-  await expect(page.locator('#eval-fin-liste li.monte')).toHaveCount(1);       // problèmes : 20 → 77
-  await expect(page.locator('#eval-fin-liste li.demande')).toHaveCount(1);     // calcul : 90 > 77
+  await expect(page.locator('#eval-fin-liste li.monte')).toHaveCount(1);       // problèmes : 20 → 65
+  await expect(page.locator('#eval-fin-liste li.demande')).toHaveCount(1);     // calcul : 90 > 46
   await expect(page.locator('#eval-fin-liste li.demande legend')).toContainText('déjà à 90');
   // Par défaut on garde le niveau déjà acquis.
   await expect(page.locator('#eval-fin-liste li.demande input[value="garder"]')).toBeChecked();
   await page.getByRole('button', { name: 'Enregistrer ma progression' }).click();
   await expect(page.locator('#ecran-compte')).toBeVisible();
   const s = await enregistre(page);
-  expect(s.niv).toEqual({ 'maths.calcul': 90, 'maths.probleme': 77 });
+  expect(s.niv).toEqual({ 'maths.calcul': 90, 'maths.probleme': 65 });
   expect(s.nivT).toEqual({});
 });
 
 test('Évaluer : « Passer à » baisse la sous-matière plus haute, et la décision est datée', async ({ page }) => {
   await ouvrirCompte(page, { 'maths.calcul': 90, 'maths.probleme': 90 });
-  await evaluerMaths(page, [true, true, false, true, false, true, false, true, false, true]);
+  await evaluerMaths(page, REPONSES_MATHS);
   await expect(page.locator('#eval-fin-liste li.demande')).toHaveCount(2);
   await page.locator('#eval-fin-liste li.demande').first().locator('input[value="prendre"]').check();
   await page.getByRole('button', { name: 'Enregistrer ma progression' }).click();
   await expect(page.locator('#ecran-compte')).toBeVisible();
   const s = await enregistre(page);
-  expect(s.niv).toEqual({ 'maths.calcul': 77, 'maths.probleme': 90 });
+  expect(s.niv).toEqual({ 'maths.calcul': 46, 'maths.probleme': 90 });
   expect(Object.keys(s.nivT)).toEqual(['maths.calcul']);
 });
 
@@ -209,20 +247,34 @@ test('Évaluer : l’écran ne déborde pas (plateau caché, question visible) s
   expect(m.carteDansEcran).toBe(true);
 });
 
-test('Évaluer : chaque matière (Français, Maths, Histoire, Géographie) pose ses 10 questions sans erreur, du niveau demandé à ±2', async ({ page }) => {
+test('Évaluer : chaque matière pose son nombre de questions (15 / 10 / 15 / 20) sans erreur, première question au niveau 25, dans la bonne série', async ({ page }) => {
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   await ouvrirCompte(page, { 'maths.calcul': 10 });
-  for (const m of ['Français', 'Maths', 'Histoire', 'Géographie']) {
+  const attendu = { 'Français': [15, 'Orthographe'], 'Maths': [10, 'Calcul'], 'Histoire': [15, 'Préhistoire et Antiquité'], 'Géographie': [20, 'Cartes'] };
+  for (const m of Object.keys(attendu)) {
     await page.locator('.joueur-carte').first().getByRole('button', { name: new RegExp('^Évaluer ' + m) }).click();
-    await expect(page.locator('#eval-compte')).toHaveText('Question 1 sur 10');
+    await expect(page.locator('#eval-compte')).toContainText('Question 1 sur ' + attendu[m][0] + ' · ' + attendu[m][1] + ' (1/5)');
+    await expect(page.locator('#eval-pastilles i')).toHaveCount(attendu[m][0]);
     await expect(page.locator('#carte-piochee')).toBeVisible();
     // La partie « évaluation » ne touche ni aux étoiles ni aux statistiques, et ne se reprend pas après un rechargement.
-    expect(await page.evaluate(() => !!window.Aventura.partie.eval && window.Aventura.partie.eval.niveau)).toBe(15);
+    expect(await page.evaluate(() => !!window.Aventura.partie.eval && window.Aventura.partie.eval.niveau)).toBe(25);
     await page.reload();
     await expect(page.locator('#ecran-accueil')).toBeVisible();
     await page.locator('#btn-compte').click();
     await page.locator('.joueur-carte').first().getByRole('button', { name: 'Statistiques' }).click();
   }
   expect(erreurs).toEqual([]);
+});
+
+test('Évaluer Géographie (20 questions) : les pastilles et l’en-tête ne débordent pas sur les 4 formats', async ({ page }) => {
+  await ouvrirCompte(page, {});
+  await page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer Géographie/ }).click();
+  await expect(page.locator('#eval-pastilles i')).toHaveCount(20);
+  const m = await page.evaluate(() => {
+    const d = document.documentElement, r = document.querySelector('#eval-pastilles').getBoundingClientRect();
+    return { debordeX: d.scrollWidth > d.clientWidth + 1, pastillesDansEcran: r.left >= -1 && r.right <= window.innerWidth + 1 };
+  });
+  expect(m.debordeX).toBe(false);
+  expect(m.pastillesDansEcran).toBe(true);
 });

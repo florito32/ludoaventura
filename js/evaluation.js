@@ -1,56 +1,103 @@
-// Évaluation de départ d'une matière (v10.49, demande de l'utilisateur du 24/11/2026, backlog lignes 512 à 517).
-// Bouton « Évaluer » en face de chaque matière du profil d'un joueur : 10 questions tirées au hasard dans les exercices de la
-// matière, sans plateau. Le niveau (1 à 100, l'échelle de js/progression-*.js) de chaque question dépend des réponses :
-//  - questions 1 à 3 : une facile (niveau 15), une moyenne (50), une difficile (85) ;
-//  - question 4 : le milieu entre le plus haut niveau réussi sans faute en partant du bas (0 si la 1re est ratée) et le premier
-//    niveau raté (100 si les trois sont réussies) ; ex. ✓ ✓ ✗ → entre 50 et 85 → 68 ;
-//  - questions 5 à 10 : « pas décroissant » (choix de l'utilisateur) : réussie → on monte, ratée → on descend, de 15, 10, 7, 5, 3 puis 2 niveaux ;
-//  - progression trouvée = niveau de la 10e question, +1 si elle est réussie, −1 sinon (1 à 100). Elle est donnée au profil
-//    pour toutes les sous-matières de la matière (« même niveau partout », choix de l'utilisateur) : celles qui sont plus basses
-//    montent toutes seules, celles qui sont plus hautes demandent au joueur s'il garde son niveau ou prend le nouveau.
+// Évaluation de départ d'une matière (v10.49, refaite en v11.15 : demande de l'utilisateur du 03/12/2026, backlog lignes 685 à 691).
+// Bouton « Évaluer » en face de chaque matière du profil d'un joueur : des séries de 5 questions tirées dans les exercices de la
+// matière, sans plateau. Chaque série cherche un niveau (1 à 100, l'échelle de js/progression-*.js) par dichotomie :
+//  - questions 1 à 3 : niveaux 25, 50 et 75 (quelles que soient les réponses) ;
+//  - l'intervalle de réussite = [plus haut niveau réussi sans faute en partant du bas (0 si la 1re est ratée) ; premier niveau raté
+//    (100 si les trois sont réussies)] — choix de l'utilisateur : on s'arrête au premier raté ;
+//  - questions 4 et 5 : le milieu de l'intervalle (arrondi vers le bas) ; réussie → l'intervalle monte (le niveau devient son bas),
+//    ratée → il descend (le niveau devient son haut). Ex. ✓25 ✗50 ✗75 → intervalle 25-50 → Q4 = 37 ; ✓ → 37-50 → Q5 = 43 ;
+//    ✓ → 43-50 → niveau trouvé 46 (la « question 6 » qu'on ne pose pas) ;
+//  - niveau trouvé de la série = le milieu de l'intervalle après la 5e réponse.
+// Séries par matière : Français 3 (orthographe, conjugaison, grammaire), Maths 2 (calcul, problèmes), Histoire 3 (préhistoire +
+// Antiquité ; Moyen Âge + Renaissance + Temps modernes ; XIXe + XXe), Géographie 4 (cartes, France, monde, nature).
+// Le niveau d'une série est donné à toutes les sous-matières de la série ; celles qui sont plus basses montent toutes seules,
+// celles qui sont plus hautes demandent au joueur s'il garde son niveau ou prend le nouveau.
 // Module sans interface : dans la page (window.Evaluation) et dans les tests Node.
 (function (racine) {
   'use strict';
 
-  var NB_QUESTIONS = 10;
-  var DEPART = [15, 50, 85];            // facile, moyen, difficile
-  var PAS = [15, 10, 7, 5, 3, 2, 1];    // après les questions 4, 5, 6, 7, 8, 9 ; le dernier sert au résultat (après la 10e)
+  var PAR_SERIE = 5;                    // questions par série
+  var DEPART = [25, 50, 75];            // niveaux des trois premières questions de chaque série
 
-  function borne(n) { return Math.max(1, Math.min(100, Math.round(n))); }
+  // Séries de chaque matière : { id, nom, subs } (subs = identifiants des sous-matières de js/joueurs.js).
+  var SERIES = {
+    francais: [
+      { id: 'orthographe', nom: 'Orthographe', subs: ['orthographe'] },
+      { id: 'conjugaison', nom: 'Conjugaison', subs: ['conjugaison'] },
+      { id: 'grammaire', nom: 'Grammaire', subs: ['grammaire'] }],
+    maths: [
+      { id: 'calcul', nom: 'Calcul', subs: ['calcul'] },
+      { id: 'probleme', nom: 'Problèmes', subs: ['probleme'] }],
+    histoire: [
+      { id: 'anciennes', nom: 'Préhistoire et Antiquité', subs: ['pre', 'ant'] },
+      { id: 'moyenne', nom: 'Moyen Âge, Renaissance et Temps modernes', subs: ['mag', 'ren', 'mod'] },
+      { id: 'recentes', nom: 'XIXe et XXe siècles', subs: ['xix', 'xx'] }],
+    geographie: [
+      { id: 'cartes', nom: 'Cartes', subs: ['cartes'] },
+      { id: 'france', nom: 'France', subs: ['france'] },
+      { id: 'monde', nom: 'Monde', subs: ['monde'] },
+      { id: 'nature', nom: 'Nature', subs: ['nature'] }]
+  };
 
-  // État d'une évaluation : niveaux[k] = niveau demandé à la question k+1 ; resultats[k] = vrai si elle est réussie.
-  function nouvelle() { return { niveaux: [], resultats: [] }; }
+  function borne(n) { return Math.max(1, Math.min(100, Math.floor(n))); }
+  function milieu(bas, haut) { return Math.floor((bas + haut) / 2); }
+
+  // État d'une évaluation de la matière donnée : niveaux[k] = niveau demandé à la question k+1 (toutes séries à la suite) ;
+  // resultats[k] = vrai si elle est réussie.
+  function nouvelle(matiere) {
+    var s = SERIES[matiere];
+    if (!s) throw new Error('Matière sans évaluation : ' + matiere);
+    return { matiere: matiere, series: s, niveaux: [], resultats: [] };
+  }
+  function nbQuestions(e) { return e.series.length * PAR_SERIE; }
+
+  // Intervalle de réussite d'une série (k = rang de la série) d'après les réponses déjà données.
+  function intervalle(e, k) {
+    var d = k * PAR_SERIE, bas = 0, haut = 100, ferme = false, i;
+    // 1. Les trois premières : on s'arrête au premier raté (les réussites d'après ne comptent pas).
+    for (i = 0; i < DEPART.length && e.resultats[d + i] !== undefined; i++) {
+      if (ferme) continue;
+      if (e.resultats[d + i]) bas = DEPART[i]; else { haut = DEPART[i]; ferme = true; }
+    }
+    // 2. Les suivantes : l'intervalle se resserre autour du niveau posé.
+    for (i = DEPART.length; i < PAR_SERIE && e.resultats[d + i] !== undefined; i++) {
+      if (e.resultats[d + i]) bas = e.niveaux[d + i]; else haut = e.niveaux[d + i];
+    }
+    return { bas: bas, haut: haut };
+  }
 
   // Niveau de la prochaine question (sans la poser).
   function niveauSuivant(e) {
-    var i = e.niveaux.length;
-    if (i < DEPART.length) return DEPART[i];
-    if (i === DEPART.length) {
-      // Milieu entre le dernier niveau réussi (sans faute depuis le bas) et le premier niveau raté.
-      var haut = 0, bas = 100;
-      for (var k = 0; k < DEPART.length; k++) {
-        if (e.resultats[k]) haut = DEPART[k];
-        else { bas = DEPART[k]; break; }
-      }
-      return borne((haut + bas) / 2);
-    }
-    return borne(e.niveaux[i - 1] + (e.resultats[i - 1] ? PAS[i - 4] : -PAS[i - 4]));
+    var i = e.niveaux.length, r = i % PAR_SERIE;
+    if (r < DEPART.length) return DEPART[r];
+    var iv = intervalle(e, Math.floor(i / PAR_SERIE));
+    return borne(milieu(iv.bas, iv.haut));
   }
   // Pose la question suivante : renvoie son niveau (et le garde).
   function poser(e) { var n = niveauSuivant(e); e.niveaux.push(n); return n; }
   // Note la réponse à la question posée.
   function repondre(e, juste) { e.resultats[e.niveaux.length - 1] = !!juste; }
-  function numero(e) { return e.niveaux.length; } // numéro (1 à 10) de la question posée
-  function terminee(e) { return e.niveaux.length >= NB_QUESTIONS && e.resultats.length >= NB_QUESTIONS; }
+  function numero(e) { return e.niveaux.length; } // numéro (1 à nbQuestions) de la question posée
+  function terminee(e) { var n = nbQuestions(e); return e.niveaux.length >= n && e.resultats.length >= n; }
   function reussies(e) { return e.resultats.filter(Boolean).length; }
-  // Progression trouvée (1 à 100) : niveau de la dernière question, un cran plus haut si réussie, plus bas sinon.
-  function progression(e) {
-    var n = e.niveaux.length - 1;
-    return borne(e.niveaux[n] + (e.resultats[n] ? PAS[PAS.length - 1] : -PAS[PAS.length - 1]));
+  // Série de la question posée (ou de la prochaine à poser) et rang (1 à 5) dans la série.
+  function serieDe(e, numeroQuestion) {
+    var i = (numeroQuestion == null ? e.niveaux.length : numeroQuestion) - 1;
+    i = Math.max(0, Math.min(nbQuestions(e) - 1, i));
+    return e.series[Math.floor(i / PAR_SERIE)];
+  }
+  function rangDansSerie(e, numeroQuestion) { return ((numeroQuestion == null ? e.niveaux.length : numeroQuestion) - 1) % PAR_SERIE + 1; }
+
+  // Niveau trouvé d'une série terminée (1 à 100) : le milieu de l'intervalle après la 5e réponse.
+  function niveauSerie(e, k) { var iv = intervalle(e, k); return borne(milieu(iv.bas, iv.haut)); }
+  // Niveaux trouvés : un par série, [{ id, nom, subs, niveau }].
+  function resultatsSeries(e) {
+    return e.series.map(function (s, k) { return { id: s.id, nom: s.nom, subs: s.subs, niveau: niveauSerie(e, k) }; });
   }
 
-  // Ce que devient chaque sous-matière : actuels = { idSousMatiere: score actuel (0 à 100) }, subs = [{ id, nom }].
-  //  'monte' : le niveau actuel est plus bas, il passe tout de suite à la progression trouvée ;
+  // Ce que devient chaque sous-matière : actuels = { idSousMatiere: score actuel (0 à 100) }, subs = [{ id, nom }],
+  // trouve = niveau trouvé (1 à 100).
+  //  'monte' : le niveau actuel est plus bas, il passe tout de suite au niveau trouvé ;
   //  'demande' : le niveau actuel est plus haut, le joueur choisit (garder ou prendre le nouveau) ;
   //  'egal' : rien à changer.
   function plan(actuels, subs, trouve) {
@@ -60,8 +107,9 @@
     });
   }
 
-  var api = { NB_QUESTIONS: NB_QUESTIONS, DEPART: DEPART, PAS: PAS, nouvelle: nouvelle, niveauSuivant: niveauSuivant, poser: poser, repondre: repondre,
-    numero: numero, terminee: terminee, reussies: reussies, progression: progression, plan: plan };
+  var api = { PAR_SERIE: PAR_SERIE, DEPART: DEPART, SERIES: SERIES, nouvelle: nouvelle, nbQuestions: nbQuestions, intervalle: intervalle,
+    niveauSuivant: niveauSuivant, poser: poser, repondre: repondre, numero: numero, terminee: terminee, reussies: reussies,
+    serieDe: serieDe, rangDansSerie: rangDansSerie, niveauSerie: niveauSerie, resultatsSeries: resultatsSeries, plan: plan };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.Evaluation = api;
 })(this);
