@@ -21,6 +21,7 @@ async function ouvrir(page, etat = ETAT) {
 // Accueil → étape 1 avec n joueurs choisis.
 async function etape1(page, n = 1) {
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   for (let k = 1; k < n; k++) {
     await page.locator('[data-ajouter]').click();
     await page.locator('.cj-profil[data-choisir]:not([disabled])').first().click();

@@ -160,6 +160,7 @@ async function lancerRapideQui(page) {
 async function versReglages(page, joueurs) {
   await creerJoueurs(page, joueurs);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   for (let k = 1; k < joueurs; k++) {
     await page.locator('[data-ajouter]').click();
     await page.locator('.cj-profil[data-choisir]:not([disabled])').first().click();
@@ -271,6 +272,7 @@ async function lancerBaby(page, choix = {}, { calme = true } = {}) {
   await page.goto('./');
   await creerJoueurs(page, 1);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await personnaliser(page, 0);
   const cat = (choix.categories && choix.categories[0]) || 'lettres';
   await babyMatiere(page, cat);

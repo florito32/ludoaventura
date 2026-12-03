@@ -126,6 +126,9 @@
     //  'geographie' ou 'histoire') ; niveauProg[i] = niveau 1 à 10 de « Personnaliser » (dizaine de la progression 1-100).
     parcours: [null, null, null, null], pret: [false, false, false, false], suivi: [null, null, null, null], niveauProg: [null, null, null, null],
     etapePrepa: 1, // écran de la préparation affiché (1 à 3), voir montrerEtape
+    // v11.5 (demande du 03/12/2026) : 'solo' = un seul joueur (après sa préparation, on va directement au choix de l'aventure) ;
+    // 'multi' = jusqu'à 4 joueurs (on revient à l'étape 1 pour le joueur suivant). Choisi sur l'écran « Comment veux-tu jouer ? ».
+    mode: 'multi',
     // Étape 3 en deux écrans par joueur (v5.8, choix de l'utilisateur) : 'matiere' puis 'reglages'.
     // Conjugaison (v6.0) : 'matiere' (avec le niveau) → 'modes' (modes, groupes et temps, un seul écran depuis la v6.49).
     sousEtape: 'matiere',
@@ -948,7 +951,7 @@
     $('prepa-progres').textContent = 'Étape ' + n + ' sur ' + NB_ETAPES + (n === 2 && nb > 1 ? ' · Joueur ' + (partie.actif + 1) + ' sur ' + nb : '');
     majBasEtape1(); // v10.36 : bouton « Choisir l'aventure » seulement quand tous les joueurs sont prêts
     // « Modifier les choix » (menu, v6.22) : depuis le premier écran on retourne à la partie, et le dernier bouton la reprend.
-    $('prepa-retour-texte').textContent = n === 1 ? (partie.modif ? 'Partie' : 'Accueil') : 'Retour';
+    $('prepa-retour-texte').textContent = n === 1 && partie.modif ? 'Partie' : 'Retour';
     $('btn-lancer').textContent = partie.modif ? 'Reprendre la partie' : 'Lancer la partie';
     var f = document.querySelector('#form-preparation .etape[data-etape="' + n + '"]');
     if (!$('ecran-preparation').hidden) f.focus({ preventScroll: true });
@@ -996,6 +999,8 @@
   function finirPreparationJoueur() {
     partie.pret[partie.actif] = true;
     partie.sousEtape = 'matiere';
+    // v11.5 : en Solo il n'y a qu'un joueur, prêt : on ne revient pas à sa préparation, on choisit l'aventure.
+    if (partie.mode === 'solo' && tousPrets()) { partie.actif = 0; montrerEtape(3); return; }
     montrerEtape(1);
   }
 
@@ -1014,7 +1019,7 @@
     if (n === 2) { partie.sousEtape = 'matiere'; montrerEtape(1); return; }
     if (n === 3) { partie.actif = 0; partie.sousEtape = 'matiere'; montrerEtape(1); return; }
     if (n === 1 && partie.modif) { if (verifierReglages()) reprendreApresModif(); return; }
-    if (n === 1) { afficher('ecran-accueil'); return; }
+    if (n === 1) { afficher('ecran-mode'); return; } // v11.5 : retour sur « Comment veux-tu jouer ? »
   }
 
   // Met à jour l'écran 2 pour le joueur actif (réglages des cartes).
@@ -3148,7 +3153,7 @@
   // sessionStorage : « survit aux rechargements et restaurations de la page ; fermer l'onglet efface les données »
   // (MDN, Window.sessionStorage). Les objets (aventure, aventuriers, questions) sont enregistrés par leur identifiant.
   var CLE = 'ludoaventura-partie';
-  var PAGES_ACCUEIL = ['ecran-coffres', 'ecran-minijeux', 'ecran-minijeu']; // écrans ouverts depuis l'accueil (v6.36 ; v10.36 : plus d'écran du défi, c'est une fenêtre)
+  var PAGES_ACCUEIL = ['ecran-mode', 'ecran-coffres', 'ecran-minijeux', 'ecran-minijeu']; // écrans ouverts depuis l'accueil (v6.36 ; v10.36 : plus d'écran du défi, c'est une fenêtre)
   var pretASauver = false; // pas de sauvegarde pendant la construction initiale de la page
 
   function carteVersDonnees(c) {
@@ -3169,7 +3174,7 @@
     var avRadio = document.querySelector('input[name="aventure"]:checked');
     var d = {
       ecran: partie.ecran || 'ecran-accueil',
-      nb: nbChoisi(), profils: partie.profils, prepaV: 3, // prepaV 3 : parcours « Suivre ma progression » / « Personnaliser » (v10.36)
+      nb: nbChoisi(), profils: partie.profils, mode: partie.mode, prepaV: 3, // prepaV 3 : parcours « Suivre ma progression » / « Personnaliser » (v10.36)
       parcours: partie.parcours, pret: partie.pret, suivi: partie.suivi, niveauProg: partie.niveauProg,
       aventure: avRadio ? avRadio.value : partie.aventure.id,
       choix: partie.choix, packs: partie.packs, types: partie.types, actif: partie.actif,
@@ -3199,6 +3204,8 @@
       // Sauvegarde d'avant la v10.29 (préparation en 4 étapes, sans profils) : on repart de l'accueil.
       if (d.prepaV !== 3) { try { sessionStorage.removeItem(CLE); } catch (e3) { /* rien */ } return false; }
       partie.profils = Array.isArray(d.profils) ? d.profils : [];
+      partie.mode = d.mode === 'solo' ? 'solo' : 'multi'; // v11.5 ; sauvegarde plus ancienne : Multijoueur (comme avant)
+      if (choixJ) choixJ.fixer(partie.mode === 'solo' ? 1 : 0);
       // v10.36 : parcours de chaque joueur (suivre / personnaliser), préparation finie ou non, matière suivie, niveau 1 à 10.
       ['parcours', 'pret', 'suivi', 'niveauProg'].forEach(function (cle) { if (Array.isArray(d[cle]) && d[cle].length === 4) partie[cle] = d[cle]; });
       var av = document.querySelector('input[name="aventure"][value="' + d.aventure + '"]');
@@ -3420,10 +3427,18 @@
     montrerEtape(n);
   }
   // v10.36 : à chaque nouvelle préparation, chaque joueur choisit de nouveau « Suivre ma progression » ou « Personnaliser ».
-  $('btn-commencer').addEventListener('click', function () {
+  // v11.5 (demande du 03/12/2026) : « Commencer l'aventure » ouvre d'abord « Comment veux-tu jouer ? » (Solo / Multijoueur).
+  $('btn-commencer').addEventListener('click', function () { afficher('ecran-mode'); });
+  // Solo : un seul joueur, à choisir parmi les profils du compte (« Changer ») ; Multijoueur : 1 à 4 joueurs, comme avant.
+  function demarrer(mode) {
+    partie.mode = mode;
     partie.parcours = [null, null, null, null]; partie.pret = [false, false, false, false];
+    if (mode === 'solo') partie.profils = partie.profils.slice(0, 1);
+    if (choixJ) choixJ.fixer(mode === 'solo' ? 1 : 0);
     preparer(1);
-  });
+  }
+  $('btn-solo').addEventListener('click', function () { demarrer('solo'); });
+  $('btn-multi').addEventListener('click', function () { demarrer('multi'); });
   $('btn-prepa-retour').addEventListener('click', revenir);
 
   // ---------- Touche « précédent » du téléphone ou de la tablette (v6.23) ----------

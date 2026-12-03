@@ -50,6 +50,7 @@ test('aide : la pastille de Ludo explique l’accueil, puis « Commencer l’ave
   await expect(texte(page)).toContainText('Commencer l’aventure');
   await flecheSur(page, '#btn-commencer');
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(bulle(page)).toBeHidden(); // l'action faite referme l'aide
   await aide(page, { clic: true });
   await expect(texte(page)).toContainText('Suivre ma progression');
@@ -62,6 +63,7 @@ test('aide : préparation et premier tour, flèche et bulle à chaque étape @sm
   await aide(page);
   await flecheSur(page, '#btn-commencer');
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
 
   // Étape 1 (v10.36) : la flèche montre « Suivre ma progression » du joueur ; ce joueur choisit « Personnaliser ».
   await aide(page);
