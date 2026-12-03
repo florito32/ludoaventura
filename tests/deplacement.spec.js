@@ -23,17 +23,17 @@ test.describe('tracé de la route', () => {
     const { route, cases } = await page.evaluate(() => ({ route: window.Aventura.route, cases: window.Aventura.cases }));
     for (let i = 1; i < cases.length; i++) {
       expect(route[i].length, 'tronçon ' + i).toBeGreaterThanOrEqual(5);
-      // Pont → marais (tronçon 3) : la route y est presque droite sur l'illustration.
+      // Croix 2 → croix 3 : la route y est presque droite sur les illustrations.
       if (i === 3) continue;
       // Ailleurs, au moins un point du tracé s'écarte nettement de la ligne droite entre les deux croix.
       const droite = [[cases[i - 1].x, cases[i - 1].y], [cases[i].x, cases[i].y]];
-      const ecart = Math.max(...route[i].map((q) => distanceTrajet(q, droite, 1600 / 1071)));
+      const ecart = Math.max(...route[i].map((q) => distanceTrajet(q, droite, 1200 / 896)));
       expect(ecart, 'tronçon ' + i).toBeGreaterThan(2);
     }
   });
 });
 
-test('le personnage marche sur la route de DÉPART à la prairie, en 1,5 s @smoke', async ({ page }) => {
+test('le personnage marche sur la route de DÉPART à la croix 1, en 1,5 s @smoke', async ({ page }) => {
   await lancerPartie(page, { joueurs: 1 });
   const pion = page.locator('.pion').first();
   await expect(pion).toHaveClass(/marche/);
@@ -55,17 +55,17 @@ test('le personnage marche sur la route de DÉPART à la prairie, en 1,5 s @smok
   });
   expect(mesures.duree).toBe(1500);
   // Décalage du pion du joueur 1 sur sa case (js/plateau.js → DECALAGES[0]).
-  const rapport = 1600 / 1071;
+  const rapport = 1200 / 896;
   const [ddx, ddy] = mesures.decalage;
   const trajet = mesures.trajet.map(([x, y]) => [x + ddx, y + ddy * rapport]);
   for (const p of mesures.points) expect(distanceTrajet(p, trajet, rapport)).toBeLessThan(0.6);
-  // Il n'est pas allé en ligne droite : à mi-chemin, il est loin de la droite DÉPART → prairie.
+  // Il n'est pas allé en ligne droite : à mi-chemin, il est loin de la droite DÉPART → croix 1.
   const droite = [trajet[0], trajet[trajet.length - 1]];
   expect(distanceTrajet(mesures.points[8], droite, rapport)).toBeGreaterThan(3);
   await expect(pion).not.toHaveClass(/marche/);
 });
 
-test('au tour suivant, le personnage suit la route du pont jusqu\'au marais', async ({ page }) => {
+test('au tour suivant, le personnage suit la route du pont jusqu\'à la croix 3', async ({ page }) => {
   await page.addInitScript(() => { window.AVENTURA_MARCHE = 1500; });
   await lancerPartie(page, { joueurs: 1 });
   for (let t = 0; t < 2; t++) {
@@ -74,7 +74,7 @@ test('au tour suivant, le personnage suit la route du pont jusqu\'au marais', as
     await lancerLeDe(page);
     await attendreJoueur(page, 'Léa');
   }
-  // 3e croix : le marais. Le pion part du pont et marche.
+  // 3e croix. Le pion part du pont et marche.
   await expect(page.locator('.pion').first()).toHaveAttribute('data-case', '3');
   const ok = await page.evaluate(() => {
     const p = document.querySelector('.pion');
@@ -115,10 +115,10 @@ test('pendant le déplacement, le personnage marche : jambes et corps bougent, p
   expect(arrete).toBe(0);
 });
 
-test('le personnage se tourne dans le sens de la marche (vers la gauche entre le marais et les collines)', async ({ page }) => {
+test('le personnage se tourne dans le sens de la marche (vers la gauche entre la croix 3 et la croix 4)', async ({ page }) => {
   await lancerPartie(page, { joueurs: 1 });
   const pion = page.locator('.pion').first();
-  await expect(pion).not.toHaveClass(/gauche/); // DÉPART → prairie : il part vers la droite
+  await expect(pion).not.toHaveClass(/gauche/); // DÉPART → croix 1 : il part vers la droite
   for (let t = 0; t < 3; t++) {
     await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
     await repondre(page, true);

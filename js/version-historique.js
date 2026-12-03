@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.17', date: '2026-12-03', changes: [
+    "Un plateau par aventure : quand le joueur choisit son histoire (Viking, Chevalier, Préhistoire, Mayas, Savane, Égypte, Chine, Far West, Druides, Incas) et valide, la partie commence sur le plateau illustré de cette aventure.",
+    "Les pions, les croix et le chemin sont recalés sur les nouveaux plateaux (même parcours sur les 10) ; le nom et l’image de l’aventure sont posés sur le parchemin blanc du plateau.",
+    "Les messages de fin de manche ne parlent plus du « volcan » (qui n’existe plus sur tous les plateaux) : « en route vers la croix 3 », « vers l’arrivée »."
+  ] },
   { v: '11.16', date: '2026-12-03', changes: [
     "Tour de jeu : la carte de la question est maintenant le parchemin lui-même, avec ses bords déchirés, au lieu d’une bulle rectangulaire aux coins arrondis. Même rendu sur téléphone, tablette et ordinateur.",
     "Le liseré de couleur à gauche disparaît (la couleur du joueur reste sur son portrait et sur le cadre de la question) ; l’ombre suit la forme du parchemin ; « À Léa de jouer » a une pastille claire pour rester lisible."

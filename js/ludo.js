@@ -89,7 +89,7 @@
     }
     if (n === 3) {
       return { cle: cle, choix: $('liste-aventures'), cible: $('btn-lancer'),
-        texte: 'Choisis ton aventure. Chacune a son objectif à atteindre ensemble avant d’arriver au volcan (pierres à tailler, épées à forger…). Puis « Lancer la partie ».' };
+        texte: 'Choisis ton aventure. Chacune a son objectif à atteindre ensemble avant d’arriver à la dernière croix (pierres à tailler, épées à forger…). Puis « Lancer la partie ».' };
     }
     // Étape 2 : la matière, puis ses réglages (un écran ou deux selon la matière).
     // v10.92 : un seul écran ; « Valider » est celui du bas ; la rangée du niveau (étoiles) est montrée par Selecteur.onglet('niveau').
@@ -186,7 +186,7 @@
       return { cle: cle, texte: 'Le dé se lance tout seul : le dé FORT (4 à 6 points) après une bonne réponse, le dé FAIBLE (1 à 3) après une erreur.' };
     }
     var o = p.aventure.objet; // le dé donne des pierres, des épées… selon l'aventure (demande du 09/11/2026)
-    return { cle: cle, texte: 'Le chiffre du dé, c’est le nombre de ' + o.des + ' pour l’équipe : le compte est en haut à gauche. Il en faut assez avant d’arriver au volcan !' };
+    return { cle: cle, texte: 'Le chiffre du dé, c’est le nombre de ' + o.des + ' pour l’équipe : le compte est en haut à gauche. Il en faut assez avant d’arriver à la dernière croix !' };
   }
 
   // ---------- Affichage ----------

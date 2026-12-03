@@ -9,7 +9,7 @@
 (function (racine) {
   'use strict';
 
-  var NB_CROIX = 5; // croix 1 à 4 + ARRIVÉE (volcan)
+  var NB_CROIX = 5; // croix 1 à 4 + ARRIVÉE (dernière croix)
   var DES = typeof module !== 'undefined' && module.exports ? require('./des.js') : racine.Des;
 
   // Étapes d'un tour : piocher → repondre → lancer → suivant (ou fin).
