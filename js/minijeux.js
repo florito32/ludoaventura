@@ -95,21 +95,31 @@
   }
 
   // ---------- La liste ----------
-  // Favoris : les identifiants des jeux marqués d'une étoile, gardés sur cet appareil (clé « ludoaventura-mj-favoris »).
-  var CLE_FAVORIS = 'ludoaventura-mj-favoris';
-  function lireFavoris() {
-    try { var l = JSON.parse(localStorage.getItem(CLE_FAVORIS) || '[]'); return Array.isArray(l) ? l.filter(function (id) { return !!jeuDe(id); }) : []; } catch (e) { return []; }
+  // Favoris (v11.7, demande du 03/12/2026) : rangés dans le COMPTE (R.compte, js/etoiles.js), donc synchronisés avec Supabase avec le reste de la
+  // progression et retrouvés sur tous les appareils (ordinateur, tablette, téléphone). Avant la v11.7 ils étaient gardés sur l'appareil
+  // (clé « ludoaventura-mj-favoris ») : cette liste est reprise une fois dans le compte, puis la clé est supprimée.
+  var CLE_ANCIENS_FAVORIS = 'ludoaventura-mj-favoris';
+  var memoire = []; // repli si la progression n'est pas disponible
+  function reprendreAnciensFavoris() {
+    try {
+      var brut = localStorage.getItem(CLE_ANCIENS_FAVORIS);
+      if (brut === null) return;
+      var l = JSON.parse(brut);
+      if (R && R.compte) R.compte.importerFavoris(Array.isArray(l) ? l : []);
+      localStorage.removeItem(CLE_ANCIENS_FAVORIS);
+    } catch (e) { /* stockage interdit ou liste illisible : on laisse tel quel */ }
   }
-  function ecrireFavoris(l) { try { localStorage.setItem(CLE_FAVORIS, JSON.stringify(l)); } catch (e) { /* stockage interdit : les favoris restent en mémoire */ memoire = l; } }
-  var memoire = null; // repli si le stockage est interdit
-  function favoris() { return memoire || lireFavoris(); }
+  reprendreAnciensFavoris();
+  function favoris() {
+    var l = R && R.compte ? R.compte.favorisListe() : memoire;
+    return l.filter(function (id) { return !!jeuDe(id); });
+  }
   function basculerFavori(id) {
-    var l = favoris(), k = l.indexOf(id);
-    if (k >= 0) l.splice(k, 1); else l.push(id);
-    memoire = null; ecrireFavoris(l);
-    return k < 0; // vrai = vient d'être ajouté
+    if (R && R.compte) return R.compte.basculerFavori(id); // vrai = vient d'être ajouté
+    var k = memoire.indexOf(id);
+    if (k >= 0) memoire.splice(k, 1); else memoire.push(id);
+    return k < 0;
   }
-
   // v11.5 (demande du 03/12/2026) : étoile « favori » dessinée en SVG (choix de l'utilisateur sur la page de test : pointes de 60° au lieu de 36° pour le caractère ★,
   // pointes arrondies à 44 %, creux à 28 %, 65 % de la pastille, contour 1,7). Vide = contour seul ; favori = pleine (couleur : currentColor, fixée par le CSS).
   var ETOILE = '<svg class="minijeu-etoile" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-3.5 -43.9Q0.0 -50.0 3.5 -43.9L13.8 -26.0Q16.1 -22.1 20.5 -21.2L40.6 -16.9Q47.6 -15.5 42.8 -10.2L29.0 5.1Q26.0 8.5 26.5 12.9L28.6 33.4Q29.4 40.5 22.9 37.6L4.1 29.2Q0.0 27.4 -4.1 29.2L-22.9 37.6Q-29.4 40.5 -28.6 33.4L-26.5 12.9Q-26.0 8.5 -29.0 5.1L-42.8 -10.2Q-47.6 -15.5 -40.6 -16.9L-20.5 -21.2Q-16.1 -22.1 -13.8 -26.0Z"/></svg>';
@@ -334,6 +344,8 @@
     window.Aventura.afficher('ecran-minijeux');
   });
   // Le moteur des cartes de grammaire revient au plateau dès qu'on quitte l'écran d'un mini-jeu.
+  // v11.7 : la progression du compte vient d'être remplacée (connexion, synchronisation avec un autre appareil) : la liste relit les favoris.
+  document.addEventListener('aventura-progression', function () { if ($('mj-contenu')) contenu(); });
   document.addEventListener('aventura-ecran', function (e) { if (e.detail !== 'ecran-minijeu') { rendre(); demonter(); } if (e.detail === 'ecran-minijeux') liste(); });
   if (!$('ecran-minijeux').hidden) liste();
 

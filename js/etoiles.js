@@ -72,7 +72,11 @@
       // joueurs : les joueurs du compte (nom, personnage, niveaux), voir js/joueurs.js (v10.26).
       joueurs: [],
       // parJoueur (v10.30) : 1 quand les étoiles, pierres et coffres du compte ont été donnés à « Joueur 1 » (voir migrer).
-      parJoueur: 0 };
+      parJoueur: 0,
+      // favoris (v11.7, demande du 03/12/2026) : les mini-jeux marqués d'une étoile, rangés dans le COMPTE (donc retrouvés sur tous les
+      // appareils) : { identifiant du jeu : { on : vrai = favori, t : instant du dernier choix (ms) } }. Le retrait est gardé (on = faux)
+      // pour qu'il ne soit pas annulé par un autre appareil ; l'ordre d'ajout est celui de t.
+      favoris: {} };
   }
   // Trésor propre à un joueur (v10.30, backlog lignes 447, 453, 454) : mêmes champs que le compte, rangés dans joueur.rec.
   // Un nouveau joueur a ses coffres simples dès le niveau 2 (simplesDepuis 1).
@@ -125,6 +129,20 @@
     r.journal = journal.slice(0, JOURNAL_MAX);
     return r;
   }
+  // Favoris (v11.7) : fusion de deux listes — pour chaque jeu, le choix le plus récent gagne (égalité : celui de a).
+  function favorisNormal(f) {
+    var r = {};
+    Object.keys(obj(f)).forEach(function (id) {
+      var x = f[id];
+      if (x && typeof x === 'object' && typeof x.t === 'number' && isFinite(x.t)) r[id] = { on: !!x.on, t: x.t };
+    });
+    return r;
+  }
+  function fusionnerFavoris(a, b) {
+    var x = favorisNormal(a), y = favorisNormal(b), r = x;
+    Object.keys(y).forEach(function (id) { if (!r[id] || y[id].t > r[id].t) r[id] = y[id]; });
+    return r;
+  }
   function libJoueurs() {
     if (racine && racine.Joueurs) return racine.Joueurs;
     if (typeof require === 'function') { try { return require('./joueurs.js'); } catch (e) { return null; } }
@@ -158,6 +176,28 @@
   };
   Compte.prototype.ecrire = function () {
     try { if (this.stockage) this.stockage.setItem(CLE, JSON.stringify(this.etat)); } catch (e) { /* stockage plein ou interdit : les étoiles restent en mémoire */ }
+  };
+  // Favoris des mini-jeux (v11.7) : identifiants des favoris, dans l'ordre où ils ont été ajoutés.
+  Compte.prototype.favorisListe = function () {
+    var f = favorisNormal(this.etat.favoris);
+    return Object.keys(f).filter(function (id) { return f[id].on; }).sort(function (p, q) { return f[p].t - f[q].t || (p < q ? -1 : 1); });
+  };
+  // Marque ou retire un favori ; renvoie vrai quand le jeu vient d'être ajouté. t est toujours plus récent que tous les choix déjà notés.
+  Compte.prototype.basculerFavori = function (id) {
+    var f = this.etat.favoris = favorisNormal(this.etat.favoris), t = this.maintenant().getTime();
+    Object.keys(f).forEach(function (k) { if (f[k].t >= t) t = f[k].t + 1; });
+    var ajoute = !(f[id] && f[id].on);
+    f[id] = { on: ajoute, t: t };
+    this.ecrire();
+    return ajoute;
+  };
+  // Reprise des favoris gardés avant la v11.7 sur l'appareil (liste d'identifiants) : ils passent dans le compte, avec un choix « ancien »
+  // (t petit) qui ne remplace jamais un choix déjà fait sur le compte.
+  Compte.prototype.importerFavoris = function (ids) {
+    var f = this.etat.favoris = favorisNormal(this.etat.favoris), n = 0;
+    lst(ids).forEach(function (id) { if (typeof id === 'string' && !f[id]) { f[id] = { on: true, t: ++n }; } });
+    if (n) this.ecrire();
+    return n;
   };
   Compte.prototype.aujourdhui = function () { return jour(this.maintenant()); };
   Compte.prototype.niveau = function () { return niveau(this.etat.total); };
@@ -399,7 +439,7 @@
   };
 
   var api = {
-    CLE: CLE, recVide: recVide, recNormal: recNormal, fusionnerRec: fusionnerRec, COFFRES: COFFRES, SERIE_MEGA: SERIE_MEGA, GEMMES: GEMMES, CHANCE_GEMME: CHANCE_GEMME, Compte: Compte,
+    CLE: CLE, recVide: recVide, recNormal: recNormal, fusionnerRec: fusionnerRec, fusionnerFavoris: fusionnerFavoris, COFFRES: COFFRES, SERIE_MEGA: SERIE_MEGA, GEMMES: GEMMES, CHANCE_GEMME: CHANCE_GEMME, Compte: Compte,
     seuil: seuil, pas: pas, niveau: niveau, coffreDuNiveau: coffreDuNiveau, prochainCoffre: prochainCoffre, prochainGrosCoffre: prochainGrosCoffre, jour: jour
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

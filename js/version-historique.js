@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.14', date: '2026-12-03', changes: [
+    "Mini-jeux : les favoris (étoile) sont maintenant rangés dans le compte, comme la progression : on les retrouve en se connectant depuis un ordinateur, une tablette ou un téléphone.",
+    "Les favoris gardés jusqu’ici sur un appareil sont repris dans le compte une seule fois ; si deux appareils changent le même favori, le choix le plus récent l’emporte, et un favori retiré ne revient pas.",
+    "La liste des mini-jeux se met à jour toute seule quand la synchronisation apporte les favoris d’un autre appareil."
+  ] },
   { v: '11.13', date: '2026-12-03', changes: [
     "« Qui joue ? » : un espace est laissé entre la bulle du joueur et « C’est parti », identique à celui entre « C’est parti » et « Annuler » (10 px, 6 px sur écran peu haut)."
   ] },

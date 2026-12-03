@@ -107,6 +107,8 @@
         p1.rec.gemmes = g + Math.max(0, nombre(d.gemmes) - nombre(b.gemmes));
       }
     }
+    // Favoris des mini-jeux (v11.7) : le choix le plus récent de chaque jeu, d'où qu'il vienne.
+    r.favoris = E ? E.fusionnerFavoris(a.favoris, d.favoris) : objet(d.favoris);
     r.parJoueur = a.parJoueur || d.parJoueur || 0;
     r.visites = unir(a.visites, d.visites).sort();
     r.parties = unir(a.parties, d.parties).slice(0, 50);
@@ -198,6 +200,7 @@
     if (c) { c.etat = donnees; ecrireOrigine.call(c); c.etat = c.lire(); }
     else ecrireJSON(CLE_ETOILES, donnees);
     if (window.Recompenses && window.Recompenses.majTout) window.Recompenses.majTout();
+    document.dispatchEvent(new Event('aventura-progression')); // v11.7 : la liste des mini-jeux relit les favoris du compte
   }
   // Lit le compte, fusionne avec l'appareil, écrit des deux côtés. Une seule à la fois ; une demande pendant
   // la synchronisation en relance une autre à la fin.
