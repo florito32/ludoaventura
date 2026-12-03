@@ -2453,6 +2453,10 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .cj-pnom { font-weight: 800; overflow-wrap: anywhere; }
 .cj-profil small { font-size: .72rem; }
 .fenetre-joueurs { max-width: min(94vw, 560px); }
+/* v11.13 : même écart entre la dernière bulle joueur et « C’est parti » qu'entre « C’est parti » et « Annuler »
+   (= l'écart de .menu-actions : 10 px, 6 px sur écran peu haut). */
+.fenetre-joueurs .choix-joueurs { margin-bottom: 10px; }
+@media (max-height: 520px) { .fenetre-joueurs .choix-joueurs { margin-bottom: 6px; } }
 /* Écrans peu hauts (téléphone en paysage, format carré) : lignes serrées pour que 4 joueurs tiennent. */
 @media (max-height: 640px) {
   .cj-places { gap: 4px; }
