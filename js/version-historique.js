@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.11', date: '2026-12-03', changes: [
+    "Mini-jeux : bandes des catégories plus marquées (choix de l’utilisateur sur la page de test) : vert #3f7a46 à 25 % (avant 14 %) et ocre #b5651d à 22 % (avant 12 %)."
+  ] },
   { v: '11.10', date: '2026-12-03', changes: [
     "Nouveaux parchemins (vertical et horizontal) à la place des précédents : fenêtres, cartes, blocs de préparation et page Mini-jeux."
   ] },

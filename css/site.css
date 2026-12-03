@@ -2213,8 +2213,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .carte-page.minijeux { padding-inline: 8px; } /* sans cela, la ligne s'élargit à son contenu au lieu de défiler */
 /* Séparateur entre catégories (v10.94, choix de l'utilisateur du 02/12/2026) : bandes de fond alternées, vert puis ocre, 16 px entre deux bandes, titre à 1,4 rem */
 .mj-ligne { margin: 0 0 16px; padding: 10px 0 4px; border-radius: 12px; }
-.mj-ligne:nth-of-type(odd) { background: rgba(63, 122, 70, .14); }
-.mj-ligne:nth-of-type(even) { background: rgba(181, 101, 29, .12); }
+.mj-ligne:nth-of-type(odd) { background: rgba(63, 122, 70, .25); }
+.mj-ligne:nth-of-type(even) { background: rgba(181, 101, 29, .22); }
 .carte-page .mj-ligne-titre { margin: 0; padding: 0 12px; font-size: 1.4rem; text-align: left; } /* « .carte-page » : sinon la règle .carte-page h3 impose 1,15 rem */
 .mj-rail { display: flex; flex-wrap: wrap; gap: 14px 22px; padding: 14px 14px 8px; }
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
