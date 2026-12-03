@@ -9,6 +9,7 @@ async function preparation(page, joueurs = 1) {
   await page.goto('./');
   await creerJoueurs(page, joueurs);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
 }
 
 test('10 aventuriers différents, chacun avec un nom et un portrait', async ({ page }) => {

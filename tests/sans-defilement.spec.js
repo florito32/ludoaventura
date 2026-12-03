@@ -74,6 +74,7 @@ for (const [w, h] of TAILLES) {
     test('préparation (matière, réglages Lettres) et question « Attrape la lettre » : aucun défilement', async ({ page }) => {
       await ouvrir(page, w, h);
       await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+      await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
       expect(await problemes(page), 'qui joue').toEqual([]);
       await personnaliser(page, 0);
       expect(await problemes(page), 'matière').toEqual([]);

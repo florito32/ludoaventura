@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.5', date: '2026-12-03', changes: [
+    "Nouvelle page avant la préparation : « Commencer l’aventure » ouvre « Comment veux-tu jouer ? » avec deux panneaux de bois, Solo (bleu) et Multijoueur (vert).",
+    "Solo : un seul joueur, à choisir parmi les profils du compte ; après « Suivre ma progression » ou « Personnaliser » et la matière, on va directement au choix de l’aventure, sans revenir à la préparation du joueur.",
+    "Multijoueur : jusqu’à 4 joueurs ; après chaque joueur on revient au suivant, puis « Choisir l’aventure » quand tous sont prêts (comme avant).",
+    "« Retour » de la préparation ramène à cette page ; le mode choisi est gardé si on recharge la page."
+  ] },
   { v: '11.4', date: '2026-12-02', changes: [
     "Page « Mini-jeux » : le parchemin reste fixe à la taille de l’écran et la liste des jeux défile à l’intérieur (avant : une carte de plus de 2 000 px qui défilait avec le parchemin et le déformait)."
   ] },
