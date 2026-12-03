@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.13', date: '2026-12-03', changes: [
+    "« Qui joue ? » : un espace est laissé entre la bulle du joueur et « C’est parti », identique à celui entre « C’est parti » et « Annuler » (10 px, 6 px sur écran peu haut)."
+  ] },
   { v: '11.12', date: '2026-12-03', changes: [
     "Nouvelle page avant la préparation : « Commencer l’aventure » ouvre « Comment veux-tu jouer ? » avec deux panneaux de bois, Solo (bleu) et Multijoueur (vert).",
     "Solo : un seul joueur, à choisir parmi les profils du compte ; après « Suivre ma progression » ou « Personnaliser » et la matière, on va directement au choix de l’aventure, sans revenir à la préparation du joueur.",
