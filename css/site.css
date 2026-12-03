@@ -2219,6 +2219,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
 .minijeu-fav { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * -.065); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 calc(var(--t) * .13)/1 system-ui, sans-serif; cursor: pointer; }
+/* v11.5 : étoile SVG (remplace le caractère ★/☆, trop pointu) ; 65 % de la pastille. Vide : contour brun seul ; favori : pleine. */
+.minijeu-etoile { display: block; width: 65%; height: 65%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 6.8; stroke-linejoin: round; }
+.minijeu-fav[aria-pressed="true"] .minijeu-etoile { fill: currentColor; stroke: none; }
 .minijeu-fav::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
 .minijeu-fav[aria-pressed="true"] { background: #ffd23f; }
 .minijeu-fav:hover { filter: brightness(1.05); }
