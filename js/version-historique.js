@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.16', date: '2026-12-03', changes: [
+    "Tour de jeu : la carte de la question est maintenant le parchemin lui-même, avec ses bords déchirés, au lieu d’une bulle rectangulaire aux coins arrondis. Même rendu sur téléphone, tablette et ordinateur.",
+    "Le liseré de couleur à gauche disparaît (la couleur du joueur reste sur son portrait et sur le cadre de la question) ; l’ombre suit la forme du parchemin ; « À Léa de jouer » a une pastille claire pour rester lisible."
+  ] },
   { v: '11.15', date: '2026-12-03', changes: [
     "« Évaluer » refait : des séries de 5 questions, un niveau par série. Français 15 questions (orthographe, conjugaison, grammaire), Maths 10 (calcul, problèmes), Histoire 15 (préhistoire + Antiquité ; Moyen Âge + Renaissance + Temps modernes ; XIXe + XXe), Géographie 20 (cartes, France, monde, nature).",
     "Dans chaque série : questions aux niveaux 25, 50 et 75, puis deux questions au milieu de l’intervalle de réussite (ex. ✓25 ✗50 ✗75 → 37, puis 43 ou 31) ; le niveau trouvé est le milieu de l’intervalle après la 5e réponse (ex. 46).",
