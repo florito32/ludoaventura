@@ -110,6 +110,9 @@
     return k < 0; // vrai = vient d'être ajouté
   }
 
+  // v11.5 (demande du 03/12/2026) : étoile « favori » dessinée en SVG (choix de l'utilisateur sur la page de test : pointes de 60° au lieu de 36° pour le caractère ★,
+  // pointes arrondies à 44 %, creux à 28 %, 65 % de la pastille, contour 1,7). Vide = contour seul ; favori = pleine (couleur : currentColor, fixée par le CSS).
+  var ETOILE = '<svg class="minijeu-etoile" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-3.5 -43.9Q0.0 -50.0 3.5 -43.9L13.8 -26.0Q16.1 -22.1 20.5 -21.2L40.6 -16.9Q47.6 -15.5 42.8 -10.2L29.0 5.1Q26.0 8.5 26.5 12.9L28.6 33.4Q29.4 40.5 22.9 37.6L4.1 29.2Q0.0 27.4 -4.1 29.2L-22.9 37.6Q-29.4 40.5 -28.6 33.4L-26.5 12.9Q-26.0 8.5 -29.0 5.1L-42.8 -10.2Q-47.6 -15.5 -40.6 -16.9L-20.5 -21.2Q-16.1 -22.1 -13.8 -26.0Z"/></svg>';
   // v10.92 : la tuile est une image (nom du jeu compris, tuile « A » validée pour les 24 jeux le 02/12/2026) ; le nom reste dans le bouton pour les
   // lecteurs d'écran. v10.99 : chaque quiz a sa tuile illustrée (img/minijeux/tuiles/quiz-<matière>-<thème>.webp, planche du 02/12/2026). Aucune image n'a d'étoile ni de « i » dessinés : seuls les vrais boutons s'affichent.
   function tuile(j, fav) {
@@ -117,7 +120,7 @@
       '<img class="minijeu-img" src="' + TUILES + (j.tuile || j.id) + '.webp" alt="" width="400" height="308" decoding="async">' +
       '<span class="visually-hidden minijeu-nom">' + esc(j.nom) + '</span></button>' +
       '<button type="button" class="minijeu-fav" data-fav="' + j.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + (fav ? 'Retirer ' : 'Mettre ') + esc(j.titre || j.nom) + (fav ? ' des favoris' : ' en favori') + '">' +
-      '<span aria-hidden="true">' + (fav ? '★' : '☆') + '</span></button>' +
+      ETOILE + '</button>' +
       '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button></div>';
   }
   function ligne(cat, jeux, fav) {

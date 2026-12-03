@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.6', date: '2026-12-03', changes: [
+    "Mini-jeux : l’étoile « favori » est plus ronde et plus ludique : dessin à 5 pointes de 60° (avant : le caractère ★, pointes de 36°), pointes et creux arrondis. Étoile vide = contour seul ; favori = pleine sur fond jaune. Réglages choisis par l’utilisateur sur la page de test du 03/12."
+  ] },
   { v: '11.5', date: '2026-12-03', changes: [
     "Plus jamais deux fois la même question dans une même partie : le jeu retient les questions déjà posées (à tous les joueurs, dans toutes les matières) et en tire une autre. Une même question posée en Quiz, en question ouverte ou en vrai ou faux compte pour une seule.",
     "Seule exception : si toutes les questions possibles des réglages du joueur ont déjà été posées, une question peut revenir. La mémoire est gardée si on recharge la page et repart à zéro à chaque nouvelle partie."
