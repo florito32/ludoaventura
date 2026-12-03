@@ -27,8 +27,9 @@ test.describe('un plateau par aventure', () => {
         expect(b.x + b.width).toBeLessThanOrEqual(plateau.x + plateau.width);
         expect(b.y + b.height).toBeLessThanOrEqual(plateau.y + plateau.height);
       }
-      // Le nom de l'aventure est écrit sur le parchemin blanc, à l'intérieur de l'image du plateau.
-      const rouleau = await page.locator('#rouleau').boundingBox();
+      // La construction de l'aventure est posée sur le parchemin blanc (v11.18), à l'intérieur de l'image du plateau ;
+      // le nom de l'aventure n'est plus écrit dessus, il reste pour les lecteurs d'écran.
+      const rouleau = await page.locator('#parchemin-cadre').boundingBox();
       await expect(page.locator('#rouleau-nom')).toHaveText(nom);
       expect(rouleau.x).toBeGreaterThan(plateau.x + plateau.width * 0.37);
       expect(rouleau.x + rouleau.width).toBeLessThan(plateau.x + plateau.width * 0.6);

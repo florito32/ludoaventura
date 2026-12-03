@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.18', date: '2026-12-03', changes: [
+    "Plateau : la flamme (ou la construction de l’aventure) remplit maintenant le parchemin blanc, sans aucune écriture dessus. Le nom de l’aventure n’y est plus écrit.",
+    "Le comptage des points devient une petite pastille sous le parchemin : la forme de l’aventure, le chiffre rouge et une jauge orange. L’encadré en haut à gauche disparaît.",
+    "Plus de contour doré autour de la construction quand l’objectif est atteint."
+  ] },
   { v: '11.17', date: '2026-12-03', changes: [
     "Un plateau par aventure : quand le joueur choisit son histoire (Viking, Chevalier, Préhistoire, Mayas, Savane, Égypte, Chine, Far West, Druides, Incas) et valide, la partie commence sur le plateau illustré de cette aventure.",
     "Les pions, les croix et le chemin sont recalés sur les nouveaux plateaux (même parcours sur les 10) ; le nom et l’image de l’aventure sont posés sur le parchemin blanc du plateau.",
