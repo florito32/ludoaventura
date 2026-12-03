@@ -3195,3 +3195,43 @@ main { min-height: 0; overflow: hidden; }
    c'est la carte qui défile à l'intérieur, l'image du parchemin reste en place. */
 #ecran-minijeux .page-corps { display: flex; flex-direction: column; overflow: hidden; }
 #ecran-minijeux .carte-page.minijeux { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+
+/* ---------- Écran Solo / Multijoueur (v11.5, demande du 03/12/2026) ----------
+   Proposition A de la page de test : panneaux de bois, Solo bleu #3ca2e2, Multijoueur vert #2fc175, contour 1 px, ombre 1 px,
+   arrondi 13 px, inclinaison 1,5°, texture 0,6, clous. Texte limité par la largeur du panneau (cqi) : « Multijoueur » ne se coupe jamais. */
+.mode-corps { display: grid; place-items: center; align-content: center; padding: 8px 12px; }
+.mode-choix { width: min(100%, 560px); display: grid; gap: clamp(16px, 4vh, 34px); }
+.mode-cell { container-type: inline-size; min-width: 0; }
+.btn-mode {
+  --c: #3ca2e2; --cl: color-mix(in srgb, var(--c) 68%, #fff); --cd: color-mix(in srgb, var(--c) 55%, #000);
+  position: relative; isolation: isolate; width: 100%; min-width: 0; min-height: clamp(84px, 17vh, 130px); cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: .45em; padding: .5em .8em; text-align: left;
+  font: 800 min(28px, 7.2cqi) Rockwell, "Roboto Slab", Georgia, serif; letter-spacing: 0;
+  color: #fff3d6; text-shadow: 0 1px 1px rgb(0 0 0 / .45); -webkit-text-stroke: .5px #3b1d12; paint-order: stroke fill;
+  background:
+    repeating-linear-gradient(92deg, rgb(0 0 0 / .072) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(88deg, rgb(255 255 255 / .084) 0 1px, transparent 1px 13px),
+    linear-gradient(var(--cl), var(--c) 45%, var(--cd));
+  border: 1px solid #3b1d12; border-radius: 5.2px 14.3px 6.5px 11.7px / 10.4px 5.2px 11.7px 6.5px;
+  box-shadow: 0 1px 1.5px rgb(0 0 0 / .4), inset 0 2px 0 rgb(255 255 255 / .35), inset 0 -3px 0 rgb(0 0 0 / .18);
+  transform: rotate(1.5deg); transition: transform .08s ease, filter .15s ease; -webkit-tap-highlight-color: transparent;
+}
+.mode-cell:nth-child(even) .btn-mode { transform: rotate(-1.5deg); }
+.btn-mode.mode-multi { --c: #2fc175; }
+.btn-mode:hover { filter: brightness(1.07); }
+.btn-mode:active { transform: translateY(2px) scale(.99); }
+.btn-mode:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+.btn-mode::before { /* quatre clous aux coins */
+  content: ""; position: absolute; inset: 7px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(circle, #c9ccd1 0 30%, #555 38% 62%, transparent 66%) left top / 11px 11px no-repeat,
+    radial-gradient(circle, #c9ccd1 0 30%, #555 38% 62%, transparent 66%) right top / 11px 11px no-repeat,
+    radial-gradient(circle, #c9ccd1 0 30%, #555 38% 62%, transparent 66%) left bottom / 11px 11px no-repeat,
+    radial-gradient(circle, #c9ccd1 0 30%, #555 38% 62%, transparent 66%) right bottom / 11px 11px no-repeat;
+}
+.btn-mode .mode-ico { flex: none; display: block; height: 2em; }
+.btn-mode .mode-ico svg { display: block; height: 100%; width: auto; overflow: visible; }
+.btn-mode .mode-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.05; }
+.btn-mode .mode-txt b { font-weight: 800; white-space: nowrap; }
+.btn-mode .mode-txt small { font: 700 .5em system-ui, sans-serif; opacity: .95; margin-top: .2em; letter-spacing: .02em; -webkit-text-stroke: 0; }
+@media (prefers-reduced-motion: reduce) { .btn-mode { transition: none; } }

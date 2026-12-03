@@ -210,5 +210,6 @@ test('« Les sons » ne laisse rien derrière : la matière et le profil n’ont
   const sous = await page.evaluate(() => window.Joueurs.matiere('francais').subs.map((x) => x.id));
   expect(sous).toEqual(['orthographe', 'conjugaison', 'grammaire']);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(page.locator('input[name="francais"][value="phonemes"]')).toHaveCount(0);
 });

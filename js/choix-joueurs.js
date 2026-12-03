@@ -101,6 +101,13 @@
       places: function () { return slots.slice(); },
       choisis: function () { return slots.filter(Boolean); },
       complet: function () { return slots.length > 0 && slots.every(Boolean); },
+      // v11.5 : Solo = une seule place imposée (« Changer » pour prendre un autre profil du compte, ni « Ajouter » ni poubelle) ;
+      // n = 0 : retour au mode libre (Multijoueur, 1 à 4 places).
+      fixer: function (n) {
+        opts.fixe = n || 0;
+        if (n) { slots = slots.slice(0, n); while (slots.length < n) slots.push(null); }
+        ouvert = null; rendre();
+      },
       definir: function (s) { slots = (s && s.length ? s : [null]).slice(0, MAX); if (opts.fixe) { while (slots.length < opts.fixe) slots.push(null); slots.length = opts.fixe; } ouvert = null; rendre(); }
     };
   }

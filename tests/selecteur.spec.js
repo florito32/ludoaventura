@@ -108,6 +108,7 @@ test('« Suivre ma progression » : les 6 matières en boutons illustrés, même
   await page.goto('./');
   await creerJoueurs(page, 1);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await page.locator('.cj-parcours-btn[data-parcours="suivre"][data-place="0"]').click();
   await expect(page.locator('#suivre-matieres .pack-img')).toHaveCount(6);
   await imagesChargees(page, '#suivre-matieres');

@@ -65,6 +65,10 @@
       return { cle: 'accueil', cible: $('btn-commencer'),
         texte: 'Touche « Commencer l’aventure » pour préparer la partie : vous jouez en équipe, de 1 à 4 joueurs.' };
     }
+    // v11.5 : « Comment veux-tu jouer ? » ; Solo = 1 joueur, Multijoueur = 2 à 4.
+    if (ecran === 'ecran-mode') {
+      return { cle: 'mode', cible: $('btn-solo'), texte: 'Touche « Solo » pour jouer tout seul avec ta progression, ou « Multijoueur » pour jouer jusqu’à 4 joueurs.' };
+    }
     if (ecran === 'ecran-preparation') return contextePreparation(p);
     if (ecran === 'ecran-plateau' && p.regles) return contextePlateau(p);
     return null;

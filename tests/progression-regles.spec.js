@@ -25,6 +25,7 @@ const niveaux = (page) => page.evaluate(() => {
 // Lance une aventure en « Suivre ma progression » (Maths) avec n joueurs, puis la fabrique : points[i] récoltés par chaque joueur.
 async function aventureFabriquee(page, n, points) {
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await suivreMaProgression(page, 0, 'maths');
   for (let k = 1; k < n; k++) {
     await page.locator('[data-ajouter]').click();
@@ -65,6 +66,7 @@ test('règle 5 (v10.52) : en Maths, une aventure réussie en solo fait gagner 1 
 test('règles 5 et 6 à deux : le point suit la part de chacun (objectif ÷ 2) ; équipe ratée : étoiles perdues, point gardé', async ({ page }) => {
   await ouvrir(page);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await suivreMaProgression(page, 0, 'maths');
   await page.locator('[data-ajouter]').click();
   await page.locator('.cj-profil[data-choisir]:not([disabled])').first().click();
