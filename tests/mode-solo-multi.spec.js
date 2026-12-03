@@ -62,7 +62,11 @@ test('Solo : « Personnaliser » aussi mène directement au choix de l\'aventure
   await ouvrirMode(page, 1);
   await page.locator('#btn-solo').click();
   await A.personnaliser(page, 0);
-  await A.matiere(page, 'maths');
+  await expect(page.locator('#prepa-progres')).toContainText('Étape 2 sur 3');
+  await page.locator('#matieres input[value="maths"]').setChecked(true);
+  await A.valider(page); // écran des réglages de calcul
+  await page.getByRole('checkbox', { name: 'Additionner' }).click({ force: true });
+  await page.locator('#nombres label', { hasText: /^\s*4\s*$/ }).click();
   await A.valider(page);
   await expect(page.locator('#prepa-progres')).toHaveText('Étape 3 sur 3');
 });
