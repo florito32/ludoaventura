@@ -45,6 +45,7 @@ test('bouton plein écran : présent dès l\'accueil et sur les autres pages', a
   await page.locator('#ecran-accueil').waitFor();
 
   await page.locator('#btn-commencer').click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await page.locator('#ecran-preparation').waitFor();
   await verifierBouton(page, 'préparation');
 });

@@ -13,6 +13,7 @@ test('aucune violation WCAG A/AA : accueil, préparation et plateau', async ({ p
   await page.goto('./');
   expect(await audit(page)).toEqual([]);
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(page.getByRole('heading', { name: 'Préparer la partie' })).toBeVisible();
   expect(await audit(page)).toEqual([]); // étape 1 : qui joue ?
   await creerJoueurs(page, 2);

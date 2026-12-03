@@ -34,6 +34,7 @@ test('les panneaux de l\'accueil ouvrent toujours leurs écrans', async ({ page 
   await expect(page.locator('#ecran-minijeux')).toBeVisible();
   await page.locator('#ecran-minijeux [data-retour-accueil]').first().click();
   await page.locator('#btn-commencer').click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(page.locator('#ecran-preparation')).toBeVisible();
 });
 
@@ -46,6 +47,7 @@ test('vrai parchemin : image sur les fenêtres, les cartes et les blocs ; couleu
   await fenetre.getByRole('button', { name: 'Annuler' }).click();
 
   await page.locator('#btn-commencer').click(); // bloc de préparation (fieldset.bloc)
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   const bloc = page.locator('#ecran-preparation .bloc.etape:not([hidden])').first();
   await expect(bloc).toBeVisible();
   expect(await bloc.evaluate((e) => getComputedStyle(e).borderImageSource)).toContain('parchemin-');
@@ -60,6 +62,7 @@ test('vrai parchemin : image sur les fenêtres, les cartes et les blocs ; couleu
 test('parchemin : vertical ou horizontal selon la forme de la surface, bords sans défilement de l\'image', async ({ page }) => {
   await accueil(page);
   await page.locator('#btn-commencer').click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   const bloc = page.locator('#ecran-preparation .bloc.etape:not([hidden])').first();
   await expect(bloc).toBeVisible();
   const r = await bloc.boundingBox();

@@ -128,6 +128,7 @@ test('« Retour à l\'accueil » : la partie est arrêtée et tout repart de zé
   await page.reload();
   await expect(page.getByRole('button', { name: 'Commencer l\'aventure' })).toBeVisible();
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(page.locator('.cj-ligne')).toHaveCount(1);
 });
 

@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.10', date: '2026-12-03', changes: [
+    "Nouvelle page avant la préparation : « Commencer l’aventure » ouvre « Comment veux-tu jouer ? » avec deux panneaux de bois, Solo (bleu) et Multijoueur (vert).",
+    "Solo : un seul joueur, à choisir parmi les profils du compte ; après « Suivre ma progression » ou « Personnaliser » et la matière, on va directement au choix de l’aventure, sans revenir à la préparation du joueur.",
+    "Multijoueur : jusqu’à 4 joueurs ; après chaque joueur on revient au suivant, puis « Choisir l’aventure » quand tous sont prêts (comme avant).",
+    "« Retour » de la préparation ramène à cette page ; le mode choisi est gardé si on recharge la page."
+  ] },
   { v: '11.9', date: '2026-12-03', changes: [
     "Nouvelle page de test « Bandes des mini-jeux » (outils/propositions-bandes-minijeux.html) : couleur et opacité de chaque bande réglables en direct, à côté des bandes actuelles. Le jeu lui-même ne change pas encore."
   ] },

@@ -56,6 +56,7 @@ test.describe('données des aventures', () => {
 test('v10.27 : à l\'étape 1, Joueur 1 est choisi par défaut', async ({ page }) => {
   await page.goto('./');
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await expect(page.locator('.cj-ligne')).toHaveCount(1);
   await expect(page.locator('#btn-valider-joueurs')).toBeEnabled();
 });
