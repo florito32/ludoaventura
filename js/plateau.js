@@ -3,35 +3,37 @@
 (function () {
   'use strict';
 
-  // Cases du parcours, dans l'ordre, en % de l'image du plateau (img/plateau-*.webp, 1600 × 1071).
-  // Relevées sur les croix rouges de l'illustration : DÉPART puis 5 croix, la dernière au volcan.
+  // Cases du parcours, dans l'ordre, en % de l'image du plateau (img/plateaux/*.webp, 1200 × 896).
+  // v11.17 (demande du 03/12/2026) : un plateau par aventure. Les 10 illustrations partagent le même parcours
+  // (relevé sur les croix rouges, à moins de 1 % près d'un plateau à l'autre) : DÉPART puis 5 croix, la dernière en bas à droite.
   var CASES = [
-    { nom: 'DÉPART', x: 19, y: 88, depart: true },
-    { nom: 'Croix 1 — la prairie', x: 18.8, y: 63.5 },
-    { nom: 'Croix 2 — le pont', x: 46.9, y: 42.5 },
-    { nom: 'Croix 3 — le marais', x: 83.7, y: 35 },
-    { nom: 'Croix 4 — les collines', x: 68.1, y: 60.7 },
-    { nom: 'ARRIVÉE — le volcan', x: 72.5, y: 93, arrivee: true }
+    { nom: 'DÉPART', x: 9.6, y: 79.5, depart: true },
+    { nom: 'Croix 1', x: 13.9, y: 51.8 },
+    { nom: 'Croix 2 — le pont', x: 44.2, y: 31.1 },
+    { nom: 'Croix 3', x: 85, y: 23.2 },
+    { nom: 'Croix 4', x: 67.5, y: 49.2 },
+    { nom: 'ARRIVÉE', x: 73.3, y: 82.2, arrivee: true }
   ];
 
-  // Tracé de la route entre deux cases (points intermédiaires, en % de l'image), relevé sur l'illustration :
   // Destination de chaque manche, annoncée à la fin d'un tour (« Au tour de Léa, en route vers le lac. »).
-  // La croix 2 est le pont sur le lac ; la manche 1 (la prairie) n'est jamais annoncée : c'est le départ.
-  var DESTINATIONS = { 2: 'le lac', 3: 'le marais', 4: 'les collines', 5: 'le volcan' };
+  // La croix 2 est le pont sur le lac (sur les 10 plateaux) ; les autres lieux changent d'un plateau à l'autre : on nomme la croix.
+  // La manche 1 n'est jamais annoncée : c'est le départ.
+  var DESTINATIONS = { 2: 'le lac', 3: 'la croix 3', 4: 'la croix 4', 5: 'l’arrivée' };
 
+  // Tracé de la route entre deux cases (points intermédiaires, en % de l'image), relevé sur l'illustration.
   // ROUTE[i] mène de CASES[i - 1] à CASES[i]. Les pions suivent ces points au lieu d'aller en ligne droite.
   var ROUTE = [
     null,
-    // DÉPART → croix 1 (la prairie) : le long de la terre, puis le chemin pavé qui serpente vers le haut.
-    [[23, 88.6], [27.5, 87.5], [30, 84.7], [30.9, 81], [30.6, 77.2], [29.1, 74.4], [26.3, 72.6], [23.1, 71.2], [20.3, 69.3], [18.4, 67]],
+    // DÉPART → croix 1 : la flèche, puis le chemin pavé qui serpente vers le haut.
+    [[12.5, 77.8], [16.25, 76], [20.8, 75.8], [23.3, 75.2], [25.8, 73.5], [27.9, 71.3], [29, 68.5], [28.3, 65.7], [25.8, 63.4], [22.5, 61.8], [18.75, 59.5], [16.7, 57.8], [14.6, 55.6]],
     // Croix 1 → croix 2 (le pont) : le chemin pavé monte vers le lac.
-    [[19.4, 60], [21.9, 58.1], [24.7, 57.4], [27.5, 57.1], [30.6, 56.4], [33.75, 55.3], [36.6, 53.9], [39, 52.5], [40.6, 48.7], [41.9, 45.4], [43.4, 44]],
-    // Croix 2 → croix 3 (le marais) : on traverse le pont puis le sentier de sable vers la droite.
-    [[50.3, 41.2], [54, 40.5], [58, 40.5], [60.3, 41], [62.5, 39.8], [65, 38.2], [68.1, 37.2], [71.3, 36.5], [74.4, 35.8], [77.5, 35.4], [80.6, 34.9]],
-    // Croix 3 → croix 4 (les collines) : le sentier fait demi-tour et redescend entre les collines.
-    [[85.9, 36.5], [86.9, 38.9], [86.6, 41.2], [85.3, 44], [83.1, 46.8], [80.3, 49.2], [76.9, 51], [73.75, 52.4], [70.6, 53.8], [68.4, 55.5], [67.5, 57.6]],
-    // Croix 4 → ARRIVÉE (le volcan) : la descente jusqu'au pied du volcan.
-    [[70.3, 64.3], [71.9, 67.1], [73.4, 70], [75, 72.8], [75.6, 75.1], [74.7, 77.4], [73.4, 79.8], [72.8, 82.1], [73.1, 84.9], [73.1, 87.7], [73.1, 90.5]]
+    [[17, 48.7], [20.3, 46.6], [24.4, 45.9], [28.1, 45.3], [31.4, 43.5], [33.7, 41.6], [35.6, 39.7], [37.4, 37.9], [39.3, 36], [41.6, 33.8]],
+    // Croix 2 → croix 3 : on traverse le pont puis le sentier file vers la droite, jusqu'au village.
+    [[49, 29.2], [52.4, 28.7], [56.2, 28.9], [59, 28.1], [62.4, 27.3], [65.7, 25.7], [68.6, 24.6], [70.95, 24.1], [76.2, 25], [81, 26], [83.3, 25.2]],
+    // Croix 3 → croix 4 : le sentier fait demi-tour et redescend vers le centre.
+    [[87.1, 25.8], [89.5, 28.7], [89.5, 31.3], [87.6, 34.1], [84.8, 36.4], [81.4, 38.3], [78.1, 39.9], [74.3, 41.2], [71.9, 42.8], [69.8, 45], [68.1, 47.5]],
+    // Croix 4 → ARRIVÉE : la descente sinueuse jusqu'à la dernière croix.
+    [[69.3, 52.8], [70.7, 55.3], [72.9, 57.1], [75, 59.1], [76.4, 62], [77.1, 64.6], [75.5, 66.5], [73.3, 68.7], [72.2, 71.9], [73.1, 75.1], [74, 77.7], [73.8, 79.9]]
   ];
   // Durée d'un déplacement d'une case à la suivante (ms). Les tests la règlent avec window.AVENTURA_MARCHE.
   var DUREE_MARCHE = typeof window.AVENTURA_MARCHE === 'number' ? window.AVENTURA_MARCHE : 1500;
@@ -41,7 +43,8 @@
   // Décalage des personnages posés sur une même case (en % de la largeur du plateau) :
   // deux devant, deux derrière, pour qu'ils restent tous visibles sans trop s'écarter de la croix.
   var DECALAGES = [[-1.8, -1.2], [1.8, -1.2], [-1.8, 1], [1.8, 1]];
-  var RAPPORT = 1600 / 1071; // largeur / hauteur du plateau
+  var plateauxGardes = []; // images de plateau gardées en mémoire (voir garderPlateau)
+  var RAPPORT = 1200 / 896; // largeur / hauteur du plateau (v11.17 ; 1600 / 1071 avant)
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -1574,6 +1577,7 @@
   function majDetail() {
     lireChoix();
     var av = partie.aventure, hist = A.histoire(av, partie.nbJoueurs);
+    garderPlateau(av.plateau); // v11.17 : le plateau de cette aventure se charge pendant que le joueur lit l'histoire
     // v10.5 : tutoiement seul, « vous » de l'équipe à plusieurs (choix de l'utilisateur du 17/11/2026).
     $('titre-choix-aventure').textContent = partie.nbJoueurs === 1 ? 'Choisis ton aventure' : 'Choisissez votre aventure';
     $('aventure-detail').innerHTML =
@@ -1644,8 +1648,8 @@
   // depart = vrai : tous les pions sur DÉPART (nouvelle partie) ; faux : chacun sur sa case (reprise).
   function preparerPlateau(depart) {
     var av = partie.aventure;
-    // Ambiance du plateau choisie selon l'aventure (jour ou soir).
-    $('plateau-img').src = 'img/plateau-' + av.ambiance + '.webp';
+    // Plateau illustré propre à l'aventure choisie (v11.17).
+    $('plateau-img').src = av.plateau;
     $('plateau').classList.toggle('soir', av.ambiance === 'soir');
 
     // Rouleau : nom et image de l'aventure à la place de « MISSION ».
@@ -1919,7 +1923,7 @@
         // Nouvelle manche : on dit où l'équipe part (« en route vers le lac »…), demande du 04/11/2026.
         suite = 'Au tour de ' + partie.joueurs[k].nom + (k === 0 ? ', en route vers ' + DESTINATIONS[r.manche + 1] : '') + '.';
       } else {
-        suite = 'Tout le monde est arrivé au volcan !';
+        suite = 'Tout le monde est arrivé !';
       }
       // v10.5 (demande du 17/11/2026) : plus d'encadré de progression sur le plateau à la fin du tour
       // (une autre animation viendra) ; le message reste annoncé aux lecteurs d'écran.
@@ -3367,12 +3371,12 @@
       }
       r.nbJoueurs = nb;
       if (r.joueur >= nb) {
-        // Le joueur dont c'était le tour n'est plus là : manche suivante (ou fin après le volcan).
+        // Le joueur dont c'était le tour n'est plus là : manche suivante (ou fin après l'arrivée).
         partie.carte = null; r.de = null; r.dernierLancer = null; r.joueur = 0;
         if (r.manche >= R.NB_CROIX) r.etape = 'fin';
         else { r.manche++; r.positions[0] = r.manche; r.etape = 'piocher'; }
       } else if (r.etape === 'fin' && r.joueur < nb - 1) {
-        r.etape = 'suivant'; // des joueurs ajoutés n'ont pas encore joué au volcan
+        r.etape = 'suivant'; // des joueurs ajoutés n'ont pas encore joué à l'arrivée
       }
     }
     preparerSuivis();
@@ -3516,18 +3520,18 @@
     window.Recompenses.majTout();
   }
 
-  // Préchargement discret des deux plateaux (jour et soir) pendant que l'accueil est affiché (v6.26).
+  // Préchargement discret des plateaux pendant que l'accueil est affiché (v6.26 ; v11.17 : un plateau par aventure).
   // Les images restent référencées : une fois la page ouverte, le plateau s'affiche même si le
   // réseau est coupé ensuite (mode avion), sans dépendre de la copie hors ligne.
-  var plateauxGardes = [];
-  window.addEventListener('load', function () {
-    ['jour', 'soir'].forEach(function (a) {
-      var im = new Image();
-      im.src = 'img/plateau-' + a + '.webp';
-      if (im.decode) im.decode().catch(function () {});
-      plateauxGardes.push(im);
-    });
-  });
+  // Seul le plateau de l'aventure sélectionnée est chargé d'avance (majDetail → garderPlateau) : 10 plateaux = 2,4 Mo, inutile de tout charger.
+  function garderPlateau(src) {
+    if (!src || plateauxGardes.some(function (im) { return im.getAttribute('data-src') === src; })) return;
+    var im = new Image();
+    im.setAttribute('data-src', src);
+    im.src = src;
+    if (im.decode) im.decode().catch(function () {});
+    plateauxGardes.push(im);
+  }
   // Si le plateau n'a pas pu se charger (hors ligne), il se recharge seul au retour du réseau.
   $('plateau-img').addEventListener('error', function () {
     var img = this;

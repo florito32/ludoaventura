@@ -74,11 +74,11 @@ test('plateau : points à 0 dans l\'encadré en haut à gauche ; plus d\'encadr�
   for (const absent of ['#joueurs', '#tas', '.de-btn', '.ambiance-btn']) await expect(page.locator(absent)).toHaveCount(0);
 });
 
-test('ambiance automatique : soir pour la Savane, jour pour les Vikings', async ({ page }) => {
+test('v11.17 : le plateau change avec l\'aventure choisie (Savane, puis Viking)', async ({ page }) => {
   await lancerPartie(page, { aventure: 'Savane' });
-  await expect(page.locator('#plateau-img')).toHaveAttribute('src', /plateau-soir/);
+  await expect(page.locator('#plateau-img')).toHaveAttribute('src', 'img/plateaux/savane.webp');
   await lancerPartie(page, { aventure: 'Viking' });
-  await expect(page.locator('#plateau-img')).toHaveAttribute('src', /plateau-jour/);
+  await expect(page.locator('#plateau-img')).toHaveAttribute('src', 'img/plateaux/viking.webp');
 });
 
 test('plateau : pas de défilement horizontal ; le menu remplace « ← Préparation » (v6.22)', async ({ page }) => {

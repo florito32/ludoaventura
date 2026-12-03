@@ -55,7 +55,7 @@
       fait: function () { return ecranVisible() === 'ecran-accueil'; },
       texte: 'Touche « Accueil » pour revenir à l’écran de départ.' },
     { cle: 'aventure', ecran: 'ecran-accueil', cible: function () { return $('btn-commencer'); },
-      texte: 'Retour à l’accueil ! « Commencer l’aventure » : une partie sur le plateau, en équipe, de 1 à 4 joueurs, jusqu’au volcan.' },
+      texte: 'Retour à l’accueil ! « Commencer l’aventure » : une partie sur le plateau, en équipe, de 1 à 4 joueurs, jusqu’à l’arrivée.' },
     { cle: 'defi', ecran: 'ecran-accueil', cible: function () { return $('btn-defi'); },
       texte: 'Le « Défi du jour » : une fois par jour, les étoiles de la partie sont triplées (×3). Tu choisis juste tes profils.' },
     { cle: 'minijeux', ecran: 'ecran-accueil', cible: function () { return $('btn-minijeux'); },

@@ -632,15 +632,16 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
   background: var(--ciel);
 }
 .plateau img { display: block; width: 100%; height: auto; }
-/* Rouleau : l'aventure choisie, posée sur le parchemin « MISSION » de l'illustration.
+/* Rouleau : l'aventure choisie, posée sur le parchemin blanc du plateau (v11.17 : les 10 plateaux ont un parchemin au même endroit,
+   x 38,5 à 58 %, y 62,5 à 82 % ; la zone ci-dessous tient dans le parchemin de chacun).
    Tailles en cqw (% de la largeur du plateau) pour suivre l'image à toutes les tailles. */
 .plateau { container-type: inline-size; }
 .rouleau {
-  position: absolute; left: 41.75%; top: 75.3%; width: 17.5%; height: 17.2%;
+  position: absolute; left: 39.2%; top: 63.8%; width: 18.6%; height: 17.2%;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4cqw;
-  background: rgb(242 231 200); border-radius: .6cqw; padding: .5cqw;
+  padding: .3cqw;
 }
-.rouleau img { width: 78%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: .25cqw solid var(--encre); border-radius: .4cqw; }
+.rouleau img { width: 70%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border: .25cqw solid var(--encre); border-radius: .4cqw; }
 .rouleau p { margin: 0; font: 800 2.1cqw/1 "Rockwell", "Roboto Slab", Georgia, serif; color: var(--encre); letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
 .cases { list-style: none; margin: 0; padding: 0; }
 .case { position: absolute; width: 1px; height: 1px; }
@@ -1166,7 +1167,7 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
    tableau « ? »), l'encadré s'élargit vers la gauche, par-dessus le plateau (.tour-monte, js/plateau.js). */
 @media (min-width: 900px) {
   .table { flex: 1; min-height: 0; position: relative; container-type: size; align-items: center; }
-  .table .plateau { justify-self: center; align-self: start; width: min(100%, 100cqh * 1.494); } /* v10.18 : le haut du plateau est en haut de l'écran */
+  .table .plateau { justify-self: center; align-self: start; width: min(100%, 100cqh * 1.339); } /* v10.18 : le haut du plateau est en haut de l'écran */
   .panneau { align-self: stretch; min-height: 0; display: flex; flex-direction: column; justify-content: center; }
   .panneau .tour { flex: 0 1 auto; min-height: 0; overflow: auto; position: relative; }
   /* top: 52px (v10.18) : le bouton Menu, sur le plateau en haut à droite, reste visible et touchable au-dessus de l'encadré élargi. */
@@ -1175,7 +1176,7 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
 /* Ordinateur seulement (v10.70, demande du 30/11/2026) : le plateau est un peu réduit (92 %) et centré en hauteur,
    au lieu d'être plaqué en haut de l'écran. Tablettes et téléphones (pointeur tactile) : inchangés. */
 @media (min-width: 900px) and (hover: hover) and (pointer: fine) {
-  .table .plateau { align-self: center; width: min(100%, 100cqh * 1.494 * .92); }
+  .table .plateau { align-self: center; width: min(100%, 100cqh * 1.339 * .92); }
   /* Le bouton Menu est descendu avec le plateau : l'encadré élargi commence plus bas pour ne pas le couvrir. */
   .table.tour-monte .panneau { top: calc(4% + 52px); }
 }
@@ -1225,7 +1226,7 @@ body:has(#ecran-plateau:not([hidden])) .pied { padding-block: 2px calc(2px + env
 .tour .tour-actions:not(:empty) { position: sticky; bottom: -1px; z-index: 2; background: var(--parchemin); padding-block: 4px; }
 @media (max-width: 899px) {
   .table { --tour-min: 132px; flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: relative; container-type: size; }
-  .table .plateau { flex: none; align-self: center; width: min(100cqw, (100cqh - var(--tour-min) - 8px) * 1.494); }
+  .table .plateau { flex: none; align-self: center; width: min(100cqw, (100cqh - var(--tour-min) - 8px) * 1.339); }
   .panneau { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .panneau .tour { flex: 1; min-height: 0; overflow: auto; padding: 8px 10px; position: relative; } /* relative : les textes pour lecteurs d'écran (absolus) restent dans l'encadré */
   .tour h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* « Tour de jeu » : pour les lecteurs d'écran */

@@ -239,11 +239,11 @@ test('orthographe, « Mauvaise réponse » : la réponse s\'affiche, le dé FAIB
 });
 
 // v6.21 : à la fin d'une manche, on annonce où l'équipe part (demande du 04/11/2026) au lieu de « croix suivante ».
-test('v6.21 : fin de manche, « en route vers le lac / le marais / les collines / le volcan »', async ({ page }) => {
+test('v6.21 : fin de manche, « en route vers le lac / la croix 3 / la croix 4 / l’arrivée »', async ({ page }) => {
   test.skip(test.info().project.name !== 'ordinateur', 'texte identique sur tous les formats');
   await rapide(page, { pause: 1200 });
   await lancerPartie(page, { joueurs: 1 });
-  for (const lieu of ['le lac', 'le marais', 'les collines', 'le volcan']) {
+  for (const lieu of ['le lac', 'la croix 3', 'la croix 4', 'l’arrivée']) {
     await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
     await repondre(page, true);
     await lancerLeDe(page);

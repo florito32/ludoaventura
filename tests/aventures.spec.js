@@ -92,7 +92,7 @@ test('plateau : nom et image de l\'aventure sur le rouleau, objectif affiché @s
   // Le rouleau reste dans le parchemin du plateau.
   const r = await page.locator('#rouleau').boundingBox();
   const p = await page.locator('#plateau').boundingBox();
-  expect(r.x).toBeGreaterThan(p.x + p.width * 0.4);
+  expect(r.x).toBeGreaterThan(p.x + p.width * 0.38); // v11.17 : le parchemin blanc des plateaux va de 38,5 à 58 % de la largeur
   expect(r.x + r.width).toBeLessThan(p.x + p.width * 0.6);
   // Le nom tient dans le rouleau.
   const nom = await page.locator('#rouleau-nom').boundingBox();
