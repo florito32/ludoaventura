@@ -1872,6 +1872,15 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .savoir-affirmation { text-align: center; font-size: 1.1rem; }
 .drapeau { display: inline-block; width: 64px; height: 48px; object-fit: cover; border: 1px solid #0003; border-radius: 3px; vertical-align: middle; background: #fff; }
 .drapeau.grand { width: 120px; height: 90px; }
+/* Anglais (v11.24) : pictogramme à nommer (Twemoji) et mot anglais à traduire, avec son bouton 🔊. */
+.picto-anglais { display: inline-block; width: 96px; height: 96px; vertical-align: middle; }
+.mot-anglais { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 6px; }
+.mot-anglais span[lang] { font-size: 1.6rem; font-weight: 800; color: var(--encre); overflow-wrap: anywhere; }
+.btn-ecoute-anglais {
+  flex: none; width: 44px; height: 44px; border-radius: 50%; border: var(--contour-fin) solid var(--encre); background: #fff;
+  box-shadow: 0 2px 0 var(--encre); font-size: 1.2rem; line-height: 1; padding: 0; cursor: pointer;
+}
+.btn-ecoute-anglais:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--encre); }
 /* Relier : deux colonnes ; une pastille numérotée de couleur montre les paires reliées. */
 .relier { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .relier-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -2397,6 +2406,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
    (.table est un conteneur, cqh) : la carte tient mieux sous le plateau, la correction n'est plus coupée en bas. */
 @media (max-width: 899px) {
   .table .drapeau.grand { height: clamp(36px, 9cqh, 72px); width: auto; aspect-ratio: 4 / 3; }
+  .table .picto-anglais { height: clamp(36px, 11cqh, 96px); width: auto; aspect-ratio: 1; }
+  .table .mot-anglais span[lang] { font-size: clamp(1.1rem, 4.5cqh, 1.6rem); }
 }
 
 /* ---------- Mon compte › Mes joueurs (v10.26, demande du 23/11/2026, backlog lignes 438 à 449) ----------

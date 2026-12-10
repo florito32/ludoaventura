@@ -108,6 +108,15 @@
     try {
       for (var essai = 0; essai < 60; essai++) {
         var jeu = auHasard(choisis), niv = niveau;
+        // Anglais (v11.24) : le jeu fabrique lui-même sa carte, d'après la fenêtre de niveaux 1 à 100 (js/anglais.js).
+        if (jeu.gen) {
+          var cg = jeu.gen(fenetre, niveau);
+          if (!cg) continue;
+          cg.type = 'savoir'; cg.jeu = jeu.id; cg.matiere = jeu.matiere; cg.niveau = niv; cg.mode = mode;
+          cg.packNom = jeu.titre || jeu.nom;
+          if (fenetre) cg.fenetre = { bas: fenetre.bas, haut: fenetre.haut };
+          return cg;
+        }
         if (fenetre) {
           var niveaux = niveauxDansFenetre(jeu, fenetre);
           if (!niveaux.length) continue;

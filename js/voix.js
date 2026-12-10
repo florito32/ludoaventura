@@ -52,10 +52,58 @@
 
   if (disponible()) {
     // La liste des voix arrive parfois après le chargement (événement « voiceschanged ») : on oublie le choix.
-    var oublier = function () { voixRetenue = undefined; };
+    var oublier = function () { voixRetenue = undefined; voixAnglaise = undefined; };
     if (synthese.addEventListener) synthese.addEventListener('voiceschanged', oublier);
     else synthese.onvoiceschanged = oublier;
     try { synthese.getVoices(); } catch (e) { /* demande anticipée : la voix sera prête au premier clic */ }
+  }
+
+  // ---------- Voix anglaise (v11.24, matière Anglais : anglais britannique, choix de l'utilisateur du 10/12/2026) ----------
+  // Même barème que la voix française, mais pour l'anglais : en-GB d'abord, puis les autres anglais (US, Australie…).
+  // La voix dépend de l'appareil (synthèse vocale du navigateur) ; sans voix anglaise, la langue en-GB est demandée quand même.
+  function noteVoixAnglaise(v) {
+    var lang = String(v.lang || '').replace('_', '-'), nom = String(v.name || '');
+    if (!/^en\b/i.test(lang)) return 0;
+    var n = /^en-GB$/i.test(lang) ? 100 : 40;
+    if (/natural|neural/i.test(nom)) n += 60;
+    else if (/premium/i.test(nom)) n += 55;
+    else if (/enhanced/i.test(nom)) n += 50;
+    else if (/google/i.test(nom)) n += 45;
+    else if (/microsoft/i.test(nom)) n += 10;
+    if (/compact|espeak/i.test(nom)) n -= 20;
+    if (v.default) n += 2;
+    return n;
+  }
+  var voixAnglaise; // undefined = pas encore cherchée ; null = aucune voix anglaise
+  function meilleureVoixAnglaise() {
+    if (voixAnglaise !== undefined) return voixAnglaise;
+    var liste = synthese && synthese.getVoices ? synthese.getVoices() : [];
+    var meilleure = null, note = 0;
+    for (var i = 0; i < liste.length; i++) {
+      var n = noteVoixAnglaise(liste[i]);
+      if (n > note) { note = n; meilleure = liste[i]; }
+    }
+    if (liste.length) voixAnglaise = meilleure;
+    return meilleure;
+  }
+  // Dit un mot ou une courte phrase en anglais (voix en-GB, vitesse 0,9 : choix du 10/12/2026). Renvoie false si l'appareil
+  // ne sait pas lire.
+  function direAnglais(texte) {
+    if (!disponible()) return false;
+    texte = String(texte == null ? '' : texte).trim();
+    if (!texte) return false;
+    Voix.dernier = texte; Voix.derniereLangue = 'en-GB';
+    numeroDire++;
+    synthese.cancel();
+    if (synthese.paused && synthese.resume) synthese.resume();
+    var voix = meilleureVoixAnglaise(), u = new racine.SpeechSynthesisUtterance(texte);
+    u.lang = voix && /^en-GB$/i.test(String(voix.lang).replace('_', '-')) ? voix.lang : 'en-GB';
+    if (voix) u.voice = voix;
+    u.rate = 0.9; u.pitch = 1;
+    u.volume = racine.Sons ? racine.Sons.volumeVoix() : 1;
+    enCours = [u];
+    synthese.speak(u);
+    return true;
   }
 
   // ---------- Préparation du texte (ponctuation et prononciation) ----------
@@ -218,6 +266,7 @@
   function lire(texte) {
     if (!disponible()) return false;
     Voix.dernier = String(texte == null ? '' : texte); // texte demandé, avant préparation (utile aux tests)
+    Voix.derniereLangue = 'fr-FR';
     var morceaux = preparer(texte);
     numeroDire++; // une coupure de dire() encore en attente ne doit pas couper cette lecture
     synthese.cancel();
@@ -321,8 +370,8 @@
   }
 
   var Voix = {
-    disponible: disponible, lire: lire, dire: dire, taire: taire, preparer: preparer, meilleureVoix: meilleureVoix, noteVoix: noteVoix, groupeLu: groupeLu,
-    texteCarte: texteCarte, phraseExemple: phraseExemple, dernier: ''
+    disponible: disponible, lire: lire, dire: dire, taire: taire, direAnglais: direAnglais, noteVoixAnglaise: noteVoixAnglaise, preparer: preparer, meilleureVoix: meilleureVoix, noteVoix: noteVoix, groupeLu: groupeLu,
+    texteCarte: texteCarte, phraseExemple: phraseExemple, dernier: '', derniereLangue: ''
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = Voix; // tests Node
   else racine.Voix = Voix;

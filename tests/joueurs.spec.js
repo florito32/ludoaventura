@@ -130,11 +130,11 @@ test('sans compte : « Joueur 1 » existe déjà, avec 4 jauges à 0 (niveau 1) 
   await expect(c.locator('.joueur-stats')).toBeHidden(); // fermées au départ
   await ouvrirStats(c);
   const jauges = c.locator('.joueur-jauges [role="meter"]');
-  await expect(jauges).toHaveCount(4);
-  for (const nom of ['Français', 'Maths', 'Histoire', 'Géographie']) {
+  await expect(jauges).toHaveCount(5); // v11.24 : + Anglais
+  for (const nom of ['Français', 'Maths', 'Histoire', 'Géographie', 'Anglais']) {
     await expect(c.getByRole('meter', { name: nom })).toHaveAttribute('aria-valuenow', '0');
   }
-  await expect(c.locator('.joueur-jauges .jm-val')).toHaveText(['Niv. 1 · 0', 'Niv. 1 · 0', 'Niv. 1 · 0', 'Niv. 1 · 0']);
+  await expect(c.locator('.joueur-jauges .jm-val')).toHaveText(['Niv. 1 · 0', 'Niv. 1 · 0', 'Niv. 1 · 0', 'Niv. 1 · 0', 'Niv. 1 · 0']);
   expect(await sansDebordement(page)).toBe(true);
 });
 
@@ -148,11 +148,11 @@ test('les jauges montrent la moyenne des sous-matières ; les sous-matières res
   await expect(c.getByRole('meter', { name: 'Maths' })).toHaveAttribute('aria-valuetext', 'niveau 5, 42.5 sur 100');
   await expect(c.getByRole('meter', { name: 'Français' })).toHaveAttribute('aria-valuetext', 'niveau 10, 100 sur 100');
   await expect(c.locator('.jm').filter({ hasText: 'Maths' }).first().locator('.jm-val')).toHaveText('Niv. 5 · 42');
-  // Niveau moyen : (100 + 42,5 + 0 + 0) / 4 = 35,6 → niveau 4.
-  await expect(c.locator('.joueur-niv')).toHaveText('Niv. 4');
+  // Niveau moyen : (100 + 42,5 + 0 + 0 + 0) / 5 = 28,5 → niveau 3 (v11.24 : l'Anglais compte dans la moyenne, choix du 10/12/2026).
+  await expect(c.locator('.joueur-niv')).toHaveText('Niv. 3');
   // v10.27 : les sous-matières restent enregistrées mais ne se voient pas (demande du 23/11/2026, 10 h 19).
   await expect(c.locator('.joueur-details, details, summary')).toHaveCount(0);
-  await expect(c.locator('.jm')).toHaveCount(4);
+  await expect(c.locator('.jm')).toHaveCount(5);
   await expect(c.getByText(/Calcul mental|Préhistoire|Nature|Orthographe/)).toHaveCount(0);
   expect(await sansDebordement(page)).toBe(true);
 });

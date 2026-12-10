@@ -69,11 +69,12 @@
   var TOUS_JEUX_PH = PH.JEUX.map(function (j) { return j.id; });
   var K = window.Calcul;
   var V = window.Conjugaison;
-  var MATIERES = ['maths', 'orthographe', 'conjugaison', 'grammaire', 'phonemes', 'geographie', 'histoire', 'lettres', 'chiffres']; // matières jouables (Français → Orthographe, Conjugaison ou Grammaire ; Géographie, Histoire)
+  var MATIERES = ['maths', 'orthographe', 'conjugaison', 'grammaire', 'phonemes', 'geographie', 'histoire', 'anglais', 'lettres', 'chiffres']; // matières jouables (Français → Orthographe, Conjugaison ou Grammaire ; Géographie, Histoire)
   // Géographie et Histoire (v7.0) : jeux et niveau de chaque joueur, pour chacune des deux matières (js/savoirs.js).
   var SV = window.Savoirs;
   var CL = window.ClavierLettres; // v9.3 : clavier à lettres (js/clavier-lettres.js)
-  var MATIERES_SAVOIR = ['geographie', 'histoire'];
+  // v11.24 : l'Anglais passe par le même moteur (js/anglais.js : un jeu par format, une famille par sous-matière).
+  var MATIERES_SAVOIR = ['geographie', 'histoire', 'anglais'];
   function estSavoir(m) { return MATIERES_SAVOIR.indexOf(m) >= 0; }
   // Lettres et Chiffres (v10.41, demande du 24/11/2026) : matières comme les autres, mais sans niveau ni progression (js/baby.js,
   // réglages : js/baby-reglages.js). Les baby jeux sont les cartes de ces deux matières ; « La fabrique à mots » est un mini-jeu.
@@ -82,11 +83,19 @@
   function estBaby(m) { return MATIERES_BABY.indexOf(m) >= 0; }
   function babyVide() { return BB.reglagesMatiere(); }
   // v8.0 : mode « quiz » (4 choix) ou « normal » (tout sauf le QCM) ; Quiz présélectionné (hypothèse à valider).
-  function savoirVide() { return { geographie: { jeux: [], niveau: 'facile', mode: 'quiz' }, histoire: { jeux: [], niveau: 'facile', mode: 'quiz' } }; }
+  function savoirVide() { return { geographie: { jeux: [], niveau: 'facile', mode: 'quiz' }, histoire: { jeux: [], niveau: 'facile', mode: 'quiz' }, anglais: { jeux: [], niveau: 'facile', mode: 'quiz' } }; }
+  // Partie sauvegardée avant l'Anglais (v11.24) : on ajoute ses réglages vides.
+  function savoirComplet(x) {
+    if (!x || !x.geographie) return savoirVide();
+    var v = savoirVide();
+    Object.keys(v).forEach(function (m) { if (!x[m]) x[m] = v[m]; });
+    return x;
+  }
   // Jeux proposés : ceux qui ont du contenu à chaque niveau (la carte à toucher attend ses cartes, js/cartes-geo.js).
   // Jeux proposés : jouables à tous les niveaux dans ce mode (sans mode : dans au moins un des deux modes).
   function jeuxProposes(m, mode) {
     return SV.jeuxDe(m).filter(function (j) {
+      if (j.gen) return true; // Anglais (v11.24) : le jeu fabrique ses cartes à tous les niveaux, sans mode
       return (mode ? [mode] : ['quiz', 'normal']).some(function (md) {
         return SV.NIVEAUX.every(function (n) { return j.series.some(function (s) { return SV.utilisable(s, n.id, md); }); });
       });
@@ -254,7 +263,7 @@
     }
   }
   // Ce que la ligne d'un joueur affiche à l'étape 1 : son parcours et ce qui est prêt.
-  var NOMS_MATIERES_COURTS = { maths: 'Maths', francais: 'Français', geographie: 'Géographie', histoire: 'Histoire', orthographe: 'Orthographe', conjugaison: 'Conjugaison', grammaire: 'Grammaire', phonemes: 'Phonèmes', lettres: 'Lettres', chiffres: 'Chiffres' };
+  var NOMS_MATIERES_COURTS = { maths: 'Maths', francais: 'Français', geographie: 'Géographie', histoire: 'Histoire', anglais: 'Anglais', orthographe: 'Orthographe', conjugaison: 'Conjugaison', grammaire: 'Grammaire', phonemes: 'Phonèmes', lettres: 'Lettres', chiffres: 'Chiffres' };
   function etatParcours(i) {
     var p = partie.parcours[i], pret = !!(p && partie.pret[i]), resume = '';
     if (pret && p === 'suivre') resume = (NOMS_MATIERES_COURTS[partie.suivi[i]] || '') + (estBaby(partie.suivi[i]) ? ' · sans niveau' : ' · suit sa progression');
@@ -295,6 +304,7 @@
   var NIVEAU_DE_PROG = ['facile', 'facile', 'facile', 'moyen', 'moyen', 'difficile', 'difficile', 'difficile', 'expert', 'expert'];
   function niveauId(n) { return NIVEAU_DE_PROG[Math.max(1, Math.min(10, Number(n) || 1)) - 1]; }
   var MATIERES_SUIVIES = [{ id: 'maths', nom: 'Maths' }, { id: 'francais', nom: 'Français' }, { id: 'geographie', nom: 'Géographie' }, { id: 'histoire', nom: 'Histoire' },
+    { id: 'anglais', nom: 'Anglais' }, // v11.24 : sous-matières prêtes seulement (js/anglais.js)
     { id: 'lettres', nom: 'Lettres' }, { id: 'chiffres', nom: 'Chiffres' }]; // v10.41 : Lettres et Chiffres n'ont pas de niveau
   // Matière avec jauge (js/joueurs.js) d'une matière jouable de la préparation.
   function matiereJauge(m) { return m === 'maths' || estSavoir(m) ? m : 'francais'; }
@@ -580,7 +590,8 @@
     });
     var liste = $('savoir-liste');
     // Histoire : les familles sont les périodes ; « Tout » d'une période = choisir la période.
-    [['geographie', window.Geographie.FAMILLES], ['histoire', window.Histoire.FAMILLES]].forEach(function (m) {
+    // Anglais (v11.24) : une famille par sous-matière prête, un jeu par format ; « Tout » de la famille = « Tout mélangé ».
+    [['geographie', window.Geographie.FAMILLES], ['histoire', window.Histoire.FAMILLES], ['anglais', window.Anglais ? window.Anglais.familles() : []]].forEach(function (m) {
       m[1].forEach(function (f) {
         var jeux = jeuxProposes(m[0]).filter(function (j) { return j.famille === f.id; });
         if (!jeux.length) return;
@@ -1090,7 +1101,7 @@
     // Géographie et Histoire (v7.0) : niveau, puis les jeux de la matière (les familles des autres matières sont cachées).
     var rs = reglageSavoir(a);
     $('reglage-niveau-savoir').hidden = true;
-    $('reglage-mode-savoir').hidden = !rs;
+    $('reglage-mode-savoir').hidden = !rs || mat === 'anglais'; // v11.24 : l'Anglais n'a pas de mode Quiz / Normal
     $('savoir-jeux').hidden = !rs;
     if (rs) {
       if (!rs.mode) rs.mode = 'quiz'; // parties sauvegardées avant la v8.0
@@ -1186,7 +1197,7 @@
     if (!$('reglages-baby').hidden && window.BabyReglages) {
       window.BabyReglages.rendre($('reglages-baby'), partie.baby[a], mat, a + '|' + mat, function () { $('packs-alerte').textContent = ''; sauver(); });
     }
-    var NOMS_MATIERES = { maths: 'Mathématiques', orthographe: 'Orthographe', conjugaison: 'Conjugaison', grammaire: 'Grammaire', phonemes: 'Phonèmes', geographie: 'Géographie', histoire: 'Histoire', lettres: 'Lettres', chiffres: 'Chiffres' };
+    var NOMS_MATIERES = { maths: 'Mathématiques', orthographe: 'Orthographe', conjugaison: 'Conjugaison', grammaire: 'Grammaire', phonemes: 'Phonèmes', geographie: 'Géographie', histoire: 'Histoire', anglais: 'Anglais', lettres: 'Lettres', chiffres: 'Chiffres' };
     var sousTitre = surMatiere ? 'quelle matière ?' : NOMS_MATIERES[mat] +
       (mat === 'conjugaison' ? ', les réglages' : '') + (mat === 'grammaire' || estSavoir(mat) ? ', les jeux' : '') + (estBaby(mat) ? ', les réglages' : '') +
       (mat === 'orthographe' ? (ecran === 'packs' ? ', les thèmes' : ', les questions') : '') +
@@ -2701,7 +2712,11 @@
       ecouter.title = 'La lecture à voix haute n\u2019est pas disponible sur cet appareil';
     }
     ecouter.addEventListener('click', function () {
-      window.Voix.lire(estCarteSavoir(partie.carte) ? window.SavoirsCarte.texteOral(partie.carte) : window.Voix.texteCarte(partie.carte));
+      // v11.24 : une carte d'anglais fait entendre ses mots anglais avec la voix anglaise (sauf « Image → mot », qui les donnerait).
+      var ca = partie.carte;
+      if (ca && ca.matiere === 'anglais' && ca.jeuAnglais === 'image') window.Voix.lire(ca.consigne);
+      else if (ca && ca.matiere === 'anglais' && ca.dire) window.Voix.direAnglais(ca.dire);
+      else window.Voix.lire(estCarteSavoir(ca) ? window.SavoirsCarte.texteOral(ca) : window.Voix.texteCarte(ca));
       // v6.40 : une fois la carte écoutée, « Phrase d'exemple » apparaît à côté (si la carte en a une).
       if (partie.carte && !partie.carte.ecoutee) { partie.carte.ecoutee = true; majPhrase(); sauver(); ajusterTour(); }
     });
@@ -3351,7 +3366,7 @@
       partie.defi = d.jeu ? d.defi || null : null;
       partie.avantDefi = d.avantDefi || null;
       partie.rapide = d.jeu ? d.rapide || null : null;
-      if (d.savoirs) partie.savoirs = d.savoirs.map(function (x) { return x && x.geographie ? x : savoirVide(); });
+      if (d.savoirs) partie.savoirs = d.savoirs.map(savoirComplet);
       if (Array.isArray(d.baby) && d.baby.length === 4) partie.baby = d.baby.map(function (x) { return BB.reglagesMatiereValides(x); }); // v10.41
       if (d.matiere) {
         partie.matiere = d.matiere.map(function (m) { return MATIERES.indexOf(m) >= 0 ? m : null; });

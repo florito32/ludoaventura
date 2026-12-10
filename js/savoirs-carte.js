@@ -53,7 +53,15 @@
     if (c.verte) return carteGeo(c, false, c.verte);
     if (c.indicesQuiz) return '<ol class="indices">' + c.indicesQuiz.map(function (t, k) { return '<li><span class="indice-num">Indice ' + (k + 1) + '</span> ' + esc(t) + '</li>'; }).join('') + '</ol>';
     if (c.question) return '<p class="savoir-question">' + esc(c.question) + '</p>';
+    // Anglais (v11.24) : pictogramme à nommer (Twemoji, CC BY 4.0) ou mot anglais à traduire, avec son bouton 🔊.
+    if (c.picto) return '<p class="savoir-sujet"><img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="Image à nommer en anglais" width="96" height="96"></p>';
+    if (c.motAnglais) return '<p class="savoir-sujet mot-anglais"><span lang="en">' + esc(c.motAnglais) + '</span>' + boutonEcoute() + '</p>';
     return '';
+  }
+  // Bouton « Écouter en anglais » (voix anglaise britannique, js/voix.js → direAnglais).
+  function boutonEcoute() {
+    return racine.Voix && racine.Voix.disponible && racine.Voix.disponible()
+      ? ' <button type="button" class="btn-ecoute-anglais" data-dire="1" aria-label="Écouter le mot en anglais"><span aria-hidden="true">🔊</span></button>' : '';
   }
 
   function options(c, liste, fait, nom, longues) {
@@ -61,7 +69,7 @@
       var cl = 'btn-option';
       if (fait && o === c.bonne) cl += ' bonne';
       else if (fait && o === c.reponseDonnee) cl += ' fausse';
-      return '<button type="button" class="' + cl + '" data-option="' + esc(o) + '"' + (fait ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      return '<button type="button" class="' + cl + '" data-option="' + esc(o) + '"' + (c.langOptions ? ' lang="' + c.langOptions + '"' : '') + (fait ? ' disabled' : '') + '>' + esc(o) + '</button>';
     }).join('') + '</div>';
   }
 
@@ -321,7 +329,14 @@
 
   function brancher(c, box, rappels, fait) {
     box.onkeydown = null;
-    if (fait) { box.onclick = null; return; }
+    // Anglais : le bouton 🔊 marche avant comme après la réponse.
+    var ecoute = function (e) {
+      var b = e.target.closest && e.target.closest('[data-dire]');
+      if (!b) return false;
+      if (racine.Voix && racine.Voix.direAnglais) racine.Voix.direAnglais(c.motAnglais || c.dire);
+      return true;
+    };
+    if (fait) { box.onclick = c.motAnglais ? ecoute : null; return; }
     if (c.format === 'C') {
       var choisir = function (e) {
         var z = e.target.closest && e.target.closest('[data-zone]');
@@ -337,6 +352,7 @@
       return;
     }
     box.onclick = function (e) {
+      if (ecoute(e)) return;
       var b = e.target.closest('button');
       if (!b || b.disabled) return;
       if (b.dataset.option != null) { c.reponseDonnee = b.dataset.option; rappels.repondu(); return; }
@@ -403,6 +419,7 @@
       var t = carte && carte.zones.filter(function (z) { return z.id === c.touche; })[0];
       return 'Ce n’est pas ça' + (t && t.nom ? ' : tu as touché ' + t.nom : '') + '. ' + c.bonneNom + ' est en vert sur la carte.';
     }
+    if (c.explication) return (ok ? 'Bonne réponse ! ' : 'Ce n’est pas ça. ') + c.explication; // anglais (v11.24) : l'explication donne la bonne réponse
     return ok ? 'Bonne réponse ! ' + c.bonne : 'Ce n’est pas ça. La bonne réponse : ' + c.bonne + '.';
   }
 

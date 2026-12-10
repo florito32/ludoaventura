@@ -231,7 +231,7 @@ test('Statistiques : se déroule sous le joueur, avec parties jouées / réussie
   await expect(c.locator('.js-resume')).toContainText('étoile');
   await expect(c.locator('.js-resume')).toContainText('niveau');
   await expect(c.locator('.js-resume')).toContainText('pierre');
-  await expect(c.getByRole('meter')).toHaveCount(4);
+  await expect(c.getByRole('meter')).toHaveCount(5); // v11.24 : + Anglais
   const maths = c.locator('.jm-bloc.m-maths');
   await expect(maths.locator('.jm-detail')).toHaveText('4 parties jouées · 3 réussies · 1 d’affilée (record : 2)');
   await expect(c.locator('.jm-bloc.m-francais .jm-detail')).toHaveText('0 partie jouée · 0 réussie · 0 d’affilée (record : 0)');

@@ -157,8 +157,8 @@ const REPONSES_MATHS = [true, false, false, true, true, true, true, false, true,
 const NIVEAUX_MATHS = [25, 50, 75, 37, 43, 25, 50, 75, 62, 68];
 test('Évaluer Maths : 2 séries de 5 questions sans plateau, niveaux 25 / 50 / 75 puis dichotomie, un niveau par série', async ({ page }) => {
   await ouvrirCompte(page, {});
-  // Chaque matière a son bouton « Évaluer » (4 matières).
-  await expect(page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer / })).toHaveCount(4);
+  // Chaque matière a son bouton « Évaluer » (5 matières depuis l'Anglais, v11.24).
+  await expect(page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer / })).toHaveCount(5);
   const reponses = REPONSES_MATHS;
   await page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer Maths/ }).click();
   // Sans plateau : le plateau est caché, la question et le numéro sont là.

@@ -175,8 +175,8 @@ test('Lettres et Chiffres : matières de « Personnaliser », sans niveau, avec 
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
   await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await personnaliser(page, 0);
-  // Six matières : les quatre d'avant, plus Lettres et Chiffres.
-  await expect(page.locator('input[name="matiere"]')).toHaveCount(6);
+  // Sept matières : les quatre d'avant, l'Anglais (v11.24), plus Lettres et Chiffres.
+  await expect(page.locator('input[name="matiere"]')).toHaveCount(7);
   await expect(page.locator('#matieres label', { hasText: /^Lettres$/ })).toBeVisible();
   await expect(page.locator('#matieres label', { hasText: /^Chiffres$/ })).toBeVisible();
   // Lettres : pas de niveau (ni de 1 à 10) ; « Valider » mène aux réglages.
@@ -250,7 +250,7 @@ test('« Suivre ma progression » : Lettres et Chiffres, marqués « sans niveau
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
   await page.locator('#btn-multi').click(); // v11.5 : « Comment veux-tu jouer ? » → Multijoueur (comportement d'avant)
   await page.locator('.cj-parcours-btn[data-parcours="suivre"][data-place="0"]').click();
-  await expect(page.locator('#suivre-matieres input')).toHaveCount(6);
+  await expect(page.locator('#suivre-matieres input')).toHaveCount(7); // v11.24 : + Anglais
   // v10.45 : plus aucun niveau affiché sur les boutons de matière (ni « sans niveau », ni « niveau 1 sur 10 »).
   await expect(page.locator('#suivre-matieres label', { hasText: 'Lettres' })).not.toContainText('niveau');
   await expect(page.locator('#suivre-matieres label', { hasText: 'Chiffres' })).not.toContainText('niveau');
