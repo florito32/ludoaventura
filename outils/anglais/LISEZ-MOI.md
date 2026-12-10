@@ -6,6 +6,7 @@ Plan complet de la matière : document du projet « anglais-structure » et `BAC
 
 - `vocabulaire-lot1.tsv` : 3 300 mots, du niveau 1 au niveau 51 (tout le A1, tout le A2, 725 premiers mots du B1). Colonnes : `id` (rang dans le classement), `en` (forme britannique), `source_cefrj` (mot tel qu'il est dans la liste source), `pos` (nature), `cecrl`, `niveau` (1 à 100), `fr` (traduction), `theme`, `note`.
 - `vocabulaire-lot2.tsv` : 3 300 mots suivants, du niveau 51 au niveau 74 (fin du B1, début du B2), mêmes colonnes.
+- `vocabulaire-lot3.tsv` : les 3 335 derniers mots, du niveau 74 au niveau 100 (fin du B2, C1, C2), mêmes colonnes. Les niveaux C1 et C2 viennent de l'Octanove Vocabulary Profile (CC BY-SA 4.0) : ce fichier dérivé est partagé sous la même licence.
 - `note` : `US` = mot américain (non posé tel quel, l'anglais du jeu est britannique), `SENS` = mot sensible pour des enfants, jamais posé (choix de l'utilisateur du 10/12/2026), `EXCL` = exclu du jeu (jurons, insultes, mots à caractère sexuel ou liés aux troubles alimentaires ; traduction remplacée par « terme exclu » quand le mot est injurieux).
 - Lots suivants (choix de l'utilisateur du 10/12/2026) : lot 2 = 3 300 mots suivants, lot 3 = le reste (9 935 mots en tout).
 
