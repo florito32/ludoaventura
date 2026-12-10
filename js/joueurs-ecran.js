@@ -11,6 +11,8 @@
   var J = window.Joueurs, A = window.Aventuriers;
   var $ = function (id) { return document.getElementById(id); };
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  // Audit F4 (10/12/2026) : un compteur affiché est toujours un nombre, même si la progression a été modifiée à la main.
+  function num(n) { n = Number(n); return isFinite(n) ? n : 0; }
   function compte() { return window.Recompenses && window.Recompenses.compte; }
 
   // ---------- Confirmation d'une action sans retour (aussi utilisée par js/compte.js : suppression du compte) ----------
@@ -46,8 +48,8 @@
 
   function jauge(j, m) {
     var s = J.scoreMatiere(j, m.id), n = J.niveauDe(s), arrondi = Math.round(s * 10) / 10;
-    return '<div class="jm m-' + m.id + '"><span class="jm-nom" id="mat-' + j.id + '-' + m.id + '">' + m.nom + '</span>' +
-      '<div class="jm-barre" role="meter" aria-labelledby="mat-' + j.id + '-' + m.id + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + arrondi +
+    return '<div class="jm m-' + m.id + '"><span class="jm-nom" id="mat-' + esc(j.id) + '-' + m.id + '">' + m.nom + '</span>' +
+      '<div class="jm-barre" role="meter" aria-labelledby="mat-' + esc(j.id) + '-' + m.id + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + arrondi +
       '" aria-valuetext="niveau ' + n + ', ' + arrondi + ' sur 100"><i style="width:' + s + '%"></i></div>' +
       '<span class="jm-val">Niv. ' + n + ' · ' + Math.floor(s) + '</span></div>';
   }
@@ -62,8 +64,8 @@
   }
   function choixPerso(idBase, choisi) {
     return '<div class="perso-choix" role="group" aria-label="Personnage">' + A.LISTE.map(function (p) {
-      return '<button type="button" class="perso-bouton" data-perso="' + p.id + '" aria-pressed="' + (p.id === choisi) + '" aria-label="' + esc(p.nom + ', ' + p.titre) + '">' +
-        '<img src="' + p.image + '" alt="" width="52" height="52" loading="lazy"><span>' + esc(p.nom) + '</span></button>';
+      return '<button type="button" class="perso-bouton" data-perso="' + esc(p.id) + '" aria-pressed="' + (p.id === choisi) + '" aria-label="' + esc(p.nom + ', ' + p.titre) + '">' +
+        '<img src="' + esc(p.image) + '" alt="" width="52" height="52" loading="lazy"><span>' + esc(p.nom) + '</span></button>';
     }).join('') + '</div>';
   }
 
@@ -73,35 +75,35 @@
   function resumeTresor(j) {
     var R = window.Recompenses, t = R && R.resume && R.resume(j.id);
     if (!t) return '';
-    return '<div class="js-resume"><span class="jt-etoiles">' + ico('i-etoile') + '<strong>' + t.total + '</strong> ' + (t.total > 1 ? 'étoiles' : 'étoile') +
+    return '<div class="js-resume"><span class="jt-etoiles">' + ico('i-etoile') + '<strong>' + num(t.total) + '</strong> ' + (t.total > 1 ? 'étoiles' : 'étoile') +
       '<button type="button" class="aide-etoiles" data-act="aide-etoiles" aria-haspopup="dialog" aria-controls="comment-gagner" aria-label="Comment gagner des étoiles ?"><span aria-hidden="true">?</span></button></span>' +
-      '<span class="jt-niveau">niveau ' + t.niveau + '</span>' +
-      '<span class="jt-gemmes">' + ico('i-gemme') + '<strong>' + t.gemmes + '</strong> ' + (t.gemmes > 1 ? 'pierres' : 'pierre') + '</span>' +
+      '<span class="jt-niveau">niveau ' + num(t.niveau) + '</span>' +
+      '<span class="jt-gemmes">' + ico('i-gemme') + '<strong>' + num(t.gemmes) + '</strong> ' + (t.gemmes > 1 ? 'pierres' : 'pierre') + '</span>' +
       '<button type="button" class="btn btn-secondaire btn-icone" data-act="voir-coffres" aria-label="Mes coffres" title="Mes coffres">' + ico('i-coffre', 'coffre-jour') + '</button></div>';
   }
   // Ses coffres à ouvrir restent visibles sur la carte fermée : ils s'ouvrent ici, hors partie (backlog ligne 447).
   function coffres(j) {
     var R = window.Recompenses, t = R && R.resume && R.resume(j.id);
     if (!t || !t.coffres) return '';
-    return '<p class="joueur-coffres"><button type="button" class="btn btn-principal jt-coffres" data-act="coffres">' + ico('i-coffre', 'coffre-jour') + ' Ouvrir ' + (t.coffres > 1 ? 'mes ' + t.coffres + ' coffres' : 'mon coffre') + '</button></p>';
+    return '<p class="joueur-coffres"><button type="button" class="btn btn-principal jt-coffres" data-act="coffres">' + ico('i-coffre', 'coffre-jour') + ' Ouvrir ' + (t.coffres > 1 ? 'mes ' + num(t.coffres) + ' coffres' : 'mon coffre') + '</button></p>';
   }
   function statistiques(j, ouvert) {
     var tot = J.statTotal(j);
-    return '<div class="joueur-stats" id="stats-' + j.id + '"' + (ouvert ? '' : ' hidden') + '>' + resumeTresor(j) +
+    return '<div class="joueur-stats" id="stats-' + esc(j.id) + '"' + (ouvert ? '' : ' hidden') + '>' + resumeTresor(j) +
       '<p class="petit">En tout : ' + pluriel(tot.jouees, 'partie jouée', 'parties jouées') + ', ' + pluriel(tot.reussies, 'réussie', 'réussies') + '.</p>' +
       '<div class="joueur-jauges">' + J.MATIERES.map(function (m) { return blocMatiere(j, m); }).join('') + '</div></div>';
   }
 
   function carte(j) {
     var p = perso(j.perso), ouvert = !!ouverts[j.id];
-    return '<article class="carte-page joueur-carte" data-id="' + j.id + '" aria-label="Joueur ' + esc(j.nom) + '">' +
-      '<div class="joueur-tete"><img class="joueur-avatar" src="' + p.image + '" alt="" width="56" height="56">' +
+    return '<article class="carte-page joueur-carte" data-id="' + esc(j.id) + '" aria-label="Joueur ' + esc(j.nom) + '">' +
+      '<div class="joueur-tete"><img class="joueur-avatar" src="' + esc(p.image) + '" alt="" width="56" height="56">' +
       '<div class="joueur-qui"><div class="joueur-nomligne"><h4 class="joueur-nom">' + esc(j.nom) + '</h4>' +
       '<button type="button" class="icone-btn" data-act="modifier" aria-label="Modifier le joueur ' + esc(j.nom) + '">' + I_CRAYON + '</button></div>' +
       '<p class="petit">Personnage : ' + esc(p.nom + ', ' + p.titre) + '</p></div>' +
       '<span class="joueur-niv" title="Niveau moyen">Niv. ' + J.niveauGlobal(j) + '</span></div>' +
       coffres(j) +
-      '<div class="joueur-pied"><button type="button" class="stats-btn" data-act="stats" aria-expanded="' + ouvert + '" aria-controls="stats-' + j.id + '">' + I_GRAPHIQUE + 'Statistiques' + I_CHEVRON + '</button>' +
+      '<div class="joueur-pied"><button type="button" class="stats-btn" data-act="stats" aria-expanded="' + ouvert + '" aria-controls="stats-' + esc(j.id) + '">' + I_GRAPHIQUE + 'Statistiques' + I_CHEVRON + '</button>' +
       '<button type="button" class="icone-btn suppr" data-act="supprimer" aria-label="Supprimer le joueur ' + esc(j.nom) + '">' + I_POUBELLE + '</button></div>' +
       statistiques(j, ouvert) + '</article>';
   }

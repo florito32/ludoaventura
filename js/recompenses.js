@@ -159,7 +159,7 @@
   function enTeteJoueur() {
     var id = idVu(), j = J && J.trouver(compte.etat, id), p = j && window.Aventuriers && window.Aventuriers.trouver(j.perso);
     if (!j) return '';
-    return '<p class="tresor-de">' + (p ? '<img src="' + p.image + '" alt="" width="40" height="40">' : '') + '<span>Joueur : <strong id="tresor-nom">' + esc(j.nom) + '</strong></span></p>';
+    return '<p class="tresor-de">' + (p ? '<img src="' + esc(p.image) + '" alt="" width="40" height="40">' : '') + '<span>Joueur : <strong id="tresor-nom">' + esc(j.nom) + '</strong></span></p>';
   }
 
   // ---------- Écran « Mes coffres » (v10.36) : étoiles et niveau, coffres des prochains niveaux, coffre du jour, défis, méga coffre ----------

@@ -28,7 +28,7 @@
       var k = sel.indexOf(j.id), on = k >= 0, p = (AV && (AV.trouver(j.perso) || AV.LISTE[0])), jour = etatDuJour(j, type);
       return '<button type="button" class="dj-ligne" data-j="' + esc(j.id) + '" aria-pressed="' + on + '"' + (!on && sel.length >= MAX ? ' disabled' : '') +
         ' style="--c:' + CODES[on ? k : 0] + '">' +
-        '<img class="dj-avatar" src="' + p.image + '" alt="" width="46" height="50">' +
+        '<img class="dj-avatar" src="' + esc(p.image) + '" alt="" width="46" height="50">' +
         '<span class="dj-qui"><span class="dj-nom">' + esc(j.nom) + '</span>' + // v10.45 : plus de niveaux dans la liste
         
         (jour ? '<span class="dj-jour">' + jour + '</span>' : '') + '</span>' +

@@ -368,7 +368,7 @@
     box.innerHTML = '<p class="fin-joueurs-titre">Chacun devait récolter ' + Math.round(part * 10) / 10 + ' ' + partie.aventure.objet.des + ' :</p><ul class="fin-joueurs-liste">' +
       partie.joueurs.map(function (j, i) {
         var ok = pts[i] >= part;
-        return '<li class="joueur-' + j.couleur + (ok ? ' reussi' : ' manque') + '"><span class="fj-nom">' + j.nom + '</span>' +
+        return '<li class="joueur-' + j.couleur + (ok ? ' reussi' : ' manque') + '"><span class="fj-nom">' + esc(j.nom) + '</span>' +
           '<span class="fj-pts">' + pts[i] + ' / ' + Math.round(part * 10) / 10 + '</span>' +
           '<span class="fj-etat">' + (ok ? '✅ réussi' : '🔸 manqué') + '</span></li>';
       }).join('') + '</ul>';
@@ -1860,7 +1860,8 @@
     actions.innerHTML = '';
     var consigne = $('tour-consigne');
     // Texte lu par les lecteurs d'écran seulement (invisible à l'écran).
-    function annoncer(t) { consigne.innerHTML = '<span class="visually-hidden">' + t + '</span>'; }
+    // Audit F4 (10/12/2026) : le message contient le nom du joueur : il est posé en texte, jamais en HTML.
+    function annoncer(t) { var s = document.createElement('span'); s.className = 'visually-hidden'; s.textContent = t; consigne.textContent = ''; consigne.appendChild(s); }
     if (r.etape === 'piocher') {
       $('carte-piochee').hidden = true;
       // Pas de commentaire visible (v4.3) : seulement pour les lecteurs d'écran.
