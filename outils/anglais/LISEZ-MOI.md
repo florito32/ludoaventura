@@ -22,3 +22,10 @@ Plan complet de la matière : document du projet « anglais-structure » et `BAC
 - La liste CEFR-J n'a pas de niveau Pré-A1 : les 330 mots du Pré-A1 sont pris dans le A1, par thème comme à l'école (salutations et couleurs, nombres, famille, animaux, nourriture, corps, vêtements, maison, école, transports, nature, objets), en écartant les mots peu utiles aux débutants.
 - Dans chaque palier : d'abord les mots marqués « Core Inventory » dans la liste CEFR-J, puis les plus courts. Chaque niveau du palier reçoit le même nombre de mots.
 - Script : `classer_vocabulaire.py` (refait le classement des 9 935 mots à partir des fichiers CSV de la source).
+
+## Dans le jeu (v11.24)
+
+- `generer_js.py` refait `js/anglais-vocabulaire.js` à partir des 3 lots (sans les mots SENS, EXCL et US) et, si on lui donne le dossier `assets/svg` du dépôt https://github.com/jdecked/twemoji, copie les pictogrammes utiles dans `img/twemoji/` : `python3 outils/anglais/generer_js.py chemin/vers/twemoji/assets/svg`.
+- `pictogrammes.tsv` : mot anglais → pictogramme (Twemoji, graphismes CC BY 4.0, cités dans les Crédits du jeu), choisi à la main pour les mots concrets des niveaux 1 à 40 (format « Image → mot »). Écartés : les images ambiguës (deux mots possibles pour la même image, ex. livre / dictionnaire, ballon / basket).
+- `js/anglais.js` : sous-matières, formats et plages de niveaux validés, générateur des cartes (Image → mot, Mot anglais → français, Relier les paires, L'intrus). « Expression en situation » attend sa banque d'expressions.
+- L'intrus (hypothèse à valider) : 3 mots d'un même thème + 1 mot d'un autre thème, de même nature ; seuls les thèmes qui forment une vraie famille (couleurs, animaux, nourriture, corps, métiers…) sont utilisés.

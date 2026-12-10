@@ -68,7 +68,7 @@ test('« Suivre ma progression » : seulement la matière à choisir, avec le ni
   await page.locator('.cj-parcours-btn[data-parcours="suivre"]').click();
   await expect(page.locator('#choix-suivre')).toBeVisible();
   await expect(page.locator('#choix-matiere')).toBeHidden();
-  await expect(page.locator('#suivre-matieres input')).toHaveCount(6); // v10.42 : + Lettres et Chiffres (sans niveau)
+  await expect(page.locator('#suivre-matieres input')).toHaveCount(7); // v10.42 : + Lettres et Chiffres (sans niveau) ; v11.24 : + Anglais
   await expect(page.locator('#suivre-matieres label').first()).toContainText('Maths');
   // v10.45 : aucun niveau sur les boutons de matière (Léa a pourtant 55 sur 100 en maths).
   await expect(page.locator('#suivre-matieres label').first()).not.toContainText('niveau');

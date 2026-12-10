@@ -21,7 +21,12 @@
       { id: 'pre', nom: 'Préhistoire' }, { id: 'ant', nom: 'Antiquité' }, { id: 'mag', nom: 'Moyen Âge' },
       { id: 'ren', nom: 'Renaissance' }, { id: 'mod', nom: 'Temps modernes' }, { id: 'xix', nom: 'XIXe siècle' }, { id: 'xx', nom: 'XXe siècle' }] },
     { id: 'geographie', nom: 'Géographie', subs: [
-      { id: 'cartes', nom: 'Cartes' }, { id: 'france', nom: 'France' }, { id: 'monde', nom: 'Monde' }, { id: 'nature', nom: 'Nature' }] }
+      { id: 'cartes', nom: 'Cartes' }, { id: 'france', nom: 'France' }, { id: 'monde', nom: 'Monde' }, { id: 'nature', nom: 'Nature' }] },
+    // v11.24 (demande du 10/12/2026) : Anglais. Seules les sous-matières prêtes sont ici (choix de l'utilisateur : la jauge et la
+    // moyenne ne portent que sur elles) ; Écoute, Orthographe, Conjugaison, Les temps dans la phrase et Structure des phrases
+    // s'ajouteront au fur et à mesure (identifiants prévus dans js/anglais.js : ecoute, ortho, conj, temps, phrases).
+    // Choix du 10/12/2026 : l'Anglais compte tout de suite dans le niveau moyen du joueur.
+    { id: 'anglais', nom: 'Anglais', subs: [{ id: 'vocab', nom: 'Vocabulaire' }] }
   ];
   var NOM_MAX = 20;
   var PERSO_DEFAUT = 'lea';

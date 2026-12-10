@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.24', date: '2026-12-10', changes: [
+    "Nouvelle matière : Anglais (anglais britannique), avec sa première sous-matière, le Vocabulaire (9 800 mots, niveaux 1 à 100). Quatre jeux : Image → mot (pictogrammes), Mot anglais → français (bouton 🔊 pour entendre le mot avec une voix anglaise), Relier les paires et L’intrus. « Suivre ma progression », « Personnaliser » (le bouton « Tout » de la famille Vocabulaire = tout mélangé) et « Évaluer » (5 questions) marchent déjà ; les autres sous-matières arriveront une par une.",
+    "Mon compte : une jauge Anglais en plus ; l’Anglais compte dans le niveau moyen de chaque joueur.",
+    "Crédits : sources du vocabulaire (CEFR-J, Octanove) et des pictogrammes (Twemoji)."
+  ] },
   { v: '11.23', date: '2026-12-10', changes: [
     "Mise à jour automatique, sans bouton : au lancement, le jeu compare sa version à celle en ligne et se recharge seul s'il est en retard (sinon dès ta première touche à l'écran). Fini l'ancienne page avec le nouveau style après une mise en ligne."
   ] },
