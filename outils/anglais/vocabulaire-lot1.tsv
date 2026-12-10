@@ -1,0 +1,3301 @@
+id	en	source_cefrj	pos	cecrl	niveau	fr	theme	note
+424	hi	hi	interjection	A1	1	salut	comm	
+431	no	no	adverb	A1	1	non	comm	
+457	bye	bye	noun	A1	1	au revoir	comm	
+539	yes	yes	adverb	A1	1	oui	comm	
+836	hello	hello	noun	A1	1	bonjour	comm	
+891	sorry	sorry	adjective	A1	1	désolé	emo	
+1011	please	please	adverb	A1	1	s'il te plaît, s'il vous plaît	comm	
+1028	thanks	thanks	noun	A1	1	merci	comm	
+1065	OK	OK/okay	adjective	A1	1	d'accord, bien	comm	
+1066	OK	OK/okay	adverb	A1	1	d'accord	comm	
+1085	welcome	welcome	interjection	A1	1	bienvenue	comm	
+1086	welcome	welcome	verb	A1	1	accueillir	verbe	
+1149	good night	good night	interjection	A1	1	bonne nuit	comm	
+1157	good morning	good morning	interjection	A1	1	bonjour (le matin)	comm	
+1159	good afternoon	good afternoon	interjection	A1	1	bonjour (l'après-midi)	comm	
+512	red	red	adjective	A1	1	rouge	col	
+54	blue	blue	noun	A1	1	le bleu	col	
+552	blue	blue	adjective	A1	1	bleu	col	
+686	pink	pink	adjective	A1	1	rose	col	
+143	black	black	noun	A1	1	le noir	col	
+789	black	black	adjective	A1	1	noir	col	
+794	brown	brown	adjective	A1	1	marron, brun	col	
+174	green	green	adjective	A1	1	vert	col	
+221	white	white	noun	A1	1	le blanc	col	
+935	white	white	adjective	A1	1	blanc	col	
+1006	orange	orange	adjective	A1	1	orange	col	
+269	purple	purple	noun	A1	1	le violet	col	
+290	yellow	yellow	noun	A1	1	le jaune	col	
+1035	yellow	yellow	adjective	A1	1	jaune	col	
+369	grey	gray/grey	adjective	A1	1	gris	col	
+370	grey	gray/grey	noun	A1	1	le gris	col	
+397	colour	color/colour	noun	A1	1	la couleur	col	
+503	one	one	number	A1	1	un (le nombre)	nb	
+532	two	two	number	A1	2	deux	nb	
+915	three	three	number	A1	2	trois	nb	
+590	four	four	number	A1	2	quatre	nb	
+588	five	five	number	A1	2	cinq	nb	
+522	six	six	number	A1	2	six	nb	
+873	seven	seven	number	A1	2	sept	nb	
+814	eight	eight	number	A1	2	huit	nb	
+672	nine	nine	number	A1	2	neuf (9)	nb	
+527	ten	ten	number	A1	2	dix	nb	
+978	eleven	eleven	number	A1	2	onze	nb	
+1032	twelve	twelve	number	A1	2	douze	nb	
+11	boy	boy	noun	A1	2	le garçon	fam	
+17	dad	dad	noun	A1	2	papa	fam	
+478	guy	guy	noun	A1	2	le type, le gars	fam	
+29	man	man	noun	A1	2	l'homme	fam	
+32	mum	mum	noun	A1	2	maman	fam	
+40	son	son	noun	A1	2	le fils	fam	
+44	aunt	aunt	noun	A1	2	la tante	fam	
+45	baby	baby	noun	A1	2	le bébé	fam	
+595	girl	girl	noun	A1	2	la fille	fam	
+91	lady	lady	noun	A1	2	la dame	fam	
+133	wife	wife	noun	A1	2	l'épouse	fam	
+142	birth	birth	noun	A1	2	la naissance	fam	
+150	child	child	noun	A1	2	l'enfant	fam	
+807	daddy	daddy	noun	A1	2	papa (enfant)	fam	
+218	uncle	uncle	noun	A1	2	l'oncle	fam	
+938	woman	woman	noun	A1	2	la femme	fam	
+238	cousin	cousin	noun	A1	2	le cousin, la cousine	fam	
+243	family	family	noun	A1	2	la famille	fam	
+245	father	father	noun	A1	2	le père	fam	
+246	friend	friend	noun	A1	2	l'ami, l'amie	fam	
+257	mother	mother	noun	A1	2	la mère	fam	
+261	parent	parent	noun	A1	2	le parent	fam	
+1008	people	people	noun	A1	3	les gens	fam	
+1010	person	person	noun	A1	3	la personne	fam	
+276	sister	sister	noun	A1	3	la sœur	fam	
+297	brother	brother	noun	A1	3	le frère	fam	
+309	grandma	grandma	noun	A1	3	mamie	fam	
+310	grandpa	grandpa	noun	A1	3	papi	fam	
+313	husband	husband	noun	A1	3	le mari	fam	
+319	partner	partner	noun	A1	3	le partenaire	fam	
+334	daughter	daughter	noun	A1	3	la fille (enfant de)	fam	
+362	boyfriend	boyfriend	noun	A1	3	le petit ami	fam	
+1132	foreigner	foreigner	noun	A1	3	l'étranger (personne)	fam	
+382	girlfriend	girlfriend	noun	A1	3	la petite amie	fam	
+390	grandfather	grandfather	noun	A1	3	le grand-père	fam	
+391	grandmother	grandmother	noun	A1	3	la grand-mère	fam	
+392	grandparent	grandparent	noun	A1	3	le grand-parent	fam	
+409	neighbour	neighbor/neighbour	noun	A1	3	le voisin	fam	
+453	bat	bat	noun	A1	3	la chauve-souris, la batte	ani	
+9	bee	bee	noun	A1	3	l'abeille	ani	
+459	cat	cat	noun	A1	3	le chat	ani	
+460	cow	cow	noun	A1	3	la vache	ani	
+466	dog	dog	noun	A1	3	le chien	ani	
+35	pet	pet	noun	A1	3	l'animal de compagnie	ani	
+508	pig	pig	noun	A1	3	le cochon	ani	
+511	rat	rat	noun	A1	3	le rat	ani	
+542	zoo	zoo	noun	A1	3	le zoo	ani	
+547	bear	bear	noun	A1	3	l'ours	ani	
+550	bird	bird	noun	A1	3	l'oiseau	ani	
+77	fish	fish	noun	A1	3	le poisson	ani	
+592	frog	frog	noun	A1	3	la grenouille	ani	
+642	lion	lion	noun	A1	3	le lion	ani	
+837	horse	horse	noun	A1	3	le cheval	ani	
+853	mouse	mouse	noun	A1	3	la souris	ani	
+876	sheep	sheep	noun	A1	3	le mouton	ani	
+888	snake	snake	noun	A1	4	le serpent	ani	
+917	tiger	tiger	noun	A1	4	le tigre	ani	
+949	animal	animal	noun	A1	4	l'animal	ani	
+1002	monkey	monkey	noun	A1	4	le singe	ani	
+1013	rabbit	rabbit	noun	A1	4	le lapin	ani	
+1121	butterfly	butterfly	noun	A1	4	le papillon	ani	
+19	egg	egg	noun	A1	4	l'œuf	alim	
+41	tea	tea	noun	A1	4	le thé	alim	
+50	bean	bean	noun	A1	4	le haricot	alim	
+51	beef	beef	noun	A1	4	le bœuf (viande)	alim	
+58	cake	cake	noun	A1	4	le gâteau	alim	
+64	coke	coke	noun	A1	4	le coca	alim	
+70	dish	dish	noun	A1	4	le plat	alim	
+80	food	food	noun	A1	4	la nourriture	alim	
+95	meal	meal	noun	A1	4	le repas	alim	
+96	meat	meat	noun	A1	4	la viande	alim	
+97	milk	milk	noun	A1	4	le lait	alim	
+109	rice	rice	noun	A1	4	le riz	alim	
+122	soup	soup	noun	A1	4	la soupe	alim	
+139	apple	apple	noun	A1	4	la pomme	alim	
+146	bread	bread	noun	A1	4	le pain	alim	
+158	cream	cream	noun	A1	4	la crème	alim	
+162	drink	drink	noun	A1	4	la boisson	alim	
+170	fruit	fruit	noun	A1	4	le fruit	alim	
+172	grape	grape	noun	A1	4	le raisin	alim	
+180	juice	juice	noun	A1	4	le jus	alim	
+182	lunch	lunch	noun	A1	4	le déjeuner	alim	
+197	pizza	pizza	noun	A1	4	la pizza	alim	
+202	salad	salad	noun	A1	4	la salade	alim	
+874	shake	shake	noun	A1	4	le milk-shake, la secousse	alim	
+211	sugar	sugar	noun	A1	4	le sucre	alim	
+929	water	water	noun	A1	4	l'eau	alim	
+223	banana	banana	noun	A1	4	la banane	alim	
+227	burger	burger	noun	A1	5	le burger	alim	
+228	butter	butter	noun	A1	5	le beurre	alim	
+231	cheese	cheese	noun	A1	5	le fromage	alim	
+234	coffee	coffee	noun	A1	5	le café (boisson)	alim	
+240	dinner	dinner	noun	A1	5	le dîner	alim	
+259	orange	orange	noun	A1	5	l'orange	alim	
+267	potato	potato	noun	A1	5	la pomme de terre	alim	
+284	tomato	tomato	noun	A1	5	la tomate	alim	
+296	biscuit	biscuit	noun	A1	5	le biscuit	alim	
+299	chicken	chicken	noun	A1	5	le poulet	alim	
+353	sandwich	sandwich	noun	A1	5	le sandwich	alim	
+363	breakfast	breakfast	noun	A1	5	le petit-déjeuner	alim	
+366	chocolate	chocolate	noun	A1	5	le chocolat	alim	
+371	hamburger	hamburger	noun	A1	5	le hamburger	alim	
+372	ice cream	ice cream	noun	A1	5	la glace (dessert)	alim	
+378	vegetable	vegetable	noun	A1	5	le légume	alim	
+402	yoghurt	yogurt/yoghurt	noun	A1	5	le yaourt	alim	
+4	arm	arm	noun	A1	5	le bras	corps	
+469	ear	ear	noun	A1	5	l'oreille	corps	
+472	eye	eye	noun	A1	5	l'œil	corps	
+491	leg	leg	noun	A1	5	la jambe	corps	
+546	back	back	noun	A1	5	le dos	corps	
+553	body	body	noun	A1	5	le corps	corps	
+554	bone	bone	noun	A1	5	l'os	corps	
+579	face	face	noun	A1	5	le visage	corps	
+83	hair	hair	noun	A1	5	les cheveux	corps	
+603	hand	hand	noun	A1	5	la main	corps	
+607	head	head	noun	A1	5	la tête	corps	
+631	knee	knee	noun	A1	5	le genou	corps	
+669	neck	neck	noun	A1	5	le cou	corps	
+673	nose	nose	noun	A1	5	le nez	corps	
+791	brain	brain	noun	A1	5	le cerveau	corps	
+834	heart	heart	noun	A1	5	le cœur	corps	
+854	mouth	mouth	noun	A1	6	la bouche	corps	
+879	sight	sight	noun	A1	6	la vue	corps	
+885	smell	smell	noun	A1	6	l'odeur	corps	
+213	tooth	tooth	noun	A1	6	la dent	corps	
+923	touch	touch	noun	A1	6	le toucher	corps	
+1055	haircut	haircut	noun	A1	6	la coupe de cheveux	corps	
+1106	shoulder	shoulder	noun	A1	6	l'épaule	corps	
+13	cap	cap	noun	A1	6	la casquette	vet	
+23	hat	hat	noun	A1	6	le chapeau	vet	
+63	coat	coat	noun	A1	6	le manteau	vet	
+115	shoe	shoe	noun	A1	6	la chaussure	vet	
+118	size	size	noun	A1	6	la taille	vet	
+161	dress	dress	noun	A1	6	la robe	vet	
+179	jeans	jeans	noun	A1	6	le jean	vet	
+204	shirt	shirt	noun	A1	6	la chemise	vet	
+205	skirt	skirt	noun	A1	6	la jupe	vet	
+229	button	button	noun	A1	6	le bouton	vet	
+252	jacket	jacket	noun	A1	6	la veste	vet	
+265	pocket	pocket	noun	A1	6	la poche	vet	
+1018	ribbon	ribbon	noun	A1	6	le ruban	vet	
+1044	clothes	clothes	noun	A1	6	les vêtements	vet	
+357	trousers	trousers	noun	A1	6	le pantalon	vet	
+405	jewellery	jewelry/jewellery	noun	A1	6	les bijoux	vet	
+407	T-shirt	T-shirt/tee-shirt	noun	A1	6	le tee-shirt	vet	
+8	bed	bed	noun	A1	6	le lit	mais	
+16	cup	cup	noun	A1	6	la tasse	mais	
+49	bath	bath	noun	A1	6	le bain, la baignoire	mais	
+57	bowl	bowl	noun	A1	6	le bol	mais	
+72	door	door	noun	A1	6	la porte	mais	
+79	flat	flat	noun	A1	6	l'appartement	mais	
+84	hall	hall	noun	A1	6	le hall, la salle	mais	
+87	home	home	noun	A1	6	la maison, le foyer	mais	
+111	room	room	noun	A1	6	la pièce, la chambre	mais	
+120	sofa	sofa	noun	A1	7	le canapé	mais	
+130	vase	vase	noun	A1	7	le vase	mais	
+132	wall	wall	noun	A1	7	le mur	mais	
+756	wash	wash	noun	A1	7	le lavage	mais	
+149	chair	chair	noun	A1	7	la chaise	mais	
+169	floor	floor	noun	A1	7	le sol, l'étage	mais	
+171	glass	glass	noun	A1	7	le verre	mais	
+178	house	house	noun	A1	7	la maison	mais	
+181	knife	knife	noun	A1	7	le couteau	mais	
+847	light	light	noun	A1	7	la lumière	mais	
+203	shelf	shelf	noun	A1	7	l'étagère	mais	
+212	table	table	noun	A1	7	la table	mais	
+214	towel	towel	noun	A1	7	la serviette (de bain)	mais	
+224	bottle	bottle	noun	A1	7	la bouteille	mais	
+247	garden	garden	noun	A1	7	le jardin	mais	
+274	shower	shower	noun	A1	7	la douche	mais	
+283	toilet	toilet	noun	A1	7	les toilettes	mais	
+287	window	window	noun	A1	7	la fenêtre	mais	
+294	bedroom	bedroom	noun	A1	7	la chambre (à coucher)	mais	
+314	kitchen	kitchen	noun	A1	7	la cuisine (pièce)	mais	
+329	bathroom	bathroom	noun	A1	7	la salle de bains	mais	
+389	dining room	dining room	noun	A1	7	la salle à manger	mais	
+394	living room	living room	noun	A1	7	le salon	mais	
+34	pen	pen	noun	A1	7	le stylo	eco	
+56	book	book	noun	A1	7	le livre	eco	
+69	desk	desk	noun	A1	7	le bureau (meuble)	eco	
+100	note	note	noun	A1	7	la note, le mot	eco	
+101	page	page	noun	A1	7	la page	eco	
+105	poem	poem	noun	A1	7	le poème	eco	
+125	test	test	noun	A1	7	le contrôle, le test	eco	
+134	word	word	noun	A1	7	le mot	eco	
+151	class	class	noun	A1	7	la classe	eco	
+827	grade	grade	noun	A1	7	la note (scolaire), le niveau	eco	
+192	paper	paper	noun	A1	8	le papier	eco	
+872	ruler	ruler	noun	A1	8	la règle (pour tracer)	eco	
+881	skill	skill	noun	A1	8	la compétence	eco	
+210	story	story	noun	A1	8	l'histoire (récit)	eco	
+922	topic	topic	noun	A1	8	le sujet, le thème	eco	
+950	answer	answer	noun	A1	8	la réponse	eco	
+254	lesson	lesson	noun	A1	8	la leçon	eco	
+262	pencil	pencil	noun	A1	8	le crayon	eco	
+273	school	school	noun	A1	8	l'école	eco	
+1050	example	example	noun	A1	8	l'exemple	eco	
+311	history	history	noun	A1	8	l'histoire (matière)	eco	
+322	science	science	noun	A1	8	la science, les sciences	eco	
+325	student	student	noun	A1	8	l'élève, l'étudiant	eco	
+1078	subject	subject	noun	A1	8	la matière, le sujet	eco	
+326	teacher	teacher	noun	A1	8	le professeur	eco	
+340	homework	homework	noun	A1	8	les devoirs	eco	
+347	notebook	notebook	noun	A1	8	le cahier	eco	
+1103	question	question	noun	A1	8	la question	eco	
+367	classmate	classmate	noun	A1	8	le camarade de classe	eco	
+368	classroom	classroom	noun	A1	8	la salle de classe	eco	
+1140	underline	underline	noun	A1	8	le soulignement	eco	
+381	dictionary	dictionary	noun	A1	8	le dictionnaire	eco	
+383	maths	math/maths	noun	A1	8	les maths	eco	
+12	bus	bus	noun	A1	8	le bus	transp	
+14	car	car	noun	A1	8	la voiture	transp	
+53	bike	bike	noun	A1	8	le vélo	transp	
+55	boat	boat	noun	A1	8	le bateau	transp	
+110	ride	ride	noun	A1	8	le tour, la balade	transp	
+114	ship	ship	noun	A1	8	le navire	transp	
+721	stop	stop	noun	A1	8	l'arrêt	transp	
+124	taxi	taxi	noun	A1	8	le taxi	transp	
+744	tube	tube	noun	A1	8	le tube, le métro (Londres)	transp	
+198	plane	plane	noun	A1	8	l'avion	transp	
+216	train	train	noun	A1	9	le train	transp	
+217	truck	truck	noun	A1	9	le camion	transp	
+930	wheel	wheel	noun	A1	9	la roue	transp	
+242	driver	driver	noun	A1	9	le conducteur	transp	
+295	bicycle	bicycle	noun	A1	9	la bicyclette	transp	
+324	station	station	noun	A1	9	la gare, la station	transp	
+408	aeroplane	airplane/aeroplane	noun	A1	9	l'avion	transp	
+526	sun	sun	noun	A1	9	le soleil	meteo	
+108	rain	rain	noun	A1	9	la pluie	meteo	
+691	rain	rain	verb	A1	9	pleuvoir	meteo	
+119	snow	snow	noun	A1	9	la neige	meteo	
+768	wind	wind	noun	A1	9	le vent	meteo	
+805	cloud	cloud	noun	A1	9	le nuage	meteo	
+822	foggy	foggy	adjective	A1	9	brumeux	meteo	
+868	rainy	rainy	adjective	A1	9	pluvieux	meteo	
+889	snowy	snowy	adjective	A1	9	neigeux	meteo	
+901	sunny	sunny	adjective	A1	9	ensoleillé	meteo	
+975	cloudy	cloudy	adjective	A1	9	nuageux	meteo	
+1083	weather	weather	noun	A1	9	le temps (météo)	meteo	
+1108	sunshine	sunshine	noun	A1	9	le soleil (la lumière du soleil)	meteo	
+38	sea	sea	noun	A1	9	la mer	nat	
+523	sky	sky	noun	A1	9	le ciel	nat	
+74	farm	farm	noun	A1	9	la ferme	nat	
+587	fire	fire	noun	A1	9	le feu	nat	
+85	hill	hill	noun	A1	9	la colline	nat	
+92	leaf	leaf	noun	A1	9	la feuille (d'arbre)	nat	
+640	lily	lily	noun	A1	9	le lys	nat	
+659	moon	moon	noun	A1	9	la lune	nat	
+699	rose	rose	noun	A1	9	la rose	nat	
+718	star	star	noun	A1	9	l'étoile	nat	
+128	tree	tree	noun	A1	9	l'arbre	nat	
+141	beach	beach	noun	A1	9	la plage	nat	
+167	field	field	noun	A1	9	le champ	nat	
+173	grass	grass	noun	A1	10	l'herbe	nat	
+201	river	river	noun	A1	10	la rivière, le fleuve	nat	
+887	smoke	smoke	noun	A1	10	la fumée	nat	
+899	stone	stone	noun	A1	10	la pierre	nat	
+222	world	world	noun	A1	10	le monde	nat	
+983	flower	flower	noun	A1	10	la fleur	nat	
+248	ground	ground	noun	A1	10	le sol, la terre	nat	
+251	island	island	noun	A1	10	l'île	nat	
+345	mountain	mountain	noun	A1	10	la montagne	nat	
+2	TV	TV	noun	A1	10	la télé	obj	
+6	bag	bag	noun	A1	10	le sac	obj	
+10	box	box	noun	A1	10	la boîte	obj	
+27	key	key	noun	A1	10	la clé	obj	
+42	toy	toy	noun	A1	10	le jouet	obj	
+52	bell	bell	noun	A1	10	la cloche	obj	
+60	card	card	noun	A1	10	la carte (à jouer, de vœux)	obj	
+71	doll	doll	noun	A1	10	la poupée	obj	
+78	flag	flag	noun	A1	10	le drapeau	obj	
+90	kite	kite	noun	A1	10	le cerf-volant	obj	
+113	seat	seat	noun	A1	10	le siège, la place	obj	
+126	tool	tool	noun	A1	10	l'outil	obj	
+147	brush	brush	noun	A1	10	la brosse	obj	
+153	clock	clock	noun	A1	10	l'horloge	obj	
+220	watch	watch	noun	A1	10	la montre	obj	
+226	bucket	bucket	noun	A1	10	le seau	obj	
+230	camera	camera	noun	A1	10	l'appareil photo	obj	
+266	poster	poster	noun	A1	10	l'affiche	obj	
+307	glasses	glasses	noun	A1	10	les lunettes	obj	
+316	machine	machine	noun	A1	10	la machine	obj	
+333	computer	computer	noun	A1	10	l'ordinateur	obj	
+358	umbrella	umbrella	noun	A1	10	le parapluie	obj	
+365	CD player	CD player	noun	A1	10	le lecteur de CD	obj	
+386	television	television	noun	A1	10	la télévision	obj	
+1	CD	CD	noun	A1	11	le CD	obj	
+3	age	age	noun	A1	11	l'âge	div	
+5	art	art	noun	A1	11	l'art	lois	
+7	bar	bar	noun	A1	11	le bar	ville	
+15	cop	cop	noun	A1	11	le flic	met	US
+18	DVD	DVD	noun	A1	11	le DVD	obj	
+20	fan	fan	noun	A1	11	le ventilateur	obj	
+21	fly	fly	noun	A1	11	la mouche	ani	
+22	fun	fun	noun	A1	11	l'amusement	lois	
+24	ice	ice	noun	A1	11	la glace (eau gelée)	nat	
+25	jet	jet	noun	A1	11	l'avion à réaction	transp	
+26	job	job	noun	A1	11	le travail (emploi)	met	
+28	kid	kid	noun	A1	11	le gamin	fam	
+30	map	map	noun	A1	11	la carte (plan)	voy	
+31	mom	mom	noun	A1	11	maman	fam	US
+33	pay	pay	noun	A1	11	le salaire	arg	
+36	run	run	noun	A1	11	la course (à pied)	sport	
+37	saw	saw	noun	A1	11	la scie	obj	
+39	sir	sir	noun	A1	11	monsieur	comm	
+43	war	war	noun	A1	11	la guerre	div	
+46	ball	ball	noun	A1	11	la balle, le ballon	sport	
+47	band	band	noun	A1	11	le groupe (de musique)	lois	
+48	bank	bank	noun	A1	11	la banque	ville	
+59	camp	camp	noun	A1	11	le camp	voy	
+61	case	case	noun	A1	11	l'étui, la valise	obj	
+62	club	club	noun	A1	11	le club	lois	
+65	cold	cold	noun	A1	11	le rhume	sante	
+66	cook	cook	noun	A1	11	le cuisinier	met	
+67	copy	copy	noun	A1	11	la copie, l'exemplaire	eco	
+68	corn	corn	noun	A1	11	le maïs	alim	
+73	drum	drum	noun	A1	11	le tambour	lois	
+75	feed	feed	noun	A1	11	la nourriture (pour animaux)	ani	
+76	file	file	noun	A1	11	le fichier, le dossier	comm	
+81	game	game	noun	A1	11	le jeu	lois	
+82	gift	gift	noun	A1	11	le cadeau	lois	
+86	hole	hole	noun	A1	11	le trou	div	
+88	item	item	noun	A1	11	l'article, l'objet	div	
+89	king	king	noun	A1	11	le roi	div	
+93	list	list	noun	A1	11	la liste	div	
+94	mail	mail	noun	A1	11	le courrier	comm	
+98	name	name	noun	A1	11	le nom	comm	
+99	news	news	noun	A1	11	les nouvelles, les infos	comm	
+102	park	park	noun	A1	11	le parc	ville	
+103	plan	plan	noun	A1	11	le projet, le plan	div	
+104	play	play	noun	A1	11	la pièce de théâtre	lois	
+106	pool	pool	noun	A1	11	la piscine	sport	
+107	post	post	noun	A1	11	la poste, le courrier	comm	
+112	sale	sale	noun	A1	11	la vente, les soldes	arg	
+116	shop	shop	noun	A1	11	le magasin	ville	
+117	sign	sign	noun	A1	11	le panneau, le signe	ville	
+121	song	song	noun	A1	11	la chanson	lois	
+123	swim	swim	noun	A1	11	la baignade	sport	
+127	town	town	noun	A1	11	la ville (petite)	ville	
+129	trip	trip	noun	A1	11	le voyage, la sortie	voy	
+131	vote	vote	noun	A1	11	le vote	div	
+135	work	work	noun	A1	11	le travail	met	
+136	yard	yard	noun	A1	12	le jardin, la cour	mais	
+137	actor	actor	noun	A1	12	l'acteur	met	
+138	album	album	noun	A1	12	l'album	lois	
+140	apron	apron	noun	A1	12	le tablier	vet	
+144	block	block	noun	A1	12	le bloc, le pâté de maisons	ville	
+145	board	board	noun	A1	12	le tableau, la planche	eco	
+148	candy	candy	noun	A1	12	les bonbons	alim	US
+152	climb	climb	noun	A1	12	l'escalade, la montée	sport	
+154	cloth	cloth	noun	A1	12	le tissu, le chiffon	vet	
+155	coach	coach	noun	A1	12	l'entraîneur, le car	sport	
+156	couch	couch	noun	A1	12	le canapé	mais	US
+157	cover	cover	noun	A1	12	la couverture (de livre)	eco	
+159	dance	dance	noun	A1	12	la danse	lois	
+160	drama	drama	noun	A1	12	le théâtre (art), le drame	lois	
+163	drive	drive	noun	A1	12	le trajet en voiture	transp	
+164	event	event	noun	A1	12	l'événement	lois	
+165	fairy	fairy	noun	A1	12	la fée	lois	
+166	fever	fever	noun	A1	12	la fièvre	sante	
+168	fight	fight	noun	A1	12	la bagarre, le combat	div	
+175	habit	habit	noun	A1	12	l'habitude	div	
+176	hobby	hobby	noun	A1	12	le loisir, le passe-temps	lois	
+177	hotel	hotel	noun	A1	12	l'hôtel	voy	
+183	match	match	noun	A1	12	le match, l'allumette	sport	
+184	money	money	noun	A1	12	l'argent	arg	
+185	movie	movie	noun	A1	12	le film	lois	US
+186	music	music	noun	A1	12	la musique	lois	
+187	nurse	nurse	noun	A1	12	l'infirmier, l'infirmière	met	
+188	opera	opera	noun	A1	12	l'opéra	lois	
+189	owner	owner	noun	A1	12	le propriétaire	div	
+190	paint	paint	noun	A1	12	la peinture	lois	
+191	pants	pants	noun	A1	12	le pantalon	vet	US
+193	party	party	noun	A1	12	la fête	lois	
+194	phone	phone	noun	A1	12	le téléphone	comm	
+195	photo	photo	noun	A1	12	la photo	lois	
+196	piano	piano	noun	A1	12	le piano	lois	
+199	price	price	noun	A1	12	le prix	arg	
+200	radio	radio	noun	A1	12	la radio	comm	
+206	smith	smith	noun	A1	12	le forgeron	met	
+207	sport	sport	noun	A1	12	le sport	sport	
+208	stage	stage	noun	A1	12	la scène	lois	
+209	store	store	noun	A1	12	le magasin	ville	US
+215	tower	tower	noun	A1	12	la tour	ville	
+219	video	video	noun	A1	12	la vidéo	lois	
+225	bridge	bridge	noun	A1	12	le pont	ville	
+232	church	church	noun	A1	12	l'église	ville	
+233	cinema	cinema	noun	A1	12	le cinéma	lois	
+235	cookie	cookie	noun	A1	12	le biscuit, le cookie	alim	US
+236	corner	corner	noun	A1	12	le coin	ville	
+237	course	course	noun	A1	12	le cours, la formation	eco	
+239	design	design	noun	A1	12	le dessin, la conception	lois	
+241	dollar	dollar	noun	A1	12	le dollar	arg	
+244	farmer	farmer	noun	A1	12	l'agriculteur	met	
+249	guitar	guitar	noun	A1	12	la guitare	lois	
+250	health	health	noun	A1	12	la santé	sante	
+253	leader	leader	noun	A1	12	le chef, le leader	met	
+255	letter	letter	noun	A1	12	la lettre	comm	
+256	mobile	mobile	noun	A1	13	le portable	comm	
+258	office	office	noun	A1	13	le bureau (lieu)	met	
+260	palace	palace	noun	A1	13	le palais	ville	
+263	picnic	picnic	noun	A1	13	le pique-nique	lois	
+264	player	player	noun	A1	13	le joueur	sport	
+268	prince	prince	noun	A1	13	le prince	div	
+270	reader	reader	noun	A1	13	le lecteur (qui lit)	eco	
+271	review	review	noun	A1	13	la critique, la révision	eco	
+272	sailor	sailor	noun	A1	13	le marin	met	
+275	singer	singer	noun	A1	13	le chanteur, la chanteuse	met	
+277	soccer	soccer	noun	A1	13	le football	sport	US
+278	speech	speech	noun	A1	13	le discours	comm	
+279	street	street	noun	A1	13	la rue	ville	
+280	subway	subway	noun	A1	13	le métro	transp	US
+281	temple	temple	noun	A1	13	le temple	ville	
+282	tennis	tennis	noun	A1	13	le tennis	sport	
+285	turkey	turkey	noun	A1	13	la dinde	ani	
+286	waiter	waiter	noun	A1	13	le serveur	met	
+288	worker	worker	noun	A1	13	le travailleur	met	
+289	writer	writer	noun	A1	13	l'écrivain	met	
+291	address	address	noun	A1	13	l'adresse	comm	
+292	airport	airport	noun	A1	13	l'aéroport	voy	
+293	article	article	noun	A1	13	l'article (de journal)	comm	
+298	cartoon	cartoon	noun	A1	13	le dessin animé	lois	
+300	college	college	noun	A1	13	l'établissement d'enseignement supérieur	eco	
+301	concert	concert	noun	A1	13	le concert	lois	
+302	culture	culture	noun	A1	13	la culture	lois	
+303	dancing	dancing	noun	A1	13	la danse (activité)	lois	
+304	factory	factory	noun	A1	13	l'usine	met	
+305	fishing	fishing	noun	A1	13	la pêche (activité)	lois	
+306	garbage	garbage	noun	A1	13	les ordures	mais	US
+308	grammar	grammar	noun	A1	13	la grammaire	eco	
+312	holiday	holiday	noun	A1	13	les vacances, le jour férié	voy	
+315	library	library	noun	A1	13	la bibliothèque	ville	
+317	message	message	noun	A1	13	le message	comm	
+318	officer	officer	noun	A1	13	l'agent, l'officier	met	
+320	picture	picture	noun	A1	13	l'image	lois	
+321	reading	reading	noun	A1	13	la lecture	eco	
+323	smoking	smoking	noun	A1	13	le fait de fumer	sante	
+327	activity	activity	noun	A1	13	l'activité	lois	
+328	baseball	baseball	noun	A1	13	le base-ball	sport	
+330	birthday	birthday	noun	A1	13	l'anniversaire	lois	
+331	building	building	noun	A1	13	le bâtiment	ville	
+332	business	business	noun	A1	13	les affaires, l'entreprise	met	
+335	engineer	engineer	noun	A1	13	l'ingénieur	met	
+336	festival	festival	noun	A1	13	le festival	lois	
+337	football	football	noun	A1	13	le football	sport	
+338	headache	headache	noun	A1	13	le mal de tête	sante	
+339	hometown	hometown	noun	A1	13	la ville natale	ville	
+341	hospital	hospital	noun	A1	13	l'hôpital	sante	
+342	language	language	noun	A1	13	la langue (parlée)	comm	
+343	magazine	magazine	noun	A1	13	le magazine	comm	
+344	medicine	medicine	noun	A1	13	le médicament	sante	
+346	musician	musician	noun	A1	13	le musicien	met	
+348	Olympics	Olympics	noun	A1	13	les Jeux olympiques	sport	
+349	painting	painting	noun	A1	14	le tableau (peinture)	lois	
+350	practice	practice	noun	A1	14	l'entraînement	sport	
+351	princess	princess	noun	A1	14	la princesse	div	
+352	reporter	reporter	noun	A1	14	le journaliste	met	
+354	sentence	sentence	noun	A1	14	la phrase	eco	
+355	shopping	shopping	noun	A1	14	les courses (achats)	arg	
+356	swimming	swimming	noun	A1	14	la natation	sport	
+359	vacation	vacation	noun	A1	14	les vacances	voy	US
+360	waitress	waitress	noun	A1	14	la serveuse	met	
+361	bookstore	bookstore	noun	A1	14	la librairie	ville	
+364	café	cafe/café	noun	A1	14	le café (lieu)	ville	
+373	newspaper	newspaper	noun	A1	14	le journal	comm	
+374	paragraph	paragraph	noun	A1	14	le paragraphe	eco	
+375	pollution	pollution	noun	A1	14	la pollution	nat	
+376	scientist	scientist	noun	A1	14	le scientifique	met	
+377	telephone	telephone	noun	A1	14	le téléphone	comm	
+379	basketball	basketball	noun	A1	14	le basket	sport	
+380	collection	collection	noun	A1	14	la collection	lois	
+384	restaurant	restaurant	noun	A1	14	le restaurant	ville	
+385	technology	technology	noun	A1	14	la technologie	obj	
+387	volleyball	volleyball	noun	A1	14	le volley	sport	
+388	credit card	credit card	noun	A1	14	la carte bancaire	arg	
+393	information	information	noun	A1	14	l'information	comm	
+395	nationality	nationality	noun	A1	14	la nationalité	div	
+396	supermarket	supermarket	noun	A1	14	le supermarché	ville	
+398	colour	color/colour	verb	A1	14	colorier	verbe	
+399	mobile phone	mobile phone	noun	A1	14	le téléphone portable	comm	
+400	doctor	doctor/Dr./Dr	noun	A1	14	le médecin	met	
+401	swimming pool	swimming pool	noun	A1	14	la piscine	sport	
+403	theatre	theater/theatre	noun	A1	14	le théâtre	lois	
+404	internet	Internet/internet	noun	A1	14	internet	comm	
+406	programme	program/programme	noun	A1	14	le programme, l'émission	lois	
+410	email	email/e-mail/E-mail	noun	A1	14	l'e-mail, le courriel	comm	
+411	a	a	determiner	A1	14	un, une	gram	
+412	I	I	pronoun	A1	14	je	gram	
+413	'm	'm	be-verb	A1	14	(je) suis (forme courte)	gram	
+414	's	's	be-verb	A1	14	est (forme courte)	gram	
+415	am	am	be-verb	A1	14	(je) suis	gram	
+416	an	an	determiner	A1	14	un, une (devant voyelle)	gram	
+417	as	as	preposition	A1	14	comme, en tant que	gram	
+418	at	at	preposition	A1	14	à (lieu, heure)	gram	
+419	be	be	be-verb	A1	14	être	gram	
+420	by	by	preposition	A1	14	par, près de	gram	
+421	do	do	do-verb	A1	14	faire	verbe	
+422	go	go	verb	A1	14	aller	verbe	
+423	he	he	pronoun	A1	14	il	gram	
+425	if	if	conjunction	A1	14	si	gram	
+426	in	in	preposition	A1	14	dans, en	gram	
+427	is	is	be-verb	A1	14	est	gram	
+428	it	it	pronoun	A1	14	il, elle (chose)	gram	
+429	me	me	pronoun	A1	14	me, moi	gram	
+430	my	my	determiner	A1	14	mon, ma, mes	gram	
+432	no	no	determiner	A1	14	aucun, pas de	gram	
+433	of	of	preposition	A1	14	de	gram	
+434	on	on	preposition	A1	14	sur	gram	
+435	or	or	conjunction	A1	14	ou	gram	
+436	so	so	conjunction	A1	15	donc, alors	gram	
+437	to	to	infinitive-to	A1	15	(à) devant un verbe : to go = aller	gram	
+438	to	to	preposition	A1	15	à, vers	gram	
+439	up	up	preposition	A1	15	en haut de, vers le haut	gram	
+440	us	us	pronoun	A1	15	nous (complément)	gram	
+441	we	we	pronoun	A1	15	nous	gram	
+442	're	're	be-verb	A1	15	sont (forme courte)	gram	
+443	add	add	verb	A1	15	ajouter	verbe	
+444	ago	ago	adverb	A1	15	il y a (dans le passé)	date	
+445	all	all	determiner	A1	15	tout, tous	gram	
+446	all	all	pronoun	A1	15	tous, tout le monde	gram	
+447	and	and	conjunction	A1	15	et	gram	
+448	any	any	determiner	A1	15	du, des, n'importe quel	gram	
+449	any	any	pronoun	A1	15	n'importe lequel, en	gram	
+450	are	are	be-verb	A1	15	sont, es	gram	
+451	ask	ask	verb	A1	15	demander	verbe	
+452	bad	bad	adjective	A1	15	mauvais	adj	
+454	big	big	adjective	A1	15	grand, gros	adj	
+455	but	but	conjunction	A1	15	mais	gram	
+456	buy	buy	verb	A1	15	acheter	verbe	
+458	can	can	modal auxiliary	A1	15	pouvoir	gram	
+461	cry	cry	noun	A1	15	le cri	emo	
+462	cut	cut	verb	A1	15	couper	verbe	
+463	day	day	noun	A1	15	le jour	date	
+464	did	did	do-verb	A1	15	a fait (passé de do)	gram	
+465	dig	dig	noun	A1	15	la fouille, le chantier de fouilles	div	
+467	dry	dry	adjective	A1	15	sec	adj	
+468	due	due	adjective	A1	15	prévu, attendu (pour)	adj	
+470	eat	eat	verb	A1	15	manger	verbe	
+471	end	end	noun	A1	15	la fin	div	
+473	fat	fat	adjective	A1	15	gros	adj	
+474	fly	fly	verb	A1	15	voler (dans les airs)	verbe	
+475	for	for	preposition	A1	15	pour	gram	
+476	fun	fun	adjective	A1	15	amusant	adj	
+477	get	get	verb	A1	15	obtenir, recevoir	verbe	
+479	had	had	have-verb	A1	15	avait, a eu (passé de have)	gram	
+480	has	has	have-verb	A1	15	a (avoir)	gram	
+481	her	her	determiner	A1	15	son, sa, ses (à elle)	gram	
+482	her	her	pronoun	A1	15	la, lui, elle (complément)	gram	
+483	him	him	pronoun	A1	15	le, lui (complément)	gram	
+484	his	his	determiner	A1	15	son, sa, ses (à lui)	gram	
+485	his	his	pronoun	A1	15	le sien, la sienne (à lui)	gram	
+486	hot	hot	adjective	A1	15	chaud	adj	
+487	how	how	adverb	A1	15	comment	gram	
+488	its	its	determiner	A1	15	son, sa, ses (chose, animal)	gram	
+489	its	its	pronoun	A1	15	le sien (chose, animal)	gram	
+490	key	key	adjective	A1	15	essentiel, clé	adj	
+492	let	let	verb	A1	15	laisser	verbe	
+493	lot	lot	adverb	A1	15	beaucoup	gram	
+494	lot	lot	pronoun	A1	15	beaucoup, un tas	gram	
+495	may	may	modal auxiliary	A1	15	pouvoir (permission, possibilité)	gram	
+496	May	May	noun	A1	15	mai	date	
+497	new	new	adjective	A1	15	nouveau	adj	
+498	not	not	adverb	A1	15	ne… pas	gram	
+499	now	now	adverb	A1	15	maintenant	date	
+500	off	off	adjective	A1	16	éteint, annulé	adj	
+501	old	old	adjective	A1	16	vieux, âgé	adj	
+502	one	one	determiner	A1	16	un, une (seul)	gram	
+504	our	our	determiner	A1	16	notre, nos	gram	
+505	out	out	adverb	A1	16	dehors	gram	
+506	own	own	adjective	A1	16	propre (à soi)	adj	
+507	pay	pay	verb	A1	16	payer	verbe	
+509	pop	pop	noun	A1	16	la musique pop	lois	
+510	put	put	verb	A1	16	mettre, poser	verbe	
+513	row	row	noun	A1	16	la rangée	div	
+514	run	run	verb	A1	16	courir	verbe	
+515	sad	sad	adjective	A1	16	triste	emo	
+516	say	say	verb	A1	16	dire	verbe	
+517	see	see	verb	A1	16	voir	verbe	
+518	set	set	verb	A1	16	placer, régler	verbe	
+519	she	she	pronoun	A1	16	elle	gram	
+520	shy	shy	adjective	A1	16	timide	emo	
+521	sit	sit	verb	A1	16	s'asseoir	verbe	
+524	spy	spy	noun	A1	16	l'espion	met	
+525	sum	sum	noun	A1	16	la somme	nb	
+528	the	the	determiner	A1	16	le, la, les	gram	
+529	too	too	adverb	A1	16	aussi, trop	gram	
+530	top	top	noun	A1	16	le haut, le sommet	div	
+531	try	try	noun	A1	16	l'essai, la tentative	div	
+533	use	use	verb	A1	16	utiliser	verbe	
+534	was	was	be-verb	A1	16	était	gram	
+535	way	way	noun	A1	16	le chemin, la façon	div	
+536	who	who	pronoun	A1	16	qui	gram	
+537	why	why	adverb	A1	16	pourquoi	gram	
+538	win	win	verb	A1	16	gagner	verbe	
+540	yet	yet	adverb	A1	16	encore, déjà (question)	gram	
+541	you	you	pronoun	A1	16	tu, vous	gram	
+543	also	also	adverb	A1	16	aussi	gram	
+544	away	away	adverb	A1	16	loin, absent	gram	
+545	back	back	adverb	A1	16	en arrière, de retour	gram	
+548	best	best	adjective	A1	16	le meilleur	adj	
+549	best	best	adverb	A1	16	le mieux	gram	
+551	blow	blow	verb	A1	16	souffler	verbe	
+555	both	both	adverb	A1	16	à la fois	gram	
+556	both	both	determiner	A1	16	les deux	gram	
+557	both	both	pronoun	A1	16	tous les deux	gram	
+558	busy	busy	adjective	A1	16	occupé	adj	
+559	call	call	noun	A1	16	l'appel	comm	
+560	care	care	noun	A1	16	le soin, l'attention	div	
+561	city	city	noun	A1	16	la ville (grande)	ville	
+562	code	code	noun	A1	16	le code	comm	
+563	cold	cold	adjective	A1	16	froid	adj	
+564	come	come	verb	A1	16	venir	verbe	
+565	cook	cook	verb	A1	16	cuisiner	verbe	
+566	cool	cool	adjective	A1	16	frais, cool	adj	
+567	cute	cute	adjective	A1	16	mignon	adj	
+568	dark	dark	adjective	A1	16	sombre, foncé	adj	
+569	date	date	noun	A1	16	la date	date	
+570	dear	dear	adjective	A1	16	cher (affection)	adj	
+571	does	does	do-verb	A1	16	fait (3e personne de do)	gram	
+572	down	down	adverb	A1	16	en bas	gram	
+573	draw	draw	verb	A1	17	dessiner	verbe	
+574	drop	drop	verb	A1	17	laisser tomber	verbe	
+575	each	each	determiner	A1	17	chaque	gram	
+576	each	each	pronoun	A1	17	chacun	gram	
+577	easy	easy	adjective	A1	17	facile	adj	
+578	else	else	adverb	A1	17	d'autre (else)	gram	
+580	fair	fair	adjective	A1	17	juste, équitable	adj	
+581	fast	fast	adjective	A1	17	rapide	adj	
+582	fast	fast	adverb	A1	17	vite	gram	
+583	feel	feel	verb	A1	17	sentir, se sentir	verbe	
+584	fill	fill	verb	A1	17	remplir	verbe	
+585	find	find	verb	A1	17	trouver	verbe	
+586	fine	fine	adjective	A1	17	bien, en forme	adj	
+589	form	form	noun	A1	17	le formulaire, la forme	div	
+591	free	free	adjective	A1	17	libre, gratuit	adj	
+593	from	from	preposition	A1	17	de (provenance)	gram	
+594	full	full	adjective	A1	17	plein	adj	
+596	give	give	verb	A1	17	donner	verbe	
+597	glad	glad	adjective	A1	17	content	emo	
+598	goal	goal	noun	A1	17	le but	sport	
+599	gold	gold	adjective	A1	17	en or, doré	adj	
+600	good	good	adjective	A1	17	bon	adj	
+601	grow	grow	verb	A1	17	grandir, faire pousser	verbe	
+602	half	half	noun	A1	17	la moitié	nb	
+604	hard	hard	adjective	A1	17	dur, difficile	adj	
+605	hard	hard	adverb	A1	17	dur (travailler dur)	gram	
+606	have	have	have-verb	A1	17	avoir	verbe	
+608	hear	hear	verb	A1	17	entendre	verbe	
+609	help	help	verb	A1	17	aider	verbe	
+610	here	here	adverb	A1	17	ici	gram	
+611	hers	hers	pronoun	A1	17	le sien, la sienne (à elle)	gram	
+612	hide	hide	verb	A1	17	cacher	verbe	
+613	high	high	adjective	A1	17	haut	adj	
+614	hold	hold	noun	A1	17	la prise (tenir)	div	
+615	hope	hope	noun	A1	17	l'espoir	emo	
+616	hour	hour	noun	A1	17	l'heure	date	
+617	hurt	hurt	verb	A1	17	blesser, faire mal	verbe	
+618	idea	idea	noun	A1	17	l'idée	div	
+619	into	into	preposition	A1	17	dans (mouvement vers)	gram	
+620	join	join	verb	A1	17	rejoindre	verbe	
+621	July	July	noun	A1	17	juillet	date	
+622	jump	jump	verb	A1	17	sauter	verbe	
+623	June	June	noun	A1	17	juin	date	
+624	just	just	adverb	A1	17	juste, seulement	gram	
+625	keep	keep	verb	A1	17	garder	verbe	
+626	kick	kick	noun	A1	17	le coup de pied	sport	
+627	kick	kick	verb	A1	17	donner un coup de pied	verbe	
+628	kill	kill	verb	A1	17	tuer	verbe	
+629	kind	kind	noun	A1	17	la sorte, le genre	div	
+630	kiss	kiss	noun	A1	17	le baiser, le bisou	emo	
+632	know	know	verb	A1	17	savoir, connaître	verbe	
+633	late	late	adjective	A1	17	en retard	adj	
+634	late	late	adverb	A1	17	tard	gram	
+635	lazy	lazy	adjective	A1	17	paresseux	adj	
+636	left	left	adjective	A1	17	gauche	adj	
+637	life	life	noun	A1	17	la vie	div	
+638	like	like	preposition	A1	18	comme	gram	
+639	like	like	verb	A1	18	aimer	verbe	
+641	line	line	noun	A1	18	la ligne	div	
+643	live	live	verb	A1	18	vivre, habiter	verbe	
+644	long	long	adjective	A1	18	long	adj	
+645	look	look	noun	A1	18	le regard, l'allure	div	
+646	look	look	verb	A1	18	regarder	verbe	
+647	love	love	noun	A1	18	l'amour	emo	
+648	love	love	verb	A1	18	aimer, adorer	verbe	
+649	luck	luck	noun	A1	18	la chance	div	
+650	make	make	verb	A1	18	fabriquer, faire	verbe	
+651	many	many	determiner	A1	18	beaucoup de (nombre)	gram	
+652	many	many	pronoun	A1	18	beaucoup (nombre)	gram	
+653	mean	mean	verb	A1	18	signifier, vouloir dire	verbe	
+654	meet	meet	verb	A1	18	rencontrer	verbe	
+655	mind	mind	noun	A1	18	l'esprit	div	
+656	mine	mine	pronoun	A1	18	le mien, la mienne	gram	
+657	Miss	Miss	noun	A1	18	Mademoiselle	comm	
+658	miss	miss	verb	A1	18	manquer, rater	verbe	
+660	more	more	determiner	A1	18	plus de	gram	
+661	more	more	pronoun	A1	18	davantage	gram	
+662	most	most	determiner	A1	18	la plupart des	gram	
+663	move	move	noun	A1	18	le mouvement, le coup (jeu)	div	
+664	much	much	adverb	A1	18	beaucoup	gram	
+665	much	much	determiner	A1	18	beaucoup de (quantité)	gram	
+666	much	much	pronoun	A1	18	beaucoup (quantité)	gram	
+667	must	must	modal auxiliary	A1	18	devoir	gram	
+668	near	near	preposition	A1	18	près de	gram	
+670	need	need	modal auxiliary	A1	18	avoir besoin de	gram	
+671	nice	nice	adjective	A1	18	gentil, agréable	adj	
+674	note	note	verb	A1	18	noter, remarquer	verbe	
+675	once	once	adverb	A1	18	une fois	gram	
+676	only	only	adjective	A1	18	seul, unique	adj	
+677	only	only	adverb	A1	18	seulement	gram	
+678	open	open	adjective	A1	18	ouvert	adj	
+679	open	open	verb	A1	18	ouvrir	verbe	
+680	ours	ours	pronoun	A1	18	le nôtre	gram	
+681	over	over	preposition	A1	18	au-dessus de, par-dessus	gram	
+682	pair	pair	noun	A1	18	la paire	nb	
+683	past	past	adverb	A1	18	devant (passer devant)	gram	
+684	past	past	preposition	A1	18	après (heure), au-delà de	gram	
+685	pick	pick	verb	A1	18	choisir, cueillir	verbe	
+687	play	play	verb	A1	18	jouer	verbe	
+688	poor	poor	adjective	A1	18	pauvre	adj	
+689	pray	pray	verb	A1	18	prier	verbe	
+690	push	push	verb	A1	18	pousser	verbe	
+692	read	read	verb	A1	18	lire	verbe	
+693	real	real	adjective	A1	18	vrai, réel	adj	
+694	real	real	adverb	A1	18	vraiment	gram	US
+695	rich	rich	adjective	A1	18	riche	adj	
+696	ride	ride	verb	A1	18	monter (à cheval, à vélo)	verbe	
+697	ring	ring	verb	A1	18	sonner	verbe	
+698	role	role	noun	A1	18	le rôle	div	
+700	rude	rude	adjective	A1	18	impoli	adj	
+701	rule	rule	noun	A1	18	la règle	div	
+702	same	same	adjective	A1	19	même	adj	
+703	same	same	adverb	A1	19	de la même façon	gram	
+704	same	same	pronoun	A1	19	la même chose	gram	
+705	save	save	verb	A1	19	sauver, économiser	verbe	
+706	self	self	noun	A1	19	soi, le moi	div	
+707	sell	sell	verb	A1	19	vendre	verbe	
+708	show	show	verb	A1	19	montrer	verbe	
+709	sick	sick	adjective	A1	19	malade	sante	
+710	side	side	noun	A1	19	le côté	div	
+711	sing	sing	verb	A1	19	chanter	verbe	
+712	site	site	noun	A1	19	le site	comm	
+713	slow	slow	adjective	A1	19	lent	adj	
+714	some	some	determiner	A1	19	du, de la, quelques	gram	
+715	some	some	pronoun	A1	19	certains, quelques-uns	gram	
+716	soon	soon	adverb	A1	19	bientôt	date	
+717	spot	spot	noun	A1	19	la tache, l'endroit	div	
+719	stay	stay	verb	A1	19	rester	verbe	
+720	step	step	verb	A1	19	faire un pas, marcher (sur)	verbe	
+722	stop	stop	verb	A1	19	arrêter	verbe	
+723	sure	sure	adjective	A1	19	sûr	adj	
+724	surf	surf	noun	A1	19	les vagues (surf)	sport	
+725	swim	swim	verb	A1	19	nager	verbe	
+726	take	take	verb	A1	19	prendre	verbe	
+727	talk	talk	verb	A1	19	parler	verbe	
+728	tall	tall	adjective	A1	19	grand (taille)	adj	
+729	team	team	noun	A1	19	l'équipe	sport	
+730	tell	tell	verb	A1	19	dire, raconter	verbe	
+731	than	than	conjunction	A1	19	que (comparaison)	gram	
+732	than	than	preposition	A1	19	que (comparaison)	gram	
+733	that	that	conjunction	A1	19	que (conjonction)	gram	
+734	that	that	determiner	A1	19	ce, cette (là)	gram	
+735	that	that	pronoun	A1	19	cela, ça	gram	
+736	them	them	pronoun	A1	19	les, eux, leur	gram	
+737	then	then	adverb	A1	19	puis, alors	gram	
+738	they	they	pronoun	A1	19	ils, elles	gram	
+739	thin	thin	adjective	A1	19	mince	adj	
+740	this	this	determiner	A1	19	ce, cette (ici)	gram	
+741	this	this	pronoun	A1	19	ceci	gram	
+742	time	time	noun	A1	19	le temps, l'heure, la fois	date	
+743	true	true	adjective	A1	19	vrai	adj	
+745	turn	turn	noun	A1	19	le tour (c'est ton tour)	div	
+746	turn	turn	verb	A1	19	tourner	verbe	
+747	type	type	noun	A1	19	le type, la sorte	div	
+748	ugly	ugly	adjective	A1	19	laid, moche	adj	
+749	very	very	adverb	A1	19	très	gram	
+750	wait	wait	verb	A1	19	attendre	verbe	
+751	wake	wake	noun	A1	19	le sillage, la veillée	div	
+752	walk	walk	noun	A1	19	la promenade	lois	
+753	walk	walk	verb	A1	19	marcher	verbe	
+754	want	want	verb	A1	19	vouloir	verbe	
+755	warm	warm	adjective	A1	19	chaud (agréablement)	adj	
+757	wash	wash	verb	A1	19	laver	verbe	
+758	wear	wear	verb	A1	19	porter (un vêtement)	verbe	
+759	week	week	noun	A1	19	la semaine	date	
+760	well	well	adjective	A1	19	en bonne santé	adj	
+761	well	well	adverb	A1	19	bien	gram	
+762	were	were	be-verb	A1	20	étaient	gram	
+763	what	what	determiner	A1	20	quel, quelle	gram	
+764	what	what	pronoun	A1	20	quoi, ce que	gram	
+765	when	when	adverb	A1	20	quand	gram	
+766	when	when	conjunction	A1	20	quand, lorsque	gram	
+767	will	will	modal auxiliary	A1	20	(futur) will : je viendrai = I will come	gram	
+769	wish	wish	noun	A1	20	le souhait, le vœu	emo	
+770	with	with	preposition	A1	20	avec	gram	
+771	work	work	verb	A1	20	travailler	verbe	
+772	year	year	noun	A1	20	l'année, l'an	date	
+773	your	your	determiner	A1	20	ton, ta, tes, votre	gram	
+774	about	about	adverb	A1	20	environ, à peu près	gram	
+775	about	about	preposition	A1	20	à propos de, sur	gram	
+776	above	above	adverb	A1	20	au-dessus	gram	
+777	above	above	preposition	A1	20	au-dessus de	gram	
+778	after	after	preposition	A1	20	après	gram	
+779	again	again	adverb	A1	20	encore, de nouveau	gram	
+780	agree	agree	verb	A1	20	être d'accord	verbe	
+781	alone	alone	adverb	A1	20	seul	gram	
+782	along	along	adverb	A1	20	le long de, avec soi	gram	
+783	angry	angry	adjective	A1	20	en colère	emo	
+784	April	April	noun	A1	20	avril	date	
+785	awake	awake	adjective	A1	20	éveillé	adj	
+786	begin	begin	verb	A1	20	commencer	verbe	
+787	below	below	adverb	A1	20	en dessous	gram	
+788	below	below	preposition	A1	20	sous, en dessous de	gram	
+790	blank	blank	adjective	A1	20	vide, vierge	adj	
+792	break	break	verb	A1	20	casser	verbe	
+793	bring	bring	verb	A1	20	apporter	verbe	
+795	brush	brush	verb	A1	20	brosser	verbe	
+796	build	build	verb	A1	20	construire	verbe	
+797	carry	carry	verb	A1	20	porter (transporter)	verbe	
+798	catch	catch	noun	A1	20	la prise, la capture	div	
+799	catch	catch	verb	A1	20	attraper	verbe	
+800	check	check	noun	A1	20	la vérification	div	
+801	clean	clean	adjective	A1	20	propre	adj	
+802	clean	clean	verb	A1	20	nettoyer	verbe	
+803	close	close	adjective	A1	20	proche	adj	
+804	close	close	verb	A1	20	fermer	verbe	
+806	could	could	modal auxiliary	A1	20	pouvait, pourrait	gram	
+808	dance	dance	verb	A1	20	danser	verbe	
+809	dirty	dirty	adjective	A1	20	sale	adj	
+810	doing	doing	do-verb	A1	20	faisant (forme en -ing de do)	gram	
+811	dream	dream	noun	A1	20	le rêve	emo	
+812	drink	drink	verb	A1	20	boire	verbe	
+813	early	early	adverb	A1	20	tôt	date	
+815	enjoy	enjoy	verb	A1	20	apprécier, aimer	verbe	
+816	every	every	determiner	A1	20	chaque, tous les	gram	
+817	false	false	adjective	A1	20	faux	adj	
+818	fifty	fifty	number	A1	20	cinquante	nb	
+819	first	first	adjective	A1	20	premier	adj	
+820	first	first	adverb	A1	20	d'abord	gram	
+821	focus	focus	verb	A1	20	se concentrer	verbe	
+823	forty	forty	number	A1	20	quarante	nb	
+824	front	front	adjective	A1	20	de devant	adj	
+825	funny	funny	adjective	A1	21	drôle	adj	
+826	ghost	ghost	noun	A1	21	le fantôme	lois	
+828	great	great	adjective	A1	21	génial, grand	adj	
+829	greet	greet	verb	A1	21	saluer, accueillir	verbe	
+830	group	group	noun	A1	21	le groupe	div	
+831	guess	guess	verb	A1	21	deviner	verbe	
+832	guest	guest	noun	A1	21	l'invité	lois	
+833	happy	happy	adjective	A1	21	heureux	emo	
+835	heavy	heavy	adjective	A1	21	lourd	adj	
+838	hurry	hurry	noun	A1	21	la hâte	div	
+839	ideal	ideal	adjective	A1	21	idéal	adj	
+840	judge	judge	verb	A1	21	juger	verbe	
+841	large	large	adjective	A1	21	grand, large	adj	
+842	later	later	adverb	A1	21	plus tard	date	
+843	laugh	laugh	verb	A1	21	rire	verbe	
+844	learn	learn	verb	A1	21	apprendre	verbe	
+845	leave	leave	verb	A1	21	partir, quitter	verbe	
+846	light	light	adjective	A1	21	léger, clair	adj	
+848	lucky	lucky	adjective	A1	21	chanceux	adj	
+849	March	March	noun	A1	21	mars	date	
+850	maybe	maybe	adverb	A1	21	peut-être	gram	
+851	merry	merry	adjective	A1	21	joyeux	emo	
+852	month	month	noun	A1	21	le mois	date	
+855	never	never	adverb	A1	21	jamais	gram	
+856	night	night	noun	A1	21	la nuit	date	
+857	noise	noise	noun	A1	21	le bruit	div	
+858	often	often	adverb	A1	21	souvent	gram	
+859	order	order	noun	A1	21	la commande, l'ordre	div	
+860	other	other	determiner	A1	21	autre	gram	
+861	paint	paint	verb	A1	21	peindre	verbe	
+862	peace	peace	noun	A1	21	la paix	div	
+863	phone	phone	verb	A1	21	téléphoner	verbe	
+864	piece	piece	noun	A1	21	le morceau	div	
+865	place	place	noun	A1	21	l'endroit, le lieu	ville	
+866	point	point	noun	A1	21	le point	div	
+867	quiet	quiet	adjective	A1	21	calme, silencieux	adj	
+869	ready	ready	adjective	A1	21	prêt	adj	
+870	right	right	adjective	A1	21	juste, droit (côté)	adj	
+871	right	right	adverb	A1	21	à droite, correctement	gram	
+875	share	share	verb	A1	21	partager	verbe	
+877	short	short	adjective	A1	21	court, petit	adj	
+878	short	short	adverb	A1	21	court (couper court)	gram	
+880	sixty	sixty	number	A1	21	soixante	nb	
+882	sleep	sleep	verb	A1	21	dormir	verbe	
+883	small	small	adjective	A1	21	petit	adj	
+884	smart	smart	adjective	A1	21	intelligent	adj	
+886	smile	smile	noun	A1	21	le sourire	emo	
+890	solve	solve	verb	A1	21	résoudre	verbe	
+892	speak	speak	verb	A1	21	parler (une langue)	verbe	
+893	spell	spell	noun	A1	21	le sort (magie), la période	div	
+894	spend	spend	verb	A1	21	dépenser, passer (du temps)	verbe	
+895	stand	stand	noun	A1	21	le stand	ville	
+896	start	start	noun	A1	21	le début	div	
+897	start	start	verb	A1	21	commencer	verbe	
+898	still	still	adjective	A1	21	immobile	adj	
+900	study	study	verb	A1	21	étudier	verbe	
+902	super	super	adjective	A1	22	super	adj	
+903	sweet	sweet	adjective	A1	22	sucré, gentil	adj	
+904	teach	teach	verb	A1	22	enseigner	verbe	
+905	thank	thank	verb	A1	22	remercier	verbe	
+906	their	their	determiner	A1	22	leur, leurs	gram	
+907	there	there	adverb	A1	22	là	gram	
+908	these	these	determiner	A1	22	ces (ici)	gram	
+909	these	these	pronoun	A1	22	ceux-ci	gram	
+910	thick	thick	adjective	A1	22	épais	adj	
+911	thing	thing	noun	A1	22	la chose	div	
+912	think	think	verb	A1	22	penser	verbe	
+913	those	those	determiner	A1	22	ces (là)	gram	
+914	those	those	pronoun	A1	22	ceux-là	gram	
+916	throw	throw	noun	A1	22	le lancer	sport	
+918	tight	tight	adjective	A1	22	serré	adj	
+919	tired	tired	adjective	A1	22	fatigué	emo	
+920	today	today	adverb	A1	22	aujourd'hui	date	
+921	today	today	noun	A1	22	aujourd'hui (le jour)	date	
+924	under	under	preposition	A1	22	sous	gram	
+925	until	until	preposition	A1	22	jusqu'à	gram	
+926	visit	visit	noun	A1	22	la visite	voy	
+927	visit	visit	verb	A1	22	visiter, rendre visite	verbe	
+928	watch	watch	verb	A1	22	regarder (la télé, un match)	verbe	
+931	where	where	adverb	A1	22	où	gram	
+932	where	where	conjunction	A1	22	où (là où)	gram	
+933	which	which	determiner	A1	22	quel, quelle	gram	
+934	which	which	pronoun	A1	22	lequel, laquelle	gram	
+936	whose	whose	determiner	A1	22	à qui, dont	gram	
+937	whose	whose	pronoun	A1	22	à qui	gram	
+939	worry	worry	noun	A1	22	l'inquiétude	emo	
+940	would	would	modal auxiliary	A1	22	(conditionnel) would : j'irais = I would go	gram	
+941	write	write	verb	A1	22	écrire	verbe	
+942	wrong	wrong	adjective	A1	22	faux, mauvais	adj	
+943	young	young	adjective	A1	22	jeune	adj	
+944	yours	yours	pronoun	A1	22	le tien, le vôtre	gram	
+945	action	action	noun	A1	22	l'action	div	
+946	afraid	afraid	adjective	A1	22	effrayé, qui a peur	emo	
+947	almost	almost	adverb	A1	22	presque	gram	
+948	always	always	adverb	A1	22	toujours	gram	
+951	answer	answer	verb	A1	22	répondre	verbe	
+952	anyone	anyone	pronoun	A1	22	quelqu'un, n'importe qui	gram	
+953	around	around	preposition	A1	22	autour de	gram	
+954	arrive	arrive	verb	A1	22	arriver	verbe	
+955	August	August	noun	A1	22	août	date	
+956	autumn	autumn	noun	A1	22	l'automne	date	
+957	become	become	verb	A1	22	devenir	verbe	
+958	before	before	adverb	A1	22	avant (auparavant)	gram	
+959	before	before	preposition	A1	22	avant	gram	
+960	behind	behind	adverb	A1	22	derrière	gram	
+961	behind	behind	preposition	A1	22	derrière	gram	
+962	beside	beside	preposition	A1	22	à côté de	gram	
+963	better	better	adjective	A1	22	meilleur	adj	
+964	boring	boring	adjective	A1	22	ennuyeux	adj	
+965	borrow	borrow	verb	A1	22	emprunter	verbe	
+966	bottom	bottom	noun	A1	22	le bas, le fond	div	
+967	bright	bright	adjective	A1	22	brillant, vif	adj	
+968	broken	broken	adjective	A1	23	cassé	adj	
+969	change	change	noun	A1	23	le changement, la monnaie	div	
+970	change	change	verb	A1	23	changer	verbe	
+971	choose	choose	verb	A1	23	choisir	verbe	
+972	circle	circle	noun	A1	23	le cercle	nb	
+973	clever	clever	adjective	A1	23	malin, intelligent	adj	
+974	closed	closed	adjective	A1	23	fermé	adj	
+976	eighty	eighty	number	A1	23	quatre-vingts	nb	
+977	either	either	adverb	A1	23	non plus	gram	
+979	excuse	excuse	noun	A1	23	l'excuse	comm	
+980	famous	famous	adjective	A1	23	célèbre	adj	
+981	finish	finish	noun	A1	23	l'arrivée, la fin	sport	
+982	finish	finish	verb	A1	23	finir	verbe	
+984	forget	forget	verb	A1	23	oublier	verbe	
+985	Friday	Friday	noun	A1	23	vendredi	date	
+986	future	future	noun	A1	23	l'avenir, le futur	date	
+987	happen	happen	verb	A1	23	arriver, se produire	verbe	
+988	hungry	hungry	adjective	A1	23	affamé, qui a faim	emo	
+989	inside	inside	preposition	A1	23	à l'intérieur de	gram	
+990	listen	listen	verb	A1	23	écouter	verbe	
+991	little	little	adjective	A1	23	petit	adj	
+992	little	little	adverb	A1	23	peu	gram	
+993	living	living	adjective	A1	23	vivant	adj	
+994	lonely	lonely	adjective	A1	23	seul, solitaire	emo	
+995	lovely	lovely	adjective	A1	23	charmant, très joli	adj	
+996	matter	matter	noun	A1	23	l'affaire, la question	div	
+997	memory	memory	noun	A1	23	le souvenir, la mémoire	div	
+998	middle	middle	adjective	A1	23	du milieu	adj	
+999	minute	minute	noun	A1	23	la minute	date	
+1000	moment	moment	noun	A1	23	le moment	date	
+1001	Monday	Monday	noun	A1	23	lundi	date	
+1003	Mr	Mr./Mr	noun	A1	23	Monsieur (M.)	comm	
+1004	ninety	ninety	number	A1	23	quatre-vingt-dix	nb	
+1005	number	number	noun	A1	23	le nombre, le numéro	nb	
+1007	pardon	pardon	noun	A1	23	pardon	comm	
+1009	period	period	noun	A1	23	la période, le cours (heure)	date	
+1012	pretty	pretty	adjective	A1	23	joli	adj	
+1014	really	really	adverb	A1	23	vraiment	gram	
+1015	reason	reason	noun	A1	23	la raison	div	
+1016	repeat	repeat	verb	A1	23	répéter	verbe	
+1017	result	result	noun	A1	23	le résultat	div	
+1019	second	second	adjective	A1	23	deuxième, second	adj	
+1020	should	should	modal auxiliary	A1	23	devrait, devrais	gram	
+1021	social	social	adjective	A1	23	social	adj	
+1022	spring	spring	noun	A1	23	le printemps	date	
+1023	strict	strict	adjective	A1	23	strict, sévère	adj	
+1024	strong	strong	adjective	A1	23	fort	adj	
+1025	summer	summer	noun	A1	23	l'été	date	
+1026	Sunday	Sunday	noun	A1	23	dimanche	date	
+1027	survey	survey	noun	A1	23	l'enquête, le sondage	div	
+1029	thirty	thirty	number	A1	23	trente	nb	
+1030	ticket	ticket	noun	A1	23	le billet, le ticket	voy	
+1031	travel	travel	verb	A1	23	voyager	verbe	
+1033	twenty	twenty	number	A1	23	vingt	nb	
+1034	winter	winter	noun	A1	23	l'hiver	date	
+1036	already	already	adverb	A1	24	déjà	gram	
+1037	another	another	determiner	A1	24	un autre, une autre	gram	
+1038	anybody	anybody	pronoun	A1	24	quelqu'un, n'importe qui	gram	
+1039	because	because	conjunction	A1	24	parce que	gram	
+1040	believe	believe	verb	A1	24	croire	verbe	
+1041	between	between	preposition	A1	24	entre	gram	
+1042	breathe	breathe	verb	A1	24	respirer	verbe	
+1043	careful	careful	adjective	A1	24	prudent, soigneux	adj	
+1045	collect	collect	verb	A1	24	collectionner, ramasser	verbe	
+1046	contest	contest	noun	A1	24	le concours	lois	
+1047	correct	correct	adjective	A1	24	correct, juste	adj	
+1048	discuss	discuss	verb	A1	24	discuter de	verbe	
+1049	evening	evening	noun	A1	24	le soir	date	
+1051	excited	excited	adjective	A1	24	excité, impatient	emo	
+1052	feeling	feeling	noun	A1	24	le sentiment	emo	
+1053	fifteen	fifteen	number	A1	24	quinze	nb	
+1054	foreign	foreign	adjective	A1	24	étranger	adj	
+1056	have to	have to	modal auxiliary	A1	24	devoir (obligation)	gram	
+1057	healthy	healthy	adjective	A1	24	en bonne santé, sain	sante	
+1058	imagine	imagine	verb	A1	24	imaginer	verbe	
+1059	January	January	noun	A1	24	janvier	date	
+1060	meeting	meeting	noun	A1	24	la réunion	met	
+1061	morning	morning	noun	A1	24	le matin	date	
+1062	nothing	nothing	pronoun	A1	24	rien	gram	
+1063	o'clock	o'clock	adverb	A1	24	heure(s) pile : at five o'clock = à cinq heures	date	
+1064	October	October	noun	A1	24	octobre	date	
+1067	outside	outside	adverb	A1	24	dehors	gram	
+1068	present	present	noun	A1	24	le cadeau, le présent	lois	
+1069	problem	problem	noun	A1	24	le problème	div	
+1070	quarter	quarter	noun	A1	24	le quart	nb	
+1071	quickly	quickly	adverb	A1	24	rapidement	gram	
+1072	section	section	noun	A1	24	la section, la partie	div	
+1073	seventy	seventy	number	A1	24	soixante-dix	nb	
+1074	sixteen	sixteen	number	A1	24	seize	nb	
+1075	someone	someone	pronoun	A1	24	quelqu'un	gram	
+1076	special	special	adjective	A1	24	spécial	adj	
+1077	strange	strange	adjective	A1	24	étrange	adj	
+1079	through	through	preposition	A1	24	à travers	gram	
+1080	tonight	tonight	adverb	A1	24	ce soir	date	
+1081	Tuesday	Tuesday	noun	A1	24	mardi	date	
+1082	usually	usually	adverb	A1	24	d'habitude	gram	
+1084	weekend	weekend	noun	A1	24	le week-end	date	
+1087	anything	anything	pronoun	A1	24	quelque chose, n'importe quoi	gram	
+1088	December	December	noun	A1	24	décembre	date	
+1089	describe	describe	verb	A1	24	décrire	verbe	
+1090	eighteen	eighteen	number	A1	24	dix-huit	nb	
+1091	everyday	everyday	adjective	A1	24	quotidien, de tous les jours	adj	
+1092	everyone	everyone	pronoun	A1	24	tout le monde	gram	
+1093	exciting	exciting	adjective	A1	24	passionnant	adj	
+1094	exercise	exercise	verb	A1	24	faire de l'exercice	verbe	
+1095	February	February	noun	A1	24	février	date	
+1096	fourteen	fourteen	number	A1	24	quatorze	nb	
+1097	handsome	handsome	adjective	A1	24	beau (homme)	adj	
+1098	Mrs	Mrs./Mrs	noun	A1	24	Madame (Mme)	comm	
+1099	nineteen	nineteen	number	A1	24	dix-neuf	nb	
+1100	November	November	noun	A1	24	novembre	date	
+1101	personal	personal	adjective	A1	25	personnel	adj	
+1102	pleasure	pleasure	noun	A1	25	le plaisir	emo	
+1104	remember	remember	verb	A1	25	se souvenir de	verbe	
+1105	Saturday	Saturday	noun	A1	25	samedi	date	
+1107	straight	straight	adverb	A1	25	tout droit	gram	
+1109	surprise	surprise	noun	A1	25	la surprise	emo	
+1110	terrible	terrible	adjective	A1	25	terrible, affreux	adj	
+1111	thirteen	thirteen	number	A1	25	treize	nb	
+1112	Thursday	Thursday	noun	A1	25	jeudi	date	
+1113	together	together	adverb	A1	25	ensemble	gram	
+1114	tomorrow	tomorrow	adverb	A1	25	demain	date	
+1115	tomorrow	tomorrow	noun	A1	25	demain (le jour)	date	
+1116	yourself	yourself	pronoun	A1	25	toi-même, vous-même	gram	
+1117	afternoon	afternoon	noun	A1	25	l'après-midi	date	
+1118	all right	all right	adjective	A1	25	bien, correct	adj	
+1119	all right	all right	adverb	A1	25	d'accord, bien	comm	
+1120	beautiful	beautiful	adjective	A1	25	beau, belle	adj	
+1122	carefully	carefully	adverb	A1	25	soigneusement	gram	
+1123	celebrate	celebrate	verb	A1	25	fêter, célébrer	verbe	
+1124	character	character	noun	A1	25	le personnage, le caractère	lois	
+1125	delicious	delicious	adjective	A1	25	délicieux	adj	
+1126	different	different	adjective	A1	25	différent	adj	
+1127	difficult	difficult	adjective	A1	25	difficile	adj	
+1128	everybody	everybody	pronoun	A1	25	tout le monde	gram	
+1129	excellent	excellent	adjective	A1	25	excellent	adj	
+1130	expensive	expensive	adjective	A1	25	cher (prix)	arg	
+1131	following	following	adjective	A1	25	suivant	adj	
+1133	important	important	adjective	A1	25	important	adj	
+1134	interview	interview	noun	A1	25	l'entretien, l'interview	comm	
+1135	introduce	introduce	verb	A1	25	présenter (une personne)	verbe	
+1136	last name	last name	noun	A1	25	le nom de famille	comm	
+1137	September	September	noun	A1	25	septembre	date	
+1138	seventeen	seventeen	number	A1	25	dix-sept	nb	
+1139	something	something	pronoun	A1	25	quelque chose	gram	
+1141	Wednesday	Wednesday	noun	A1	25	mercredi	date	
+1142	wonderful	wonderful	adjective	A1	25	merveilleux	adj	
+1143	yesterday	yesterday	adverb	A1	25	hier	date	
+1144	difference	difference	noun	A1	25	la différence	div	
+1145	each other	each other	pronoun	A1	25	l'un l'autre, les uns les autres	gram	
+1146	elementary	elementary	adjective	A1	25	élémentaire	adj	
+1147	everything	everything	pronoun	A1	25	tout	gram	
+1148	everywhere	everywhere	adverb	A1	25	partout	gram	
+1150	interested	interested	adjective	A1	25	intéressé	emo	
+1151	successful	successful	adjective	A1	25	qui a du succès, réussi	adj	
+1152	suggestion	suggestion	noun	A1	25	la suggestion, la proposition	comm	
+1153	celebration	celebration	noun	A1	25	la fête, la célébration	lois	
+1154	interesting	interesting	adjective	A1	25	intéressant	adj	
+1155	interviewer	interviewer	noun	A1	25	l'intervieweur	met	
+1156	conversation	conversation	noun	A1	25	la conversation	comm	
+1158	mommy/mommie	mommy/mommie	noun	A1	25	maman (enfant)	fam	US
+1160	a.m.	a.m./A.M./am/AM	adverb	A1	25	du matin (avant midi)	date	
+1161	p.m.	p.m./P.M./pm/PM	adverb	A1	25	de l'après-midi, du soir	date	
+1162	practise	practice/practise	verb	A1	25	s'entraîner, pratiquer	verbe	
+1163	favourite	favorite/favourite	adjective	A1	25	préféré	adj	
+1164	favourite	favorite/favourite	noun	A1	25	le préféré, le favori	div	
+1165	act	act	noun	A2	26	l'acte	div	
+1166	bit	bit	noun	A2	26	le petit bout	div	
+1167	bra	bra	noun	A2	26	le soutien-gorge	vet	
+1168	cab	cab	noun	A2	26	le taxi	transp	
+1169	dam	dam	noun	A2	26	le barrage	nat	
+1170	fee	fee	noun	A2	26	les frais, le tarif	arg	
+1171	gas	gas	noun	A2	26	le gaz, l'essence	transp	
+1172	law	law	noun	A2	26	la loi	div	
+1173	oil	oil	noun	A2	26	l'huile, le pétrole	alim	
+1174	pal	pal	noun	A2	26	le copain	fam	
+1175	pan	pan	noun	A2	26	la poêle, la casserole	mais	
+1176	pea	pea	noun	A2	26	le petit pois	alim	
+1177	ray	ray	noun	A2	26	le rayon	nat	
+1178	ski	ski	noun	A2	26	le ski	sport	
+1179	tap	tap	noun	A2	26	le robinet	mais	
+1180	tie	tie	noun	A2	26	la cravate	vet	
+1181	web	web	noun	A2	26	la toile (Web)	comm	
+1182	area	area	noun	A2	26	la zone, la région	ville	
+1183	atom	atom	noun	A2	26	l'atome	eco	
+1184	beer	beer	noun	A2	26	la bière	alim	
+1185	bill	bill	noun	A2	26	l'addition, la facture	arg	
+1186	boss	boss	noun	A2	26	le patron	met	
+1187	bush	bush	noun	A2	26	le buisson	nat	
+1188	cash	cash	noun	A2	26	l'argent liquide	arg	
+1189	coin	coin	noun	A2	26	la pièce (de monnaie)	arg	
+1190	cola	cola	noun	A2	26	le cola	alim	
+1191	deal	deal	noun	A2	26	l'accord, l'affaire	arg	
+1192	diet	diet	noun	A2	26	le régime, l'alimentation	sante	
+1193	drug	drug	noun	A2	26	le médicament, la drogue	sante	
+1194	dust	dust	noun	A2	26	la poussière	mais	
+1195	fare	fare	noun	A2	26	le prix du billet	voy	
+1196	film	film	noun	A2	26	le film	lois	
+1197	gate	gate	noun	A2	26	le portail	mais	
+1198	hike	hike	noun	A2	26	la randonnée	lois	
+1199	junk	junk	noun	A2	26	les vieilleries, le bric-à-brac	obj	
+1200	lane	lane	noun	A2	26	la voie, la ruelle	transp	
+1201	lock	lock	noun	A2	26	la serrure	mais	
+1202	male	male	noun	A2	26	le mâle	ani	
+1203	mall	mall	noun	A2	26	le centre commercial	ville	
+1204	menu	menu	noun	A2	26	le menu	alim	
+1205	noun	noun	noun	A2	26	le nom (grammaire)	eco	
+1206	oven	oven	noun	A2	26	le four	mais	
+1207	pack	pack	noun	A2	26	le paquet	obj	
+1208	path	path	noun	A2	26	le chemin, le sentier	nat	
+1209	pile	pile	noun	A2	26	la pile, le tas	div	
+1210	pill	pill	noun	A2	26	la pilule, le comprimé	sante	
+1211	quiz	quiz	noun	A2	26	le quiz	lois	
+1212	rent	rent	noun	A2	26	le loyer	arg	
+1213	ring	ring	noun	A2	26	la bague, l'anneau	vet	
+1214	road	road	noun	A2	26	la route	transp	
+1215	roof	roof	noun	A2	26	le toit	mais	
+1216	rope	rope	noun	A2	26	la corde	obj	
+1217	salt	salt	noun	A2	26	le sel	alim	
+1218	soda	soda	noun	A2	26	le soda	alim	
+1219	task	task	noun	A2	26	la tâche	met	
+1220	text	text	noun	A2	26	le texte	eco	
+1221	tour	tour	noun	A2	26	la visite guidée, le tour	voy	
+1222	verb	verb	noun	A2	26	le verbe	eco	
+1223	wine	wine	noun	A2	26	le vin	alim	
+1224	wool	wool	noun	A2	26	la laine	vet	
+1225	zone	zone	noun	A2	26	la zone	ville	
+1226	agent	agent	noun	A2	26	l'agent	met	
+1227	aisle	aisle	noun	A2	26	l'allée, le couloir (avion, magasin)	transp	
+1228	angel	angel	noun	A2	26	l'ange	div	
+1229	ankle	ankle	noun	A2	26	la cheville	corps	
+1230	award	award	noun	A2	26	le prix, la récompense	lois	
+1231	batch	batch	noun	A2	26	le lot, la fournée	div	
+1232	being	being	noun	A2	26	l'être (vivant)	div	
+1233	bench	bench	noun	A2	26	le banc	ville	
+1234	bloom	bloom	noun	A2	26	la floraison	nat	
+1235	bonus	bonus	noun	A2	26	la prime, le bonus	arg	
+1236	brand	brand	noun	A2	27	la marque	arg	
+1237	bride	bride	noun	A2	27	la mariée	fam	
+1238	chart	chart	noun	A2	27	le graphique, le tableau	eco	
+1239	clerk	clerk	noun	A2	27	l'employé de bureau	met	
+1240	court	court	noun	A2	27	le tribunal, le court (tennis)	ville	
+1241	crime	crime	noun	A2	27	le crime	div	
+1242	cross	cross	noun	A2	27	la croix	div	
+1243	crowd	crowd	noun	A2	27	la foule	ville	
+1244	curse	curse	noun	A2	27	la malédiction, le juron	div	
+1245	delay	delay	noun	A2	27	le retard	transp	
+1246	diary	diary	noun	A2	27	le journal intime, l'agenda	eco	
+1247	drill	drill	noun	A2	27	la perceuse, l'exercice (entraînement)	obj	
+1248	earth	earth	noun	A2	27	la Terre, la terre	nat	
+1249	essay	essay	noun	A2	27	la rédaction, l'essai	eco	
+1250	fence	fence	noun	A2	27	la clôture	mais	
+1251	float	float	noun	A2	27	le flotteur, le char (défilé)	obj	
+1252	flood	flood	noun	A2	27	l'inondation	meteo	
+1253	flour	flour	noun	A2	27	la farine	alim	
+1254	glove	glove	noun	A2	27	le gant	vet	
+1255	guard	guard	noun	A2	27	le garde, le gardien	met	
+1256	issue	issue	noun	A2	27	la question, le problème, le numéro (magazine)	div	
+1257	lover	lover	noun	A2	27	l'amoureux, l'amant	fam	
+1258	maker	maker	noun	A2	27	le fabricant	met	
+1259	novel	novel	noun	A2	27	le roman	eco	
+1260	panic	panic	noun	A2	27	la panique	emo	
+1261	plate	plate	noun	A2	27	l'assiette	mais	
+1262	scene	scene	noun	A2	27	la scène	lois	
+1263	slave	slave	noun	A2	27	l'esclave	div	SENS
+1264	slice	slice	noun	A2	27	la tranche	alim	
+1265	stair	stair	noun	A2	27	la marche (d'escalier)	mais	
+1266	steak	steak	noun	A2	27	le steak	alim	
+1267	storm	storm	noun	A2	27	la tempête	meteo	
+1268	stove	stove	noun	A2	27	la cuisinière (appareil)	mais	
+1269	study	study	noun	A2	27	l'étude, le bureau (pièce)	eco	
+1270	thief	thief	noun	A2	27	le voleur	div	
+1271	title	title	noun	A2	27	le titre	eco	
+1272	toast	toast	noun	A2	27	le pain grillé, le toast	alim	
+1273	trade	trade	noun	A2	27	le commerce	arg	
+1274	affair	affair	noun	A2	27	l'affaire	div	
+1275	agency	agency	noun	A2	27	l'agence	met	
+1276	attack	attack	noun	A2	27	l'attaque	div	
+1277	author	author	noun	A2	27	l'auteur	met	
+1278	barber	barber	noun	A2	27	le coiffeur (pour hommes)	met	
+1279	basket	basket	noun	A2	27	le panier	obj	
+1280	beauty	beauty	noun	A2	27	la beauté	adj	
+1281	branch	branch	noun	A2	27	la branche, la succursale	nat	
+1282	budget	budget	noun	A2	27	le budget	arg	
+1283	campus	campus	noun	A2	27	le campus	eco	
+1284	couple	couple	noun	A2	27	le couple	fam	
+1285	credit	credit	noun	A2	27	le crédit	arg	
+1286	cruise	cruise	noun	A2	27	la croisière	voy	
+1287	custom	custom	noun	A2	27	la coutume	div	
+1288	dancer	dancer	noun	A2	27	le danseur, la danseuse	met	
+1289	danger	danger	noun	A2	27	le danger	div	
+1290	debate	debate	noun	A2	27	le débat	comm	
+1291	editor	editor	noun	A2	27	le rédacteur, l'éditeur	met	
+1292	expert	expert	noun	A2	27	l'expert	met	
+1293	flight	flight	noun	A2	27	le vol (en avion)	voy	
+1294	gender	gender	noun	A2	27	le genre (masculin, féminin)	div	
+1295	hunter	hunter	noun	A2	27	le chasseur	met	
+1296	killer	killer	noun	A2	27	le tueur	div	SENS
+1297	lawyer	lawyer	noun	A2	27	l'avocat	met	
+1298	murder	murder	noun	A2	27	le meurtre	div	SENS
+1299	museum	museum	noun	A2	27	le musée	ville	
+1300	nation	nation	noun	A2	27	la nation	div	
+1301	nature	nature	noun	A2	27	la nature	nat	
+1302	orphan	orphan	noun	A2	27	l'orphelin	fam	
+1303	planet	planet	noun	A2	27	la planète	nat	
+1304	plenty	plenty	noun	A2	27	l'abondance (plenty of = beaucoup de)	gram	
+1305	public	public	noun	A2	27	le public	div	
+1306	repair	repair	noun	A2	27	la réparation	obj	
+1307	rhythm	rhythm	noun	A2	28	le rythme	lois	
+1308	sample	sample	noun	A2	28	l'échantillon	div	
+1309	screen	screen	noun	A2	28	l'écran	obj	
+1310	skiing	skiing	noun	A2	28	le ski (activité)	sport	
+1311	statue	statue	noun	A2	28	la statue	ville	
+1312	travel	travel	noun	A2	28	le voyage, les voyages	voy	
+1313	wallet	wallet	noun	A2	28	le portefeuille	arg	
+1314	wealth	wealth	noun	A2	28	la richesse	arg	
+1315	wisdom	wisdom	noun	A2	28	la sagesse	div	
+1316	account	account	noun	A2	28	le compte	arg	
+1317	athlete	athlete	noun	A2	28	l'athlète	sport	
+1318	balcony	balcony	noun	A2	28	le balcon	mais	
+1319	balloon	balloon	noun	A2	28	le ballon (de baudruche)	obj	
+1320	banking	banking	noun	A2	28	la banque (activité bancaire)	arg	
+1321	bargain	bargain	noun	A2	28	la bonne affaire	arg	
+1322	blanket	blanket	noun	A2	28	la couverture (de lit)	mais	
+1323	captain	captain	noun	A2	28	le capitaine	met	
+1324	chapter	chapter	noun	A2	28	le chapitre	eco	
+1325	citizen	citizen	noun	A2	28	le citoyen	div	
+1326	context	context	noun	A2	28	le contexte	div	
+1327	country	country	noun	A2	28	le pays	voy	
+1328	diamond	diamond	noun	A2	28	le diamant	vet	
+1329	dislike	dislike	noun	A2	28	l'aversion, ce qu'on n'aime pas	emo	
+1330	display	display	noun	A2	28	l'exposition, l'affichage	lois	
+1331	episode	episode	noun	A2	28	l'épisode	lois	
+1332	fashion	fashion	noun	A2	28	la mode	vet	
+1333	fiction	fiction	noun	A2	28	la fiction	eco	
+1334	fighter	fighter	noun	A2	28	le combattant	div	
+1335	fortune	fortune	noun	A2	28	la fortune, la chance	arg	
+1336	gallery	gallery	noun	A2	28	la galerie	lois	
+1337	handbag	handbag	noun	A2	28	le sac à main	vet	
+1338	heating	heating	noun	A2	28	le chauffage	mais	
+1339	highway	highway	noun	A2	28	l'autoroute	transp	US
+1340	journey	journey	noun	A2	28	le voyage, le trajet	voy	
+1341	kingdom	kingdom	noun	A2	28	le royaume	div	
+1342	learner	learner	noun	A2	28	l'apprenant	eco	
+1343	leisure	leisure	noun	A2	28	les loisirs	lois	
+1344	manager	manager	noun	A2	28	le directeur, le responsable	met	
+1345	painter	painter	noun	A2	28	le peintre	met	
+1346	passage	passage	noun	A2	28	le passage	div	
+1347	patient	patient	noun	A2	28	le patient	sante	
+1348	product	product	noun	A2	28	le produit	arg	
+1349	robbery	robbery	noun	A2	28	le vol (cambriolage)	div	
+1350	seafood	seafood	noun	A2	28	les fruits de mer	alim	
+1351	seaside	seaside	noun	A2	28	le bord de mer	nat	
+1352	shampoo	shampoo	noun	A2	28	le shampooing	mais	
+1353	society	society	noun	A2	28	la société	div	
+1354	soldier	soldier	noun	A2	28	le soldat	met	
+1355	stomach	stomach	noun	A2	28	l'estomac, le ventre	corps	
+1356	summary	summary	noun	A2	28	le résumé	eco	
+1357	tourist	tourist	noun	A2	28	le touriste	voy	
+1358	traffic	traffic	noun	A2	28	la circulation	transp	
+1359	village	village	noun	A2	28	le village	ville	
+1360	website	website	noun	A2	28	le site web	comm	
+1361	wedding	wedding	noun	A2	28	le mariage	fam	
+1362	writing	writing	noun	A2	28	l'écriture	eco	
+1363	accident	accident	noun	A2	28	l'accident	transp	
+1364	addition	addition	noun	A2	28	l'addition, l'ajout	nb	
+1365	ancestor	ancestor	noun	A2	28	l'ancêtre	fam	
+1366	audience	audience	noun	A2	28	le public, l'auditoire	lois	
+1367	cassette	cassette	noun	A2	28	la cassette	obj	
+1368	composer	composer	noun	A2	28	le compositeur	met	
+1369	creature	creature	noun	A2	28	la créature	ani	
+1370	customer	customer	noun	A2	28	le client	arg	
+1371	director	director	noun	A2	28	le directeur, le réalisateur	met	
+1372	elevator	elevator	noun	A2	28	l'ascenseur	mais	US
+1373	entrance	entrance	noun	A2	28	l'entrée	mais	
+1374	exercise	exercise	noun	A2	28	l'exercice	eco	
+1375	interest	interest	noun	A2	28	l'intérêt	div	
+1376	portrait	portrait	noun	A2	28	le portrait	lois	
+1377	research	research	noun	A2	29	la recherche	eco	
+1378	schedule	schedule	noun	A2	29	l'emploi du temps	date	
+1379	semester	semester	noun	A2	29	le semestre	eco	
+1380	software	software	noun	A2	29	le logiciel	comm	
+1381	strategy	strategy	noun	A2	29	la stratégie	div	
+1382	suitcase	suitcase	noun	A2	29	la valise	voy	
+1383	symphony	symphony	noun	A2	29	la symphonie	lois	
+1384	teenager	teenager	noun	A2	29	l'adolescent	fam	
+1385	training	training	noun	A2	29	la formation, l'entraînement	eco	
+1386	treasure	treasure	noun	A2	29	le trésor	div	
+1387	adjective	adjective	noun	A2	29	l'adjectif	eco	
+1388	advantage	advantage	noun	A2	29	l'avantage	div	
+1389	adventure	adventure	noun	A2	29	l'aventure	lois	
+1390	amusement	amusement	noun	A2	29	l'amusement	lois	
+1391	apartment	apartment	noun	A2	29	l'appartement	mais	US
+1392	astronaut	astronaut	noun	A2	29	l'astronaute	met	
+1393	cafeteria	cafeteria	noun	A2	29	la cafétéria, la cantine	eco	
+1394	cigarette	cigarette	noun	A2	29	la cigarette	sante	
+1395	container	container	noun	A2	29	le récipient, le conteneur	obj	
+1396	continent	continent	noun	A2	29	le continent	nat	
+1397	drugstore	drugstore	noun	A2	29	la pharmacie	ville	US
+1398	education	education	noun	A2	29	l'éducation, l'enseignement	eco	
+1399	emergency	emergency	noun	A2	29	l'urgence	sante	
+1400	escalator	escalator	noun	A2	29	l'escalator	ville	
+1401	fisherman	fisherman	noun	A2	29	le pêcheur	met	
+1402	furniture	furniture	noun	A2	29	les meubles	mais	
+1403	headphone	headphone	noun	A2	29	le casque, l'écouteur	obj	
+1404	invention	invention	noun	A2	29	l'invention	div	
+1405	knowledge	knowledge	noun	A2	29	la connaissance, le savoir	eco	
+1406	lifestyle	lifestyle	noun	A2	29	le mode de vie	div	
+1407	passenger	passenger	noun	A2	29	le passager	transp	
+1408	spaceship	spaceship	noun	A2	29	le vaisseau spatial	transp	
+1409	spaghetti	spaghetti	noun	A2	29	les spaghettis	alim	
+1410	statement	statement	noun	A2	29	la déclaration	comm	
+1411	superstar	superstar	noun	A2	29	la superstar	lois	
+1412	tradition	tradition	noun	A2	29	la tradition	div	
+1413	background	background	noun	A2	29	l'arrière-plan, le milieu (origine)	div	
+1414	blackboard	blackboard	noun	A2	29	le tableau noir	eco	
+1415	chimpanzee	chimpanzee	noun	A2	29	le chimpanzé	ani	
+1416	earthquake	earthquake	noun	A2	29	le tremblement de terre	nat	
+1417	exhibition	exhibition	noun	A2	29	l'exposition	lois	
+1418	friendship	friendship	noun	A2	29	l'amitié	emo	
+1419	government	government	noun	A2	29	le gouvernement	div	
+1420	instrument	instrument	noun	A2	29	l'instrument	lois	
+1421	photograph	photograph	noun	A2	29	la photographie (image)	lois	
+1422	population	population	noun	A2	29	la population	div	
+1423	production	production	noun	A2	29	la production	met	
+1424	schoolwork	schoolwork	noun	A2	29	le travail scolaire	eco	
+1425	sweetheart	sweetheart	noun	A2	29	le chéri, la chérie	fam	
+1426	university	university	noun	A2	29	l'université	eco	
+1427	vocabulary	vocabulary	noun	A2	29	le vocabulaire	eco	
+1428	wheelchair	wheelchair	noun	A2	29	le fauteuil roulant	sante	
+1429	advertising	advertising	noun	A2	29	la publicité (activité)	comm	
+1430	anniversary	anniversary	noun	A2	29	l'anniversaire (d'un événement)	lois	
+1431	appointment	appointment	noun	A2	29	le rendez-vous	date	
+1432	association	association	noun	A2	29	l'association	div	
+1433	businessman	businessman	noun	A2	29	l'homme d'affaires	met	
+1434	countryside	countryside	noun	A2	29	la campagne	nat	
+1435	personality	personality	noun	A2	29	la personnalité	emo	
+1436	photography	photography	noun	A2	29	la photographie (art)	lois	
+1437	punctuation	punctuation	noun	A2	29	la ponctuation	eco	
+1438	architecture	architecture	noun	A2	29	l'architecture	ville	
+1439	intelligence	intelligence	noun	A2	29	l'intelligence	div	
+1440	labour	labor/labour	noun	A2	29	le travail, la main-d'œuvre	met	
+1441	photographer	photographer	noun	A2	29	le photographe	met	
+1442	psychologist	psychologist	noun	A2	29	le psychologue	met	
+1443	refrigerator	refrigerator	noun	A2	29	le réfrigérateur	mais	
+1444	thunderstorm	thunderstorm	noun	A2	29	l'orage	meteo	
+1445	advertisement	advertisement	noun	A2	29	la publicité, l'annonce	comm	
+1446	entertainment	entertainment	noun	A2	29	le divertissement	lois	
+1447	pronunciation	pronunciation	noun	A2	29	la prononciation	eco	
+1448	colourful	colorful/colourful	adjective	A2	30	coloré	col	
+1449	traveller	traveler/traveller	noun	A2	30	le voyageur	voy	
+1450	hip-hop	hip hop/hip-hop/hiphop	noun	A2	30	le hip-hop	lois	
+1451	as	as	conjunction	A2	30	comme, alors que	gram	
+1452	ID	ID	noun	A2	30	la pièce d'identité	comm	
+1453	in	in	adverb	A2	30	à l'intérieur, chez soi	gram	
+1454	IT	IT	noun	A2	30	l'informatique	comm	
+1455	on	on	adverb	A2	30	allumé, en marche	gram	
+1456	PC	PC	noun	A2	30	l'ordinateur (PC)	obj	
+1457	so	so	adverb	A2	30	si, tellement	gram	
+1458	up	up	adverb	A2	30	debout, levé, en haut	gram	
+1459	air	air	noun	A2	30	l'air	nat	
+1460	all	all	adverb	A2	30	tout, complètement	gram	
+1461	bay	bay	noun	A2	30	la baie	nat	
+1462	beg	beg	verb	A2	30	supplier, mendier	verbe	
+1463	bug	bug	noun	A2	30	l'insecte, la bestiole, le bug	ani	
+1464	can	can	noun	A2	30	la boîte de conserve, la canette	alim	
+1465	cry	cry	verb	A2	30	pleurer	verbe	
+1466	die	die	verb	A2	30	mourir	verbe	
+1467	dry	dry	verb	A2	30	sécher	verbe	
+1468	end	end	verb	A2	30	finir, se terminer	verbe	
+1469	far	far	adverb	A2	30	loin	gram	
+1470	few	few	determiner	A2	30	peu de, quelques	gram	
+1471	fit	fit	adjective	A2	30	en forme	sante	
+1472	fix	fix	noun	A2	30	la solution, la réparation rapide	div	
+1473	fog	fog	noun	A2	30	le brouillard	meteo	
+1474	for	for	conjunction	A2	30	car (conjonction)	gram	
+1475	fry	fry	noun	A2	30	la frite	alim	US
+1476	gun	gun	noun	A2	30	le pistolet, le fusil	obj	SENS
+1477	ham	ham	noun	A2	30	le jambon	alim	
+1478	hey	hey	interjection	A2	30	hé !	comm	
+1479	hit	hit	verb	A2	30	frapper	verbe	
+1480	hug	hug	verb	A2	30	serrer dans ses bras	verbe	
+1481	ill	ill	adjective	A2	30	malade	sante	
+1482	jam	jam	noun	A2	30	la confiture, l'embouteillage	alim	
+1483	joy	joy	noun	A2	30	la joie	emo	
+1484	kit	kit	noun	A2	30	le kit, la tenue	obj	
+1485	lie	lie	verb	A2	30	mentir, être allongé	verbe	
+1486	lip	lip	noun	A2	30	la lèvre	corps	
+1487	lot	lot	noun	A2	30	le lot, le terrain	div	
+1488	low	low	adjective	A2	30	bas	adj	
+1489	low	low	adverb	A2	30	bas (voler bas)	gram	
+1490	mad	mad	adjective	A2	30	fou, furieux	emo	
+1491	max	max	noun	A2	30	le maximum	nb	
+1492	mix	mix	verb	A2	30	mélanger	verbe	
+1493	mug	mug	noun	A2	30	le mug, la grande tasse	mais	
+1494	net	net	adjective	A2	30	net (prix, poids)	arg	
+1495	oak	oak	noun	A2	30	le chêne	nat	
+1496	off	off	adverb	A2	30	parti, éteint	gram	
+1497	one	one	pronoun	A2	30	celui, celle (one)	gram	
+1498	own	own	pronoun	A2	30	le sien, à soi (on my own = seul)	gram	
+1499	pro	pro	noun	A2	30	le professionnel, le pro	met	
+1500	rap	rap	noun	A2	30	le rap	lois	
+1501	raw	raw	adjective	A2	30	cru	alim	
+1502	red	red	noun	A2	30	le rouge	col	
+1503	rob	rob	verb	A2	30	voler (cambrioler)	verbe	
+1504	set	set	noun	A2	30	l'ensemble, le jeu (set)	div	
+1505	sew	sew	verb	A2	30	coudre	verbe	
+1506	tip	tip	noun	A2	30	le pourboire, l'astuce, la pointe	div	
+1507	toe	toe	noun	A2	30	l'orteil	corps	
+1508	try	try	verb	A2	30	essayer	verbe	
+1509	use	use	noun	A2	30	l'utilisation	div	
+1510	wet	wet	adjective	A2	30	mouillé	adj	
+1511	aged	aged	adjective	A2	30	âgé de	adj	
+1512	back	back	adjective	A2	30	arrière, de derrière	adj	
+1513	bake	bake	verb	A2	30	faire cuire au four	verbe	
+1514	bank	bank	verb	A2	30	déposer à la banque	verbe	
+1515	base	base	noun	A2	30	la base	div	
+1516	bear	bear	verb	A2	30	supporter, porter	verbe	
+1517	been	been	be-verb	A2	30	été (participe de be)	gram	
+1518	belt	belt	noun	A2	31	la ceinture	vet	
+1519	bend	bend	verb	A2	31	plier, se pencher	verbe	
+1520	bite	bite	noun	A2	31	la morsure, la bouchée	div	
+1521	blow	blow	noun	A2	31	le coup	div	
+1522	boil	boil	verb	A2	31	bouillir, faire bouillir	verbe	
+1523	bulb	bulb	noun	A2	31	l'ampoule (lampe), le bulbe	mais	
+1524	burn	burn	noun	A2	31	la brûlure	sante	
+1525	bury	bury	verb	A2	31	enterrer	verbe	
+1526	call	call	verb	A2	31	appeler	verbe	
+1527	camp	camp	verb	A2	31	camper	verbe	
+1528	cent	cent	noun	A2	31	le centime, le cent	arg	
+1529	chat	chat	verb	A2	31	bavarder	verbe	
+1530	chef	chef	noun	A2	31	le chef cuisinier	met	
+1531	chin	chin	noun	A2	31	le menton	corps	
+1532	clue	clue	noun	A2	31	l'indice	div	
+1533	comb	comb	noun	A2	31	le peigne	obj	
+1534	copy	copy	verb	A2	31	copier	verbe	
+1535	cost	cost	noun	A2	31	le coût	arg	
+1536	cost	cost	verb	A2	31	coûter	verbe	
+1537	dead	dead	adjective	A2	31	mort	adj	
+1538	deep	deep	adverb	A2	31	profondément	gram	
+1539	done	done	do-verb	A2	31	fait (participe de do)	gram	
+1540	down	down	preposition	A2	31	en bas de, le long de	gram	
+1541	draw	draw	noun	A2	31	le match nul, le tirage au sort	sport	
+1542	drop	drop	noun	A2	31	la goutte, la baisse	div	
+1543	duck	duck	noun	A2	31	le canard	ani	
+1544	earn	earn	verb	A2	31	gagner (de l'argent)	verbe	
+1545	east	east	adjective	A2	31	de l'est	nat	
+1546	east	east	adverb	A2	31	vers l'est	nat	
+1547	east	east	noun	A2	31	l'est	nat	
+1548	envy	envy	noun	A2	31	l'envie, la jalousie	emo	
+1549	euro	euro	noun	A2	31	l'euro	arg	
+1550	even	even	adverb	A2	31	même (even)	gram	
+1551	ever	ever	adverb	A2	31	déjà (une fois), jamais (question)	gram	
+1552	exam	exam	noun	A2	31	l'examen	eco	
+1553	face	face	verb	A2	31	faire face à	verbe	
+1554	fact	fact	noun	A2	31	le fait	div	
+1555	fail	fail	verb	A2	31	échouer, rater	verbe	
+1556	fall	fall	verb	A2	31	tomber	verbe	
+1557	fear	fear	noun	A2	31	la peur	emo	
+1558	feel	feel	noun	A2	31	la sensation, l'impression	emo	
+1559	flea	flea	noun	A2	31	la puce (insecte)	ani	
+1560	fool	fool	noun	A2	31	l'idiot, l'imbécile	div	
+1561	fork	fork	noun	A2	31	la fourchette	mais	
+1562	free	free	adverb	A2	31	gratuitement	arg	
+1563	gold	gold	noun	A2	31	l'or	nat	
+1564	golf	golf	noun	A2	31	le golf	sport	
+1565	half	half	determiner	A2	31	la moitié de	gram	
+1566	half	half	pronoun	A2	31	la moitié	gram	
+1567	hand	hand	verb	A2	31	tendre, passer (à la main)	verbe	
+1568	harm	harm	verb	A2	31	faire du mal à	verbe	
+1569	hate	hate	verb	A2	31	détester	verbe	
+1570	head	head	verb	A2	31	se diriger vers	verbe	
+1571	heat	heat	noun	A2	31	la chaleur	meteo	
+1572	help	help	noun	A2	31	l'aide	div	
+1573	hero	hero	noun	A2	31	le héros	lois	
+1574	high	high	adverb	A2	31	haut (sauter haut)	gram	
+1575	hold	hold	verb	A2	31	tenir	verbe	
+1576	home	home	adverb	A2	31	à la maison	gram	
+1577	host	host	noun	A2	31	l'hôte, le présentateur	lois	
+1578	inch	inch	noun	A2	31	le pouce (unité de mesure)	nb	
+1579	joke	joke	noun	A2	31	la blague	lois	
+1580	kilo	kilo	noun	A2	31	le kilo	nb	
+1581	kind	kind	adjective	A2	31	gentil	adj	
+1582	lack	lack	noun	A2	31	le manque	div	
+1583	lake	lake	noun	A2	31	le lac	nat	
+1584	lamp	lamp	noun	A2	31	la lampe	mais	
+1585	land	land	verb	A2	31	atterrir	verbe	
+1586	last	last	determiner	A2	31	dernier	gram	
+1587	last	last	pronoun	A2	31	le dernier	gram	
+1588	lead	lead	noun	A2	31	la tête (en tête), l'exemple	div	
+1589	left	left	adverb	A2	32	à gauche	gram	
+1590	left	left	noun	A2	32	la gauche	div	
+1591	lend	lend	verb	A2	32	prêter	verbe	
+1592	less	less	adverb	A2	32	moins	gram	
+1593	less	less	determiner	A2	32	moins de	gram	
+1594	less	less	pronoun	A2	32	moins	gram	
+1595	load	load	noun	A2	32	la charge, le chargement	div	
+1596	long	long	adverb	A2	32	longtemps	gram	
+1597	lose	lose	verb	A2	32	perdre	verbe	
+1598	lost	lost	adjective	A2	32	perdu	adj	
+1599	mark	mark	noun	A2	32	la marque, la note	eco	
+1600	mark	mark	verb	A2	32	marquer, noter	verbe	
+1601	mean	mean	adjective	A2	32	méchant, radin	adj	
+1602	mind	mind	verb	A2	32	faire attention à, déranger	verbe	
+1603	mood	mood	noun	A2	32	l'humeur	emo	
+1604	most	most	adverb	A2	32	le plus	gram	
+1605	most	most	pronoun	A2	32	la plupart	gram	
+1606	move	move	verb	A2	32	bouger, déménager	verbe	
+1607	need	need	verb	A2	32	avoir besoin de	verbe	
+1608	next	next	adverb	A2	32	ensuite	gram	
+1609	next	next	determiner	A2	32	prochain	gram	
+1610	noon	noon	noun	A2	32	midi	date	
+1611	over	over	adverb	A2	32	fini, par-dessus	gram	
+1612	pack	pack	verb	A2	32	faire ses bagages, emballer	verbe	
+1613	park	park	verb	A2	32	se garer	verbe	
+1614	part	part	noun	A2	32	la partie	div	
+1615	pass	pass	noun	A2	32	le laissez-passer, la passe	sport	
+1616	pass	pass	verb	A2	32	passer, réussir (examen)	verbe	
+1617	pear	pear	noun	A2	32	la poire	alim	
+1618	pink	pink	noun	A2	32	le rose	col	
+1619	pity	pity	noun	A2	32	la pitié (what a pity = dommage)	emo	
+1620	plus	plus	preposition	A2	32	plus (addition)	nb	
+1621	post	post	verb	A2	32	poster, envoyer	verbe	
+1622	pour	pour	verb	A2	32	verser	verbe	
+1623	pull	pull	verb	A2	32	tirer	verbe	
+1624	quit	quit	verb	A2	32	arrêter, quitter	verbe	
+1625	rate	rate	noun	A2	32	le taux, le tarif	arg	
+1626	rent	rent	verb	A2	32	louer	verbe	
+1627	rock	rock	noun	A2	32	le rocher, le rock	nat	
+1628	roll	roll	noun	A2	32	le rouleau, le petit pain	alim	
+1629	root	root	noun	A2	32	la racine	nat	
+1630	ruin	ruin	verb	A2	32	ruiner, gâcher	verbe	
+1631	rush	rush	noun	A2	32	la ruée, la précipitation	div	
+1632	safe	safe	adjective	A2	32	en sécurité, sûr	adj	
+1633	sake	sake	noun	A2	32	l'intérêt (for the sake of = pour)	div	
+1634	seed	seed	noun	A2	32	la graine	nat	
+1635	seek	seek	verb	A2	32	chercher	verbe	
+1636	seem	seem	verb	A2	32	sembler	verbe	
+1637	send	send	verb	A2	32	envoyer	verbe	
+1638	shot	shot	noun	A2	32	le tir, le coup de feu	sport	
+1639	show	show	noun	A2	32	le spectacle, l'émission	lois	
+1640	shut	shut	verb	A2	32	fermer	verbe	
+1641	sink	sink	noun	A2	32	l'évier, le lavabo	mais	
+1642	slim	slim	adjective	A2	32	mince	adj	
+1643	snow	snow	verb	A2	32	neiger	meteo	
+1644	soap	soap	noun	A2	32	le savon	mais	
+1645	sock	sock	noun	A2	32	la chaussette	vet	
+1646	soft	soft	adjective	A2	32	doux, mou	adj	
+1647	step	step	noun	A2	32	le pas, l'étape	div	
+1648	such	such	determiner	A2	32	tel, telle	gram	
+1649	such	such	pronoun	A2	32	tel, ceux-là	gram	
+1650	suit	suit	noun	A2	32	le costume, le tailleur	vet	
+1651	suit	suit	verb	A2	32	aller bien à, convenir à	verbe	
+1652	sure	sure	adverb	A2	32	bien sûr	comm	
+1653	surf	surf	verb	A2	32	surfer	verbe	
+1654	tape	tape	noun	A2	32	le ruban adhésif, la cassette	obj	
+1655	tear	tear	noun	A2	32	la larme	emo	
+1656	text	text	verb	A2	32	envoyer un SMS	verbe	
+1657	tidy	tidy	adjective	A2	32	bien rangé	adj	
+1658	tidy	tidy	verb	A2	32	ranger	verbe	
+1659	till	till	preposition	A2	33	jusqu'à	gram	
+1660	tone	tone	noun	A2	33	le ton	comm	
+1661	tram	tram	noun	A2	33	le tramway	transp	
+1662	trap	trap	noun	A2	33	le piège	div	
+1663	tune	tune	noun	A2	33	l'air, la mélodie	lois	
+1664	unit	unit	noun	A2	33	l'unité	nb	
+1665	upon	upon	preposition	A2	33	sur (upon)	gram	
+1666	used	used	adjective	A2	33	d'occasion, habitué (used to)	adj	
+1667	view	view	noun	A2	33	la vue, l'avis	div	
+1668	wave	wave	noun	A2	33	la vague, le signe de la main	nat	
+1669	weak	weak	adjective	A2	33	faible	adj	
+1670	weep	weep	noun	A2	33	la crise de larmes	emo	
+1671	west	west	adjective	A2	33	de l'ouest	nat	
+1672	west	west	adverb	A2	33	vers l'ouest	nat	
+1673	west	west	noun	A2	33	l'ouest	nat	
+1674	whom	whom	pronoun	A2	33	qui (complément), que	gram	
+1675	wide	wide	adjective	A2	33	large	adj	
+1676	wide	wide	adverb	A2	33	grand ouvert	gram	
+1677	wild	wild	adjective	A2	33	sauvage	adj	
+1678	wise	wise	adjective	A2	33	sage	adj	
+1679	wish	wish	verb	A2	33	souhaiter	verbe	
+1680	wood	wood	noun	A2	33	le bois	nat	
+1681	yeah	yeah	adverb	A2	33	ouais	comm	
+1682	admit	admit	verb	A2	33	admettre, avouer	verbe	
+1683	adult	adult	adjective	A2	33	adulte	adj	
+1684	adult	adult	noun	A2	33	l'adulte	fam	
+1685	after	after	adverb	A2	33	après, ensuite	gram	
+1686	ahead	ahead	adverb	A2	33	en avant, devant	gram	
+1687	alarm	alarm	noun	A2	33	l'alarme, le réveil	obj	
+1688	alive	alive	adjective	A2	33	vivant	adj	
+1689	allow	allow	verb	A2	33	permettre	verbe	
+1690	alone	alone	adjective	A2	33	seul	adj	
+1691	along	along	preposition	A2	33	le long de	gram	
+1692	among	among	preposition	A2	33	parmi	gram	
+1693	annoy	annoy	verb	A2	33	agacer, embêter	verbe	
+1694	apart	apart	adverb	A2	33	à part, séparé	gram	
+1695	apply	apply	verb	A2	33	postuler, appliquer	verbe	
+1696	argue	argue	verb	A2	33	se disputer	verbe	
+1697	armed	armed	adjective	A2	33	armé	adj	
+1698	audio	audio	adjective	A2	33	audio	adj	
+1699	avoid	avoid	verb	A2	33	éviter	verbe	
+1700	awful	awful	adjective	A2	33	affreux	adj	
+1701	badly	badly	adverb	A2	33	mal	gram	
+1702	basic	basic	adjective	A2	33	de base	adj	
+1703	belly	belly	noun	A2	33	le ventre	corps	
+1704	blame	blame	verb	A2	33	reprocher, accuser	verbe	
+1705	blood	blood	noun	A2	33	le sang	corps	
+1706	bored	bored	adjective	A2	33	qui s'ennuie	emo	
+1707	brake	brake	noun	A2	33	le frein	transp	
+1708	brave	brave	adjective	A2	33	courageux	adj	
+1709	break	break	noun	A2	33	la pause, la récréation	eco	
+1710	brown	brown	noun	A2	33	le marron	col	
+1711	cause	cause	verb	A2	33	causer, provoquer	verbe	
+1712	chain	chain	noun	A2	33	la chaîne	obj	
+1713	cheap	cheap	adjective	A2	33	bon marché	arg	
+1714	check	check	verb	A2	33	vérifier	verbe	
+1715	cheek	cheek	noun	A2	33	la joue	corps	
+1716	cheer	cheer	verb	A2	33	acclamer, encourager	verbe	
+1717	chess	chess	noun	A2	33	les échecs	lois	
+1718	chest	chest	noun	A2	33	la poitrine, le coffre	corps	
+1719	chirp	chirp	noun	A2	33	le gazouillis	ani	
+1720	claim	claim	verb	A2	33	affirmer, réclamer	verbe	
+1721	clear	clear	adjective	A2	33	clair	adj	
+1722	click	click	verb	A2	33	cliquer	verbe	
+1723	climb	climb	verb	A2	33	grimper	verbe	
+1724	clone	clone	verb	A2	33	cloner	verbe	
+1725	clown	clown	noun	A2	33	le clown	lois	
+1726	coast	coast	noun	A2	33	la côte	nat	
+1727	comic	comic	adjective	A2	33	comique	adj	
+1728	comic	comic	noun	A2	33	la bande dessinée	lois	
+1729	count	count	verb	A2	33	compter	verbe	
+1730	cover	cover	verb	A2	34	couvrir	verbe	
+1731	crazy	crazy	adjective	A2	34	fou	adj	
+1732	cream	cream	adjective	A2	34	crème (couleur)	col	
+1733	crisp	crisp	noun	A2	34	la chips	alim	
+1734	cross	cross	verb	A2	34	traverser	verbe	
+1735	crown	crown	noun	A2	34	la couronne	obj	
+1736	curry	curry	noun	A2	34	le curry	alim	
+1737	daily	daily	adjective	A2	34	quotidien	adj	
+1738	daily	daily	adverb	A2	34	tous les jours	date	
+1739	death	death	noun	A2	34	la mort	div	
+1740	disco	disco	noun	A2	34	la discothèque	lois	
+1741	dizzy	dizzy	adjective	A2	34	pris de vertige	sante	
+1742	doubt	doubt	noun	A2	34	le doute	emo	
+1743	dream	dream	verb	A2	34	rêver	verbe	
+1744	dress	dress	verb	A2	34	s'habiller	verbe	
+1745	drive	drive	verb	A2	34	conduire	verbe	
+1746	early	early	adjective	A2	34	matinal, en avance	adj	
+1747	email	email	verb	A2	34	envoyer un e-mail	verbe	
+1748	empty	empty	adjective	A2	34	vide	adj	
+1749	enter	enter	verb	A2	34	entrer	verbe	
+1750	error	error	noun	A2	34	l'erreur	div	
+1751	exist	exist	verb	A2	34	exister	verbe	
+1752	extra	extra	adjective	A2	34	supplémentaire	adj	
+1753	extra	extra	adverb	A2	34	en plus	gram	
+1754	fancy	fancy	adjective	A2	34	chic, raffiné	adj	
+1755	fault	fault	noun	A2	34	la faute	div	
+1756	final	final	adjective	A2	34	final, dernier	adj	
+1757	final	final	noun	A2	34	la finale	sport	
+1758	force	force	noun	A2	34	la force	div	
+1759	frame	frame	noun	A2	34	le cadre	obj	
+1760	frank	frank	adjective	A2	34	franc, sincère	adj	
+1761	fresh	fresh	adjective	A2	34	frais	alim	
+1762	fried	fried	adjective	A2	34	frit	alim	
+1763	front	front	noun	A2	34	l'avant, le devant	div	
+1764	fully	fully	adverb	A2	34	entièrement	gram	
+1765	given	given	adjective	A2	34	donné, fixé	adj	
+1766	globe	globe	noun	A2	34	le globe	nat	
+1767	grace	grace	noun	A2	34	la grâce	div	
+1768	green	green	noun	A2	34	le vert	col	
+1769	honey	honey	noun	A2	34	le miel	alim	
+1770	human	human	adjective	A2	34	humain	adj	
+1771	hurry	hurry	verb	A2	34	se dépêcher	verbe	
+1772	image	image	noun	A2	34	l'image	lois	
+1773	inner	inner	adjective	A2	34	intérieur	adj	
+1774	jelly	jelly	noun	A2	34	la gelée	alim	
+1775	knock	knock	noun	A2	34	le coup (à la porte)	div	
+1776	least	least	determiner	A2	34	le moins de	gram	
+1777	lemon	lemon	noun	A2	34	le citron	alim	
+1778	level	level	noun	A2	34	le niveau	div	
+1779	local	local	adjective	A2	34	local	adj	
+1780	loose	loose	adjective	A2	34	lâche, ample	adj	
+1781	lyric	lyric	adjective	A2	34	lyrique	adj	
+1782	magic	magic	adjective	A2	34	magique	adj	
+1783	magic	magic	noun	A2	34	la magie	lois	
+1784	major	major	adjective	A2	34	majeur, principal	adj	
+1785	marry	marry	verb	A2	34	épouser, se marier	verbe	
+1786	medal	medal	noun	A2	34	la médaille	sport	
+1787	melon	melon	noun	A2	34	le melon	alim	
+1788	metal	metal	noun	A2	34	le métal	nat	
+1789	might	might	modal auxiliary	A2	34	pourrait (possibilité)	gram	
+1790	model	model	noun	A2	34	le modèle, la maquette	div	
+1791	noisy	noisy	adjective	A2	34	bruyant	adj	
+1792	north	north	adjective	A2	34	du nord	nat	
+1793	north	north	adverb	A2	34	vers le nord	nat	
+1794	north	north	noun	A2	34	le nord	nat	
+1795	offer	offer	noun	A2	34	l'offre	arg	
+1796	offer	offer	verb	A2	34	offrir, proposer	verbe	
+1797	onion	onion	noun	A2	34	l'oignon	alim	
+1798	order	order	verb	A2	34	commander, ordonner	verbe	
+1799	other	other	pronoun	A2	34	l'autre	gram	
+1800	pasta	pasta	noun	A2	35	les pâtes	alim	
+1801	pence	pence	noun	A2	35	les pence (monnaie)	arg	
+1802	pilot	pilot	noun	A2	35	le pilote	met	
+1803	plant	plant	noun	A2	35	la plante	nat	
+1804	point	point	verb	A2	35	montrer du doigt	verbe	
+1805	power	power	noun	A2	35	le pouvoir, l'énergie	div	
+1806	pride	pride	noun	A2	35	la fierté	emo	
+1807	print	print	verb	A2	35	imprimer	verbe	
+1808	queen	queen	noun	A2	35	la reine	div	
+1809	quick	quick	adjective	A2	35	rapide	adj	
+1810	quite	quite	adverb	A2	35	assez, plutôt	gram	
+1811	raise	raise	verb	A2	35	lever, élever	verbe	
+1812	range	range	noun	A2	35	la gamme, la portée	div	
+1813	reach	reach	verb	A2	35	atteindre	verbe	
+1814	refer	refer	verb	A2	35	faire référence à	verbe	
+1815	relax	relax	verb	A2	35	se détendre	verbe	
+1816	reply	reply	noun	A2	35	la réponse	comm	
+1817	right	right	noun	A2	35	le droit, la droite	div	
+1818	roast	roast	verb	A2	35	rôtir	verbe	
+1819	robin	robin	noun	A2	35	le rouge-gorge	ani	
+1820	round	round	adverb	A2	35	autour, en rond	gram	
+1821	royal	royal	adjective	A2	35	royal	adj	
+1822	rugby	rugby	noun	A2	35	le rugby	sport	
+1823	sadly	sadly	adverb	A2	35	malheureusement, tristement	gram	
+1824	sandy	sandy	adjective	A2	35	sablonneux	nat	
+1825	sauce	sauce	noun	A2	35	la sauce	alim	
+1826	scale	scale	noun	A2	35	l'échelle, la balance	nb	
+1827	scarf	scarf	noun	A2	35	l'écharpe	vet	
+1828	screw	screw	noun	A2	35	la vis	obj	
+1829	sense	sense	noun	A2	35	le sens	div	
+1830	serve	serve	verb	A2	35	servir	verbe	
+1831	shade	shade	noun	A2	35	l'ombre, la nuance	nat	
+1832	shall	shall	modal auxiliary	A2	35	(proposition) Shall we go? = On y va ?	gram	
+1833	shape	shape	noun	A2	35	la forme	nb	
+1834	share	share	noun	A2	35	la part	div	
+1835	shell	shell	noun	A2	35	le coquillage, la coquille	nat	
+1836	shine	shine	verb	A2	35	briller	verbe	
+1837	shock	shock	noun	A2	35	le choc	emo	
+1838	shoot	shoot	verb	A2	35	tirer (arme), tourner (film)	verbe	
+1839	shore	shore	noun	A2	35	le rivage	nat	
+1840	shout	shout	noun	A2	35	le cri	comm	
+1841	silly	silly	adjective	A2	35	bête, idiot	adj	
+1842	since	since	preposition	A2	35	depuis	gram	
+1843	skate	skate	noun	A2	35	le patin	sport	
+1844	slide	slide	noun	A2	35	le toboggan, la diapositive	lois	
+1845	smoke	smoke	verb	A2	35	fumer	verbe	
+1846	snack	snack	noun	A2	35	l'en-cas, le goûter	alim	
+1847	sound	sound	noun	A2	35	le son	div	
+1848	sound	sound	verb	A2	35	sembler (à l'oreille), sonner	verbe	
+1849	south	south	adjective	A2	35	du sud	nat	
+1850	south	south	adverb	A2	35	vers le sud	nat	
+1851	south	south	noun	A2	35	le sud	nat	
+1852	space	space	noun	A2	35	l'espace, la place	nat	
+1853	speed	speed	noun	A2	35	la vitesse	transp	
+1854	spell	spell	verb	A2	35	épeler	verbe	
+1855	spill	spill	verb	A2	35	renverser (un liquide)	verbe	
+1856	split	split	adjective	A2	35	fendu, divisé	adj	
+1857	spoon	spoon	noun	A2	35	la cuillère	mais	
+1858	staff	staff	noun	A2	35	le personnel	met	
+1859	stamp	stamp	noun	A2	35	le timbre	comm	
+1860	stand	stand	verb	A2	35	être debout, supporter	verbe	
+1861	state	state	noun	A2	35	l'État, l'état	div	
+1862	steal	steal	verb	A2	35	voler (dérober)	verbe	
+1863	still	still	adverb	A2	35	encore, toujours	gram	
+1864	stuff	stuff	noun	A2	35	les trucs, les affaires	obj	
+1865	style	style	noun	A2	35	le style	vet	
+1866	sweat	sweat	verb	A2	35	transpirer	verbe	
+1867	sweet	sweet	noun	A2	35	le bonbon, le dessert	alim	
+1868	third	third	adjective	A2	35	troisième	adj	
+1869	throw	throw	verb	A2	35	lancer, jeter	verbe	
+1870	track	track	noun	A2	35	la piste, la voie	sport	
+1871	train	train	verb	A2	36	s'entraîner, former	verbe	
+1872	trick	trick	noun	A2	36	le tour, la ruse	lois	
+1873	truly	truly	adverb	A2	36	vraiment, sincèrement	gram	
+1874	trust	trust	verb	A2	36	faire confiance à	verbe	
+1875	truth	truth	noun	A2	36	la vérité	div	
+1876	twice	twice	adverb	A2	36	deux fois	gram	
+1877	upset	upset	adjective	A2	36	contrarié, bouleversé	emo	
+1878	usual	usual	adjective	A2	36	habituel	adj	
+1879	value	value	noun	A2	36	la valeur	arg	
+1880	voice	voice	noun	A2	36	la voix	corps	
+1881	weigh	weigh	verb	A2	36	peser	verbe	
+1882	while	while	conjunction	A2	36	pendant que	gram	
+1883	whole	whole	adjective	A2	36	entier	adj	
+1884	windy	windy	adjective	A2	36	venteux, il y a du vent	meteo	
+1885	worry	worry	verb	A2	36	s'inquiéter	verbe	
+1886	worse	worse	adjective	A2	36	pire	adj	
+1887	worse	worse	adverb	A2	36	plus mal	gram	
+1888	worst	worst	adjective	A2	36	le pire	adj	
+1889	wrong	wrong	adverb	A2	36	mal, de travers	gram	
+1890	youth	youth	noun	A2	36	la jeunesse	fam	
+1891	abroad	abroad	adverb	A2	36	à l'étranger	voy	
+1892	accept	accept	verb	A2	36	accepter	verbe	
+1893	across	across	adverb	A2	36	de l'autre côté, en travers	gram	
+1894	across	across	preposition	A2	36	à travers, de l'autre côté de	gram	
+1895	adjust	adjust	verb	A2	36	ajuster, régler	verbe	
+1896	admire	admire	verb	A2	36	admirer	verbe	
+1897	advice	advice	noun	A2	36	les conseils	comm	
+1898	advise	advise	verb	A2	36	conseiller	verbe	
+1899	amused	amused	adjective	A2	36	amusé	emo	
+1900	anyway	anyway	adverb	A2	36	de toute façon	gram	
+1901	appear	appear	verb	A2	36	apparaître	verbe	
+1902	around	around	adverb	A2	36	autour, dans les environs	gram	
+1903	asleep	asleep	adjective	A2	36	endormi	adj	
+1904	attack	attack	verb	A2	36	attaquer	verbe	
+1905	before	before	conjunction	A2	36	avant que	gram	
+1906	belong	belong	verb	A2	36	appartenir	verbe	
+1907	better	better	adverb	A2	36	mieux	gram	
+1908	beyond	beyond	preposition	A2	36	au-delà de	gram	
+1909	blonde	blonde	adjective	A2	36	blond	adj	
+1910	boiled	boiled	adjective	A2	36	bouilli, à la coque	alim	
+1911	bother	bother	verb	A2	36	déranger, embêter	verbe	
+1912	breeze	breeze	noun	A2	36	la brise	meteo	
+1913	carrot	carrot	noun	A2	36	la carotte	alim	
+1914	castle	castle	noun	A2	36	le château	ville	
+1915	cereal	cereal	noun	A2	36	les céréales	alim	
+1916	chance	chance	noun	A2	36	la chance, l'occasion	div	
+1917	cheque	cheque	noun	A2	36	le chèque	arg	
+1918	choice	choice	noun	A2	36	le choix	div	
+1919	column	column	noun	A2	36	la colonne	eco	
+1920	common	common	adjective	A2	36	commun, courant	adj	
+1921	cooker	cooker	noun	A2	36	la cuisinière	mais	
+1922	cooler	cooler	noun	A2	36	la glacière	obj	
+1923	create	create	verb	A2	36	créer	verbe	
+1924	decide	decide	verb	A2	36	décider	verbe	
+1925	deeply	deeply	adverb	A2	36	profondément	gram	
+1926	degree	degree	noun	A2	36	le degré, le diplôme	eco	
+1927	depend	depend	verb	A2	36	dépendre	verbe	
+1928	desert	desert	noun	A2	36	le désert	nat	
+1929	detail	detail	noun	A2	36	le détail	div	
+1930	direct	direct	adjective	A2	36	direct	adj	
+1931	divide	divide	verb	A2	36	diviser	verbe	
+1932	double	double	adjective	A2	36	double	adj	
+1933	drawer	drawer	noun	A2	36	le tiroir	mais	
+1934	during	during	preposition	A2	36	pendant	gram	
+1935	easily	easily	adverb	A2	36	facilement	gram	
+1936	effect	effect	noun	A2	36	l'effet	div	
+1937	effort	effort	noun	A2	36	l'effort	div	
+1938	either	either	conjunction	A2	36	soit… soit, ou	gram	
+1939	ending	ending	noun	A2	36	la fin (d'une histoire)	eco	
+1940	enough	enough	adverb	A2	36	assez	gram	
+1941	enough	enough	determiner	A2	36	assez de	gram	
+1942	enough	enough	pronoun	A2	37	assez	gram	
+1943	escape	escape	noun	A2	37	l'évasion, la fuite	div	
+1944	except	except	conjunction	A2	37	sauf que	gram	
+1945	except	except	preposition	A2	37	sauf	gram	
+1946	expect	expect	verb	A2	37	s'attendre à	verbe	
+1947	fairly	fairly	adverb	A2	37	assez, plutôt	gram	
+1948	female	female	adjective	A2	37	féminin, femelle	adj	
+1949	figure	figure	noun	A2	37	le chiffre, la silhouette	nb	
+1950	figure	figure	verb	A2	37	penser, comprendre (figure out)	verbe	
+1951	folder	folder	noun	A2	37	le dossier	eco	
+1952	follow	follow	verb	A2	37	suivre	verbe	
+1953	forbid	forbid	verb	A2	37	interdire	verbe	
+1954	forest	forest	noun	A2	37	la forêt	nat	
+1955	freeze	freeze	verb	A2	37	geler	verbe	
+1956	fridge	fridge	noun	A2	37	le frigo	mais	
+1957	garage	garage	noun	A2	37	le garage	mais	
+1958	garlic	garlic	noun	A2	37	l'ail	alim	
+1959	gather	gather	verb	A2	37	rassembler	verbe	
+1960	gentle	gentle	adjective	A2	37	doux, délicat	adj	
+1961	golden	golden	adjective	A2	37	doré	col	
+1962	granny	granny	noun	A2	37	mamie	fam	
+1963	greedy	greedy	adjective	A2	37	gourmand, avide	adj	
+1964	handle	handle	noun	A2	37	la poignée	obj	
+1965	hardly	hardly	adverb	A2	37	à peine	gram	
+1966	hiking	hiking	noun	A2	37	la randonnée	lois	
+1967	hockey	hockey	noun	A2	37	le hockey	sport	
+1968	horror	horror	noun	A2	37	l'horreur	emo	
+1969	impact	impact	noun	A2	37	l'impact	div	
+1970	indeed	indeed	adverb	A2	37	en effet	gram	
+1971	indoor	indoor	adjective	A2	37	d'intérieur, couvert	adj	
+1972	injure	injure	verb	A2	37	blesser	verbe	
+1973	insect	insect	noun	A2	37	l'insecte	ani	
+1974	inside	inside	adverb	A2	37	dedans	gram	
+1975	invade	invade	verb	A2	37	envahir	verbe	
+1976	invent	invent	verb	A2	37	inventer	verbe	
+1977	invite	invite	verb	A2	37	inviter	verbe	
+1978	itself	itself	pronoun	A2	37	lui-même, elle-même	gram	
+1979	junior	junior	adjective	A2	37	junior, cadet	adj	
+1980	kindly	kindly	adjective	A2	37	aimable	adj	
+1981	latest	latest	adjective	A2	37	dernier, le plus récent	adj	
+1982	latter	latter	adverb	A2	37	ce dernier	gram	
+1983	latter	latter	pronoun	A2	37	le second (des deux)	gram	
+1984	likely	likely	adjective	A2	37	probable	adj	
+1985	lively	lively	adjective	A2	37	vivant, animé	adj	
+1986	loudly	loudly	adverb	A2	37	fort, bruyamment	gram	
+1987	mainly	mainly	adverb	A2	37	principalement	gram	
+1988	manage	manage	verb	A2	37	réussir à, gérer	verbe	
+1989	manner	manner	noun	A2	37	la manière	div	
+1990	market	market	noun	A2	37	le marché	ville	
+1991	matter	matter	verb	A2	37	compter, avoir de l'importance	verbe	
+1992	member	member	noun	A2	37	le membre	div	
+1993	method	method	noun	A2	37	la méthode	div	
+1994	midday	midday	noun	A2	37	midi	date	
+1995	middle	middle	noun	A2	37	le milieu	div	
+1996	mirror	mirror	noun	A2	37	le miroir	mais	
+1997	mobile	mobile	adjective	A2	37	mobile	adj	
+1998	modern	modern	adjective	A2	37	moderne	adj	
+1999	mosque	mosque	noun	A2	37	la mosquée	ville	
+2000	mostly	mostly	adverb	A2	37	surtout, la plupart du temps	gram	
+2001	Ms	Ms./Ms	noun	A2	37	Madame (sans préciser si mariée)	comm	
+2002	myself	myself	pronoun	A2	37	moi-même	gram	
+2003	napkin	napkin	noun	A2	37	la serviette (de table)	mais	
+2004	native	native	adjective	A2	37	natal, maternel (langue)	adj	
+2005	nearly	nearly	adverb	A2	37	presque	gram	
+2006	no one	no one	pronoun	A2	37	personne (no one)	gram	
+2007	nobody	nobody	pronoun	A2	37	personne	gram	
+2008	normal	normal	adjective	A2	37	normal	adj	
+2009	notice	notice	noun	A2	37	l'avis, l'affiche	comm	
+2010	online	online	adjective	A2	37	en ligne	comm	
+2011	online	online	adverb	A2	37	en ligne	comm	
+2012	oppose	oppose	verb	A2	38	s'opposer à	verbe	
+2013	out of	out of	preposition	A2	38	hors de	gram	
+2014	partly	partly	adverb	A2	38	en partie	gram	
+2015	pepper	pepper	noun	A2	38	le poivre, le poivron	alim	
+2016	petrol	petrol	noun	A2	38	l'essence	transp	
+2017	plural	plural	noun	A2	38	le pluriel	eco	
+2018	police	police	noun	A2	38	la police	met	
+2019	polite	polite	adjective	A2	38	poli	adj	
+2020	prefer	prefer	verb	A2	38	préférer	verbe	
+2021	pretty	pretty	adverb	A2	38	plutôt, assez	gram	
+2022	proper	proper	adjective	A2	38	convenable, vrai	adj	
+2023	purple	purple	adjective	A2	38	violet	col	
+2024	pursue	pursue	verb	A2	38	poursuivre	verbe	
+2025	racket	racket	noun	A2	38	la raquette	sport	
+2026	rather	rather	adverb	A2	38	plutôt	gram	
+2027	rating	rating	noun	A2	38	la note, l'évaluation	div	
+2028	recent	recent	adjective	A2	38	récent	adj	
+2029	record	record	verb	A2	38	enregistrer	verbe	
+2030	regret	regret	verb	A2	38	regretter	verbe	
+2031	remain	remain	verb	A2	38	rester, demeurer	verbe	
+2032	remind	remind	verb	A2	38	rappeler (à quelqu'un)	verbe	
+2033	remote	remote	adjective	A2	38	éloigné, isolé	adj	
+2034	repair	repair	verb	A2	38	réparer	verbe	
+2035	report	report	noun	A2	38	le rapport, le bulletin	eco	
+2036	retire	retire	verb	A2	38	prendre sa retraite	verbe	
+2037	return	return	noun	A2	38	le retour	voy	
+2038	return	return	verb	A2	38	revenir, rendre	verbe	
+2039	reveal	reveal	verb	A2	38	révéler	verbe	
+2040	runner	runner	noun	A2	38	le coureur	sport	
+2041	scream	scream	noun	A2	38	le hurlement	emo	
+2042	script	script	noun	A2	38	le script, le scénario	lois	
+2043	search	search	noun	A2	38	la recherche	div	
+2044	second	second	noun	A2	38	la seconde	date	
+2045	second	second	pronoun	A2	38	le second	gram	
+2046	secret	secret	noun	A2	38	le secret	div	
+2047	senior	senior	adjective	A2	38	aîné, supérieur	adj	
+2048	senior	senior	noun	A2	38	le senior, la personne âgée	fam	
+2049	shadow	shadow	noun	A2	38	l'ombre	nat	
+2050	silver	silver	adjective	A2	38	argenté, en argent	col	
+2051	silver	silver	noun	A2	38	l'argent (métal)	nat	
+2052	simple	simple	adjective	A2	38	simple	adj	
+2053	simply	simply	adverb	A2	38	simplement	gram	
+2054	single	single	adjective	A2	38	seul, célibataire	adj	
+2055	sleepy	sleepy	adjective	A2	38	qui a sommeil	emo	
+2056	slowly	slowly	adverb	A2	38	lentement	gram	
+2057	smooth	smooth	adjective	A2	38	lisse	adj	
+2058	softly	softly	adverb	A2	38	doucement	gram	
+2059	source	source	noun	A2	38	la source	div	
+2060	splash	splash	verb	A2	38	éclabousser	verbe	
+2061	spread	spread	noun	A2	38	la propagation, la pâte à tartiner	div	
+2062	square	square	adjective	A2	38	carré	nb	
+2063	square	square	noun	A2	38	le carré, la place	nb	
+2064	strike	strike	noun	A2	38	la grève, le coup	div	
+2065	string	string	noun	A2	38	la ficelle, la corde (instrument)	obj	
+2066	sudden	sudden	adjective	A2	38	soudain	adj	
+2067	supper	supper	noun	A2	38	le souper, le dîner	alim	
+2068	symbol	symbol	noun	A2	38	le symbole	div	
+2069	system	system	noun	A2	38	le système	div	
+2070	talent	talent	noun	A2	38	le talent	div	
+2071	target	target	noun	A2	38	la cible, l'objectif	div	
+2072	theirs	theirs	pronoun	A2	38	le leur, les leurs	gram	
+2073	though	though	conjunction	A2	38	bien que	gram	
+2074	tights	tights	noun	A2	38	le collant	vet	
+2075	uneasy	uneasy	adjective	A2	38	mal à l'aise	emo	
+2076	unfair	unfair	adjective	A2	38	injuste	adj	
+2077	unlike	unlike	adjective	A2	38	différent de	adj	
+2078	useful	useful	adjective	A2	38	utile	adj	
+2079	valley	valley	noun	A2	38	la vallée	nat	
+2080	violin	violin	noun	A2	38	le violon	lois	
+2081	wander	wander	verb	A2	38	errer, se promener	verbe	
+2082	weekly	weekly	adjective	A2	38	hebdomadaire	adj	
+2083	weekly	weekly	adverb	A2	39	chaque semaine	date	
+2084	weight	weight	noun	A2	39	le poids	nb	
+2085	widely	widely	adverb	A2	39	largement	gram	
+2086	winner	winner	noun	A2	39	le gagnant	sport	
+2087	within	within	preposition	A2	39	à l'intérieur de, en moins de	gram	
+2088	wonder	wonder	verb	A2	39	se demander	verbe	
+2089	wooden	wooden	adjective	A2	39	en bois	adj	
+2090	ability	ability	noun	A2	39	la capacité	div	
+2091	achieve	achieve	verb	A2	39	accomplir, réussir	verbe	
+2092	against	against	preposition	A2	39	contre	gram	
+2093	alright	alright	adjective	A2	39	bien, correct	adj	
+2094	alright	alright	adverb	A2	39	d'accord	comm	
+2095	ancient	ancient	adjective	A2	39	ancien, antique	adj	
+2096	angrily	angrily	adverb	A2	39	avec colère	gram	
+2097	another	another	pronoun	A2	39	un autre	gram	
+2098	anxious	anxious	adjective	A2	39	anxieux, inquiet	emo	
+2099	anymore	anymore	adverb	A2	39	ne… plus	gram	
+2100	attempt	attempt	noun	A2	39	la tentative	div	
+2101	average	average	adjective	A2	39	moyen	adj	
+2102	average	average	noun	A2	39	la moyenne	nb	
+2103	battery	battery	noun	A2	39	la pile, la batterie	obj	
+2104	besides	besides	adverb	A2	39	en plus, d'ailleurs	gram	
+2105	camping	camping	noun	A2	39	le camping	voy	
+2106	capital	capital	noun	A2	39	la capitale, le capital	voy	
+2107	century	century	noun	A2	39	le siècle	date	
+2108	certain	certain	adjective	A2	39	certain	adj	
+2109	classic	classic	adjective	A2	39	classique	adj	
+2110	cleaner	cleaner	noun	A2	39	l'agent d'entretien, le produit nettoyant	met	
+2111	clearly	clearly	adverb	A2	39	clairement	gram	
+2112	company	company	noun	A2	39	l'entreprise, la compagnie	met	
+2113	compare	compare	verb	A2	39	comparer	verbe	
+2114	concern	concern	noun	A2	39	l'inquiétude, la préoccupation	emo	
+2115	confuse	confuse	verb	A2	39	embrouiller, confondre	verbe	
+2116	consist	consist	verb	A2	39	consister	verbe	
+2117	contact	contact	noun	A2	39	le contact	comm	
+2118	contact	contact	verb	A2	39	contacter	verbe	
+2119	control	control	noun	A2	39	le contrôle	div	
+2120	cooking	cooking	noun	A2	39	la cuisine (activité)	alim	
+2121	cricket	cricket	noun	A2	39	le cricket, le grillon	sport	
+2122	crowded	crowded	adjective	A2	39	bondé	adj	
+2123	cycling	cycling	noun	A2	39	le cyclisme	sport	
+2124	dentist	dentist	noun	A2	39	le dentiste	met	
+2125	dessert	dessert	noun	A2	39	le dessert	alim	
+2126	destroy	destroy	verb	A2	39	détruire	verbe	
+2127	develop	develop	verb	A2	39	développer	verbe	
+2128	disturb	disturb	verb	A2	39	déranger	verbe	
+2129	drawing	drawing	noun	A2	39	le dessin	lois	
+2130	dressed	dressed	adjective	A2	39	habillé	vet	
+2131	earring	earring	noun	A2	39	la boucle d'oreille	vet	
+2132	elderly	elderly	adjective	A2	39	âgé	adj	
+2133	exactly	exactly	adverb	A2	39	exactement	gram	
+2134	explain	explain	verb	A2	39	expliquer	verbe	
+2135	explore	explore	verb	A2	39	explorer	verbe	
+2136	express	express	noun	A2	39	l'express (train, bus)	transp	
+2137	feather	feather	noun	A2	39	la plume	ani	
+2138	feature	feature	noun	A2	39	la caractéristique	div	
+2139	finally	finally	adverb	A2	39	enfin, finalement	gram	
+2140	forever	forever	adverb	A2	39	pour toujours	gram	
+2141	forward	forward	adverb	A2	39	en avant	gram	
+2142	freedom	freedom	noun	A2	39	la liberté	div	
+2143	further	further	adjective	A2	39	supplémentaire, plus éloigné	adj	
+2144	greatly	greatly	adverb	A2	39	grandement	gram	
+2145	grilled	grilled	adjective	A2	39	grillé	alim	
+2146	happily	happily	adverb	A2	39	joyeusement	gram	
+2147	harmful	harmful	adjective	A2	39	nocif	adj	
+2148	harmony	harmony	noun	A2	39	l'harmonie	div	
+2149	harvest	harvest	noun	A2	39	la récolte	nat	
+2150	heavily	heavily	adverb	A2	39	lourdement, fortement	gram	
+2151	helpful	helpful	adjective	A2	39	serviable, utile	adj	
+2152	herself	herself	pronoun	A2	39	elle-même	gram	
+2153	himself	himself	pronoun	A2	40	lui-même	gram	
+2154	however	however	adverb	A2	40	cependant	gram	
+2155	hundred	hundred	number	A2	40	cent	nb	
+2156	ID card	ID card	noun	A2	40	la carte d'identité	comm	
+2157	illegal	illegal	adjective	A2	40	illégal	adj	
+2158	impress	impress	verb	A2	40	impressionner	verbe	
+2159	improve	improve	verb	A2	40	améliorer	verbe	
+2160	include	include	verb	A2	40	inclure	verbe	
+2161	instant	instant	adjective	A2	40	instantané	adj	
+2162	instead	instead	adverb	A2	40	à la place	gram	
+2163	leather	leather	noun	A2	40	le cuir	vet	
+2164	liberty	liberty	noun	A2	40	la liberté	div	
+2165	logical	logical	adjective	A2	40	logique	adj	
+2166	luckily	luckily	adverb	A2	40	heureusement	gram	
+2167	make-up	make-up	noun	A2	40	le maquillage	vet	
+2168	married	married	adjective	A2	40	marié	fam	
+2169	meaning	meaning	noun	A2	40	le sens, la signification	eco	
+2170	medical	medical	adjective	A2	40	médical	sante	
+2171	mention	mention	noun	A2	40	la mention	comm	
+2172	million	million	number	A2	40	un million	nb	
+2173	missing	missing	adjective	A2	40	manquant, disparu	adj	
+2174	mistake	mistake	noun	A2	40	l'erreur	div	
+2175	musical	musical	adjective	A2	40	musical	lois	
+2176	mystery	mystery	noun	A2	40	le mystère	div	
+2177	natural	natural	adjective	A2	40	naturel	adj	
+2178	nervous	nervous	adjective	A2	40	nerveux	emo	
+2179	next to	next to	preposition	A2	40	à côté de	gram	
+2180	Olympic	Olympic	adjective	A2	40	olympique	sport	
+2181	operate	operate	verb	A2	40	faire fonctionner, opérer	verbe	
+2182	opinion	opinion	noun	A2	40	l'opinion, l'avis	comm	
+2183	outside	outside	preposition	A2	40	en dehors de, devant	gram	
+2184	pacific	pacific	adjective	A2	40	pacifique	adj	
+2185	perfect	perfect	adjective	A2	40	parfait	adj	
+2186	perform	perform	verb	A2	40	jouer, se produire (sur scène)	verbe	
+2187	perfume	perfume	noun	A2	40	le parfum	vet	
+2188	perhaps	perhaps	adverb	A2	40	peut-être	gram	
+2189	pilgrim	pilgrim	noun	A2	40	le pèlerin	div	
+2190	plastic	plastic	adjective	A2	40	en plastique	adj	
+2191	playful	playful	adjective	A2	40	joueur, espiègle	adj	
+2192	pleased	pleased	adjective	A2	40	content, satisfait	emo	
+2193	pollute	pollute	verb	A2	40	polluer	verbe	
+2194	popular	popular	adjective	A2	40	populaire	adj	
+2195	precise	precise	adjective	A2	40	précis	adj	
+2196	predict	predict	verb	A2	40	prédire	verbe	
+2197	prepare	prepare	verb	A2	40	préparer	verbe	
+2198	pretend	pretend	verb	A2	40	faire semblant	verbe	
+2199	prevent	prevent	verb	A2	40	empêcher	verbe	
+2200	printer	printer	noun	A2	40	l'imprimante	obj	
+2201	private	private	adjective	A2	40	privé	adj	
+2202	produce	produce	verb	A2	40	produire	verbe	
+2203	promise	promise	noun	A2	40	la promesse	comm	
+2204	provide	provide	verb	A2	40	fournir	verbe	
+2205	publish	publish	verb	A2	40	publier	verbe	
+2206	purpose	purpose	noun	A2	40	le but	div	
+2207	quality	quality	noun	A2	40	la qualité	div	
+2208	quietly	quietly	adverb	A2	40	silencieusement	gram	
+2209	receipt	receipt	noun	A2	40	le reçu, le ticket de caisse	arg	
+2210	receive	receive	verb	A2	40	recevoir	verbe	
+2211	recycle	recycle	verb	A2	40	recycler	verbe	
+2212	reflect	reflect	verb	A2	40	réfléchir, refléter	verbe	
+2213	regular	regular	adjective	A2	40	régulier	adj	
+2214	relaxed	relaxed	adjective	A2	40	détendu	emo	
+2215	release	release	noun	A2	40	la sortie (d'un film), la libération	lois	
+2216	replace	replace	verb	A2	40	remplacer	verbe	
+2217	request	request	noun	A2	40	la demande	comm	
+2218	retired	retired	adjective	A2	40	retraité	met	
+2219	reunion	reunion	noun	A2	40	les retrouvailles	fam	
+2220	romance	romance	noun	A2	40	l'histoire d'amour	emo	
+2221	roughly	roughly	adverb	A2	40	à peu près	gram	
+2222	running	running	noun	A2	40	la course à pied	sport	
+2223	sailing	sailing	noun	A2	40	la voile	sport	
+2224	satisfy	satisfy	verb	A2	41	satisfaire	verbe	
+2225	sausage	sausage	noun	A2	41	la saucisse	alim	
+2226	scenery	scenery	noun	A2	41	le paysage	nat	
+2227	several	several	determiner	A2	41	plusieurs	gram	
+2228	several	several	pronoun	A2	41	plusieurs	gram	
+2229	silence	silence	noun	A2	41	le silence	div	
+2230	similar	similar	adjective	A2	41	semblable	adj	
+2231	singing	singing	noun	A2	41	le chant	lois	
+2232	skating	skating	noun	A2	41	le patinage	sport	
+2233	someday	someday	adverb	A2	41	un jour (dans le futur)	date	
+2234	speaker	speaker	noun	A2	41	l'orateur, l'enceinte	comm	
+2235	stadium	stadium	noun	A2	41	le stade	sport	
+2236	succeed	succeed	verb	A2	41	réussir	verbe	
+2237	success	success	noun	A2	41	le succès	div	
+2238	suggest	suggest	verb	A2	41	suggérer	verbe	
+2239	support	support	noun	A2	41	le soutien	div	
+2240	surfing	surfing	noun	A2	41	le surf	sport	
+2241	surname	surname	noun	A2	41	le nom de famille	comm	
+2242	survive	survive	verb	A2	41	survivre	verbe	
+2243	swallow	swallow	verb	A2	41	avaler	verbe	
+2244	sweater	sweater	noun	A2	41	le pull	vet	
+2245	teenage	teenage	adjective	A2	41	adolescent	adj	
+2246	terrify	terrify	verb	A2	41	terrifier	verbe	
+2247	thirsty	thirsty	adjective	A2	41	assoiffé, qui a soif	emo	
+2248	thought	thought	noun	A2	41	la pensée	div	
+2249	tonight	tonight	noun	A2	41	ce soir	date	
+2250	trouble	trouble	noun	A2	41	les ennuis, le problème	div	
+2251	unhappy	unhappy	adjective	A2	41	malheureux	emo	
+2252	uniform	uniform	adjective	A2	41	uniforme	adj	
+2253	uniform	uniform	noun	A2	41	l'uniforme	vet	
+2254	unknown	unknown	adjective	A2	41	inconnu	adj	
+2255	unusual	unusual	adjective	A2	41	inhabituel	adj	
+2256	violent	violent	adjective	A2	41	violent	adj	
+2257	visitor	visitor	noun	A2	41	le visiteur	voy	
+2258	walking	walking	noun	A2	41	la marche	lois	
+2259	weekday	weekday	noun	A2	41	le jour de semaine	date	
+2260	without	without	preposition	A2	41	sans	gram	
+2261	worried	worried	adjective	A2	41	inquiet	emo	
+2262	actually	actually	adverb	A2	41	en fait	gram	
+2263	advanced	advanced	adjective	A2	41	avancé	adj	
+2264	although	although	conjunction	A2	41	bien que	gram	
+2265	ambition	ambition	noun	A2	41	l'ambition	emo	
+2266	annoying	annoying	adjective	A2	41	agaçant	adj	
+2267	anywhere	anywhere	adverb	A2	41	n'importe où, nulle part	gram	
+2268	argument	argument	noun	A2	41	la dispute, l'argument	comm	
+2269	armchair	armchair	noun	A2	41	le fauteuil	mais	
+2270	attitude	attitude	noun	A2	41	l'attitude	emo	
+2271	barbecue	barbecue	noun	A2	41	le barbecue	alim	
+2272	beginner	beginner	noun	A2	41	le débutant	eco	
+2273	bookcase	bookcase	noun	A2	41	la bibliothèque (meuble)	mais	
+2274	bookshop	bookshop	noun	A2	41	la librairie	ville	
+2275	bus stop	bus stop	noun	A2	41	l'arrêt de bus	transp	
+2276	calendar	calendar	noun	A2	41	le calendrier	date	
+2277	car park	car park	noun	A2	41	le parking	ville	
+2278	chairman	chairman	noun	A2	41	le président (d'un comité)	met	
+2279	chemical	chemical	adjective	A2	41	chimique	adj	
+2280	climbing	climbing	noun	A2	41	l'escalade	sport	
+2281	complain	complain	verb	A2	41	se plaindre	verbe	
+2282	complete	complete	adjective	A2	41	complet	adj	
+2283	confused	confused	adjective	A2	41	perdu, confus	emo	
+2284	consider	consider	verb	A2	41	envisager, considérer	verbe	
+2285	continue	continue	verb	A2	41	continuer	verbe	
+2286	contrast	contrast	noun	A2	41	le contraste	div	
+2287	creative	creative	adjective	A2	41	créatif	adj	
+2288	cupboard	cupboard	noun	A2	41	le placard	mais	
+2289	daylight	daylight	noun	A2	41	la lumière du jour	meteo	
+2290	dinosaur	dinosaur	noun	A2	41	le dinosaure	ani	
+2291	disagree	disagree	verb	A2	41	ne pas être d'accord	verbe	
+2292	discover	discover	verb	A2	41	découvrir	verbe	
+2293	download	download	verb	A2	41	télécharger	verbe	
+2294	downtown	downtown	adverb	A2	42	en centre-ville	ville	US
+2295	electric	electric	adjective	A2	42	électrique	adj	
+2296	elephant	elephant	noun	A2	42	l'éléphant	ani	
+2297	enormous	enormous	adjective	A2	42	énorme	adj	
+2298	envelope	envelope	noun	A2	42	l'enveloppe	comm	
+2299	evidence	evidence	noun	A2	42	la preuve	div	
+2300	exchange	exchange	noun	A2	42	l'échange	div	
+2301	familiar	familiar	adjective	A2	42	familier, connu	adj	
+2302	frighten	frighten	verb	A2	42	effrayer	verbe	
+2303	function	function	verb	A2	42	fonctionner	verbe	
+2304	graduate	graduate	verb	A2	42	obtenir son diplôme	verbe	
+2305	granddad	granddad	noun	A2	42	papi	fam	
+2306	grandson	grandson	noun	A2	42	le petit-fils	fam	
+2307	grateful	grateful	adjective	A2	42	reconnaissant	emo	
+2308	increase	increase	verb	A2	42	augmenter	verbe	
+2309	indicate	indicate	verb	A2	42	indiquer	verbe	
+2310	laziness	laziness	noun	A2	42	la paresse	emo	
+2311	lemonade	lemonade	noun	A2	42	la limonade	alim	
+2312	material	material	noun	A2	42	le matériau, la matière	div	
+2313	midnight	midnight	noun	A2	42	minuit	date	
+2314	military	military	adjective	A2	42	militaire	adj	
+2315	motorway	motorway	noun	A2	42	l'autoroute	transp	
+2316	mushroom	mushroom	noun	A2	42	le champignon	alim	
+2317	national	national	adjective	A2	42	national	adj	
+2318	negative	negative	adjective	A2	42	négatif	adj	
+2319	nowadays	nowadays	adverb	A2	42	de nos jours	date	
+2320	official	official	adjective	A2	42	officiel	adj	
+2321	opposite	opposite	adjective	A2	42	opposé, contraire	adj	
+2322	opposite	opposite	preposition	A2	42	en face de	gram	
+2323	original	original	adjective	A2	42	original	adj	
+2324	overseas	overseas	adverb	A2	42	à l'étranger (outre-mer)	voy	
+2325	peaceful	peaceful	adjective	A2	42	paisible	adj	
+2326	physical	physical	adjective	A2	42	physique	adj	
+2327	pleasant	pleasant	adjective	A2	42	agréable	adj	
+2328	pleasing	pleasing	adjective	A2	42	plaisant	adj	
+2329	position	position	noun	A2	42	la position	div	
+2330	possible	possible	adjective	A2	42	possible	adj	
+2331	possibly	possibly	adverb	A2	42	peut-être, éventuellement	gram	
+2332	powerful	powerful	adjective	A2	42	puissant	adj	
+2333	pressure	pressure	noun	A2	42	la pression	div	
+2334	probably	probably	adverb	A2	42	probablement	gram	
+2335	raincoat	raincoat	noun	A2	42	l'imperméable	vet	
+2336	recently	recently	adverb	A2	42	récemment	date	
+2337	response	response	noun	A2	42	la réponse, la réaction	comm	
+2338	romantic	romantic	adjective	A2	42	romantique	emo	
+2339	scissors	scissors	noun	A2	42	les ciseaux	eco	
+2340	separate	separate	adjective	A2	42	séparé	adj	
+2341	silently	silently	adverb	A2	42	silencieusement	gram	
+2342	singular	singular	adjective	A2	42	singulier	eco	
+2343	singular	singular	noun	A2	42	le singulier	eco	
+2344	smoothly	smoothly	adverb	A2	42	en douceur	gram	
+2345	solution	solution	noun	A2	42	la solution	div	
+2346	somebody	somebody	pronoun	A2	42	quelqu'un	gram	
+2347	specific	specific	adjective	A2	42	précis, spécifique	adj	
+2348	straight	straight	adjective	A2	42	droit, raide	adj	
+2349	stranger	stranger	noun	A2	42	l'inconnu (personne)	fam	
+2350	strength	strength	noun	A2	42	la force	div	
+2351	strongly	strongly	adverb	A2	42	fortement	gram	
+2352	suitable	suitable	adjective	A2	42	adapté, convenable	adj	
+2353	sunlight	sunlight	noun	A2	42	la lumière du soleil	meteo	
+2354	swimsuit	swimsuit	noun	A2	42	le maillot de bain	vet	
+2355	textbook	textbook	noun	A2	42	le manuel scolaire	eco	
+2356	thousand	thousand	number	A2	42	mille	nb	
+2357	upstairs	upstairs	adverb	A2	42	en haut, à l'étage	mais	
+2358	web page	web page	noun	A2	42	la page web	comm	
+2359	whatever	whatever	determiner	A2	42	quel que soit, n'importe quel	gram	
+2360	assistant	assistant	adjective	A2	42	adjoint	adj	
+2361	attention	attention	noun	A2	42	l'attention	div	
+2362	automatic	automatic	adjective	A2	42	automatique	adj	
+2363	badminton	badminton	noun	A2	42	le badminton	sport	
+2364	basically	basically	adverb	A2	42	en gros, au fond	gram	
+2365	beginning	beginning	noun	A2	43	le début	div	
+2366	bookshelf	bookshelf	noun	A2	43	l'étagère à livres	mais	
+2367	brilliant	brilliant	adjective	A2	43	brillant, génial	adj	
+2368	certainly	certainly	adverb	A2	43	certainement	gram	
+2369	challenge	challenge	noun	A2	43	le défi	div	
+2370	champagne	champagne	noun	A2	43	le champagne	alim	
+2371	childhood	childhood	noun	A2	43	l'enfance	fam	
+2372	committee	committee	noun	A2	43	le comité	div	
+2373	complaint	complaint	noun	A2	43	la plainte, la réclamation	comm	
+2374	condition	condition	noun	A2	43	la condition, l'état	div	
+2375	confident	confident	adjective	A2	43	confiant, sûr de soi	emo	
+2376	correctly	correctly	adverb	A2	43	correctement	gram	
+2377	dangerous	dangerous	adjective	A2	43	dangereux	adj	
+2378	developed	developed	adjective	A2	43	développé	adj	
+2379	direction	direction	noun	A2	43	la direction	transp	
+2380	disappear	disappear	verb	A2	43	disparaître	verbe	
+2381	dishonest	dishonest	adjective	A2	43	malhonnête	adj	
+2382	elsewhere	elsewhere	adverb	A2	43	ailleurs	gram	
+2383	encourage	encourage	verb	A2	43	encourager	verbe	
+2384	energetic	energetic	adjective	A2	43	énergique	adj	
+2385	establish	establish	verb	A2	43	établir, fonder	verbe	
+2386	extremely	extremely	adverb	A2	43	extrêmement	gram	
+2387	fantastic	fantastic	adjective	A2	43	fantastique	adj	
+2388	fast food	fast food	noun	A2	43	la restauration rapide	alim	
+2389	gradually	gradually	adverb	A2	43	progressivement	gram	
+2390	guidebook	guidebook	noun	A2	43	le guide (livre)	voy	
+2391	happiness	happiness	noun	A2	43	le bonheur	emo	
+2392	impatient	impatient	adjective	A2	43	impatient	emo	
+2393	influence	influence	noun	A2	43	l'influence	div	
+2394	landscape	landscape	noun	A2	43	le paysage	nat	
+2395	left-hand	left-hand	adjective	A2	43	de gauche	adj	
+2396	lunchtime	lunchtime	noun	A2	43	l'heure du déjeuner	date	
+2397	necessary	necessary	adjective	A2	43	nécessaire	adj	
+2398	olive oil	olive oil	noun	A2	43	l'huile d'olive	alim	
+2399	ourselves	ourselves	pronoun	A2	43	nous-mêmes	gram	
+2400	perfectly	perfectly	adverb	A2	43	parfaitement	gram	
+2401	policeman	policeman	noun	A2	43	le policier	met	
+2402	political	political	adjective	A2	43	politique	adj	
+2403	principal	principal	adjective	A2	43	principal	adj	
+2404	pronounce	pronounce	verb	A2	43	prononcer	verbe	
+2405	regularly	regularly	adverb	A2	43	régulièrement	gram	
+2406	represent	represent	verb	A2	43	représenter	verbe	
+2407	secretary	secretary	noun	A2	43	le secrétaire	met	
+2408	seriously	seriously	adverb	A2	43	sérieusement	gram	
+2409	situation	situation	noun	A2	43	la situation	div	
+2410	sleepless	sleepless	adjective	A2	43	sans sommeil, blanche (nuit)	adj	
+2411	somewhere	somewhere	adverb	A2	43	quelque part	gram	
+2412	structure	structure	noun	A2	43	la structure	div	
+2413	sunflower	sunflower	noun	A2	43	le tournesol	nat	
+2414	surprised	surprised	adjective	A2	43	surpris	emo	
+2415	telephone	telephone	verb	A2	43	téléphoner	verbe	
+2416	terrorist	terrorist	adjective	A2	43	terroriste	adj	
+2417	therefore	therefore	adverb	A2	43	donc, par conséquent	gram	
+2418	timetable	timetable	noun	A2	43	l'emploi du temps, l'horaire	date	
+2419	toothache	toothache	noun	A2	43	le mal de dents	sante	
+2420	uncertain	uncertain	adjective	A2	43	incertain	adj	
+2421	unhealthy	unhealthy	adjective	A2	43	malsain, en mauvaise santé	sante	
+2422	worldwide	worldwide	adverb	A2	43	dans le monde entier	gram	
+2423	acceptable	acceptable	adjective	A2	43	acceptable	adj	
+2424	additional	additional	adjective	A2	43	supplémentaire	adj	
+2425	apparently	apparently	adverb	A2	43	apparemment	gram	
+2426	appearance	appearance	noun	A2	43	l'apparence	div	
+2427	appreciate	appreciate	verb	A2	43	apprécier	verbe	
+2428	artificial	artificial	adjective	A2	43	artificiel	adj	
+2429	attractive	attractive	adjective	A2	43	séduisant, attirant	adj	
+2430	board game	board game	noun	A2	43	le jeu de société	lois	
+2431	brainstorm	brainstorm	noun	A2	43	le remue-méninges	eco	
+2432	commitment	commitment	noun	A2	43	l'engagement	div	
+2433	convenient	convenient	adjective	A2	43	pratique, commode	adj	
+2434	creativity	creativity	noun	A2	43	la créativité	div	
+2435	difficulty	difficulty	noun	A2	44	la difficulté	div	
+2436	discussion	discussion	noun	A2	44	la discussion	comm	
+2437	downstairs	downstairs	adverb	A2	44	en bas, au rez-de-chaussée	mais	
+2438	endangered	endangered	adjective	A2	44	menacé (espèce)	ani	
+2439	especially	especially	adverb	A2	44	surtout, en particulier	gram	
+2440	experience	experience	noun	A2	44	l'expérience	div	
+2441	expression	expression	noun	A2	44	l'expression	comm	
+2442	first name	first name	noun	A2	44	le prénom	comm	
+2443	footballer	footballer	noun	A2	44	le footballeur	sport	
+2444	frightened	frightened	adjective	A2	44	effrayé	emo	
+2445	generation	generation	noun	A2	44	la génération	fam	
+2446	grandchild	grandchild	noun	A2	44	le petit-enfant	fam	
+2447	half-price	half-price	adjective	A2	44	à moitié prix	arg	
+2448	half-price	half-price	adverb	A2	44	à moitié prix	arg	
+2449	importance	importance	noun	A2	44	l'importance	div	
+2450	impossible	impossible	adjective	A2	44	impossible	adj	
+2451	MP3 player	MP3 player	noun	A2	44	le lecteur MP3	obj	
+2452	mysterious	mysterious	adjective	A2	44	mystérieux	adj	
+2453	occupation	occupation	noun	A2	44	le métier, la profession	met	
+2454	overweight	overweight	adjective	A2	44	en surpoids	sante	
+2455	permission	permission	noun	A2	44	la permission	div	
+2456	physically	physically	adverb	A2	44	physiquement	gram	
+2457	playground	playground	noun	A2	44	la cour de récréation, l'aire de jeux	eco	
+2458	prediction	prediction	noun	A2	44	la prédiction	div	
+2459	right-hand	right-hand	adjective	A2	44	de droite	adj	
+2460	roundabout	roundabout	noun	A2	44	le rond-point	transp	
+2461	scientific	scientific	adjective	A2	44	scientifique	adj	
+2462	soft drink	soft drink	noun	A2	44	la boisson sans alcool	alim	
+2463	sunglasses	sunglasses	noun	A2	44	les lunettes de soleil	vet	
+2464	surprising	surprising	adjective	A2	44	surprenant	adj	
+2465	tablespoon	tablespoon	noun	A2	44	la cuillère à soupe	mais	
+2466	themselves	themselves	pronoun	A2	44	eux-mêmes, elles-mêmes	gram	
+2467	toothbrush	toothbrush	noun	A2	44	la brosse à dents	mais	
+2468	tour guide	tour guide	noun	A2	44	le guide touristique	voy	
+2469	understand	understand	verb	A2	44	comprendre	verbe	
+2470	underwater	underwater	adjective	A2	44	sous-marin	nat	
+2471	unpleasant	unpleasant	adjective	A2	44	désagréable	adj	
+2472	video game	video game	noun	A2	44	le jeu vidéo	lois	
+2473	washing-up	washing-up	noun	A2	44	la vaisselle (laver)	mais	
+2474	well-known	well-known	adjective	A2	44	bien connu	adj	
+2475	alarm clock	alarm clock	noun	A2	44	le réveil	obj	
+2476	appropriate	appropriate	adjective	A2	44	approprié	adj	
+2477	bus station	bus station	noun	A2	44	la gare routière	transp	
+2478	comfortable	comfortable	adjective	A2	44	confortable	adj	
+2479	communicate	communicate	verb	A2	44	communiquer	verbe	
+2480	comparative	comparative	noun	A2	44	le comparatif	eco	
+2481	competition	competition	noun	A2	44	la compétition, le concours	sport	
+2482	concentrate	concentrate	verb	A2	44	se concentrer	verbe	
+2483	consequence	consequence	noun	A2	44	la conséquence	div	
+2484	convenience	convenience	noun	A2	44	la commodité	div	
+2485	description	description	noun	A2	44	la description	eco	
+2486	differently	differently	adverb	A2	44	différemment	gram	
+2487	educational	educational	adjective	A2	44	éducatif	eco	
+2488	explanation	explanation	noun	A2	44	l'explication	eco	
+2489	fascinating	fascinating	adjective	A2	44	fascinant	adj	
+2490	fortunately	fortunately	adverb	A2	44	heureusement	gram	
+2491	frightening	frightening	adjective	A2	44	effrayant	adj	
+2492	gram	gram/gramme	noun	A2	44	le gramme	nb	
+2493	handicapped	handicapped	adjective	A2	44	handicapé	sante	
+2494	headteacher	headteacher	noun	A2	44	le directeur, la directrice d'école	eco	
+2495	high school	high school	noun	A2	44	le lycée	eco	
+2496	imagination	imagination	noun	A2	44	l'imagination	div	
+2497	importantly	importantly	adverb	A2	44	surtout, plus important encore	gram	
+2498	inexpensive	inexpensive	adjective	A2	44	bon marché	arg	
+2499	inspiration	inspiration	noun	A2	44	l'inspiration	div	
+2500	intelligent	intelligent	adjective	A2	44	intelligent	adj	
+2501	litre	liter/litre	noun	A2	44	le litre	nb	
+2502	main course	main course	noun	A2	44	le plat principal	alim	
+2503	metre	meter/metre	noun	A2	44	le mètre	nb	
+2504	opportunity	opportunity	noun	A2	44	l'occasion	div	
+2505	performance	performance	noun	A2	44	la performance, la représentation	lois	
+2506	policewoman	policewoman	noun	A2	45	la policière	met	
+2507	post office	post office	noun	A2	45	la poste (bureau de poste)	ville	
+2508	progressive	progressive	adjective	A2	45	progressiste, progressif	adj	
+2509	schoolchild	schoolchild	noun	A2	45	l'écolier, l'écolière	eco	
+2510	sightseeing	sightseeing	noun	A2	45	le tourisme, les visites	voy	
+2511	significant	significant	adjective	A2	45	important, significatif	adj	
+2512	stomachache	stomachache	noun	A2	45	le mal de ventre	sante	
+2513	superlative	superlative	noun	A2	45	le superlatif	eco	
+2514	temperature	temperature	noun	A2	45	la température	meteo	
+2515	traditional	traditional	adjective	A2	45	traditionnel	adj	
+2516	unimportant	unimportant	adjective	A2	45	sans importance	adj	
+2517	unnecessary	unnecessary	adjective	A2	45	inutile	adj	
+2518	championship	championship	noun	A2	45	le championnat	sport	
+2519	chilli	chili/chilli	noun	A2	45	le piment	alim	
+2520	disadvantage	disadvantage	noun	A2	45	l'inconvénient	div	
+2521	disappointed	disappointed	adjective	A2	45	déçu	emo	
+2522	embarrassing	embarrassing	adjective	A2	45	gênant	emo	
+2523	favour	favor/favour	noun	A2	45	le service, la faveur	div	
+2524	good-looking	good-looking	adjective	A2	45	beau, belle (physique)	adj	
+2525	honour	honor/honour	noun	A2	45	l'honneur	div	
+2526	independence	independence	noun	A2	45	l'indépendance	div	
+2527	professional	professional	adjective	A2	45	professionnel	met	
+2528	receptionist	receptionist	noun	A2	45	le réceptionniste	met	
+2529	rumour	rumor/rumour	noun	A2	45	la rumeur	comm	
+2530	shorts	short/shorts	noun	A2	45	le short	vet	
+2531	sitting room	sitting room	noun	A2	45	le salon	mais	
+2532	snowboarding	snowboarding	noun	A2	45	le snowboard	sport	
+2533	successfully	successfully	adverb	A2	45	avec succès	gram	
+2534	table tennis	table tennis	noun	A2	45	le tennis de table	sport	
+2535	text message	text message	noun	A2	45	le SMS, le texto	comm	
+2536	automatically	automatically	adverb	A2	45	automatiquement	gram	
+2537	businesswoman	businesswoman	noun	A2	45	la femme d'affaires	met	
+2538	centre	center/centre	noun	A2	45	le centre	ville	
+2539	communication	communication	noun	A2	45	la communication	comm	
+2540	disappointing	disappointing	adjective	A2	45	décevant	adj	
+2541	granddaughter	granddaughter	noun	A2	45	la petite-fille	fam	
+2542	grocery store	grocery store	noun	A2	45	l'épicerie	ville	
+2543	international	international	adjective	A2	45	international	adj	
+2544	mineral water	mineral water	noun	A2	45	l'eau minérale	alim	
+2545	skateboarding	skateboarding	noun	A2	45	le skateboard	sport	
+2546	traffic light	traffic light	noun	A2	45	le feu de circulation	transp	
+2547	uncomfortable	uncomfortable	adjective	A2	45	inconfortable	adj	
+2548	unforgettable	unforgettable	adjective	A2	45	inoubliable	adj	
+2549	unfortunately	unfortunately	adverb	A2	45	malheureusement	gram	
+2550	capital letter	capital letter	noun	A2	45	la majuscule	eco	
+2551	digital camera	digital camera	noun	A2	45	l'appareil photo numérique	obj	
+2552	petrol station	petrol station	noun	A2	45	la station-service	transp	
+2553	police officer	police officer	noun	A2	45	l'agent de police	met	
+2554	police station	police station	noun	A2	45	le commissariat	ville	
+2555	shop assistant	shop assistant	noun	A2	45	le vendeur, la vendeuse	met	
+2556	towards	toward/towards	preposition	A2	45	vers	gram	
+2557	classical music	classical music	noun	A2	45	la musique classique	lois	
+2558	license	license/licence	verb	A2	45	autoriser (par une licence)	verbe	
+2559	omelette	omelet/omelette	noun	A2	45	l'omelette	alim	
+2560	realise	realize/realise	verb	A2	45	se rendre compte	verbe	
+2561	washing machine	washing machine	noun	A2	45	la machine à laver	mais	
+2562	department store	department store	noun	A2	45	le grand magasin	ville	
+2563	swimming costume	swimming costume	noun	A2	45	le maillot de bain	vet	
+2564	organise	organize/organise	verb	A2	45	organiser	verbe	
+2565	behaviour	behavior/behaviour	noun	A2	45	le comportement	emo	
+2566	apologise	apologize/apologise	verb	A2	45	s'excuser	verbe	
+2567	criticise	criticize/criticise	verb	A2	45	critiquer	verbe	
+2568	kilogram	kilogram/kilogramme	noun	A2	45	le kilogramme	nb	
+2569	kilometre	kilometer/kilometre	noun	A2	45	le kilomètre	nb	
+2570	organised	organized/organised	adjective	A2	45	organisé	adj	
+2571	marvellous	marvelous/marvellous	adjective	A2	45	merveilleux	adj	
+2572	penfriend	penfriend/pen friend	noun	A2	45	le correspondant	comm	
+2573	centimetre	centimeter/centimetre	noun	A2	45	le centimètre	nb	
+2574	sports centre	sports center/sports centre	noun	A2	45	le centre sportif	sport	
+2575	driving licence	driver's license/driving licence	noun	A2	45	le permis de conduire	transp	
+2576	ad	ad	noun	B1	46	la pub (annonce)	comm	
+2577	CV	CV	noun	B1	46	le CV	met	
+2578	DJ	DJ	noun	B1	46	le DJ	lois	
+2579	ape	ape	noun	B1	46	le grand singe	ani	
+2580	bin	bin	noun	B1	46	la poubelle	mais	
+2581	bow	bow	noun	B1	46	l'arc, le nœud, la révérence	obj	
+2582	cod	cod	noun	B1	46	le cabillaud, la morue	alim	
+2583	cut	cut	noun	B1	46	la coupure, la réduction	div	
+2584	doc	doc	noun	B1	46	le doc, le toubib	sante	
+2585	era	era	noun	B1	46	l'ère, l'époque	date	
+2586	flu	flu	noun	B1	46	la grippe	sante	
+2587	fur	fur	noun	B1	46	la fourrure	ani	
+2588	gym	gym	noun	B1	46	la salle de sport, le gymnase	sport	
+2589	HIV	HIV	noun	B1	46	le VIH	sante	SENS
+2590	hut	hut	noun	B1	46	la cabane, la hutte	mais	
+2591	ink	ink	noun	B1	46	l'encre	eco	
+2592	jar	jar	noun	B1	46	le bocal	mais	
+2593	jug	jug	noun	B1	46	la carafe, le pichet	mais	
+2594	lab	lab	noun	B1	46	le labo	eco	
+2595	net	net	noun	B1	46	le filet	sport	
+2596	pie	pie	noun	B1	46	la tourte	alim	
+2597	pot	pot	noun	B1	46	le pot, la marmite	mais	
+2598	pub	pub	noun	B1	46	le pub	ville	
+2599	tax	tax	noun	B1	46	l'impôt, la taxe	arg	
+2600	van	van	noun	B1	46	la camionnette	transp	
+2601	vet	vet	noun	B1	46	le vétérinaire	met	
+2602	ache	ache	noun	B1	46	la douleur (sourde)	sante	
+2603	army	army	noun	B1	46	l'armée	div	
+2604	blog	blog	noun	B1	46	le blog	comm	
+2605	bomb	bomb	noun	B1	46	la bombe	div	SENS
+2606	boot	boot	noun	B1	46	la botte, le coffre (voiture)	vet	
+2607	cage	cage	noun	B1	46	la cage	ani	
+2608	cell	cell	noun	B1	46	la cellule	eco	
+2609	crop	crop	noun	B1	46	la récolte, la culture	nat	
+2610	cure	cure	noun	B1	46	le remède, la guérison	sante	
+2611	daze	daze	noun	B1	46	l'hébétude (in a daze = dans le brouillard)	emo	
+2612	debt	debt	noun	B1	46	la dette	arg	
+2613	deed	deed	noun	B1	46	l'acte, l'action	div	
+2614	dump	dump	noun	B1	46	la décharge	ville	
+2615	edge	edge	noun	B1	46	le bord	div	
+2616	exit	exit	noun	B1	46	la sortie	ville	
+2617	firm	firm	noun	B1	46	l'entreprise, la firme	met	
+2618	folk	folk	noun	B1	46	les gens (folk), le folk	fam	
+2619	fuel	fuel	noun	B1	46	le carburant	transp	
+2620	fund	fund	noun	B1	46	le fonds	arg	
+2621	gall	gall	noun	B1	46	le culot	emo	
+2622	gene	gene	noun	B1	46	le gène	eco	
+2623	gown	gown	noun	B1	46	la robe longue, la toge	vet	
+2624	heel	heel	noun	B1	46	le talon	corps	
+2625	hunt	hunt	noun	B1	46	la chasse	lois	
+2626	iron	iron	noun	B1	46	le fer, le fer à repasser	mais	
+2627	isle	isle	noun	B1	46	l'île (isle)	nat	
+2628	jade	jade	noun	B1	46	le jade	nat	
+2629	jazz	jazz	noun	B1	46	le jazz	lois	
+2630	land	land	noun	B1	46	la terre, le terrain	nat	
+2631	lift	lift	noun	B1	46	l'ascenseur	mais	
+2632	monk	monk	noun	B1	46	le moine	div	
+2633	myth	myth	noun	B1	46	le mythe	lois	
+2634	oral	oral	noun	B1	46	l'oral (examen)	eco	
+2635	pain	pain	noun	B1	46	la douleur	sante	
+2636	poet	poet	noun	B1	46	le poète	met	
+2637	pond	pond	noun	B1	46	l'étang, la mare	nat	
+2638	pork	pork	noun	B1	46	le porc (viande)	alim	
+2639	port	port	noun	B1	46	le port	voy	
+2640	race	race	noun	B1	46	la course, la race	sport	
+2641	rail	rail	noun	B1	46	le rail	transp	
+2642	rest	rest	noun	B1	46	le repos, le reste	div	
+2643	silk	silk	noun	B1	46	la soie	vet	
+2644	stay	stay	noun	B1	46	le séjour	voy	
+2645	tale	tale	noun	B1	46	le conte	lois	
+2646	teen	teen	noun	B1	46	l'ado	fam	
+2647	tent	tent	noun	B1	46	la tente	voy	
+2648	tide	tide	noun	B1	46	la marée	nat	
+2649	tuna	tuna	noun	B1	46	le thon	alim	
+2650	twin	twin	noun	B1	46	le jumeau, la jumelle	fam	
+2651	visa	visa	noun	B1	46	le visa	voy	
+2652	ward	ward	noun	B1	46	la salle (d'hôpital), le pupille	sante	
+2653	wire	wire	noun	B1	46	le fil (électrique)	obj	
+2654	wrap	wrap	noun	B1	46	le wrap, l'emballage	alim	
+2655	yoga	yoga	noun	B1	46	le yoga	sport	
+2656	arrow	arrow	noun	B1	46	la flèche	obj	
+2657	bacon	bacon	noun	B1	46	le bacon	alim	
+2658	baker	baker	noun	B1	46	le boulanger	met	
+2659	basin	basin	noun	B1	46	la cuvette, le bassin	mais	
+2660	basis	basis	noun	B1	46	la base (on a daily basis = chaque jour)	div	
+2661	brick	brick	noun	B1	46	la brique	mais	
+2662	bunch	bunch	noun	B1	46	le bouquet, la grappe	nat	
+2663	cabin	cabin	noun	B1	46	la cabine, le chalet	voy	
+2664	chaos	chaos	noun	B1	46	le chaos	div	
+2665	crash	crash	noun	B1	46	l'accident, le fracas	transp	
+2666	crush	crush	noun	B1	46	le béguin, l'écrasement	emo	
+2667	daisy	daisy	noun	B1	46	la pâquerette	nat	
+2668	depth	depth	noun	B1	46	la profondeur	nb	
+2669	diver	diver	noun	B1	46	le plongeur	sport	
+2670	duvet	duvet	noun	B1	46	la couette	mais	
+2671	feast	feast	noun	B1	46	le festin	alim	
+2672	ferry	ferry	noun	B1	46	le ferry	transp	
+2673	flock	flock	noun	B1	46	le troupeau, la volée	ani	
+2674	flunk	flunk	verb	B1	46	rater (un examen)	verbe	US
+2675	goods	goods	noun	B1	46	les marchandises	arg	
+2676	graph	graph	noun	B1	46	le graphique	eco	
+2677	grave	grave	noun	B1	46	la tombe	div	
+2678	grill	grill	noun	B1	46	le gril	mais	
+2679	groom	groom	noun	B1	46	le marié	fam	
+2680	guide	guide	noun	B1	46	le guide	voy	
+2681	guilt	guilt	noun	B1	46	la culpabilité	emo	
+2682	haunt	haunt	noun	B1	46	le repaire, le lieu favori	ville	
+2683	haven	haven	noun	B1	46	le refuge, le havre	div	
+2684	idiom	idiom	noun	B1	46	l'expression idiomatique	eco	
+2685	jewel	jewel	noun	B1	46	le bijou, le joyau	vet	
+2686	judge	judge	noun	B1	46	le juge	met	
+2687	lodge	lodge	noun	B1	46	le pavillon, le gîte	voy	
+2688	logic	logic	noun	B1	46	la logique	eco	
+2689	mayor	mayor	noun	B1	46	le maire	met	
+2690	modem	modem	noun	B1	46	le modem	obj	
+2691	moral	moral	noun	B1	46	la morale	div	
+2692	motor	motor	noun	B1	46	le moteur	transp	
+2693	niece	niece	noun	B1	46	la nièce	fam	
+2694	organ	organ	noun	B1	46	l'organe, l'orgue	corps	
+2695	print	print	noun	B1	46	l'empreinte, l'impression	div	
+2696	prize	prize	noun	B1	46	le prix (récompense)	lois	
+2697	pupil	pupil	noun	B1	46	l'élève, la pupille (œil)	eco	
+2698	purse	purse	noun	B1	46	le porte-monnaie	arg	
+2699	razor	razor	noun	B1	47	le rasoir	mais	
+2700	robot	robot	noun	B1	47	le robot	obj	
+2701	score	score	noun	B1	47	le score	sport	
+2702	sheet	sheet	noun	B1	47	la feuille, le drap	eco	
+2703	slope	slope	noun	B1	47	la pente	nat	
+2704	spice	spice	noun	B1	47	l'épice	alim	
+2705	stall	stall	noun	B1	47	l'étal, le stand	ville	
+2706	taste	taste	noun	B1	47	le goût	alim	
+2707	theft	theft	noun	B1	47	le vol (délit)	div	
+2708	virus	virus	noun	B1	47	le virus	sante	
+2709	wagon	wagon	noun	B1	47	le chariot, le wagon	transp	
+2710	wound	wound	noun	B1	47	la blessure	sante	
+2711	accent	accent	noun	B1	47	l'accent	comm	
+2712	access	access	noun	B1	47	l'accès	div	
+2713	adverb	adverb	noun	B1	47	l'adverbe	eco	
+2714	agenda	agenda	noun	B1	47	l'ordre du jour, le programme	met	
+2715	arrest	arrest	noun	B1	47	l'arrestation	div	
+2716	artist	artist	noun	B1	47	l'artiste	met	
+2717	avenue	avenue	noun	B1	47	l'avenue	ville	
+2718	bakery	bakery	noun	B1	47	la boulangerie	ville	
+2719	barman	barman	noun	B1	47	le barman	met	
+2720	battle	battle	noun	B1	47	la bataille	div	
+2721	beaver	beaver	noun	B1	47	le castor	ani	
+2722	bishop	bishop	noun	B1	47	l'évêque	div	
+2723	boxing	boxing	noun	B1	47	la boxe	sport	
+2724	bronze	bronze	noun	B1	47	le bronze	nat	
+2725	bullet	bullet	noun	B1	47	la balle (d'arme)	obj	SENS
+2726	bureau	bureau	noun	B1	47	le bureau (service), la commode	met	
+2727	candle	candle	noun	B1	47	la bougie	mais	
+2728	career	career	noun	B1	47	la carrière	met	
+2729	carpet	carpet	noun	B1	47	le tapis, la moquette	mais	
+2730	CD-ROM	CD-ROM	noun	B1	47	le CD-ROM	obj	
+2731	charge	charge	noun	B1	47	le tarif, la charge, l'accusation	arg	
+2732	circus	circus	noun	B1	47	le cirque	lois	
+2733	clinic	clinic	noun	B1	47	la clinique	sante	
+2734	collar	collar	noun	B1	47	le col, le collier (animal)	vet	
+2735	comedy	comedy	noun	B1	47	la comédie	lois	
+2736	cotton	cotton	noun	B1	47	le coton	vet	
+2737	county	county	noun	B1	47	le comté	ville	
+2738	crisis	crisis	noun	B1	47	la crise	div	
+2739	critic	critic	noun	B1	47	le critique	met	
+2740	damage	damage	noun	B1	47	les dégâts	div	
+2741	dealer	dealer	noun	B1	47	le marchand, le revendeur	met	
+2742	device	device	noun	B1	47	l'appareil, le dispositif	obj	
+2743	diving	diving	noun	B1	47	la plongée	sport	
+2744	empire	empire	noun	B1	47	l'empire	div	
+2745	engine	engine	noun	B1	47	le moteur	transp	
+2746	ginger	ginger	noun	B1	47	le gingembre	alim	
+2747	golfer	golfer	noun	B1	47	le golfeur	sport	
+2748	gossip	gossip	noun	B1	47	les ragots, le commérage	comm	
+2749	hammer	hammer	noun	B1	47	le marteau	obj	
+2750	heater	heater	noun	B1	47	le radiateur, le chauffage	mais	
+2751	helmet	helmet	noun	B1	47	le casque	sport	
+2752	hostel	hostel	noun	B1	47	l'auberge de jeunesse	voy	
+2753	hunger	hunger	noun	B1	47	la faim	emo	
+2754	income	income	noun	B1	47	le revenu	arg	
+2755	injury	injury	noun	B1	47	la blessure	sante	
+2756	kettle	kettle	noun	B1	47	la bouilloire	mais	
+2757	league	league	noun	B1	47	la ligue, le championnat	sport	
+2758	medium	medium	noun	B1	47	le moyen, le support	comm	
+2759	needle	needle	noun	B1	47	l'aiguille	obj	
+2760	nephew	nephew	noun	B1	47	le neveu	fam	
+2761	outlaw	outlaw	noun	B1	47	le hors-la-loi	div	
+2762	oxygen	oxygen	noun	B1	47	l'oxygène	nat	
+2763	paddle	paddle	noun	B1	47	la pagaie	sport	
+2764	peanut	peanut	noun	B1	47	la cacahuète	alim	
+2765	phrase	phrase	noun	B1	47	l'expression, la locution	eco	
+2766	pillow	pillow	noun	B1	47	l'oreiller	mais	
+2767	poetry	poetry	noun	B1	47	la poésie	eco	
+2768	policy	policy	noun	B1	47	la politique (règle), la police (assurance)	div	
+2769	powder	powder	noun	B1	47	la poudre	div	
+2770	prefix	prefix	noun	B1	47	le préfixe	eco	
+2771	priest	priest	noun	B1	47	le prêtre	div	
+2772	prison	prison	noun	B1	47	la prison	div	
+2773	region	region	noun	B1	47	la région	voy	
+2774	remedy	remedy	noun	B1	47	le remède	sante	
+2775	rescue	rescue	noun	B1	47	le sauvetage	div	
+2776	resort	resort	noun	B1	47	la station (de vacances)	voy	
+2777	reward	reward	noun	B1	47	la récompense	div	
+2778	runway	runway	noun	B1	47	la piste (d'aéroport)	transp	
+2779	safari	safari	noun	B1	47	le safari	voy	
+2780	salmon	salmon	noun	B1	47	le saumon	alim	
+2781	sandal	sandal	noun	B1	47	la sandale	vet	
+2782	saucer	saucer	noun	B1	47	la soucoupe	mais	
+2783	single	single	noun	B1	47	l'aller simple, le single	voy	
+2784	sleeve	sleeve	noun	B1	47	la manche	vet	
+2785	slogan	slogan	noun	B1	47	le slogan	comm	
+2786	smoker	smoker	noun	B1	47	le fumeur	sante	
+2787	status	status	noun	B1	47	le statut	div	
+2788	studio	studio	noun	B1	47	le studio, l'atelier	lois	
+2789	suffix	suffix	noun	B1	47	le suffixe	eco	
+2790	supply	supply	noun	B1	47	la provision, l'approvisionnement	arg	
+2791	tablet	tablet	noun	B1	47	le comprimé, la tablette	sante	
+2792	teller	teller	noun	B1	47	le caissier (de banque)	met	
+2793	theory	theory	noun	B1	47	la théorie	eco	
+2794	threat	threat	noun	B1	47	la menace	div	
+2795	tissue	tissue	noun	B1	47	le mouchoir en papier, le tissu (corps)	mais	
+2796	vessel	vessel	noun	B1	47	le navire, le vaisseau	transp	
+2797	victim	victim	noun	B1	47	la victime	div	
+2798	volume	volume	noun	B1	47	le volume	nb	
+2799	voyage	voyage	noun	B1	47	le voyage (en mer)	voy	
+2800	weapon	weapon	noun	B1	47	l'arme	div	SENS
+2801	webcam	webcam	noun	B1	47	la webcam	obj	
+2802	academy	academy	noun	B1	47	l'académie	eco	
+2803	actress	actress	noun	B1	47	l'actrice	met	
+2804	airline	airline	noun	B1	47	la compagnie aérienne	voy	
+2805	alcohol	alcohol	noun	B1	47	l'alcool	alim	SENS
+2806	antique	antique	noun	B1	47	l'antiquité (objet ancien)	obj	
+2807	antonym	antonym	noun	B1	47	l'antonyme, le contraire	eco	
+2808	arrival	arrival	noun	B1	47	l'arrivée	voy	
+2809	baggage	baggage	noun	B1	47	les bagages	voy	
+2810	bedside	bedside	noun	B1	47	le chevet	mais	
+2811	benefit	benefit	noun	B1	47	l'avantage, le bénéfice	div	
+2812	biology	biology	noun	B1	47	la biologie	eco	
+2813	blogger	blogger	noun	B1	47	le blogueur	comm	
+2814	booking	booking	noun	B1	47	la réservation	voy	
+2815	builder	builder	noun	B1	47	le maçon, le constructeur	met	
+2816	burglar	burglar	noun	B1	47	le cambrioleur	div	
+2817	butcher	butcher	noun	B1	47	le boucher	met	
+2818	cabbage	cabbage	noun	B1	47	le chou	alim	
+2819	canteen	canteen	noun	B1	47	la cantine	eco	
+2820	capture	capture	noun	B1	47	la capture	div	
+2821	chariot	chariot	noun	B1	48	le char (antique)	transp	
+2822	chemist	chemist	noun	B1	48	le pharmacien, le chimiste	met	
+2823	climber	climber	noun	B1	48	le grimpeur	sport	
+2824	creator	creator	noun	B1	48	le créateur	met	
+2825	curtain	curtain	noun	B1	48	le rideau	mais	
+2826	cushion	cushion	noun	B1	48	le coussin	mais	
+2827	customs	customs	noun	B1	48	la douane	voy	
+2828	dioxide	dioxide	noun	B1	48	le dioxyde	nat	
+2829	disease	disease	noun	B1	48	la maladie	sante	
+2830	dustbin	dustbin	noun	B1	48	la poubelle	mais	
+2831	dynasty	dynasty	noun	B1	48	la dynastie	div	
+2832	ecology	ecology	noun	B1	48	l'écologie	nat	
+2833	economy	economy	noun	B1	48	l'économie	arg	
+2834	edition	edition	noun	B1	48	l'édition	comm	
+2835	emperor	emperor	noun	B1	48	l'empereur	div	
+2836	expense	expense	noun	B1	48	la dépense	arg	
+2837	fantasy	fantasy	noun	B1	48	l'imaginaire, la fantaisie	lois	
+2838	filling	filling	noun	B1	48	la garniture, le plombage	alim	
+2839	fitness	fitness	noun	B1	48	la forme physique	sport	
+2840	formula	formula	noun	B1	48	la formule	eco	
+2841	freezer	freezer	noun	B1	48	le congélateur	mais	
+2842	garment	garment	noun	B1	48	le vêtement	vet	
+2843	general	general	noun	B1	48	le général	met	
+2844	geology	geology	noun	B1	48	la géologie	eco	
+2845	goddess	goddess	noun	B1	48	la déesse	div	
+2846	habitat	habitat	noun	B1	48	l'habitat	ani	
+2847	illness	illness	noun	B1	48	la maladie	sante	
+2848	initial	initial	noun	B1	48	l'initiale	eco	
+2849	ironing	ironing	noun	B1	48	le repassage	mais	
+2850	jogging	jogging	noun	B1	48	le jogging	sport	
+2851	journal	journal	noun	B1	48	la revue, le journal (de bord)	comm	
+2852	killing	killing	noun	B1	48	le meurtre, le massacre	div	SENS
+2853	lecture	lecture	noun	B1	48	le cours magistral, la conférence	eco	
+2854	lettuce	lettuce	noun	B1	48	la laitue	alim	
+2855	lighter	lighter	noun	B1	48	le briquet	obj	
+2856	luggage	luggage	noun	B1	48	les bagages	voy	
+2857	mailbox	mailbox	noun	B1	48	la boîte aux lettres	comm	
+2858	network	network	noun	B1	48	le réseau	comm	
+2859	package	package	noun	B1	48	le colis	comm	
+2860	parking	parking	noun	B1	48	le stationnement	transp	
+2861	physics	physics	noun	B1	48	la physique	eco	
+2862	postman	postman	noun	B1	48	le facteur	met	
+2863	pottery	pottery	noun	B1	48	la poterie	lois	
+2864	poverty	poverty	noun	B1	48	la pauvreté	arg	
+2865	proverb	proverb	noun	B1	48	le proverbe	eco	
+2866	railway	railway	noun	B1	48	le chemin de fer	transp	
+2867	referee	referee	noun	B1	48	l'arbitre	sport	
+2868	runaway	runaway	noun	B1	48	le fugueur	div	
+2869	scholar	scholar	noun	B1	48	l'érudit, le savant	eco	
+2870	seaweed	seaweed	noun	B1	48	les algues	nat	
+2871	service	service	noun	B1	48	le service	div	
+2872	shelter	shelter	noun	B1	48	l'abri	mais	
+2873	sheriff	sheriff	noun	B1	48	le shérif	met	
+2874	shopper	shopper	noun	B1	48	l'acheteur, le client	arg	
+2875	slavery	slavery	noun	B1	48	l'esclavage	div	SENS
+2876	spinach	spinach	noun	B1	48	les épinards	alim	
+2877	sponsor	sponsor	noun	B1	48	le sponsor	arg	
+2878	suicide	suicide	noun	B1	48	le suicide	sante	EXCL
+2879	surgeon	surgeon	noun	B1	48	le chirurgien	met	
+2880	surgery	surgery	noun	B1	48	la chirurgie, le cabinet médical	sante	
+2881	suspect	suspect	noun	B1	48	le suspect	div	
+2882	swimmer	swimmer	noun	B1	48	le nageur	sport	
+2883	thunder	thunder	noun	B1	48	le tonnerre	meteo	
+2884	tourism	tourism	noun	B1	48	le tourisme	voy	
+2885	tragedy	tragedy	noun	B1	48	la tragédie	lois	
+2886	vehicle	vehicle	noun	B1	48	le véhicule	transp	
+2887	aerobics	aerobics	noun	B1	48	l'aérobic	sport	
+2888	alphabet	alphabet	noun	B1	48	l'alphabet	eco	
+2889	analysis	analysis	noun	B1	48	l'analyse	eco	
+2890	appetite	appetite	noun	B1	48	l'appétit	alim	
+2891	backpack	backpack	noun	B1	48	le sac à dos	voy	
+2892	basement	basement	noun	B1	48	le sous-sol	mais	
+2893	bracelet	bracelet	noun	B1	48	le bracelet	vet	
+2894	breeding	breeding	noun	B1	48	l'élevage	ani	
+2895	broccoli	broccoli	noun	B1	48	le brocoli	alim	
+2896	campsite	campsite	noun	B1	48	le terrain de camping	voy	
+2897	carriage	carriage	noun	B1	48	la voiture (de train), le carrosse	transp	
+2898	checkout	checkout	noun	B1	48	la caisse (magasin)	arg	
+2899	chemical	chemical	noun	B1	48	le produit chimique	nat	
+2900	collapse	collapse	noun	B1	48	l'effondrement	div	
+2901	compound	compound	noun	B1	48	le composé, l'enceinte	div	
+2902	conflict	conflict	noun	B1	48	le conflit	div	
+2903	consumer	consumer	noun	B1	48	le consommateur	arg	
+2904	criminal	criminal	noun	B1	48	le criminel	div	
+2905	crossing	crossing	noun	B1	48	le passage piéton, la traversée	transp	
+2906	cucumber	cucumber	noun	B1	48	le concombre	alim	
+2907	currency	currency	noun	B1	48	la monnaie (devise)	arg	
+2908	deadline	deadline	noun	B1	48	la date limite	date	
+2909	delivery	delivery	noun	B1	48	la livraison	arg	
+2910	designer	designer	noun	B1	48	le créateur, le designer	met	
+2911	diameter	diameter	noun	B1	48	le diamètre	nb	
+2912	disaster	disaster	noun	B1	48	la catastrophe	nat	
+2913	discount	discount	noun	B1	48	la réduction, la remise	arg	
+2914	district	district	noun	B1	48	le quartier, le district	ville	
+2915	document	document	noun	B1	48	le document	comm	
+2916	election	election	noun	B1	48	l'élection	div	
+2917	electron	electron	noun	B1	48	l'électron	eco	
+2918	examiner	examiner	noun	B1	48	l'examinateur	eco	
+2919	eyesight	eyesight	noun	B1	48	la vue (capacité de voir)	corps	
+2920	farmland	farmland	noun	B1	48	les terres agricoles	nat	
+2921	firework	firework	noun	B1	48	le feu d'artifice	lois	
+2922	fountain	fountain	noun	B1	48	la fontaine	ville	
+2923	freshman	freshman	noun	B1	48	l'étudiant de première année	eco	US
+2924	genetics	genetics	noun	B1	48	la génétique	eco	
+2925	governor	governor	noun	B1	48	le gouverneur	met	
+2926	graduate	graduate	noun	B1	48	le diplômé	eco	
+2927	guidance	guidance	noun	B1	48	les conseils, l'orientation	eco	
+2928	handball	handball	noun	B1	48	le handball	sport	
+2929	headline	headline	noun	B1	48	le gros titre	comm	
+2930	industry	industry	noun	B1	48	l'industrie	met	
+2931	instance	instance	noun	B1	48	l'exemple (for instance = par exemple)	div	
+2932	invasion	invasion	noun	B1	48	l'invasion	div	
+2933	keyboard	keyboard	noun	B1	48	le clavier	obj	
+2934	landlord	landlord	noun	B1	48	le propriétaire (bailleur)	mais	
+2935	magician	magician	noun	B1	48	le magicien	lois	
+2936	marriage	marriage	noun	B1	48	le mariage (union)	fam	
+2937	mechanic	mechanic	noun	B1	48	le mécanicien	met	
+2938	merchant	merchant	noun	B1	48	le marchand	met	
+2939	molecule	molecule	noun	B1	48	la molécule	eco	
+2940	monument	monument	noun	B1	48	le monument	ville	
+2941	murderer	murderer	noun	B1	48	le meurtrier	div	SENS
+2942	necklace	necklace	noun	B1	48	le collier	vet	
+2943	nickname	nickname	noun	B1	49	le surnom	comm	
+2944	novelist	novelist	noun	B1	49	le romancier	met	
+2945	nutrient	nutrient	noun	B1	49	le nutriment	alim	
+2946	overwork	overwork	noun	B1	49	le surmenage	met	
+2947	passport	passport	noun	B1	49	le passeport	voy	
+2948	pharmacy	pharmacy	noun	B1	49	la pharmacie	ville	
+2949	platform	platform	noun	B1	49	le quai, la plateforme	transp	
+2950	politics	politics	noun	B1	49	la politique (vie politique)	div	
+2951	postcard	postcard	noun	B1	49	la carte postale	comm	
+2952	prisoner	prisoner	noun	B1	49	le prisonnier	div	
+2953	producer	producer	noun	B1	49	le producteur	met	
+2954	property	property	noun	B1	49	la propriété, le bien	mais	
+2955	railroad	railroad	noun	B1	49	le chemin de fer	transp	US
+2956	rainfall	rainfall	noun	B1	49	les précipitations	meteo	
+2957	relative	relative	noun	B1	49	le parent (membre de la famille)	fam	
+2958	religion	religion	noun	B1	49	la religion	div	
+2959	republic	republic	noun	B1	49	la république	div	
+2960	roadside	roadside	noun	B1	49	le bord de la route	transp	
+2961	salesman	salesman	noun	B1	49	le vendeur, le représentant	met	
+2962	saucepan	saucepan	noun	B1	49	la casserole	mais	
+2963	shortage	shortage	noun	B1	49	la pénurie	arg	
+2964	sickness	sickness	noun	B1	49	la maladie, le mal (des transports)	sante	
+2965	souvenir	souvenir	noun	B1	49	le souvenir (objet)	voy	
+2966	spelling	spelling	noun	B1	49	l'orthographe	eco	
+2967	survivor	survivor	noun	B1	49	le survivant	div	
+2968	syndrome	syndrome	noun	B1	49	le syndrome	sante	
+2969	teaching	teaching	noun	B1	49	l'enseignement	eco	
+2970	telegram	telegram	noun	B1	49	le télégramme	comm	
+2971	terminal	terminal	noun	B1	49	le terminal	transp	
+2972	thriller	thriller	noun	B1	49	le thriller	lois	
+2973	upstairs	upstairs	noun	B1	49	l'étage (du haut)	mais	
+2974	violence	violence	noun	B1	49	la violence	div	
+2975	wardrobe	wardrobe	noun	B1	49	l'armoire	mais	
+2976	washbowl	washbowl	noun	B1	49	la cuvette (pour se laver)	mais	
+2977	workshop	workshop	noun	B1	49	l'atelier	met	
+2978	aborigine	aborigine	noun	B1	49	l'aborigène	div	
+2979	accessory	accessory	noun	B1	49	l'accessoire	vet	
+2980	admission	admission	noun	B1	49	l'admission, l'entrée	div	
+2981	agreement	agreement	noun	B1	49	l'accord	comm	
+2982	ambulance	ambulance	noun	B1	49	l'ambulance	sante	
+2983	animation	animation	noun	B1	49	l'animation	lois	
+2984	architect	architect	noun	B1	49	l'architecte	met	
+2985	assistant	assistant	noun	B1	49	l'assistant	met	
+2986	biography	biography	noun	B1	49	la biographie	eco	
+2987	broadcast	broadcast	noun	B1	49	l'émission (diffusée)	comm	
+2988	cashpoint	cashpoint	noun	B1	49	le distributeur de billets	arg	
+2989	celebrity	celebrity	noun	B1	49	la célébrité	lois	
+2990	chat show	chat show	noun	B1	49	le talk-show	lois	
+2991	chemistry	chemistry	noun	B1	49	la chimie	eco	
+2992	columnist	columnist	noun	B1	49	le chroniqueur	met	
+2993	copyright	copyright	noun	B1	49	le droit d'auteur	div	
+2994	courgette	courgette	noun	B1	49	la courgette	alim	
+2995	curiosity	curiosity	noun	B1	49	la curiosité	emo	
+2996	democracy	democracy	noun	B1	49	la démocratie	div	
+2997	departure	departure	noun	B1	49	le départ	voy	
+2998	detective	detective	noun	B1	49	le détective	met	
+2999	discovery	discovery	noun	B1	49	la découverte	div	
+3000	disc	disk/disc	noun	B1	49	le disque	obj	
+3001	ecosystem	ecosystem	noun	B1	49	l'écosystème	nat	
+3002	explosion	explosion	noun	B1	49	l'explosion	div	
+3003	gardening	gardening	noun	B1	49	le jardinage	lois	
+3004	geography	geography	noun	B1	49	la géographie	eco	
+3005	guitarist	guitarist	noun	B1	49	le guitariste	met	
+3006	hairdryer	hairdryer	noun	B1	49	le sèche-cheveux	mais	
+3007	historian	historian	noun	B1	49	l'historien	met	
+3008	honeymoon	honeymoon	noun	B1	49	la lune de miel	fam	
+3009	household	household	noun	B1	49	le foyer, le ménage	mais	
+3010	housework	housework	noun	B1	49	les tâches ménagères	mais	
+3011	infection	infection	noun	B1	49	l'infection	sante	
+3012	institute	institute	noun	B1	49	l'institut	eco	
+3013	insurance	insurance	noun	B1	49	l'assurance	arg	
+3014	jail	jail/gaol	noun	B1	49	la prison	div	
+3015	librarian	librarian	noun	B1	49	le bibliothécaire	met	
+3016	lifeguard	lifeguard	noun	B1	49	le maître-nageur	met	
+3017	nightlife	nightlife	noun	B1	49	la vie nocturne	lois	
+3018	nutrition	nutrition	noun	B1	49	la nutrition	alim	
+3019	orchestra	orchestra	noun	B1	49	l'orchestre	lois	
+3020	performer	performer	noun	B1	49	l'artiste (de scène)	met	
+3021	pineapple	pineapple	noun	B1	49	l'ananas	alim	
+3022	pollutant	pollutant	noun	B1	49	le polluant	nat	
+3023	president	president	noun	B1	49	le président	met	
+3024	professor	professor	noun	B1	49	le professeur (d'université)	met	
+3025	promotion	promotion	noun	B1	49	la promotion	met	
+3026	publisher	publisher	noun	B1	49	l'éditeur (maison d'édition)	met	
+3027	radiation	radiation	noun	B1	49	le rayonnement, la radiation	nat	
+3028	satellite	satellite	noun	B1	49	le satellite	nat	
+3029	sculpture	sculpture	noun	B1	49	la sculpture	lois	
+3030	snowboard	snowboard	noun	B1	49	le snowboard (la planche)	sport	
+3031	snowstorm	snowstorm	noun	B1	49	la tempête de neige	meteo	
+3032	sophomore	sophomore	noun	B1	49	l'étudiant de deuxième année	eco	US
+3033	spectator	spectator	noun	B1	49	le spectateur	lois	
+3034	submarine	submarine	noun	B1	49	le sous-marin	transp	
+3035	suspicion	suspicion	noun	B1	49	le soupçon	emo	
+3036	terrorism	terrorism	noun	B1	49	le terrorisme	div	SENS
+3037	terrorist	terrorist	noun	B1	49	le terroriste	div	SENS
+3038	workplace	workplace	noun	B1	49	le lieu de travail	met	
+3039	accountant	accountant	noun	B1	49	le comptable	met	
+3040	arithmetic	arithmetic	noun	B1	49	l'arithmétique	eco	
+3041	assignment	assignment	noun	B1	49	le devoir, la mission	eco	
+3042	assistance	assistance	noun	B1	49	l'aide, l'assistance	div	
+3043	astronomer	astronomer	noun	B1	49	l'astronome	met	
+3044	babysitter	babysitter	noun	B1	49	le baby-sitter	met	
+3045	backpacker	backpacker	noun	B1	49	le routard	voy	
+3046	calculator	calculator	noun	B1	49	la calculatrice	eco	
+3047	crossroads	crossroads	noun	B1	49	le carrefour	transp	
+3048	curriculum	curriculum	noun	B1	49	le programme scolaire	eco	
+3049	definition	definition	noun	B1	49	la définition	eco	
+3050	department	department	noun	B1	49	le service, le département, le rayon	met	
+3051	dishwasher	dishwasher	noun	B1	49	le lave-vaisselle	mais	
+3052	efficiency	efficiency	noun	B1	49	l'efficacité	div	
+3053	employment	employment	noun	B1	49	l'emploi	met	
+3054	Englishman	Englishman	noun	B1	49	l'Anglais (homme)	div	
+3055	film-maker	film-maker	noun	B1	49	le cinéaste	met	
+3056	frying pan	frying pan	noun	B1	49	la poêle à frire	mais	
+3057	goalkeeper	goalkeeper	noun	B1	49	le gardien de but	sport	
+3058	graduation	graduation	noun	B1	49	la remise des diplômes	eco	
+3059	greenhouse	greenhouse	noun	B1	49	la serre	nat	
+3060	gymnastics	gymnastics	noun	B1	49	la gymnastique	sport	
+3061	ice hockey	ice hockey	noun	B1	49	le hockey sur glace	sport	
+3062	ingredient	ingredient	noun	B1	49	l'ingrédient	alim	
+3063	inhabitant	inhabitant	noun	B1	49	l'habitant	ville	
+3064	instructor	instructor	noun	B1	49	le moniteur, l'instructeur	met	
+3065	journalist	journalist	noun	B1	49	le journaliste	met	
+3066	laboratory	laboratory	noun	B1	50	le laboratoire	eco	
+3067	liberation	liberation	noun	B1	50	la libération	div	
+3068	literature	literature	noun	B1	50	la littérature	eco	
+3069	management	management	noun	B1	50	la gestion, la direction	met	
+3070	motherland	motherland	noun	B1	50	la patrie	div	
+3071	motorcycle	motorcycle	noun	B1	50	la moto	transp	
+3072	participle	participle	noun	B1	50	le participe	eco	
+3073	philosophy	philosophy	noun	B1	50	la philosophie	eco	
+3074	politician	politician	noun	B1	50	l'homme ou la femme politique	met	
+3075	preference	preference	noun	B1	50	la préférence	emo	
+3076	profession	profession	noun	B1	50	la profession	met	
+3077	rainforest	rainforest	noun	B1	50	la forêt tropicale	nat	
+3078	researcher	researcher	noun	B1	50	le chercheur	met	
+3079	schoolmate	schoolmate	noun	B1	50	le camarade d'école	eco	
+3080	settlement	settlement	noun	B1	50	l'accord, le règlement, le village	div	
+3081	skyscraper	skyscraper	noun	B1	50	le gratte-ciel	ville	
+3082	soap opera	soap opera	noun	B1	50	le feuilleton	lois	
+3083	specialist	specialist	noun	B1	50	le spécialiste	met	
+3084	strawberry	strawberry	noun	B1	50	la fraise	alim	
+3085	sweatshirt	sweatshirt	noun	B1	50	le sweat-shirt	vet	
+3086	toothpaste	toothpaste	noun	B1	50	le dentifrice	mais	
+3087	underpants	underpants	noun	B1	50	le slip, le caleçon	vet	
+3088	vegetarian	vegetarian	noun	B1	50	le végétarien	alim	
+3089	video clip	video clip	noun	B1	50	le clip vidéo	lois	
+3090	windscreen	windscreen	noun	B1	50	le pare-brise	transp	
+3091	wristwatch	wristwatch	noun	B1	50	la montre-bracelet	obj	
+3092	achievement	achievement	noun	B1	50	la réussite, l'accomplissement	div	
+3093	agriculture	agriculture	noun	B1	50	l'agriculture	nat	
+3094	application	application	noun	B1	50	la candidature, l'application	met	
+3095	backpacking	backpacking	noun	B1	50	le voyage sac au dos	voy	
+3096	brotherhood	brotherhood	noun	B1	50	la fraternité	fam	
+3097	calculation	calculation	noun	B1	50	le calcul	nb	
+3098	chewing gum	chewing gum	noun	B1	50	le chewing-gum	alim	
+3099	citizenship	citizenship	noun	B1	50	la citoyenneté	div	
+3100	consumption	consumption	noun	B1	50	la consommation	arg	
+3101	declaration	declaration	noun	B1	50	la déclaration	comm	
+3102	destination	destination	noun	B1	50	la destination	voy	
+3103	development	development	noun	B1	50	le développement	div	
+3104	documentary	documentary	noun	B1	50	le documentaire	lois	
+3105	electricity	electricity	noun	B1	50	l'électricité	mais	
+3106	engineering	engineering	noun	B1	50	l'ingénierie	met	
+3107	entertainer	entertainer	noun	B1	50	l'artiste (de divertissement)	met	
+3108	examination	examination	noun	B1	50	l'examen	eco	
+3109	firefighter	firefighter	noun	B1	50	le pompier	met	
+3110	first floor	first floor	noun	B1	50	le premier étage	mais	
+3111	hairdresser	hairdresser	noun	B1	50	le coiffeur, la coiffeuse	met	
+3112	handwriting	handwriting	noun	B1	50	l'écriture (manuscrite)	eco	
+3113	ice skating	ice skating	noun	B1	50	le patinage sur glace	sport	
+3114	immigration	immigration	noun	B1	50	l'immigration	div	
+3115	instruction	instruction	noun	B1	50	la consigne, l'instruction	eco	
+3116	loudspeaker	loudspeaker	noun	B1	50	le haut-parleur	obj	
+3117	mathematics	mathematics	noun	B1	50	les mathématiques	eco	
+3118	philosopher	philosopher	noun	B1	50	le philosophe	met	
+3119	prohibition	prohibition	noun	B1	50	l'interdiction	div	
+3120	scholarship	scholarship	noun	B1	50	la bourse (d'études)	eco	
+3121	storyteller	storyteller	noun	B1	50	le conteur	lois	
+3122	traffic jam	traffic jam	noun	B1	50	l'embouteillage	transp	
+3123	windsurfing	windsurfing	noun	B1	50	la planche à voile	sport	
+3124	acquaintance	acquaintance	noun	B1	50	la connaissance (personne)	fam	
+3125	announcement	announcement	noun	B1	50	l'annonce	comm	
+3126	bank account	bank account	noun	B1	50	le compte bancaire	arg	
+3127	biochemistry	biochemistry	noun	B1	50	la biochimie	eco	
+3128	confirmation	confirmation	noun	B1	50	la confirmation	comm	
+3129	fire station	fire station	noun	B1	50	la caserne de pompiers	ville	
+3130	friendliness	friendliness	noun	B1	50	la gentillesse, l'amabilité	emo	
+3131	ground floor	ground floor	noun	B1	50	le rez-de-chaussée	mais	
+3132	handkerchief	handkerchief	noun	B1	50	le mouchoir	vet	
+3133	refreshments	refreshments	noun	B1	50	les rafraîchissements	alim	
+3134	travel agent	travel agent	noun	B1	50	l'agent de voyages	met	
+3135	unemployment	unemployment	noun	B1	50	le chômage	met	
+3136	identity card	identity card	noun	B1	50	la carte d'identité	comm	
+3137	mathematician	mathematician	noun	B1	50	le mathématicien	met	
+3138	schoolteacher	schoolteacher	noun	B1	50	l'instituteur, l'enseignant	met	
+3139	administration	administration	noun	B1	50	l'administration	met	
+3140	discrimination	discrimination	noun	B1	50	la discrimination	div	
+3141	flavour	flavor/flavour	noun	B1	50	la saveur, le parfum	alim	
+3142	harbour	harbor/harbour	noun	B1	50	le port	voy	
+3143	primary school	primary school	noun	B1	50	l'école primaire	eco	
+3144	transportation	transportation	noun	B1	50	les transports	transp	
+3145	adviser	adviser/advisor	noun	B1	50	le conseiller	met	
+3146	central heating	central heating	noun	B1	50	le chauffage central	mais	
+3147	enquiry	inquiry/enquiry	noun	B1	50	la demande de renseignements	comm	
+3148	science fiction	science fiction	noun	B1	50	la science-fiction	lois	
+3149	air conditioning	air conditioning	noun	B1	50	la climatisation	mais	
+3150	chest of drawers	chest of drawers	noun	B1	50	la commode	mais	
+3151	environmentalist	environmentalist	noun	B1	50	l'écologiste	nat	
+3152	public transport	public transport	noun	B1	50	les transports en commun	transp	
+3153	secondary school	secondary school	noun	B1	50	l'école secondaire (collège, lycée)	eco	
+3154	take-off	takeoff/take-off	noun	B1	50	le décollage	transp	
+3155	weather forecast	weather forecast	noun	B1	50	la météo (prévisions)	meteo	
+3156	social networking	social networking	noun	B1	50	les réseaux sociaux	comm	
+3157	judgement	judgment/judgement	noun	B1	50	le jugement	div	
+3158	telecommunications	telecommunications	noun	B1	50	les télécommunications	comm	
+3159	check-in desk	check-in desk/check-in	noun	B1	50	le comptoir d'enregistrement	voy	
+3160	disc jockey	disc jockey/disk jockey	noun	B1	50	le disc-jockey	lois	
+3161	check-in counter	check-in counter/check-in	noun	B1	50	le guichet d'enregistrement	voy	
+3162	civilisation	civilization/civilisation	noun	B1	50	la civilisation	div	
+3163	encyclopaedia	encyclopedia/encyclopaedia	noun	B1	50	l'encyclopédie	eco	
+3164	neighbourhood	neighborhood/neighbourhood	noun	B1	50	le quartier	ville	
+3165	go	go	noun	B1	50	l'essai, le tour (have a go = essayer)	div	
+3166	act	act	verb	B1	50	agir, jouer (un rôle)	verbe	
+3167	aid	aid	noun	B1	50	l'aide	div	
+3168	aid	aid	verb	B1	50	aider	verbe	
+3169	aim	aim	noun	B1	50	le but, l'objectif	div	
+3170	ant	ant	noun	B1	50	la fourmi	ani	
+3171	arm	arm	verb	B1	50	armer	verbe	
+3172	bar	bar	verb	B1	50	interdire, barrer	verbe	
+3173	bat	bat	verb	B1	50	battre des cils, frapper (batte)	verbe	
+3174	bet	bet	verb	B1	50	parier	verbe	
+3175	but	but	preposition	B1	50	sauf	gram	
+3176	dig	dig	verb	B1	50	creuser	verbe	
+3177	dot	dot	noun	B1	50	le point	nb	
+3178	eco	eco	noun	B1	50	l'écologie (préfixe éco)	nat	
+3179	fax	fax	noun	B1	50	le fax	comm	
+3180	fax	fax	verb	B1	50	faxer	verbe	
+3181	few	few	pronoun	B1	50	peu	gram	
+3182	fit	fit	verb	B1	50	aller (bien, à la bonne taille)	verbe	
+3183	fix	fix	verb	B1	50	réparer, fixer	verbe	
+3184	fry	fry	verb	B1	50	faire frire	verbe	
+3185	gap	gap	noun	B1	50	l'écart, le trou	div	
+3186	gay	gay	adjective	B1	50	homosexuel, gay	adj	
+3187	gee	gee	interjection	B1	50	ça alors !	comm	US
+3188	hip	hip	noun	B1	51	la hanche	corps	
+3189	hit	hit	noun	B1	51	le succès, le tube, le coup	lois	
+3190	hop	hop	noun	B1	51	le saut (à cloche-pied)	sport	
+3191	jog	jog	verb	B1	51	faire du jogging	verbe	
+3192	kid	kid	verb	B1	51	plaisanter, taquiner	verbe	
+3193	lay	lay	verb	B1	51	poser, pondre, mettre (la table)	verbe	
+3194	lie	lie	noun	B1	51	le mensonge	comm	
+3195	log	log	noun	B1	51	la bûche, le journal de bord	nat	
+3196	mud	mud	noun	B1	51	la boue	nat	
+3197	nap	nap	noun	B1	51	la sieste	lois	
+3198	nod	nod	noun	B1	51	le signe de tête	comm	
+3199	nor	nor	conjunction	B1	51	ni	gram	
+3200	off	off	preposition	B1	51	de (descendre de), au large de	gram	
+3201	owe	owe	verb	B1	51	devoir (de l'argent)	verbe	
+3202	own	own	verb	B1	51	posséder	verbe	
+3203	per	per	preposition	B1	51	par (par jour, par personne)	gram	
+3204	pin	pin	verb	B1	51	épingler	verbe	
+3205	pit	pit	noun	B1	51	la fosse, le noyau (fruit)	div	
+3206	rap	rap	verb	B1	51	rapper	verbe	
+3207	rid	rid	verb	B1	51	se débarrasser (get rid of)	verbe	
+3208	sex	sex	noun	B1	51	le sexe (genre)	div	SENS
+3209	ski	ski	verb	B1	51	skier	verbe	
+3210	tie	tie	verb	B1	51	attacher, nouer	verbe	
+3211	tin	tin	noun	B1	51	la boîte de conserve, l'étain	alim	
+3212	top	top	adjective	B1	51	du haut, meilleur	adj	
+3213	via	via	preposition	B1	51	via, par	gram	
+3214	wax	wax	noun	B1	51	la cire	mais	
+3215	wax	wax	verb	B1	51	cirer, épiler	verbe	
+3216	yet	yet	conjunction	B1	51	et pourtant	gram	
+3217	able	able	adjective	B1	51	capable	adj	
+3218	anti	anti	adjective	B1	51	contre, anti	adj	
+3219	back	back	verb	B1	51	soutenir, reculer	verbe	
+3220	bald	bald	adjective	B1	51	chauve	adj	
+3221	bang	bang	noun	B1	51	le bang, le coup	div	
+3222	bang	bang	verb	B1	51	frapper, cogner	verbe	
+3223	bare	bare	adjective	B1	51	nu, dénudé	adj	
+3224	bark	bark	noun	B1	51	l'aboiement, l'écorce	ani	
+3225	base	base	verb	B1	51	baser, fonder	verbe	
+3226	beat	beat	verb	B1	51	battre	verbe	
+3227	bent	bent	adjective	B1	51	tordu, plié	adj	
+3228	bill	bill	verb	B1	51	facturer	verbe	
+3229	bite	bite	verb	B1	51	mordre	verbe	
+3230	bold	bold	adjective	B1	51	audacieux, gras (texte)	adj	
+3231	bomb	bomb	verb	B1	51	bombarder	verbe	SENS
+3232	bond	bond	noun	B1	51	le lien	div	
+3233	book	book	verb	B1	51	réserver	verbe	
+3234	boom	boom	noun	B1	51	le boum, l'essor	div	
+3235	bore	bore	verb	B1	51	ennuyer	verbe	
+3236	bowl	bowl	verb	B1	51	lancer (une balle, au cricket)	verbe	
+3237	bull	bull	noun	B1	51	le taureau	ani	
+3238	bump	bump	verb	B1	51	se cogner	verbe	
+3239	burn	burn	verb	B1	51	brûler	verbe	
+3240	bust	bust	verb	B1	51	casser, arrêter (arrêter quelqu'un)	verbe	
+3241	calf	calf	noun	B1	51	le veau, le mollet	ani	
+3242	calm	calm	adjective	B1	51	calme	adj	
+3243	care	care	verb	B1	51	se soucier de	verbe	
+3244	cave	cave	noun	B1	51	la grotte	nat	
+3245	chat	chat	noun	B1	51	la discussion, le bavardage	comm	
+3246	clip	clip	noun	B1	51	le clip, la pince	obj	
+3247	coal	coal	noun	B1	51	le charbon	nat	
+3248	crow	crow	noun	B1	51	le corbeau	ani	
+3249	damp	damp	adjective	B1	51	humide	adj	
+3250	dare	dare	verb	B1	51	oser	verbe	
+3251	date	date	verb	B1	51	sortir avec, dater	verbe	
+3252	deaf	deaf	adjective	B1	51	sourd	sante	
+3253	deal	deal	verb	B1	51	distribuer, s'occuper de	verbe	
+3254	deny	deny	verb	B1	51	nier	verbe	
+3255	dial	dial	noun	B1	51	le cadran	obj	
+3256	dial	dial	verb	B1	51	composer (un numéro)	verbe	
+3257	dirt	dirt	noun	B1	51	la saleté, la terre	nat	
+3258	dive	dive	noun	B1	51	le plongeon	sport	
+3259	dive	dive	verb	B1	51	plonger	verbe	
+3260	doze	doze	noun	B1	51	le petit somme	lois	
+3261	drag	drag	verb	B1	51	traîner	verbe	
+3262	dude	dude	noun	B1	51	le mec	fam	US
+3263	dull	dull	adjective	B1	51	ennuyeux, terne	adj	
+3264	dump	dump	verb	B1	51	jeter, se débarrasser de	verbe	
+3265	duty	duty	noun	B1	51	le devoir, la taxe	div	
+3266	even	even	adjective	B1	51	plat, pair, égal	adj	
+3267	exit	exit	verb	B1	51	sortir	verbe	
+3268	fade	fade	verb	B1	51	s'estomper, se faner	verbe	
+3269	fair	fair	noun	B1	51	la foire, la fête foraine	lois	
+3270	fake	fake	adjective	B1	51	faux, factice	adj	
+3271	fall	fall	noun	B1	51	la chute	div	
+3272	feed	feed	verb	B1	51	nourrir	verbe	
+3273	film	film	verb	B1	51	filmer	verbe	
+3274	fine	fine	noun	B1	51	l'amende	arg	
+3275	firm	firm	adjective	B1	51	ferme	adj	
+3276	fish	fish	verb	B1	51	pêcher	verbe	
+3277	flat	flat	adjective	B1	51	plat	adj	
+3278	flow	flow	noun	B1	51	le flux, l'écoulement	nat	
+3279	flow	flow	verb	B1	51	couler	verbe	
+3280	fold	fold	noun	B1	51	le pli	div	
+3281	fold	fold	verb	B1	51	plier	verbe	
+3282	fond	fond	adjective	B1	51	qui aime bien (fond of)	emo	
+3283	fool	fool	verb	B1	51	duper, tromper	verbe	
+3284	foot	foot	noun	B1	51	le pied	corps	
+3285	form	form	verb	B1	51	former	verbe	
+3286	fund	fund	verb	B1	51	financer	verbe	
+3287	fuss	fuss	noun	B1	51	les histoires, le remue-ménage	emo	
+3288	gain	gain	noun	B1	51	le gain	div	
+3289	gain	gain	verb	B1	51	gagner, prendre (du poids)	verbe	
+3290	grab	grab	verb	B1	51	attraper, saisir	verbe	
+3291	half	half	adverb	B1	51	à moitié	gram	
+3292	hang	hang	verb	B1	51	accrocher, pendre	verbe	
+3293	hate	hate	noun	B1	51	la haine	emo	
+3294	heal	heal	verb	B1	51	guérir	verbe	
+3295	heat	heat	verb	B1	51	chauffer	verbe	
+3296	herd	herd	noun	B1	51	le troupeau	ani	
+3297	hire	hire	verb	B1	51	louer, embaucher	verbe	
+3298	holy	holy	adjective	B1	51	saint, sacré	adj	
+3299	hope	hope	verb	B1	51	espérer	verbe	
+3300	horn	horn	noun	B1	51	la corne, le klaxon	ani	

@@ -1,0 +1,22 @@
+# Matière Anglais — données
+
+Plan complet de la matière : document du projet « anglais-structure » et `BACKLOG.md` (lignes 708 à 717).
+
+## Vocabulaire (sous-matière construite en premier)
+
+- `vocabulaire-lot1.tsv` : 3 300 mots, du niveau 1 au niveau 51 (tout le A1, tout le A2, 725 premiers mots du B1). Colonnes : `id` (rang dans le classement), `en` (forme britannique), `source_cefrj` (mot tel qu'il est dans la liste source), `pos` (nature), `cecrl`, `niveau` (1 à 100), `fr` (traduction), `theme`, `note`.
+- `note` : `US` = mot américain (non posé tel quel, l'anglais du jeu est britannique), `SENS` = mot sensible pour des enfants (à décider), `EXCL` = exclu du jeu.
+- Lots suivants (choix de l'utilisateur du 10/12/2026) : lot 2 = 3 300 mots suivants, lot 3 = le reste (9 935 mots en tout).
+
+### Source et licence
+
+- The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Données reprises du dépôt https://github.com/openlanguageprofiles/olp-en-cefrj : « can be used for research and commercial purposes with no charge, provided that you cite the dataset properly » ; droits : Tono Laboratory, TUFS.
+- Niveaux C1 et C2 (lot 3) : Octanove Vocabulary Profile C1/C2 (ver 1.0), Octanove Labs, licence Creative Commons Attribution-ShareAlike 4.0 (même dépôt).
+- Traductions françaises, thèmes et notes : écrits par Claude, relus par l'utilisateur (page de relecture).
+
+### Classement en niveaux 1 à 100 (hypothèses, à valider)
+
+- Paliers choisis par l'utilisateur : 1-10 Pré-A1, 11-25 A1, 26-45 A2, 46-65 B1, 66-80 B2, 81-92 C1, 93-100 C2.
+- La liste CEFR-J n'a pas de niveau Pré-A1 : les 330 mots du Pré-A1 sont pris dans le A1, par thème comme à l'école (salutations et couleurs, nombres, famille, animaux, nourriture, corps, vêtements, maison, école, transports, nature, objets), en écartant les mots peu utiles aux débutants.
+- Dans chaque palier : d'abord les mots marqués « Core Inventory » dans la liste CEFR-J, puis les plus courts. Chaque niveau du palier reçoit le même nombre de mots.
+- Script : `classer_vocabulaire.py` (refait le classement des 9 935 mots à partir des fichiers CSV de la source).
