@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.32', date: '2026-12-11', changes: [
+    "Le dé 3D est mieux fait : les sommets ne sont plus transparents (on voyait le plateau à travers les coins), coins un peu moins ronds, léger relief sur les faces et points en creux."
+  ] },
   { v: '11.31', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière Écoute, avec son premier jeu « J’entends → je touche l’image » : la voix anglaise dit un mot (jamais écrit), on touche la bonne image parmi 4 (niveaux 1 à 40). « 🔊 Écouter » le redit.",
     "Mon compte : l’Écoute a sa jauge et sa série de 5 questions dans « Évaluer Anglais » (10 questions en tout).",
