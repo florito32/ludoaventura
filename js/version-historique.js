@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.23', date: '2026-12-10', changes: [
+    "Mise à jour automatique, sans bouton : au lancement, le jeu compare sa version à celle en ligne et se recharge seul s'il est en retard (sinon dès ta première touche à l'écran). Fini l'ancienne page avec le nouveau style après une mise en ligne."
+  ] },
   { v: '11.22', date: '2026-12-10', changes: [
     "Écran « Comment veux-tu jouer ? » : les deux pancartes Solo et Multijoueur sont remplacées par tes illustrations (pancarte rouge avec un pion, pancarte bleue avec quatre pions)."
   ] },
