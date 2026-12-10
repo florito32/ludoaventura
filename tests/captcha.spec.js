@@ -149,3 +149,11 @@ test('sans clé Turnstile (réglage actuel) : aucun cadre, aucun appel à Cloudf
   expect(envois.connexion).toEqual([{ email: 'joueur@example.com', password: 'secret123' }]);
   expect(envois.cloudflare).toBe(0);
 });
+
+test('clé de site Turnstile réglée dans le jeu (v11.26) : format attendu, jamais la clé secrète', () => {
+  test.skip(test.info().project.name !== 'ordinateur', 'test de lecture du code : un format suffit');
+  const code = require('fs').readFileSync(require('path').join(__dirname, '..', 'js', 'compte.js'), 'utf8');
+  const cle = (code.match(/var CLE_TURNSTILE = '([^']*)'/) || [])[1];
+  expect(cle).toMatch(/^0x4[A-Za-z0-9_-]{21}$/); // clé de site : 24 caractères, commence par 0x4
+  expect(code.match(/0x4[A-Za-z0-9_-]{21,}/g)).toEqual([cle]); // une seule clé dans le code : la clé de site, jamais la secrète
+});
