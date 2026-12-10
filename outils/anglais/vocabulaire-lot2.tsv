@@ -1,0 +1,3301 @@
+id	en	source_cefrj	pos	cecrl	niveau	fr	theme	note
+3301	huge	huge	adjective	B1	51	énorme	adj	
+3302	hunt	hunt	verb	B1	51	chasser	verbe	
+3303	hurt	hurt	adjective	B1	51	blessé, vexé	adj	
+3304	idol	idol	noun	B1	51	l'idole	lois	
+3305	iron	iron	verb	B1	51	repasser (le linge)	verbe	
+3306	joke	joke	verb	B1	51	plaisanter	verbe	
+3307	kiss	kiss	verb	B1	51	embrasser	verbe	
+3308	knit	knit	verb	B1	51	tricoter	verbe	
+3309	lamb	lamb	noun	B1	51	l'agneau	ani	
+3310	last	last	adverb	B1	52	en dernier	gram	
+3311	last	last	verb	B1	52	durer	verbe	
+3312	lead	lead	adjective	B1	52	principal (rôle principal)	adj	
+3313	lead	lead	verb	B1	52	mener, conduire	verbe	
+3314	lean	lean	adjective	B1	52	maigre, mince	adj	
+3315	leap	leap	verb	B1	52	bondir	verbe	
+3316	liar	liar	noun	B1	52	le menteur	div	
+3317	lift	lift	verb	B1	52	soulever	verbe	
+3318	like	like	conjunction	B1	52	comme (conjonction)	gram	
+3319	limp	limp	verb	B1	52	boiter	verbe	
+3320	link	link	noun	B1	52	le lien	comm	
+3321	link	link	verb	B1	52	relier	verbe	
+3322	live	live	adjective	B1	52	en direct, vivant	adj	
+3323	loaf	loaf	noun	B1	52	la miche de pain	alim	
+3324	lock	lock	verb	B1	52	fermer à clé	verbe	
+3325	logo	logo	noun	B1	52	le logo	comm	
+3326	loss	loss	noun	B1	52	la perte	div	
+3327	loud	loud	adjective	B1	52	fort, bruyant	adj	
+3328	loud	loud	adverb	B1	52	fort (parler fort)	gram	
+3329	lung	lung	noun	B1	52	le poumon	corps	
+3330	mail	mail	verb	B1	52	envoyer par la poste	verbe	
+3331	main	main	adjective	B1	52	principal	adj	
+3332	male	male	adjective	B1	52	masculin, mâle	adj	
+3333	mash	mash	verb	B1	52	écraser (en purée)	verbe	
+3334	mass	mass	adjective	B1	52	de masse	adj	
+3335	melt	melt	verb	B1	52	fondre	verbe	
+3336	mend	mend	verb	B1	52	raccommoder, réparer	verbe	
+3337	mere	mere	adjective	B1	52	simple, pur (a mere child = un simple enfant)	adj	
+3338	mess	mess	noun	B1	52	le désordre	mais	
+3339	mild	mild	adjective	B1	52	doux, léger	adj	
+3340	mile	mile	noun	B1	52	le mile (1,6 km)	nb	
+3341	more	more	adverb	B1	52	plus (davantage)	gram	
+3342	moss	moss	noun	B1	52	la mousse (plante)	nat	
+3343	mule	mule	noun	B1	52	la mule	ani	
+3344	nail	nail	noun	B1	52	l'ongle, le clou	corps	
+3345	name	name	verb	B1	52	nommer	verbe	
+3346	near	near	adjective	B1	52	proche	adj	
+3347	near	near	adverb	B1	52	près	gram	
+3348	ness	ness	noun	B1	52	le cap (géographie)	nat	EXCL
+3349	none	none	pronoun	B1	52	aucun, personne	gram	
+3350	oily	oily	adjective	B1	52	gras, huileux	adj	
+3351	pace	pace	noun	B1	52	le rythme, l'allure	div	
+3352	paid	paid	adjective	B1	52	payé	arg	
+3353	pale	pale	adjective	B1	52	pâle	adj	
+3354	palm	palm	noun	B1	52	la paume, le palmier	corps	
+3355	past	past	adjective	B1	52	passé, dernier	adj	
+3356	pick	pick	noun	B1	52	le choix (take your pick = choisis)	div	
+3357	pipe	pipe	noun	B1	52	le tuyau, la pipe	obj	
+3358	plan	plan	verb	B1	52	prévoir, planifier	verbe	
+3359	plug	plug	noun	B1	52	la prise (électrique), le bouchon	mais	
+3360	plus	plus	conjunction	B1	52	en plus (et de plus)	gram	
+3361	pole	pole	noun	B1	52	le pôle, le poteau	nat	
+3362	pump	pump	noun	B1	52	la pompe	obj	
+3363	pure	pure	adjective	B1	52	pur	adj	
+3364	push	push	noun	B1	52	la poussée	div	
+3365	race	race	verb	B1	52	faire la course	verbe	
+3366	rage	rage	noun	B1	52	la rage, la fureur	emo	
+3367	rank	rank	noun	B1	52	le rang	div	
+3368	rare	rare	adjective	B1	52	rare, saignant (viande)	adj	
+3369	reef	reef	noun	B1	52	le récif	nat	
+3370	rely	rely	verb	B1	52	compter sur	verbe	
+3371	rest	rest	verb	B1	52	se reposer	verbe	
+3372	ripe	ripe	adjective	B1	52	mûr	alim	
+3373	rise	rise	noun	B1	52	la hausse	div	
+3374	rise	rise	verb	B1	52	monter, se lever	verbe	
+3375	risk	risk	noun	B1	52	le risque	div	
+3376	room	room	verb	B1	52	loger, partager une chambre	verbe	
+3377	ruin	ruin	noun	B1	52	la ruine	div	
+3378	rush	rush	verb	B1	52	se précipiter	verbe	
+3379	sand	sand	noun	B1	52	le sable	nat	
+3380	scan	scan	noun	B1	52	l'examen (scanner), l'échographie	sante	
+3381	ship	ship	verb	B1	52	expédier	verbe	
+3382	shop	shop	verb	B1	52	faire les courses	verbe	
+3383	shut	shut	adjective	B1	52	fermé	adj	
+3384	sigh	sigh	noun	B1	52	le soupir	emo	
+3385	sign	sign	verb	B1	52	signer	verbe	
+3386	sink	sink	verb	B1	52	couler, sombrer	verbe	
+3387	skin	skin	noun	B1	52	la peau	corps	
+3388	slip	slip	noun	B1	52	la glissade, le bout de papier	div	
+3389	slip	slip	verb	B1	52	glisser	verbe	
+3390	slot	slot	noun	B1	52	la fente, le créneau	div	
+3391	slow	slow	adverb	B1	52	lentement	gram	
+3392	slow	slow	verb	B1	52	ralentir	verbe	
+3393	soil	soil	verb	B1	52	salir	verbe	
+3394	sore	sore	adjective	B1	52	douloureux	sante	
+3395	sort	sort	noun	B1	52	la sorte	div	
+3396	soul	soul	noun	B1	52	l'âme	div	
+3397	sour	sour	adjective	B1	52	aigre, acide	alim	
+3398	star	star	verb	B1	52	jouer le rôle principal	verbe	
+3399	stem	stem	verb	B1	52	provenir (stem from)	verbe	
+3400	stir	stir	verb	B1	52	remuer, mélanger	verbe	
+3401	stun	stun	verb	B1	52	étourdir, stupéfier	verbe	
+3402	take	take	noun	B1	52	la prise (de vue), l'avis	div	
+3403	talk	talk	noun	B1	52	la conversation, l'exposé	comm	
+3404	tank	tank	noun	B1	52	le réservoir, le char	obj	
+3405	tape	tape	verb	B1	52	enregistrer, scotcher	verbe	
+3406	tear	tear	verb	B1	52	déchirer	verbe	
+3407	tend	tend	verb	B1	52	avoir tendance à	verbe	
+3408	term	term	noun	B1	52	le terme, le trimestre	eco	
+3409	thus	thus	adverb	B1	52	ainsi, donc	gram	
+3410	tick	tick	noun	B1	52	la coche, le tic-tac	div	
+3411	tick	tick	verb	B1	52	cocher	verbe	
+3412	tile	tile	noun	B1	52	le carreau, la tuile	mais	
+3413	till	till	conjunction	B1	52	jusqu'à ce que	gram	
+3414	tiny	tiny	adjective	B1	52	minuscule	adj	
+3415	tire	tire	verb	B1	52	fatiguer	verbe	
+3416	toss	toss	verb	B1	52	lancer (en l'air), mélanger	verbe	
+3417	tour	tour	verb	B1	52	visiter, faire une tournée	verbe	
+3418	trim	trim	noun	B1	52	la coupe (légère), la garniture	div	
+3419	type	type	verb	B1	52	taper (au clavier)	verbe	
+3420	undo	undo	verb	B1	52	défaire, annuler	verbe	
+3421	urge	urge	noun	B1	52	l'envie, l'impulsion	emo	
+3422	vain	vain	adjective	B1	52	vaniteux, vain	adj	
+3423	vary	vary	verb	B1	52	varier	verbe	
+3424	vast	vast	adjective	B1	52	vaste	adj	
+3425	vein	vein	noun	B1	52	la veine	corps	
+3426	vice	vice	adjective	B1	52	vice- (vice-président)	adj	
+3427	view	view	verb	B1	52	regarder, considérer	verbe	
+3428	vote	vote	verb	B1	52	voter	verbe	
+3429	wake	wake	verb	B1	52	se réveiller	verbe	
+3430	warm	warm	verb	B1	52	réchauffer	verbe	
+3431	warn	warn	verb	B1	52	avertir, prévenir	verbe	
+3432	wave	wave	verb	B1	52	faire signe de la main	verbe	
+3433	wing	wing	noun	B1	53	l'aile	ani	
+3434	worn	worn	adjective	B1	53	usé	adj	
+3435	wrap	wrap	verb	B1	53	envelopper, emballer	verbe	
+3436	yell	yell	noun	B1	53	le hurlement, le cri	comm	
+3437	above	above	adjective	B1	53	ci-dessus	adj	
+3438	adapt	adapt	verb	B1	53	adapter, s'adapter	verbe	
+3439	adopt	adopt	verb	B1	53	adopter	verbe	
+3440	after	after	conjunction	B1	53	après que	gram	
+3441	alarm	alarm	verb	B1	53	alarmer	verbe	
+3442	alike	alike	adjective	B1	53	semblable	adj	
+3443	alike	alike	adverb	B1	53	de la même façon	gram	
+3444	aloud	aloud	adverb	B1	53	à voix haute	gram	
+3445	anger	anger	noun	B1	53	la colère	emo	
+3446	angle	angle	noun	B1	53	l'angle	nb	
+3447	arise	arise	verb	B1	53	survenir	verbe	
+3448	aside	aside	adverb	B1	53	de côté	gram	
+3449	award	award	verb	B1	53	décerner, attribuer	verbe	
+3450	aware	aware	adjective	B1	53	conscient	adj	
+3451	bathe	bathe	verb	B1	53	baigner, se baigner	verbe	
+3452	beard	beard	noun	B1	53	la barbe	corps	
+3453	beast	beast	noun	B1	53	la bête	ani	
+3454	blame	blame	noun	B1	53	la responsabilité, le reproche	emo	
+3455	bleed	bleed	verb	B1	53	saigner	verbe	
+3456	blend	blend	verb	B1	53	mélanger	verbe	
+3457	bless	bless	verb	B1	53	bénir	verbe	
+3458	blind	blind	adjective	B1	53	aveugle	sante	
+3459	block	block	verb	B1	53	bloquer	verbe	
+3460	blush	blush	noun	B1	53	la rougeur (gêne)	emo	
+3461	board	board	verb	B1	53	monter à bord	verbe	
+3462	boast	boast	verb	B1	53	se vanter	verbe	
+3463	bound	bound	adjective	B1	53	lié, obligé (bound to = sûr de)	adj	
+3464	brass	brass	noun	B1	53	le laiton, les cuivres	nat	
+3465	breed	breed	verb	B1	53	élever, se reproduire	verbe	
+3466	brief	brief	adjective	B1	53	bref	adj	
+3467	broad	broad	adjective	B1	53	large	adj	
+3468	buddy	buddy	noun	B1	53	le copain, le pote	fam	
+3469	burst	burst	verb	B1	53	éclater	verbe	
+3470	buyer	buyer	noun	B1	53	l'acheteur	arg	
+3471	camel	camel	noun	B1	53	le chameau	ani	
+3472	canal	canal	noun	B1	53	le canal	nat	
+3473	charm	charm	noun	B1	53	le charme	emo	
+3474	chase	chase	noun	B1	53	la poursuite	div	
+3475	chief	chief	adjective	B1	53	principal, en chef	adj	
+3476	choir	choir	noun	B1	53	la chorale	lois	
+3477	choke	choke	verb	B1	53	s'étouffer	verbe	
+3478	civil	civil	adjective	B1	53	civil	adj	
+3479	claim	claim	noun	B1	53	la revendication, l'affirmation	comm	
+3480	clear	clear	verb	B1	53	débarrasser, dégager	verbe	
+3481	click	click	noun	B1	53	le clic	comm	
+3482	cliff	cliff	noun	B1	53	la falaise	nat	
+3483	coast	coast	verb	B1	53	avancer en roue libre	verbe	
+3484	comet	comet	noun	B1	53	la comète	nat	
+3485	comma	comma	noun	B1	53	la virgule	eco	
+3486	cough	cough	verb	B1	53	tousser	verbe	
+3487	count	count	noun	B1	53	le compte, le décompte	nb	
+3488	craft	craft	noun	B1	53	l'artisanat, le métier	lois	
+3489	crash	crash	verb	B1	53	s'écraser, percuter	verbe	
+3490	cruel	cruel	adjective	B1	53	cruel	adj	
+3491	curly	curly	adjective	B1	53	bouclé, frisé	adj	
+3492	curve	curve	noun	B1	53	la courbe	nb	
+3493	cycle	cycle	noun	B1	53	le cycle, le vélo	transp	
+3494	cycle	cycle	verb	B1	53	faire du vélo	verbe	
+3495	delay	delay	verb	B1	53	retarder	verbe	
+3496	dozen	dozen	determiner	B1	53	une douzaine de	nb	
+3497	dozen	dozen	noun	B1	53	la douzaine	nb	
+3498	drown	drown	verb	B1	53	se noyer	verbe	
+3499	drunk	drunk	adjective	B1	53	ivre	sante	SENS
+3500	dusty	dusty	adjective	B1	53	poussiéreux	adj	
+3501	eager	eager	adjective	B1	53	impatient, désireux	emo	
+3502	elbow	elbow	noun	B1	53	le coude	corps	
+3503	enemy	enemy	noun	B1	53	l'ennemi	div	
+3504	entry	entry	noun	B1	53	l'entrée	div	
+3505	equal	equal	adjective	B1	53	égal	adj	
+3506	exact	exact	adjective	B1	53	exact	adj	
+3507	extra	extra	noun	B1	53	le supplément, le figurant	div	
+3508	faint	faint	adjective	B1	53	faible, léger	adj	
+3509	fancy	fancy	noun	B1	53	l'envie, le caprice	emo	
+3510	fancy	fancy	verb	B1	53	avoir envie de	verbe	
+3511	fetch	fetch	verb	B1	53	aller chercher	verbe	
+3512	fifth	fifth	noun	B1	53	le cinquième	nb	
+3513	fight	fight	verb	B1	53	se battre	verbe	
+3514	flash	flash	adjective	B1	53	tape-à-l'œil, chic	adj	
+3515	float	float	verb	B1	53	flotter	verbe	
+3516	flood	flood	verb	B1	53	inonder	verbe	
+3517	flute	flute	noun	B1	53	la flûte	lois	
+3518	forth	forth	adverb	B1	53	en avant (and so forth = et ainsi de suite)	gram	
+3519	frost	frost	noun	B1	53	le givre	meteo	
+3520	giant	giant	adjective	B1	53	géant	adj	
+3521	glide	glide	noun	B1	53	le glissement, le vol plané	div	
+3522	glint	glint	noun	B1	53	la lueur	div	
+3523	glory	glory	noun	B1	53	la gloire	div	
+3524	grant	grant	noun	B1	53	la subvention, la bourse	arg	
+3525	grant	grant	verb	B1	53	accorder	verbe	
+3526	gravy	gravy	noun	B1	53	la sauce (au jus de viande)	alim	
+3527	grill	grill	verb	B1	53	griller	verbe	
+3528	group	group	verb	B1	53	grouper	verbe	
+3529	guess	guess	noun	B1	53	la supposition	div	
+3530	guide	guide	verb	B1	53	guider	verbe	
+3531	handy	handy	adjective	B1	53	pratique	adj	
+3532	hasty	hasty	adjective	B1	53	hâtif, précipité	adj	
+3533	hatch	hatch	noun	B1	53	la trappe, l'écoutille	mais	
+3534	human	human	noun	B1	53	l'être humain	fam	
+3535	humid	humid	adjective	B1	53	humide	meteo	
+3536	ivory	ivory	noun	B1	53	l'ivoire	nat	
+3537	joint	joint	adjective	B1	53	commun, conjoint	adj	
+3538	juicy	juicy	adjective	B1	53	juteux	alim	
+3539	knock	knock	verb	B1	53	frapper (à la porte)	verbe	
+3540	laugh	laugh	noun	B1	53	le rire	emo	
+3541	layer	layer	noun	B1	53	la couche	div	
+3542	least	least	adverb	B1	53	le moins	gram	
+3543	leave	leave	noun	B1	53	le congé	met	
+3544	legal	legal	adjective	B1	53	légal	adj	
+3545	level	level	adjective	B1	53	plat, au même niveau	adj	
+3546	light	light	verb	B1	53	allumer	verbe	
+3547	limit	limit	noun	B1	53	la limite	div	
+3548	limit	limit	verb	B1	53	limiter	verbe	
+3549	liver	liver	noun	B1	53	le foie	corps	
+3550	lorry	lorry	noun	B1	53	le camion	transp	
+3551	loyal	loyal	adjective	B1	53	fidèle, loyal	adj	
+3552	maple	maple	noun	B1	53	l'érable	nat	
+3553	march	march	noun	B1	53	la marche (défilé)	div	
+3554	march	march	verb	B1	53	marcher au pas, défiler	verbe	
+3555	match	match	verb	B1	54	assortir, correspondre	verbe	
+3556	messy	messy	adjective	B1	54	en désordre, salissant	adj	
+3557	minor	minor	adjective	B1	54	mineur, petit	adj	
+3558	minus	minus	preposition	B1	54	moins	nb	
+3559	misty	misty	adjective	B1	54	brumeux	meteo	
+3560	model	model	adjective	B1	54	modèle	adj	
+3561	model	model	verb	B1	54	modeler, poser (mannequin)	verbe	
+3562	motto	motto	noun	B1	54	la devise (phrase)	comm	
+3563	mount	mount	noun	B1	54	le mont, la monture	nat	
+3564	mourn	mourn	verb	B1	54	pleurer (un mort), être en deuil	verbe	
+3565	naked	naked	adjective	B1	54	nu	adj	
+3566	nasty	nasty	adjective	B1	54	méchant, désagréable	adj	
+3567	newly	newly	adverb	B1	54	nouvellement	gram	
+3568	nurse	nurse	verb	B1	54	soigner	verbe	
+3569	occur	occur	verb	B1	54	se produire	verbe	
+3570	ocean	ocean	noun	B1	54	l'océan	nat	
+3571	orbit	orbit	noun	B1	54	l'orbite	nat	
+3572	outer	outer	adjective	B1	54	extérieur	adj	
+3573	owing	owing	adjective	B1	54	dû (owing to = en raison de)	adj	
+3574	pause	pause	noun	B1	54	la pause	div	
+3575	pause	pause	verb	B1	54	faire une pause	verbe	
+3576	penny	penny	noun	B1	54	le penny	arg	
+3577	piety	piety	noun	B1	54	la piété	div	
+3578	place	place	verb	B1	54	placer	verbe	
+3579	plain	plain	adjective	B1	54	simple, uni	adj	
+3580	plant	plant	verb	B1	54	planter	verbe	
+3581	pound	pound	noun	B1	54	la livre (monnaie, poids)	arg	
+3582	press	press	noun	B1	54	la presse	comm	
+3583	press	press	verb	B1	54	appuyer	verbe	
+3584	proof	proof	noun	B1	54	la preuve	div	
+3585	proud	proud	adjective	B1	54	fier	emo	
+3586	prove	prove	verb	B1	54	prouver	verbe	
+3587	puppy	puppy	noun	B1	54	le chiot	ani	
+3588	quake	quake	noun	B1	54	le séisme	nat	
+3589	queue	queue	noun	B1	54	la file d'attente	ville	
+3590	rapid	rapid	adjective	B1	54	rapide	adj	
+3591	reach	reach	noun	B1	54	la portée	div	
+3592	react	react	verb	B1	54	réagir	verbe	
+3593	renew	renew	verb	B1	54	renouveler	verbe	
+3594	repay	repay	verb	B1	54	rembourser	verbe	
+3595	reply	reply	verb	B1	54	répondre	verbe	
+3596	rough	rough	adjective	B1	54	rugueux, approximatif	adj	
+3597	round	round	adjective	B1	54	rond	adj	
+3598	round	round	noun	B1	54	la tournée, le tour (round)	div	
+3599	scare	scare	verb	B1	54	effrayer	verbe	
+3600	scary	scary	adjective	B1	54	effrayant	adj	
+3601	scold	scold	verb	B1	54	gronder	verbe	
+3602	scope	scope	noun	B1	54	la portée, le champ	div	
+3603	score	score	verb	B1	54	marquer (un but)	verbe	
+3604	seize	seize	verb	B1	54	saisir	verbe	
+3605	shake	shake	verb	B1	54	secouer	verbe	
+3606	shame	shame	noun	B1	54	la honte (what a shame = dommage)	emo	
+3607	shape	shape	verb	B1	54	façonner	verbe	
+3608	sharp	sharp	adjective	B1	54	pointu, tranchant	adj	
+3609	shave	shave	verb	B1	54	se raser	verbe	
+3610	sheer	sheer	adjective	B1	54	pur, total	adj	
+3611	shift	shift	verb	B1	54	déplacer, changer	verbe	
+3612	shiny	shiny	adjective	B1	54	brillant	adj	
+3613	shout	shout	verb	B1	54	crier	verbe	
+3614	since	since	conjunction	B1	54	depuis que, puisque	gram	
+3615	skate	skate	verb	B1	54	patiner	verbe	
+3616	sleep	sleep	noun	B1	54	le sommeil	sante	
+3617	smell	smell	verb	B1	54	sentir (odeur)	verbe	
+3618	smile	smile	verb	B1	54	sourire	verbe	
+3619	solid	solid	adjective	B1	54	solide	adj	
+3620	speed	speed	verb	B1	54	accélérer, aller trop vite	verbe	
+3621	spicy	spicy	adjective	B1	54	épicé	alim	
+3622	split	split	noun	B1	54	la fente, la séparation	div	
+3623	spoil	spoil	verb	B1	54	gâcher, gâter	verbe	
+3624	stare	stare	verb	B1	54	fixer du regard	verbe	
+3625	steam	steam	noun	B1	54	la vapeur	nat	
+3626	steel	steel	noun	B1	54	l'acier	nat	
+3627	steep	steep	adjective	B1	54	raide (pente)	adj	
+3628	stick	stick	verb	B1	54	coller	verbe	
+3629	straw	straw	noun	B1	54	la paille	nat	
+3630	strip	strip	noun	B1	54	la bande	div	
+3631	stuck	stuck	adjective	B1	54	coincé	adj	
+3632	swarm	swarm	noun	B1	54	l'essaim	ani	
+3633	swear	swear	verb	B1	54	jurer	verbe	
+3634	sweat	sweat	noun	B1	54	la sueur	corps	
+3635	swell	swell	verb	B1	54	gonfler	verbe	
+3636	sword	sword	noun	B1	54	l'épée	obj	
+3637	taste	taste	verb	B1	54	goûter	verbe	
+3638	tasty	tasty	adjective	B1	54	savoureux	alim	
+3639	tease	tease	noun	B1	54	la taquinerie	emo	
+3640	tempt	tempt	verb	B1	54	tenter	verbe	
+3641	tense	tense	adjective	B1	54	tendu	emo	
+3642	tense	tense	noun	B1	54	le temps (grammaire)	eco	
+3643	thumb	thumb	noun	B1	54	le pouce	corps	
+3644	thump	thump	verb	B1	54	cogner	verbe	
+3645	total	total	adjective	B1	54	total	adj	
+3646	total	total	noun	B1	54	le total	nb	
+3647	touch	touch	verb	B1	54	toucher	verbe	
+3648	trace	trace	noun	B1	54	la trace	div	
+3649	trail	trail	noun	B1	54	le sentier, la piste	nat	
+3650	trash	trash	noun	B1	54	les déchets	mais	US
+3651	treat	treat	noun	B1	54	le régal, la gâterie	alim	
+3652	trend	trend	noun	B1	54	la tendance	div	
+3653	twist	twist	noun	B1	54	la torsion, le rebondissement	div	
+3654	twist	twist	verb	B1	54	tordre, tourner	verbe	
+3655	unfit	unfit	adjective	B1	54	pas en forme, inapte	sante	
+3656	unify	unify	verb	B1	54	unifier	verbe	
+3657	union	union	noun	B1	54	l'union, le syndicat	div	
+3658	unite	unite	verb	B1	54	unir	verbe	
+3659	until	until	conjunction	B1	54	jusqu'à ce que	gram	
+3660	upper	upper	adjective	B1	54	supérieur	adj	
+3661	usage	usage	noun	B1	54	l'usage	div	
+3662	vague	vague	adjective	B1	54	vague, flou	adj	
+3663	vivid	vivid	adjective	B1	54	vif, éclatant	adj	
+3664	vowel	vowel	noun	B1	54	la voyelle	eco	
+3665	waste	waste	adjective	B1	54	de déchet, inutilisé	adj	
+3666	waste	waste	noun	B1	54	le gaspillage, les déchets	nat	
+3667	waste	waste	verb	B1	54	gaspiller	verbe	
+3668	weird	weird	adjective	B1	54	bizarre	adj	
+3669	whale	whale	noun	B1	54	la baleine	ani	
+3670	while	while	noun	B1	54	le moment (for a while = un moment)	date	
+3671	whole	whole	noun	B1	54	le tout, l'ensemble	div	
+3672	worst	worst	noun	B1	54	le pire	div	
+3673	worth	worth	adjective	B1	54	qui vaut (worth it = ça vaut le coup)	adj	
+3674	wrist	wrist	noun	B1	54	le poignet	corps	
+3675	aboard	aboard	adverb	B1	54	à bord	transp	
+3676	absent	absent	adjective	B1	54	absent	adj	
+3677	absorb	absorb	verb	B1	55	absorber	verbe	
+3678	accuse	accuse	verb	B1	55	accuser	verbe	
+3679	active	active	adjective	B1	55	actif	adj	
+3680	advert	advert	noun	B1	55	la pub, l'annonce	comm	
+3681	affect	affect	verb	B1	55	affecter, toucher	verbe	
+3682	afford	afford	verb	B1	55	avoir les moyens de	verbe	
+3683	amazed	amazed	adjective	B1	55	stupéfait	emo	
+3684	amount	amount	noun	B1	55	la quantité, le montant	nb	
+3685	annual	annual	adjective	B1	55	annuel	date	
+3686	anyhow	anyhow	adverb	B1	55	de toute façon	gram	
+3687	appeal	appeal	noun	B1	55	l'appel, l'attrait	div	
+3688	arrest	arrest	verb	B1	55	arrêter (police)	verbe	
+3689	aspect	aspect	noun	B1	55	l'aspect	div	
+3690	assign	assign	verb	B1	55	attribuer, assigner	verbe	
+3691	assist	assist	verb	B1	55	aider, assister	verbe	
+3692	assume	assume	verb	B1	55	supposer	verbe	
+3693	atomic	atomic	adjective	B1	55	atomique	adj	
+3694	attach	attach	verb	B1	55	attacher, joindre	verbe	
+3695	attain	attain	verb	B1	55	atteindre	verbe	
+3696	attend	attend	verb	B1	55	assister à, fréquenter	verbe	
+3697	barely	barely	adverb	B1	55	à peine	gram	
+3698	barrel	barrel	noun	B1	55	le tonneau, le baril	obj	
+3699	behalf	behalf	noun	B1	55	le nom (on behalf of = au nom de)	div	
+3700	behave	behave	verb	B1	55	se comporter	verbe	
+3701	belief	belief	noun	B1	55	la croyance	div	
+3702	bitter	bitter	adjective	B1	55	amer	adj	
+3703	boldly	boldly	adverb	B1	55	hardiment	gram	
+3704	border	border	noun	B1	55	la frontière, la bordure	voy	
+3705	bother	bother	noun	B1	55	le dérangement, l'ennui	div	
+3706	bounce	bounce	verb	B1	55	rebondir	verbe	
+3707	branch	branch	verb	B1	55	se ramifier	verbe	
+3708	breast	breast	noun	B1	55	la poitrine, le blanc (poulet)	corps	
+3709	breath	breath	noun	B1	55	le souffle	corps	
+3710	bubble	bubble	noun	B1	55	la bulle	div	
+3711	burden	burden	noun	B1	55	le fardeau	div	
+3712	caller	caller	noun	B1	55	l'appelant, le visiteur	comm	
+3713	cancel	cancel	verb	B1	55	annuler	verbe	
+3714	cancer	cancer	noun	B1	55	le cancer	sante	SENS
+3715	canned	canned	adjective	B1	55	en conserve	alim	
+3716	carton	carton	noun	B1	55	la brique (de lait), le carton	obj	
+3717	casual	casual	adjective	B1	55	décontracté	adj	
+3718	cattle	cattle	noun	B1	55	le bétail	ani	
+3719	charge	charge	verb	B1	55	faire payer, charger	verbe	
+3720	circle	circle	verb	B1	55	tourner autour, entourer	verbe	
+3721	coffin	coffin	noun	B1	55	le cercueil	div	SENS
+3722	commit	commit	verb	B1	55	commettre, s'engager	verbe	
+3723	convey	convey	verb	B1	55	transmettre	verbe	
+3724	damage	damage	verb	B1	55	endommager	verbe	
+3725	dating	dating	noun	B1	55	les rencontres amoureuses	fam	
+3726	dazzle	dazzle	noun	B1	55	l'éblouissement	div	
+3727	deadly	deadly	adjective	B1	55	mortel	adj	
+3728	debris	debris	noun	B1	55	les débris	div	
+3729	defeat	defeat	verb	B1	55	vaincre	verbe	
+3730	defend	defend	verb	B1	55	défendre	verbe	
+3731	define	define	verb	B1	55	définir	verbe	
+3732	delete	delete	verb	B1	55	supprimer	verbe	
+3733	demand	demand	noun	B1	55	la demande, l'exigence	arg	
+3734	demand	demand	verb	B1	55	exiger	verbe	
+3735	depart	depart	verb	B1	55	partir	verbe	
+3736	derive	derive	verb	B1	55	dériver, tirer (de)	verbe	
+3737	design	design	verb	B1	55	concevoir	verbe	
+3738	desire	desire	noun	B1	55	le désir	emo	
+3739	diaper	diaper	noun	B1	55	la couche (bébé)	fam	US
+3740	differ	differ	verb	B1	55	différer	verbe	
+3741	direct	direct	verb	B1	55	diriger, réaliser (un film)	verbe	
+3742	divide	divide	noun	B1	55	la ligne de partage, le fossé	div	
+3743	divine	divine	adjective	B1	55	divin	adj	
+3744	either	either	determiner	B1	55	l'un ou l'autre	gram	
+3745	either	either	pronoun	B1	55	l'un ou l'autre	gram	
+3746	emerge	emerge	verb	B1	55	émerger	verbe	
+3747	enable	enable	verb	B1	55	permettre	verbe	
+3748	endure	endure	verb	B1	55	endurer	verbe	
+3749	engage	engage	verb	B1	55	engager, s'engager	verbe	
+3750	enrich	enrich	verb	B1	55	enrichir	verbe	
+3751	ensure	ensure	verb	B1	55	assurer, garantir	verbe	
+3752	entire	entire	adjective	B1	55	entier	adj	
+3753	escape	escape	verb	B1	55	s'échapper	verbe	
+3754	evenly	evenly	adverb	B1	55	de façon égale	gram	
+3755	excess	excess	noun	B1	55	l'excès	div	
+3756	excuse	excuse	verb	B1	55	excuser	verbe	
+3757	expand	expand	verb	B1	55	agrandir, se développer	verbe	
+3758	expose	expose	verb	B1	55	exposer	verbe	
+3759	extend	extend	verb	B1	55	prolonger, étendre	verbe	
+3760	extent	extent	noun	B1	55	l'étendue, la mesure	div	
+3761	fallen	fallen	adjective	B1	55	tombé	adj	
+3762	fasten	fasten	verb	B1	55	attacher	verbe	
+3763	fellow	fellow	noun	B1	55	le camarade, le collègue	fam	
+3764	filter	filter	noun	B1	55	le filtre	obj	
+3765	finger	finger	noun	B1	55	le doigt	corps	
+3766	firmly	firmly	adverb	B1	55	fermement	gram	
+3767	fluent	fluent	adjective	B1	55	courant, qui parle couramment	adj	
+3768	formal	formal	adjective	B1	55	formel, officiel	adj	
+3769	format	format	noun	B1	55	le format	comm	
+3770	format	format	verb	B1	55	formater	verbe	
+3771	former	former	adjective	B1	55	ancien (ex-)	adj	
+3772	freely	freely	adverb	B1	55	librement	gram	
+3773	fright	fright	noun	B1	55	la frayeur	emo	
+3774	frozen	frozen	adjective	B1	55	gelé, surgelé	adj	
+3775	future	future	adjective	B1	55	futur	adj	
+3776	gallon	gallon	noun	B1	55	le gallon	nb	
+3777	gifted	gifted	adjective	B1	55	doué	adj	
+3778	giggle	giggle	noun	B1	55	le gloussement, le petit rire	emo	
+3779	glance	glance	noun	B1	55	le coup d'œil	corps	
+3780	glance	glance	verb	B1	55	jeter un coup d'œil	verbe	
+3781	global	global	adjective	B1	55	mondial	adj	
+3782	govern	govern	verb	B1	55	gouverner	verbe	
+3783	growth	growth	noun	B1	55	la croissance	div	
+3784	guilty	guilty	adjective	B1	55	coupable	emo	
+3785	handle	handle	verb	B1	55	manier, gérer	verbe	
+3786	hatred	hatred	noun	B1	55	la haine	emo	
+3787	hazard	hazard	noun	B1	55	le danger, le risque	div	
+3788	hearty	hearty	adjective	B1	55	copieux, chaleureux	adj	
+3789	heaven	heaven	noun	B1	55	le paradis, le ciel	div	
+3790	height	height	noun	B1	55	la hauteur, la taille	nb	
+3791	hidden	hidden	adjective	B1	55	caché	adj	
+3792	highly	highly	adverb	B1	55	très, hautement	gram	
+3793	honest	honest	adjective	B1	55	honnête	adj	
+3794	ignore	ignore	verb	B1	55	ignorer	verbe	
+3795	impair	impair	verb	B1	55	altérer, affaiblir	verbe	
+3796	inform	inform	verb	B1	55	informer	verbe	
+3797	inhale	inhale	verb	B1	55	inspirer (respirer)	verbe	
+3798	inject	inject	verb	B1	55	injecter	verbe	
+3799	insane	insane	adjective	B1	56	fou, insensé	adj	
+3800	insist	insist	verb	B1	56	insister	verbe	
+3801	intend	intend	verb	B1	56	avoir l'intention de	verbe	
+3802	invest	invest	verb	B1	56	investir	verbe	
+3803	jumper	jumper	noun	B1	56	le pull	vet	
+3804	jungle	jungle	noun	B1	56	la jungle	nat	
+3805	kindly	kindly	adverb	B1	56	gentiment	gram	
+3806	kitten	kitten	noun	B1	56	le chaton	ani	
+3807	ladder	ladder	noun	B1	56	l'échelle	obj	
+3808	lately	lately	adverb	B1	56	récemment, ces derniers temps	date	
+3809	launch	launch	verb	B1	56	lancer	verbe	
+3810	lawful	lawful	adjective	B1	56	légal	adj	
+3811	length	length	noun	B1	56	la longueur	nb	
+3812	lessen	lessen	verb	B1	56	diminuer	verbe	
+3813	liquid	liquid	adjective	B1	56	liquide	adj	
+3814	liquid	liquid	noun	B1	56	le liquide	nat	
+3815	little	little	determiner	B1	56	peu de	gram	
+3816	little	little	pronoun	B1	56	peu	gram	
+3817	locate	locate	verb	B1	56	localiser, situer	verbe	
+3818	luxury	luxury	noun	B1	56	le luxe	arg	
+3819	marble	marble	noun	B1	56	le marbre, la bille	nat	
+3820	marine	marine	adjective	B1	56	marin	nat	
+3821	marked	marked	adjective	B1	56	marqué, net	adj	
+3822	market	market	verb	B1	56	commercialiser	verbe	
+3823	medium	medium	adjective	B1	56	moyen	adj	
+3824	mental	mental	adjective	B1	56	mental	adj	
+3825	merely	merely	adverb	B1	56	simplement, seulement	gram	
+3826	misery	misery	noun	B1	56	la misère, le malheur	emo	
+3827	modify	modify	verb	B1	56	modifier	verbe	
+3828	motive	motive	noun	B1	56	le motif, le mobile	div	
+3829	murder	murder	verb	B1	56	assassiner	verbe	SENS
+3830	muscle	muscle	noun	B1	56	le muscle	corps	
+3831	mutual	mutual	adjective	B1	56	mutuel	adj	
+3832	narrow	narrow	adjective	B1	56	étroit	adj	
+3833	nearby	nearby	adjective	B1	56	proche, voisin	adj	
+3834	nearby	nearby	adverb	B1	56	à proximité	gram	
+3835	nectar	nectar	noun	B1	56	le nectar	nat	
+3836	notice	notice	verb	B1	56	remarquer	verbe	
+3837	notion	notion	noun	B1	56	la notion	div	
+3838	object	object	noun	B1	56	l'objet	obj	
+3839	obtain	obtain	verb	B1	56	obtenir	verbe	
+3840	occupy	occupy	verb	B1	56	occuper	verbe	
+3841	option	option	noun	B1	56	l'option, le choix	div	
+3842	origin	origin	noun	B1	56	l'origine	div	
+3843	parcel	parcel	noun	B1	56	le colis	comm	
+3844	pardon	pardon	verb	B1	56	pardonner	verbe	
+3845	parrot	parrot	noun	B1	56	le perroquet	ani	
+3846	patrol	patrol	noun	B1	56	la patrouille	met	
+3847	permit	permit	verb	B1	56	permettre	verbe	
+3848	please	please	verb	B1	56	faire plaisir à	verbe	
+3849	plenty	plenty	pronoun	B1	56	beaucoup, plein	gram	
+3850	poison	poison	noun	B1	56	le poison	div	
+3851	praise	praise	noun	B1	56	l'éloge, les compliments	comm	
+3852	prayer	prayer	noun	B1	56	la prière	div	
+3853	public	public	adjective	B1	56	public	adj	
+3854	punish	punish	verb	B1	56	punir	verbe	
+3855	purify	purify	verb	B1	56	purifier	verbe	
+3856	puzzle	puzzle	noun	B1	56	le casse-tête, le puzzle	lois	
+3857	racial	racial	adjective	B1	56	racial	adj	
+3858	rarely	rarely	adverb	B1	56	rarement	gram	
+3859	ration	ration	noun	B1	56	la ration	alim	
+3860	recall	recall	verb	B1	56	se rappeler	verbe	
+3861	recite	recite	verb	B1	56	réciter	verbe	
+3862	record	record	noun	B1	56	le record, le disque, le dossier	div	
+3863	reduce	reduce	verb	B1	56	réduire	verbe	
+3864	refund	refund	noun	B1	56	le remboursement	arg	
+3865	refuse	refuse	noun	B1	56	les ordures	mais	
+3866	refuse	refuse	verb	B1	56	refuser	verbe	
+3867	regain	regain	verb	B1	56	regagner, retrouver	verbe	
+3868	regard	regard	verb	B1	56	considérer	verbe	
+3869	reject	reject	verb	B1	56	rejeter	verbe	
+3870	relate	relate	verb	B1	56	se rapporter à, raconter	verbe	
+3871	remark	remark	verb	B1	56	faire remarquer	verbe	
+3872	remove	remove	verb	B1	56	enlever	verbe	
+3873	report	report	verb	B1	56	signaler, rapporter	verbe	
+3874	rescue	rescue	verb	B1	56	secourir, sauver	verbe	
+3875	resist	resist	verb	B1	56	résister	verbe	
+3876	result	result	verb	B1	56	résulter	verbe	
+3877	retail	retail	noun	B1	56	la vente au détail	arg	
+3878	retain	retain	verb	B1	56	garder, retenir	verbe	
+3879	retell	retell	verb	B1	56	raconter à nouveau	verbe	
+3880	revise	revise	verb	B1	56	réviser	verbe	
+3881	riddle	riddle	verb	B1	56	cribler (de trous)	verbe	
+3882	rotten	rotten	adjective	B1	56	pourri	adj	
+3883	rubber	rubber	noun	B1	56	le caoutchouc, la gomme	eco	
+3884	rudely	rudely	adverb	B1	56	grossièrement, impoliment	gram	
+3885	sacred	sacred	adjective	B1	56	sacré	adj	
+3886	safely	safely	adverb	B1	56	sans danger, en sécurité	gram	
+3887	safety	safety	noun	B1	56	la sécurité	div	
+3888	scared	scared	adjective	B1	56	effrayé	emo	
+3889	scenic	scenic	adjective	B1	56	pittoresque	adj	
+3890	scream	scream	verb	B1	56	hurler	verbe	
+3891	search	search	verb	B1	56	chercher, fouiller	verbe	
+3892	season	season	noun	B1	56	la saison	date	
+3893	second	second	adverb	B1	56	deuxièmement	gram	
+3894	secret	secret	adjective	B1	56	secret	adj	
+3895	secure	secure	adjective	B1	56	sûr, sécurisé	adj	
+3896	select	select	adjective	B1	56	choisi, sélect	adj	
+3897	series	series	noun	B1	56	la série	lois	
+3898	server	server	noun	B1	56	le serveur (informatique)	comm	
+3899	settle	settle	verb	B1	56	s'installer, régler	verbe	
+3900	severe	severe	adjective	B1	56	grave, sévère	adj	
+3901	shadow	shadow	verb	B1	56	suivre comme une ombre	verbe	
+3902	shiver	shiver	verb	B1	56	frissonner	verbe	
+3903	shrimp	shrimp	noun	B1	56	la crevette	alim	
+3904	signal	signal	noun	B1	56	le signal	comm	
+3905	silent	silent	adjective	B1	56	silencieux	adj	
+3906	slight	slight	noun	B1	56	l'affront	emo	
+3907	sneeze	sneeze	noun	B1	56	l'éternuement	sante	
+3908	soothe	soothe	verb	B1	56	apaiser	verbe	
+3909	sorrow	sorrow	noun	B1	56	le chagrin	emo	
+3910	sphere	sphere	noun	B1	56	la sphère	nb	
+3911	spider	spider	noun	B1	56	l'araignée	ani	
+3912	spiral	spiral	adjective	B1	56	en spirale	nb	
+3913	spirit	spirit	noun	B1	56	l'esprit	div	
+3914	sponge	sponge	noun	B1	56	l'éponge	mais	
+3915	sports	sports	adjective	B1	56	de sport	sport	
+3916	stable	stable	adjective	B1	56	stable	adj	
+3917	steady	steady	adjective	B1	56	régulier, stable	adj	
+3918	sticky	sticky	adjective	B1	56	collant	adj	
+3919	stormy	stormy	adjective	B1	56	orageux	meteo	
+3920	strain	strain	noun	B1	56	la tension, l'effort	div	
+3921	stream	stream	noun	B1	56	le ruisseau, le flux	nat	
+3922	stream	stream	verb	B1	57	diffuser en continu, ruisseler	verbe	
+3923	stress	stress	noun	B1	57	le stress, l'accent	emo	
+3924	strike	strike	verb	B1	57	frapper	verbe	
+3925	stripe	stripe	noun	B1	57	la rayure	vet	
+3926	stupid	stupid	adjective	B1	57	stupide	adj	
+3927	suffer	suffer	verb	B1	57	souffrir	verbe	
+3928	summit	summit	noun	B1	57	le sommet	nat	
+3929	sunset	sunset	noun	B1	57	le coucher de soleil	meteo	
+3930	surely	surely	adverb	B1	57	sûrement	gram	
+3931	switch	switch	noun	B1	57	l'interrupteur	mais	
+3932	switch	switch	verb	B1	57	changer, échanger	verbe	
+3933	temper	temper	noun	B1	57	l'humeur, le caractère	emo	
+3934	terror	terror	noun	B1	57	la terreur	emo	
+3935	thirst	thirst	verb	B1	57	avoir soif (de)	verbe	
+3936	timely	timely	adjective	B1	57	opportun	adj	
+3937	tiring	tiring	adjective	B1	57	fatigant	adj	
+3938	tongue	tongue	noun	B1	57	la langue (organe)	corps	
+3939	tragic	tragic	adjective	B1	57	tragique	adj	
+3940	tumble	tumble	verb	B1	57	dégringoler	verbe	
+3941	turtle	turtle	noun	B1	57	la tortue (de mer)	ani	
+3942	unable	unable	adjective	B1	57	incapable	adj	
+3943	unfold	unfold	verb	B1	57	déplier	verbe	
+3944	unique	unique	adjective	B1	57	unique	adj	
+3945	unless	unless	conjunction	B1	57	à moins que	gram	
+3946	unpack	unpack	verb	B1	57	déballer	verbe	
+3947	untidy	untidy	adjective	B1	57	en désordre	adj	
+3948	unwell	unwell	adjective	B1	57	souffrant	sante	
+3949	update	update	verb	B1	57	mettre à jour	verbe	
+3950	upload	upload	verb	B1	57	téléverser	verbe	
+3951	upward	upward	adjective	B1	57	ascendant	adj	
+3952	urgent	urgent	adjective	B1	57	urgent	adj	
+3953	vision	vision	noun	B1	57	la vision	div	
+3954	visual	visual	adjective	B1	57	visuel	adj	
+3955	warmly	warmly	adverb	B1	57	chaleureusement	gram	
+3956	warmth	warmth	noun	B1	57	la chaleur	emo	
+3957	wildly	wildly	adverb	B1	57	sauvagement, follement	gram	
+3958	wither	wither	verb	B1	57	se faner	verbe	
+3959	wizard	wizard	adjective	B1	57	génial (familier), magicien	adj	
+3960	wonder	wonder	noun	B1	57	la merveille, l'émerveillement	emo	
+3961	worthy	worthy	adjective	B1	57	digne	adj	
+3962	abandon	abandon	verb	B1	57	abandonner	verbe	
+3963	absence	absence	noun	B1	57	l'absence	div	
+3964	account	account	verb	B1	57	représenter, expliquer (account for)	verbe	
+3965	acquire	acquire	verb	B1	57	acquérir	verbe	
+3966	address	address	verb	B1	57	s'adresser à, traiter	verbe	
+3967	advance	advance	verb	B1	57	avancer	verbe	
+3968	amazing	amazing	adjective	B1	57	incroyable, génial	adj	
+3969	amusing	amusing	adjective	B1	57	amusant	adj	
+3970	annoyed	annoyed	adjective	B1	57	agacé	emo	
+3971	anxiety	anxiety	noun	B1	57	l'anxiété	emo	
+3972	apology	apology	noun	B1	57	les excuses	comm	
+3973	applaud	applaud	verb	B1	57	applaudir	verbe	
+3974	appoint	appoint	verb	B1	57	nommer	verbe	
+3975	approve	approve	verb	B1	57	approuver	verbe	
+3976	arrange	arrange	verb	B1	57	arranger, organiser	verbe	
+3977	ashamed	ashamed	adjective	B1	57	honteux	emo	
+3978	aspirin	aspirin	noun	B1	57	l'aspirine	sante	
+3979	attempt	attempt	verb	B1	57	tenter	verbe	
+3980	attract	attract	verb	B1	57	attirer	verbe	
+3981	awesome	awesome	adjective	B1	57	génial	adj	
+3982	awkward	awkward	adjective	B1	57	maladroit, gênant	adj	
+3983	babysit	babysit	verb	B1	57	faire du baby-sitting	verbe	
+3984	balance	balance	noun	B1	57	l'équilibre, le solde	div	
+3985	bandage	bandage	noun	B1	57	le bandage	sante	
+3986	beloved	beloved	adjective	B1	57	bien-aimé	emo	
+3987	beneath	beneath	preposition	B1	57	sous	gram	
+3988	besides	besides	preposition	B1	57	en plus de	gram	
+3989	boredom	boredom	noun	B1	57	l'ennui	emo	
+3990	bravely	bravely	adverb	B1	57	courageusement	gram	
+3991	briefly	briefly	adverb	B1	57	brièvement	gram	
+3992	burning	burning	adjective	B1	57	brûlant	adj	
+3993	capable	capable	adjective	B1	57	capable	adj	
+3994	capsule	capsule	noun	B1	57	la capsule	obj	
+3995	capture	capture	verb	B1	57	capturer	verbe	
+3996	caution	caution	noun	B1	57	la prudence	div	
+3997	central	central	adjective	B1	57	central	adj	
+3998	channel	channel	noun	B1	57	la chaîne (télé), le canal	comm	
+3999	charity	charity	noun	B1	57	l'association caritative, la charité	div	
+4000	cherish	cherish	verb	B1	57	chérir	verbe	
+4001	chuckle	chuckle	noun	B1	57	le petit rire	emo	
+4002	climate	climate	noun	B1	57	le climat	meteo	
+4003	closely	closely	adverb	B1	57	de près	gram	
+4004	coastal	coastal	adjective	B1	57	côtier	nat	
+4005	combine	combine	verb	B1	57	combiner	verbe	
+4006	comfort	comfort	noun	B1	57	le confort, le réconfort	emo	
+4007	command	command	noun	B1	57	l'ordre, la commande	div	
+4008	comment	comment	noun	B1	57	le commentaire	comm	
+4009	compete	compete	verb	B1	57	rivaliser, concourir	verbe	
+4010	complex	complex	adjective	B1	57	complexe	adj	
+4011	compose	compose	verb	B1	57	composer	verbe	
+4012	concept	concept	noun	B1	57	le concept	div	
+4013	conduct	conduct	noun	B1	57	la conduite	div	
+4014	confirm	confirm	verb	B1	57	confirmer	verbe	
+4015	connect	connect	verb	B1	57	connecter, relier	verbe	
+4016	conquer	conquer	verb	B1	57	conquérir	verbe	
+4017	consume	consume	verb	B1	57	consommer	verbe	
+4018	contain	contain	verb	B1	57	contenir	verbe	
+4019	content	content	noun	B1	57	le contenu	div	
+4020	control	control	verb	B1	57	contrôler	verbe	
+4021	council	council	noun	B1	57	le conseil (assemblée)	div	
+4022	counter	counter	verb	B1	57	contrer	verbe	
+4023	courage	courage	noun	B1	57	le courage	emo	
+4024	curious	curious	adjective	B1	57	curieux	emo	
+4025	current	current	adjective	B1	57	actuel	adj	
+4026	damaged	damaged	adjective	B1	57	endommagé	adj	
+4027	declare	declare	verb	B1	57	déclarer	verbe	
+4028	decline	decline	noun	B1	57	le déclin, la baisse	div	
+4029	delight	delight	noun	B1	57	le ravissement, le délice	emo	
+4030	deliver	deliver	verb	B1	57	livrer	verbe	
+4031	deposit	deposit	noun	B1	57	le dépôt, la caution	arg	
+4032	deprive	deprive	verb	B1	57	priver	verbe	
+4033	deserve	deserve	verb	B1	57	mériter	verbe	
+4034	despair	despair	noun	B1	57	le désespoir	emo	
+4035	despite	despite	preposition	B1	57	malgré	gram	
+4036	diagram	diagram	noun	B1	57	le schéma	eco	
+4037	digital	digital	adjective	B1	57	numérique	adj	
+4038	disable	disable	verb	B1	57	désactiver	verbe	
+4039	dislike	dislike	verb	B1	57	ne pas aimer	verbe	
+4040	display	display	verb	B1	57	afficher, exposer	verbe	
+4041	distant	distant	adjective	B1	57	lointain	adj	
+4042	diverse	diverse	adjective	B1	57	varié, divers	adj	
+4043	dolphin	dolphin	noun	B1	57	le dauphin	ani	
+4044	earache	earache	noun	B1	58	le mal d'oreille	sante	
+4045	earnest	earnest	adjective	B1	58	sérieux, sincère	adj	
+4046	eastern	eastern	adjective	B1	58	oriental, de l'est	nat	
+4047	ecstasy	ecstasy	noun	B1	58	l'extase	emo	
+4048	educate	educate	verb	B1	58	éduquer	verbe	
+4049	element	element	noun	B1	58	l'élément	div	
+4050	emotion	emotion	noun	B1	58	l'émotion	emo	
+4051	enclose	enclose	verb	B1	58	joindre (à un courrier), entourer	verbe	
+4052	endless	endless	adjective	B1	58	sans fin	adj	
+4053	engaged	engaged	adjective	B1	58	fiancé, occupé	adj	
+4054	equally	equally	adverb	B1	58	également	gram	
+4055	essence	essence	noun	B1	58	l'essence (le cœur de)	div	
+4056	eternal	eternal	adjective	B1	58	éternel	adj	
+4057	evident	evident	adjective	B1	58	évident	adj	
+4058	examine	examine	verb	B1	58	examiner	verbe	
+4059	express	express	verb	B1	58	exprimer	verbe	
+4060	extinct	extinct	adjective	B1	58	disparu, éteint (espèce)	ani	
+4061	extreme	extreme	adjective	B1	58	extrême	adj	
+4062	failure	failure	noun	B1	58	l'échec	div	
+4063	faraway	faraway	adjective	B1	58	lointain	adj	
+4064	farming	farming	noun	B1	58	l'agriculture, l'élevage	nat	
+4065	farther	farther	adverb	B1	58	plus loin	gram	
+4066	festive	festive	adjective	B1	58	festif	adj	
+4067	finance	finance	verb	B1	58	financer	verbe	
+4068	finding	finding	noun	B1	58	la découverte, le résultat	div	
+4069	foolish	foolish	adjective	B1	58	bête, insensé	adj	
+4070	forgive	forgive	verb	B1	58	pardonner	verbe	
+4071	funeral	funeral	noun	B1	58	les funérailles	div	
+4072	furnish	furnish	verb	B1	58	meubler	verbe	
+4073	further	further	adverb	B1	58	plus loin, davantage	gram	
+4074	general	general	adjective	B1	58	général	adj	
+4075	genetic	genetic	adjective	B1	58	génétique	adj	
+4076	gesture	gesture	noun	B1	58	le geste	comm	
+4077	giraffe	giraffe	noun	B1	58	la girafe	ani	
+4078	glimpse	glimpse	noun	B1	58	l'aperçu, le coup d'œil	div	
+4079	gorilla	gorilla	noun	B1	58	le gorille	ani	
+4080	graphic	graphic	adjective	B1	58	graphique	adj	
+4081	hanging	hanging	adjective	B1	58	suspendu	adj	
+4082	harness	harness	noun	B1	58	le harnais	obj	
+4083	healing	healing	adjective	B1	58	curatif	sante	
+4084	hearing	hearing	noun	B1	58	l'ouïe, l'audience	corps	
+4085	hearted	hearted	adjective	B1	58	au cœur… (kind-hearted = au grand cœur)	adj	
+4086	honesty	honesty	noun	B1	58	l'honnêteté	emo	
+4087	hopeful	hopeful	adjective	B1	58	plein d'espoir	emo	
+4088	horizon	horizon	noun	B1	58	l'horizon	nat	
+4089	horrify	horrify	verb	B1	58	horrifier	verbe	
+4090	imitate	imitate	verb	B1	58	imiter	verbe	
+4091	indoors	indoors	adverb	B1	58	à l'intérieur	gram	
+4092	insight	insight	noun	B1	58	l'aperçu, la perspicacité	div	
+4093	inspire	inspire	verb	B1	58	inspirer	verbe	
+4094	intense	intense	adjective	B1	58	intense	adj	
+4095	involve	involve	verb	B1	58	impliquer	verbe	
+4096	jealous	jealous	adjective	B1	58	jaloux	emo	
+4097	justice	justice	noun	B1	58	la justice	div	
+4098	largely	largely	adverb	B1	58	en grande partie	gram	
+4099	lasting	lasting	adjective	B1	58	durable	adj	
+4100	leading	leading	adjective	B1	58	principal, de premier plan	adj	
+4101	legally	legally	adverb	B1	58	légalement	gram	
+4102	lightly	lightly	adverb	B1	58	légèrement	gram	
+4103	limited	limited	adjective	B1	58	limité	adj	
+4104	lottery	lottery	noun	B1	58	la loterie	lois	
+4105	loyalty	loyalty	noun	B1	58	la loyauté, la fidélité	emo	
+4106	magical	magical	adjective	B1	58	magique	adj	
+4107	mankind	mankind	noun	B1	58	l'humanité	div	
+4108	massive	massive	adjective	B1	58	massif, énorme	adj	
+4109	maximum	maximum	adjective	B1	58	maximal	adj	
+4110	maximum	maximum	noun	B1	58	le maximum	nb	
+4111	measure	measure	noun	B1	58	la mesure	nb	
+4112	measure	measure	verb	B1	58	mesurer	verbe	
+4113	mention	mention	verb	B1	58	mentionner	verbe	
+4114	mineral	mineral	noun	B1	58	le minéral	nat	
+4115	minimum	minimum	adjective	B1	58	minimal	adj	
+4116	minimum	minimum	noun	B1	58	le minimum	nb	
+4117	miracle	miracle	noun	B1	58	le miracle	div	
+4118	mislead	mislead	verb	B1	58	induire en erreur	verbe	
+4119	mission	mission	noun	B1	58	la mission	met	
+4120	monitor	monitor	noun	B1	58	l'écran, le moniteur	obj	
+4121	monitor	monitor	verb	B1	58	surveiller	verbe	
+4122	monster	monster	noun	B1	58	le monstre	lois	
+4123	monthly	monthly	adjective	B1	58	mensuel	date	
+4124	monthly	monthly	adverb	B1	58	chaque mois	date	
+4125	mustard	mustard	noun	B1	58	la moutarde	alim	
+4126	narrate	narrate	verb	B1	58	raconter	verbe	
+4127	neutral	neutral	adjective	B1	58	neutre	adj	
+4128	newborn	newborn	adjective	B1	58	nouveau-né	fam	
+4129	noisily	noisily	adverb	B1	58	bruyamment	gram	
+4130	nowhere	nowhere	adverb	B1	58	nulle part	gram	
+4131	nuclear	nuclear	adjective	B1	58	nucléaire	adj	
+4132	nucleus	nucleus	noun	B1	58	le noyau	eco	
+4133	observe	observe	verb	B1	58	observer	verbe	
+4134	obvious	obvious	adjective	B1	58	évident	adj	
+4135	oneself	oneself	pronoun	B1	58	soi-même	gram	
+4136	onstage	onstage	adjective	B1	58	sur scène	lois	
+4137	opening	opening	noun	B1	58	l'ouverture	div	
+4138	oppress	oppress	verb	B1	58	opprimer	verbe	
+4139	orderly	orderly	adjective	B1	58	ordonné	adj	
+4140	organic	organic	adjective	B1	58	bio, organique	alim	
+4141	outdoor	outdoor	adjective	B1	58	en plein air	adj	
+4142	outline	outline	verb	B1	58	esquisser, résumer	verbe	
+4143	outward	outward	adjective	B1	58	extérieur	adj	
+4144	packing	packing	noun	B1	58	l'emballage, les bagages	voy	
+4145	painful	painful	adjective	B1	58	douloureux	sante	
+4146	partial	partial	adjective	B1	58	partiel	adj	
+4147	passion	passion	noun	B1	58	la passion	emo	
+4148	passive	passive	adjective	B1	58	passif	adj	
+4149	patient	patient	adjective	B1	58	patient	adj	
+4150	pattern	pattern	noun	B1	58	le motif, le modèle	div	
+4151	phantom	phantom	adjective	B1	58	fantôme	adj	
+4152	phoenix	phoenix	noun	B1	58	le phénix	lois	
+4153	plastic	plastic	noun	B1	58	le plastique	nat	
+4154	popcorn	popcorn	noun	B1	58	le pop-corn	alim	
+4155	possess	possess	verb	B1	58	posséder	verbe	
+4156	present	present	adjective	B1	58	présent	adj	
+4157	privacy	privacy	noun	B1	58	la vie privée	div	
+4158	proceed	proceed	verb	B1	58	continuer, procéder	verbe	
+4159	process	process	noun	B1	58	le processus	div	
+4160	promise	promise	verb	B1	58	promettre	verbe	
+4161	promote	promote	verb	B1	58	promouvoir	verbe	
+4162	pronoun	pronoun	noun	B1	58	le pronom	eco	
+4163	propose	propose	verb	B1	58	proposer	verbe	
+4164	protect	protect	verb	B1	58	protéger	verbe	
+4165	protest	protest	noun	B1	58	la protestation	div	
+4166	qualify	qualify	verb	B1	59	se qualifier, obtenir un diplôme	verbe	
+4167	quality	quality	adjective	B1	59	de qualité	adj	
+4168	rapidly	rapidly	adverb	B1	59	rapidement	gram	
+4169	reality	reality	noun	B1	59	la réalité	div	
+4170	rebuild	rebuild	verb	B1	59	reconstruire	verbe	
+4171	reclaim	reclaim	verb	B1	59	récupérer, réclamer	verbe	
+4172	recover	recover	verb	B1	59	se rétablir, récupérer	verbe	
+4173	refusal	refusal	noun	B1	59	le refus	div	
+4174	release	release	verb	B1	59	libérer, sortir (un film)	verbe	
+4175	request	request	verb	B1	59	demander	verbe	
+4176	require	require	verb	B1	59	exiger, nécessiter	verbe	
+4177	reserve	reserve	noun	B1	59	la réserve	div	
+4178	reserve	reserve	verb	B1	59	réserver	verbe	
+4179	resolve	resolve	verb	B1	59	résoudre	verbe	
+4180	respect	respect	noun	B1	59	le respect	emo	
+4181	respect	respect	verb	B1	59	respecter	verbe	
+4182	respond	respond	verb	B1	59	répondre, réagir	verbe	
+4183	restore	restore	verb	B1	59	restaurer	verbe	
+4184	reunify	reunify	verb	B1	59	réunifier	verbe	
+4185	rewrite	rewrite	verb	B1	59	réécrire	verbe	
+4186	rolling	rolling	adjective	B1	59	vallonné, roulant	adj	
+4187	routine	routine	noun	B1	59	la routine	div	
+4188	rubbish	rubbish	noun	B1	59	les ordures, les bêtises	mais	
+4189	sadness	sadness	noun	B1	59	la tristesse	emo	
+4190	scatter	scatter	verb	B1	59	éparpiller	verbe	
+4191	scratch	scratch	noun	B1	59	l'égratignure	sante	
+4192	selfish	selfish	adjective	B1	59	égoïste	adj	
+4193	serious	serious	adjective	B1	59	sérieux, grave	adj	
+4194	service	service	verb	B1	59	entretenir, réviser	verbe	
+4195	session	session	noun	B1	59	la séance	div	
+4196	setting	setting	noun	B1	59	le cadre, le réglage	div	
+4197	settler	settler	noun	B1	59	le colon	div	
+4198	shadowy	shadowy	adjective	B1	59	sombre, obscur	adj	
+4199	shallow	shallow	adjective	B1	59	peu profond	adj	
+4200	shocked	shocked	adjective	B1	59	choqué	emo	
+4201	shortly	shortly	adverb	B1	59	bientôt, sous peu	date	
+4202	somehow	somehow	adverb	B1	59	d'une manière ou d'une autre	gram	
+4203	sparkle	sparkle	noun	B1	59	l'étincelle, l'éclat	div	
+4204	sticker	sticker	noun	B1	59	l'autocollant	obj	
+4205	storage	storage	noun	B1	59	le rangement, le stockage	mais	
+4206	stretch	stretch	verb	B1	59	étirer, s'étirer	verbe	
+4207	stuffed	stuffed	adjective	B1	59	farci, en peluche, repu	adj	
+4208	stumble	stumble	verb	B1	59	trébucher	verbe	
+4209	stylish	stylish	adjective	B1	59	élégant, chic	adj	
+4210	sundial	sundial	noun	B1	59	le cadran solaire	obj	
+4211	sunrise	sunrise	noun	B1	59	le lever du soleil	meteo	
+4212	support	support	verb	B1	59	soutenir	verbe	
+4213	suppose	suppose	verb	B1	59	supposer	verbe	
+4214	surface	surface	noun	B1	59	la surface	div	
+4215	swollen	swollen	adjective	B1	59	enflé, gonflé	sante	
+4216	symptom	symptom	noun	B1	59	le symptôme	sante	
+4217	tension	tension	noun	B1	59	la tension	emo	
+4218	through	through	adverb	B1	59	jusqu'au bout, à travers	gram	
+4219	tighten	tighten	verb	B1	59	serrer, resserrer	verbe	
+4220	tightly	tightly	adverb	B1	59	fermement, étroitement	gram	
+4221	tobacco	tobacco	noun	B1	59	le tabac	sante	SENS
+4222	tornado	tornado	noun	B1	59	la tornade	meteo	
+4223	totally	totally	adverb	B1	59	totalement	gram	
+4224	tremble	tremble	verb	B1	59	trembler	verbe	
+4225	trigger	trigger	noun	B1	59	la gâchette, le déclencheur	obj	
+4226	triumph	triumph	noun	B1	59	le triomphe	div	
+4227	trouble	trouble	verb	B1	59	inquiéter, déranger	verbe	
+4228	trumpet	trumpet	noun	B1	59	la trompette	lois	
+4229	turning	turning	noun	B1	59	le virage, le tournant	transp	
+4230	typical	typical	adjective	B1	59	typique	adj	
+4231	unclear	unclear	adjective	B1	59	peu clair	adj	
+4232	uncover	uncover	verb	B1	59	découvrir, dévoiler	verbe	
+4233	undergo	undergo	verb	B1	59	subir	verbe	
+4234	undress	undress	verb	B1	59	se déshabiller	verbe	
+4235	unheard	unheard	adjective	B1	59	inouï, jamais entendu	adj	
+4236	unlucky	unlucky	adjective	B1	59	malchanceux	adj	
+4237	used to	used to	modal auxiliary	B1	59	avoir l'habitude de (dans le passé)	gram	
+4238	useless	useless	adjective	B1	59	inutile	adj	
+4239	vacancy	vacancy	noun	B1	59	le poste vacant, la chambre libre	met	
+4240	variety	variety	noun	B1	59	la variété	div	
+4241	various	various	adjective	B1	59	divers	adj	
+4242	victory	victory	noun	B1	59	la victoire	sport	
+4243	virtual	virtual	adjective	B1	59	virtuel	adj	
+4244	visible	visible	adjective	B1	59	visible	adj	
+4245	vividly	vividly	adverb	B1	59	de façon vivante	gram	
+4246	volcano	volcano	noun	B1	59	le volcan	nat	
+4247	warning	warning	noun	B1	59	l'avertissement	comm	
+4248	warrior	warrior	noun	B1	59	le guerrier	div	
+4249	welcome	welcome	adjective	B1	59	bienvenu	adj	
+4250	wetland	wetland	noun	B1	59	la zone humide	nat	
+4251	whether	whether	conjunction	B1	59	si (whether or not = que… ou non)	gram	
+4252	whisper	whisper	noun	B1	59	le chuchotement	comm	
+4253	whistle	whistle	noun	B1	59	le sifflet, le sifflement	obj	
+4254	whoever	whoever	pronoun	B1	59	quiconque	gram	
+4255	witness	witness	verb	B1	59	être témoin de	verbe	
+4256	working	working	adjective	B1	59	qui travaille, qui marche	adj	
+4257	workout	workout	noun	B1	59	la séance de sport	sport	
+4258	written	written	adjective	B1	59	écrit	adj	
+4259	abnormal	abnormal	adjective	B1	59	anormal	adj	
+4260	absolute	absolute	adjective	B1	59	absolu	adj	
+4261	abstract	abstract	adjective	B1	59	abstrait	adj	
+4262	abundant	abundant	adjective	B1	59	abondant	adj	
+4263	academic	academic	adjective	B1	59	scolaire, universitaire	eco	
+4264	accuracy	accuracy	noun	B1	59	la précision, l'exactitude	div	
+4265	accurate	accurate	adjective	B1	59	exact, précis	adj	
+4266	accustom	accustom	verb	B1	59	habituer	verbe	
+4267	adorable	adorable	adjective	B1	59	adorable	adj	
+4268	allergic	allergic	adjective	B1	59	allergique	sante	
+4269	animated	animated	adjective	B1	59	animé	adj	
+4270	announce	announce	verb	B1	59	annoncer	verbe	
+4271	annually	annually	adverb	B1	59	chaque année	date	
+4272	apparent	apparent	adjective	B1	59	apparent	adj	
+4273	applause	applause	noun	B1	59	les applaudissements	lois	
+4274	approach	approach	noun	B1	59	l'approche	div	
+4275	approval	approval	noun	B1	59	l'approbation	div	
+4276	artistic	artistic	adjective	B1	59	artistique	lois	
+4277	athletic	athletic	adjective	B1	59	sportif, athlétique	sport	
+4278	Atlantic	Atlantic	adjective	B1	59	atlantique	nat	
+4279	backache	backache	noun	B1	59	le mal de dos	sante	
+4280	barbecue	barbecue	verb	B1	59	faire un barbecue	verbe	
+4281	blessing	blessing	noun	B1	59	la bénédiction	div	
+4282	brightly	brightly	adverb	B1	59	vivement, de façon éclatante	gram	
+4283	bulletin	bulletin	noun	B1	59	le bulletin	comm	
+4284	calmness	calmness	noun	B1	59	le calme	emo	
+4285	capacity	capacity	noun	B1	59	la capacité	div	
+4286	careless	careless	adjective	B1	59	négligent, distrait	adj	
+4287	category	category	noun	B1	59	la catégorie	div	
+4288	cautious	cautious	adjective	B1	59	prudent	adj	
+4289	ceremony	ceremony	noun	B1	60	la cérémonie	lois	
+4290	champion	champion	noun	B1	60	le champion	sport	
+4291	cheerful	cheerful	adjective	B1	60	joyeux, gai	emo	
+4292	circular	circular	adjective	B1	60	circulaire	nb	
+4293	classify	classify	verb	B1	60	classer	verbe	
+4294	comedian	comedian	noun	B1	60	l'humoriste	met	
+4295	commonly	commonly	adverb	B1	60	couramment	gram	
+4296	complete	complete	verb	B1	60	compléter, terminer	verbe	
+4297	conclude	conclude	verb	B1	60	conclure	verbe	
+4298	contrary	contrary	adjective	B1	60	contraire	adj	
+4299	convince	convince	verb	B1	60	convaincre	verbe	
+4300	critical	critical	adjective	B1	60	critique, crucial	adj	
+4301	cultural	cultural	adjective	B1	60	culturel	adj	
+4302	darkness	darkness	noun	B1	60	l'obscurité	nat	
+4303	decision	decision	noun	B1	60	la décision	div	
+4304	decrease	decrease	noun	B1	60	la baisse	div	
+4305	decrease	decrease	verb	B1	60	diminuer	verbe	
+4306	dedicate	dedicate	verb	B1	60	consacrer, dédier	verbe	
+4307	defender	defender	noun	B1	60	le défenseur	sport	
+4308	definite	definite	adjective	B1	60	précis, certain	adj	
+4309	delicate	delicate	adjective	B1	60	délicat	adj	
+4310	devotion	devotion	noun	B1	60	le dévouement	emo	
+4311	diligent	diligent	adjective	B1	60	appliqué, assidu	adj	
+4312	directly	directly	adverb	B1	60	directement	gram	
+4313	disabled	disabled	adjective	B1	60	handicapé	sante	
+4314	dissolve	dissolve	verb	B1	60	dissoudre	verbe	
+4315	distance	distance	noun	B1	60	la distance	nb	
+4316	divorced	divorced	adjective	B1	60	divorcé	fam	
+4317	downward	downward	adjective	B1	60	descendant, vers le bas	adj	
+4318	dramatic	dramatic	adjective	B1	60	spectaculaire, dramatique	adj	
+4319	economic	economic	adjective	B1	60	économique	arg	
+4320	emphasis	emphasis	noun	B1	60	l'accent, l'insistance	div	
+4321	endanger	endanger	verb	B1	60	mettre en danger	verbe	
+4322	entirely	entirely	adverb	B1	60	entièrement	gram	
+4323	equality	equality	noun	B1	60	l'égalité	div	
+4324	estimate	estimate	verb	B1	60	estimer	verbe	
+4325	eternity	eternity	noun	B1	60	l'éternité	date	
+4326	exchange	exchange	verb	B1	60	échanger	verbe	
+4327	facility	facility	noun	B1	60	l'équipement, l'installation	ville	
+4328	faithful	faithful	adjective	B1	60	fidèle	emo	
+4329	farewell	farewell	noun	B1	60	l'adieu	comm	
+4330	farthest	farthest	adverb	B1	60	le plus loin	gram	
+4331	fluently	fluently	adverb	B1	60	couramment	gram	
+4332	fondness	fondness	noun	B1	60	l'affection, le penchant	emo	
+4333	forecast	forecast	noun	B1	60	la prévision	meteo	
+4334	forehead	forehead	noun	B1	60	le front	corps	
+4335	formally	formally	adverb	B1	60	officiellement	gram	
+4336	fragment	fragment	noun	B1	60	le fragment	div	
+4337	freezing	freezing	adjective	B1	60	glacial	meteo	
+4338	frequent	frequent	adjective	B1	60	fréquent	adj	
+4339	function	function	noun	B1	60	la fonction	div	
+4340	furthest	furthest	adverb	B1	60	le plus loin	gram	
+4341	generate	generate	verb	B1	60	produire, générer	verbe	
+4342	generous	generous	adjective	B1	60	généreux	emo	
+4343	glorious	glorious	adjective	B1	60	glorieux, splendide	adj	
+4344	goodness	goodness	interjection	B1	60	mon Dieu ! (goodness me)	comm	
+4345	gorgeous	gorgeous	adjective	B1	60	magnifique	adj	
+4346	graceful	graceful	adjective	B1	60	gracieux	adj	
+4347	graphics	graphics	noun	B1	60	les graphismes	comm	
+4348	greeting	greeting	noun	B1	60	la salutation	comm	
+4349	grouping	grouping	noun	B1	60	le regroupement	div	
+4350	hardship	hardship	noun	B1	60	les épreuves, la difficulté	div	
+4351	heavenly	heavenly	adjective	B1	60	céleste, divin	adj	
+4352	helpless	helpless	adjective	B1	60	impuissant, sans défense	adj	
+4353	hesitate	hesitate	verb	B1	60	hésiter	verbe	
+4354	historic	historic	adjective	B1	60	historique	adj	
+4355	homeless	homeless	adjective	B1	60	sans abri	div	
+4356	honestly	honestly	adverb	B1	60	honnêtement	gram	
+4357	hopeless	hopeless	adjective	B1	60	désespéré, nul	adj	
+4358	horrible	horrible	adjective	B1	60	horrible	adj	
+4359	humanity	humanity	noun	B1	60	l'humanité	div	
+4360	humorous	humorous	adjective	B1	60	drôle, humoristique	adj	
+4361	identity	identity	noun	B1	60	l'identité	div	
+4362	improper	improper	adjective	B1	60	incorrect, déplacé	adj	
+4363	incident	incident	noun	B1	60	l'incident	div	
+4364	increase	increase	noun	B1	60	l'augmentation	div	
+4365	indirect	indirect	adjective	B1	60	indirect	adj	
+4366	innocent	innocent	adjective	B1	60	innocent	adj	
+4367	inscribe	inscribe	verb	B1	60	graver, inscrire	verbe	
+4368	interact	interact	verb	B1	60	interagir	verbe	
+4369	interest	interest	verb	B1	60	intéresser	verbe	
+4370	internal	internal	adjective	B1	60	interne	adj	
+4371	interval	interval	noun	B1	60	l'intervalle, l'entracte	date	
+4372	involved	involved	adjective	B1	60	impliqué	adj	
+4373	irritate	irritate	verb	B1	60	irriter	verbe	
+4374	kindness	kindness	noun	B1	60	la gentillesse	emo	
+4375	laughter	laughter	noun	B1	60	le rire	emo	
+4376	liberate	liberate	verb	B1	60	libérer	verbe	
+4377	lifelong	lifelong	adjective	B1	60	de toute une vie	adj	
+4378	likeness	likeness	noun	B1	60	la ressemblance	div	
+4379	literary	literary	adjective	B1	60	littéraire	eco	
+4380	location	location	noun	B1	60	l'emplacement, le lieu	ville	
+4381	lovingly	lovingly	adverb	B1	60	tendrement	gram	
+4382	maintain	maintain	verb	B1	60	maintenir, entretenir	verbe	
+4383	majority	majority	noun	B1	60	la majorité	div	
+4384	meditate	meditate	verb	B1	60	méditer	verbe	
+4385	mentally	mentally	adverb	B1	60	mentalement	gram	
+4386	minority	minority	noun	B1	60	la minorité	div	
+4387	mischief	mischief	noun	B1	60	la bêtise (d'enfant)	div	
+4388	moderate	moderate	adjective	B1	60	modéré	adj	
+4389	moisture	moisture	noun	B1	60	l'humidité	meteo	
+4390	moreover	moreover	adverb	B1	60	de plus	gram	
+4391	mosquito	mosquito	noun	B1	60	le moustique	ani	
+4392	motivate	motivate	verb	B1	60	motiver	verbe	
+4393	movement	movement	noun	B1	60	le mouvement	div	
+4394	newcomer	newcomer	noun	B1	60	le nouveau venu	fam	
+4395	nonsense	nonsense	noun	B1	60	les bêtises, l'absurdité	div	
+4396	normally	normally	adverb	B1	60	normalement	gram	
+4397	northern	northern	adjective	B1	60	du nord	nat	
+4398	numerous	numerous	adjective	B1	60	nombreux	adj	
+4399	obstacle	obstacle	noun	B1	60	l'obstacle	div	
+4400	occasion	occasion	noun	B1	60	l'occasion	div	
+4401	occasion	occasion	verb	B1	60	occasionner	verbe	
+4402	opposite	opposite	adverb	B1	60	en face	gram	
+4403	opposite	opposite	noun	B1	60	le contraire	div	
+4404	ordinary	ordinary	adjective	B1	60	ordinaire	adj	
+4405	organism	organism	noun	B1	60	l'organisme	nat	
+4406	ought to	ought to	modal auxiliary	B1	60	devrait (conseil)	gram	
+4407	outdoors	outdoors	adverb	B1	60	dehors, en plein air	gram	
+4408	outweigh	outweigh	verb	B1	60	l'emporter sur	verbe	
+4409	overcome	overcome	verb	B1	60	surmonter	verbe	
+4410	paradise	paradise	noun	B1	60	le paradis	div	
+4411	parental	parental	adjective	B1	61	parental	fam	
+4412	password	password	noun	B1	61	le mot de passe	comm	
+4413	patience	patience	noun	B1	61	la patience	emo	
+4414	peculiar	peculiar	adjective	B1	61	étrange, particulier	adj	
+4415	persuade	persuade	verb	B1	61	persuader	verbe	
+4416	politely	politely	adverb	B1	61	poliment	gram	
+4417	positive	positive	adjective	B1	61	positif	adj	
+4418	precious	precious	adjective	B1	61	précieux	adj	
+4419	pregnant	pregnant	adjective	B1	61	enceinte	fam	
+4420	prepared	prepared	adjective	B1	61	préparé, prêt	adj	
+4421	presence	presence	noun	B1	61	la présence	div	
+4422	preserve	preserve	verb	B1	61	préserver	verbe	
+4423	previous	previous	adjective	B1	61	précédent	adj	
+4424	proclaim	proclaim	verb	B1	61	proclamer	verbe	
+4425	progress	progress	noun	B1	61	le progrès	div	
+4426	properly	properly	adverb	B1	61	correctement	gram	
+4427	proposal	proposal	noun	B1	61	la proposition	comm	
+4428	provided	provided	conjunction	B1	61	à condition que	gram	
+4429	publicly	publicly	adverb	B1	61	publiquement	gram	
+4430	pullover	pullover	noun	B1	61	le pull-over	vet	
+4431	quantity	quantity	noun	B1	61	la quantité	nb	
+4432	rational	rational	adjective	B1	61	rationnel	adj	
+4433	recovery	recovery	noun	B1	61	la guérison, la reprise	sante	
+4434	recycled	recycled	adjective	B1	61	recyclé	adj	
+4435	regional	regional	adjective	B1	61	régional	adj	
+4436	register	register	noun	B1	61	le registre	eco	
+4437	register	register	verb	B1	61	s'inscrire, enregistrer	verbe	
+4438	relation	relation	noun	B1	61	la relation, le parent	fam	
+4439	relative	relative	adjective	B1	61	relatif	adj	
+4440	relaxing	relaxing	adjective	B1	61	reposant	adj	
+4441	reliable	reliable	adjective	B1	61	fiable	adj	
+4442	resemble	resemble	verb	B1	61	ressembler à	verbe	
+4443	resident	resident	adjective	B1	61	résidant	adj	
+4444	resource	resource	noun	B1	61	la ressource	div	
+4445	restrict	restrict	verb	B1	61	restreindre	verbe	
+4446	revision	revision	noun	B1	61	la révision	eco	
+4447	seawater	seawater	noun	B1	61	l'eau de mer	nat	
+4448	secretly	secretly	adverb	B1	61	secrètement	gram	
+4449	security	security	noun	B1	61	la sécurité	div	
+4450	sequence	sequence	noun	B1	61	la séquence, l'ordre	div	
+4451	severely	severely	adverb	B1	61	sévèrement, gravement	gram	
+4452	shameful	shameful	adjective	B1	61	honteux	emo	
+4453	shocking	shocking	adjective	B1	61	choquant	adj	
+4454	sidewalk	sidewalk	noun	B1	61	le trottoir	ville	US
+4455	signpost	signpost	noun	B1	61	le panneau indicateur	transp	
+4456	simplify	simplify	verb	B1	61	simplifier	verbe	
+4457	skeleton	skeleton	noun	B1	61	le squelette	corps	
+4458	slightly	slightly	adverb	B1	61	légèrement	gram	
+4459	socially	socially	adverb	B1	61	socialement	gram	
+4460	sometime	sometime	adverb	B1	61	un jour, à un moment	date	
+4461	southern	southern	adjective	B1	61	du sud	nat	
+4462	standard	standard	noun	B1	61	la norme, le niveau	div	
+4463	steadily	steadily	adverb	B1	61	régulièrement, progressivement	gram	
+4464	stressed	stressed	adjective	B1	61	stressé	emo	
+4465	stricken	stricken	adjective	B1	61	frappé, atteint	adj	
+4466	struggle	struggle	noun	B1	61	la lutte	div	
+4467	stubborn	stubborn	adjective	B1	61	têtu	emo	
+4468	stunning	stunning	adjective	B1	61	époustouflant	adj	
+4469	suddenly	suddenly	adverb	B1	61	soudain, tout à coup	gram	
+4470	sunbathe	sunbathe	verb	B1	61	prendre un bain de soleil	verbe	
+4471	superior	superior	adjective	B1	61	supérieur	adj	
+4472	surprise	surprise	verb	B1	61	surprendre	verbe	
+4473	surround	surround	verb	B1	61	entourer	verbe	
+4474	survival	survival	noun	B1	61	la survie	div	
+4475	sympathy	sympathy	noun	B1	61	la compassion	emo	
+4476	takeaway	takeaway	noun	B1	61	le plat à emporter	alim	
+4477	talented	talented	adjective	B1	61	talentueux	adj	
+4478	teammate	teammate	noun	B1	61	le coéquipier	sport	
+4479	teamwork	teamwork	noun	B1	61	le travail d'équipe	met	
+4480	tendency	tendency	noun	B1	61	la tendance	div	
+4481	terribly	terribly	adverb	B1	61	terriblement	gram	
+4482	terrific	terrific	adjective	B1	61	formidable	adj	
+4483	thankful	thankful	adjective	B1	61	reconnaissant	emo	
+4484	thorough	thorough	adjective	B1	61	minutieux	adj	
+4485	transfer	transfer	verb	B1	61	transférer	verbe	
+4486	tropical	tropical	adjective	B1	61	tropical	nat	
+4487	unafraid	unafraid	adjective	B1	61	sans peur	emo	
+4488	underage	underage	adjective	B1	61	mineur (trop jeune)	adj	
+4489	unfairly	unfairly	adverb	B1	61	injustement	gram	
+4490	universe	universe	noun	B1	61	l'univers	nat	
+4491	unlikely	unlikely	adjective	B1	61	peu probable	adj	
+4492	unwanted	unwanted	adjective	B1	61	indésirable	adj	
+4493	uplifted	uplifted	adjective	B1	61	soulevé, réconforté	emo	
+4494	upstairs	upstairs	adjective	B1	61	du haut, à l'étage	mais	
+4495	valuable	valuable	adjective	B1	61	précieux, de valeur	adj	
+4496	visually	visually	adverb	B1	61	visuellement	gram	
+4497	warranty	warranty	noun	B1	61	la garantie	arg	
+4498	wasteful	wasteful	adjective	B1	61	gaspilleur	adj	
+4499	weakness	weakness	noun	B1	61	la faiblesse	div	
+4500	westward	westward	adverb	B1	61	vers l'ouest	nat	
+4501	whatever	whatever	pronoun	B1	61	tout ce qui, n'importe quoi	gram	
+4502	whenever	whenever	adverb	B1	61	chaque fois que	gram	
+4503	whenever	whenever	conjunction	B1	61	chaque fois que	gram	
+4504	wherever	wherever	conjunction	B1	61	où que	gram	
+4505	wildlife	wildlife	noun	B1	61	la faune	ani	
+4506	wrapping	wrapping	noun	B1	61	l'emballage	obj	
+4507	abundance	abundance	noun	B1	61	l'abondance	div	
+4508	accompany	accompany	verb	B1	61	accompagner	verbe	
+4509	addressee	addressee	noun	B1	61	le destinataire	comm	
+4510	adverbial	adverbial	adjective	B1	61	adverbial	eco	
+4511	advertise	advertise	verb	B1	61	faire de la publicité	verbe	
+4512	affection	affection	noun	B1	61	l'affection	emo	
+4513	afterward	afterward	adverb	B1	61	ensuite, après	gram	US
+4514	air force	air force	noun	B1	61	l'armée de l'air	met	
+4515	alcoholic	alcoholic	adjective	B1	61	alcoolisé	alim	SENS
+4516	allowance	allowance	noun	B1	61	l'argent de poche, l'allocation	arg	
+4517	ambitious	ambitious	adjective	B1	61	ambitieux	emo	
+4518	annoyance	annoyance	noun	B1	61	l'agacement	emo	
+4519	anxiously	anxiously	adverb	B1	61	anxieusement	gram	
+4520	associate	associate	verb	B1	61	associer	verbe	
+4521	authority	authority	noun	B1	61	l'autorité	div	
+4522	auxiliary	auxiliary	adjective	B1	61	auxiliaire	eco	
+4523	available	available	adjective	B1	61	disponible	adj	
+4524	awareness	awareness	noun	B1	61	la prise de conscience	div	
+4525	bilingual	bilingual	adjective	B1	61	bilingue	comm	
+4526	brand-new	brand-new	adjective	B1	61	tout neuf	adj	
+4527	calculate	calculate	verb	B1	61	calculer	verbe	
+4528	certainty	certainty	noun	B1	61	la certitude	div	
+4529	Christian	Christian	adjective	B1	61	chrétien	div	
+4530	classical	classical	adjective	B1	61	classique	adj	
+4531	companion	companion	noun	B1	61	le compagnon	fam	
+4532	concerned	concerned	adjective	B1	61	inquiet, concerné	emo	
+4533	confusing	confusing	adjective	B1	62	déroutant	adj	
+4534	confusion	confusion	noun	B1	62	la confusion	div	
+4535	conscious	conscious	adjective	B1	62	conscient	adj	
+4536	consonant	consonant	noun	B1	62	la consonne	eco	
+4537	construct	construct	verb	B1	62	construire	verbe	
+4538	continual	continual	adjective	B1	62	continuel	adj	
+4539	countless	countless	adjective	B1	62	innombrable	adj	
+4540	cultivate	cultivate	verb	B1	62	cultiver	verbe	
+4541	curiously	curiously	adverb	B1	62	curieusement	gram	
+4542	currently	currently	adverb	B1	62	actuellement	date	
+4543	delighted	delighted	adjective	B1	62	ravi	emo	
+4544	dependent	dependent	adjective	B1	62	dépendant	adj	
+4545	depressed	depressed	adjective	B1	62	déprimé	emo	
+4546	desperate	desperate	adjective	B1	62	désespéré	emo	
+4547	determine	determine	verb	B1	62	déterminer	verbe	
+4548	devastate	devastate	verb	B1	62	dévaster	verbe	
+4549	diligence	diligence	noun	B1	62	l'assiduité	emo	
+4550	duty-free	duty-free	adjective	B1	62	hors taxe	arg	
+4551	eagerness	eagerness	noun	B1	62	l'empressement	emo	
+4552	economics	economics	noun	B1	62	l'économie (science)	eco	
+4553	effective	effective	adjective	B1	62	efficace	adj	
+4554	efficient	efficient	adjective	B1	62	efficace, performant	adj	
+4555	eliminate	eliminate	verb	B1	62	éliminer	verbe	
+4556	embarrass	embarrass	verb	B1	62	embarrasser, gêner	verbe	
+4557	emotional	emotional	adjective	B1	62	émotif, émouvant	emo	
+4558	encounter	encounter	noun	B1	62	la rencontre	div	
+4559	enjoyable	enjoyable	adjective	B1	62	agréable	adj	
+4560	enjoyment	enjoyment	noun	B1	62	le plaisir	emo	
+4561	entertain	entertain	verb	B1	62	divertir	verbe	
+4562	equipment	equipment	noun	B1	62	l'équipement, le matériel	obj	
+4563	essential	essential	adjective	B1	62	essentiel	adj	
+4564	excitedly	excitedly	adverb	B1	62	avec enthousiasme	gram	
+4565	exclusive	exclusive	adjective	B1	62	exclusif	adj	
+4566	exhausted	exhausted	adjective	B1	62	épuisé	emo	
+4567	existence	existence	noun	B1	62	l'existence	div	
+4568	fascinate	fascinate	verb	B1	62	fasciner	verbe	
+4569	financial	financial	adjective	B1	62	financier	arg	
+4570	forbidden	forbidden	adjective	B1	62	interdit	adj	
+4571	fortnight	fortnight	noun	B1	62	la quinzaine (deux semaines)	date	
+4572	fortunate	fortunate	adjective	B1	62	chanceux	adj	
+4573	frequency	frequency	noun	B1	62	la fréquence	div	
+4574	full stop	full stop	noun	B1	62	le point (ponctuation)	eco	
+4575	full-time	full-time	adjective	B1	62	à plein temps	met	
+4576	full-time	full-time	adverb	B1	62	à plein temps	met	
+4577	generally	generally	adverb	B1	62	en général	gram	
+4578	gentleman	gentleman	noun	B1	62	le gentleman, monsieur	fam	
+4579	gratitude	gratitude	noun	B1	62	la gratitude	emo	
+4580	guarantee	guarantee	noun	B1	62	la garantie	arg	
+4581	hand-held	hand-held	adjective	B1	62	portatif	adj	
+4582	handshake	handshake	noun	B1	62	la poignée de main	comm	
+4583	highlight	highlight	verb	B1	62	surligner, souligner	verbe	
+4584	hopefully	hopefully	adverb	B1	62	avec un peu de chance	gram	
+4585	hurriedly	hurriedly	adverb	B1	62	à la hâte	gram	
+4586	illegally	illegally	adverb	B1	62	illégalement	gram	
+4587	imaginary	imaginary	adjective	B1	62	imaginaire	adj	
+4588	immediate	immediate	adjective	B1	62	immédiat	adj	
+4589	immigrate	immigrate	verb	B1	62	immigrer	verbe	
+4590	including	including	preposition	B1	62	y compris	gram	
+4591	incorrect	incorrect	adjective	B1	62	incorrect	adj	
+4592	initially	initially	adverb	B1	62	au départ	gram	
+4593	innermost	innermost	adjective	B1	62	le plus intime	adj	
+4594	innovator	innovator	noun	B1	62	l'innovateur	met	
+4595	intensive	intensive	adjective	B1	62	intensif	adj	
+4596	intention	intention	noun	B1	62	l'intention	div	
+4597	interrupt	interrupt	verb	B1	62	interrompre	verbe	
+4598	interview	interview	verb	B1	62	interviewer	verbe	
+4599	irregular	irregular	adjective	B1	62	irrégulier	adj	
+4600	isolation	isolation	noun	B1	62	l'isolement	div	
+4601	latecomer	latecomer	noun	B1	62	le retardataire	div	
+4602	lightning	lightning	noun	B1	62	l'éclair (foudre)	meteo	
+4603	meanwhile	meanwhile	adverb	B1	62	pendant ce temps	gram	
+4604	memorable	memorable	adjective	B1	62	mémorable	adj	
+4605	miserable	miserable	adjective	B1	62	malheureux, misérable	emo	
+4606	narrative	narrative	adjective	B1	62	narratif	eco	
+4607	naturally	naturally	adverb	B1	62	naturellement	gram	
+4608	navy blue	navy blue	adjective	B1	62	bleu marine	col	
+4609	negotiate	negotiate	verb	B1	62	négocier	verbe	
+4610	next door	next door	adverb	B1	62	à côté (la porte d'à côté)	gram	
+4611	next-door	next-door	adjective	B1	62	d'à côté	adj	
+4612	northeast	northeast	adjective	B1	62	du nord-est	nat	
+4613	northeast	northeast	noun	B1	62	le nord-est	nat	
+4614	northwest	northwest	adjective	B1	62	du nord-ouest	nat	
+4615	northwest	northwest	noun	B1	62	le nord-ouest	nat	
+4616	notorious	notorious	adjective	B1	62	tristement célèbre	adj	
+4617	objection	objection	noun	B1	62	l'objection	comm	
+4618	objective	objective	noun	B1	62	l'objectif	div	
+4619	obviously	obviously	adverb	B1	62	évidemment	gram	
+4620	offensive	offensive	adjective	B1	62	offensant, choquant	adj	
+4621	operation	operation	noun	B1	62	l'opération	div	
+4622	otherwise	otherwise	adverb	B1	62	sinon, autrement	gram	
+4623	overjoyed	overjoyed	adjective	B1	62	fou de joie	emo	
+4624	overnight	overnight	adjective	B1	62	de nuit	adj	
+4625	overnight	overnight	adverb	B1	62	pendant la nuit	gram	
+4626	overwhelm	overwhelm	verb	B1	62	submerger, accabler	verbe	
+4627	parachute	parachute	noun	B1	62	le parachute	transp	
+4628	part-time	part-time	adjective	B1	62	à temps partiel	met	
+4629	part-time	part-time	adverb	B1	62	à temps partiel	met	
+4630	penniless	penniless	adjective	B1	62	sans le sou	arg	
+4631	permanent	permanent	adjective	B1	62	permanent	adj	
+4632	photocopy	photocopy	noun	B1	62	la photocopie	eco	
+4633	poisonous	poisonous	adjective	B1	62	toxique, vénéneux	adj	
+4634	potential	potential	noun	B1	62	le potentiel	div	
+4635	practical	practical	adjective	B1	62	pratique	adj	
+4636	prejudice	prejudice	noun	B1	62	le préjugé	div	
+4637	preschool	preschool	adjective	B1	62	préscolaire	eco	
+4638	primarily	primarily	adverb	B1	62	principalement	gram	
+4639	primitive	primitive	adjective	B1	62	primitif	adj	
+4640	principle	principle	noun	B1	62	le principe	div	
+4641	prominent	prominent	adjective	B1	62	important, proéminent	adj	
+4642	qualified	qualified	adjective	B1	62	qualifié, diplômé	met	
+4643	raspberry	raspberry	noun	B1	62	la framboise	alim	
+4644	realistic	realistic	adjective	B1	62	réaliste	adj	
+4645	rearrange	rearrange	verb	B1	62	réorganiser	verbe	
+4646	reception	reception	noun	B1	62	la réception	div	
+4647	recommend	recommend	verb	B1	62	recommander	verbe	
+4648	recording	recording	noun	B1	62	l'enregistrement	lois	
+4649	recycling	recycling	noun	B1	62	le recyclage	nat	
+4650	reduction	reduction	noun	B1	62	la réduction	arg	
+4651	regarding	regarding	preposition	B1	62	concernant	gram	
+4652	religious	religious	adjective	B1	62	religieux	div	
+4653	remainder	remainder	noun	B1	62	le reste	nb	
+4654	reproduce	reproduce	verb	B1	62	reproduire	verbe	
+4655	safeguard	safeguard	noun	B1	62	la protection, la garantie	div	
+4656	satisfied	satisfied	adjective	B1	63	satisfait	emo	
+4657	selection	selection	noun	B1	63	la sélection	div	
+4658	sensation	sensation	noun	B1	63	la sensation	emo	
+4659	signature	signature	noun	B1	63	la signature	comm	
+4660	similarly	similarly	adverb	B1	63	de même	gram	
+4661	someplace	someplace	adverb	B1	63	quelque part	gram	US
+4662	sometimes	sometimes	adverb	B1	63	parfois	gram	
+4663	southeast	southeast	adjective	B1	63	du sud-est	nat	
+4664	southeast	southeast	noun	B1	63	le sud-est	nat	
+4665	southwest	southwest	adjective	B1	63	du sud-ouest	nat	
+4666	southwest	southwest	noun	B1	63	le sud-ouest	nat	
+4667	specially	specially	adverb	B1	63	spécialement	gram	
+4668	spiritual	spiritual	adjective	B1	63	spirituel	div	
+4669	strangely	strangely	adverb	B1	63	étrangement	gram	
+4670	strategic	strategic	adjective	B1	63	stratégique	adj	
+4671	stressful	stressful	adjective	B1	63	stressant	emo	
+4672	supporter	supporter	noun	B1	63	le supporter	sport	
+4673	talkative	talkative	adjective	B1	63	bavard	emo	
+4674	tasteless	tasteless	adjective	B1	63	sans goût, de mauvais goût	adj	
+4675	technique	technique	noun	B1	63	la technique	div	
+4676	temporary	temporary	adjective	B1	63	temporaire	adj	
+4677	terrified	terrified	adjective	B1	63	terrifié	emo	
+4678	tracksuit	tracksuit	noun	B1	63	le survêtement	vet	
+4679	transform	transform	verb	B1	63	transformer	verbe	
+4680	translate	translate	verb	B1	63	traduire	verbe	
+4681	transport	transport	noun	B1	63	le transport	transp	
+4682	treatment	treatment	noun	B1	63	le traitement	sante	
+4683	typically	typically	adverb	B1	63	typiquement	gram	
+4684	underline	underline	verb	B1	63	souligner	verbe	
+4685	unrelated	unrelated	adjective	B1	63	sans rapport	adj	
+4686	unusually	unusually	adverb	B1	63	inhabituellement	gram	
+4687	viewpoint	viewpoint	noun	B1	63	le point de vue	comm	
+4688	violently	violently	adverb	B1	63	violemment	gram	
+4689	volunteer	volunteer	verb	B1	63	se porter volontaire	verbe	
+4690	waterfall	waterfall	noun	B1	63	la cascade, la chute d'eau	nat	
+4691	whichever	whichever	determiner	B1	63	n'importe lequel	gram	
+4692	absolutely	absolutely	adverb	B1	63	absolument	gram	
+4693	acceptance	acceptance	noun	B1	63	l'acceptation	div	
+4694	accessible	accessible	adjective	B1	63	accessible	adj	
+4695	accidental	accidental	adjective	B1	63	accidentel	adj	
+4696	accomplish	accomplish	verb	B1	63	accomplir	verbe	
+4697	accurately	accurately	adverb	B1	63	avec précision	gram	
+4698	admiration	admiration	noun	B1	63	l'admiration	emo	
+4699	afterwards	afterwards	adverb	B1	63	ensuite, après	gram	
+4700	aggressive	aggressive	adjective	B1	63	agressif	emo	
+4701	altogether	altogether	adverb	B1	63	complètement, en tout	gram	
+4702	atmosphere	atmosphere	noun	B1	63	l'atmosphère, l'ambiance	div	
+4703	attachment	attachment	noun	B1	63	l'attachement, la pièce jointe	emo	
+4704	attraction	attraction	noun	B1	63	l'attraction	lois	
+4705	because of	because of	preposition	B1	63	à cause de	gram	
+4706	breathless	breathless	adjective	B1	63	essoufflé	sante	
+4707	carelessly	carelessly	adverb	B1	63	négligemment	gram	
+4708	commercial	commercial	adjective	B1	63	commercial	arg	
+4709	comparison	comparison	noun	B1	63	la comparaison	div	
+4710	competitor	competitor	noun	B1	63	le concurrent	sport	
+4711	complement	complement	noun	B1	63	le complément	eco	
+4712	completely	completely	adverb	B1	63	complètement	gram	
+4713	complicate	complicate	verb	B1	63	compliquer	verbe	
+4714	compliment	compliment	noun	B1	63	le compliment	comm	
+4715	compromise	compromise	noun	B1	63	le compromis	comm	
+4716	conclusion	conclusion	noun	B1	63	la conclusion	eco	
+4717	confidence	confidence	noun	B1	63	la confiance	emo	
+4718	constantly	constantly	adverb	B1	63	constamment	gram	
+4719	constitute	constitute	verb	B1	63	constituer	verbe	
+4720	continuous	continuous	adjective	B1	63	continu	adj	
+4721	contribute	contribute	verb	B1	63	contribuer	verbe	
+4722	correction	correction	noun	B1	63	la correction	eco	
+4723	courageous	courageous	adjective	B1	63	courageux	emo	
+4724	deficiency	deficiency	noun	B1	63	la carence, le manque	sante	
+4725	definitely	definitely	adverb	B1	63	sans aucun doute	gram	
+4726	delightful	delightful	adjective	B1	63	charmant, ravissant	adj	
+4727	democratic	democratic	adjective	B1	63	démocratique	div	
+4728	depressing	depressing	adjective	B1	63	déprimant	emo	
+4729	depression	depression	noun	B1	63	la dépression	sante	
+4730	disability	disability	noun	B1	63	le handicap	sante	
+4731	disappoint	disappoint	verb	B1	63	décevoir	verbe	
+4732	disastrous	disastrous	adjective	B1	63	désastreux	adj	
+4733	discomfort	discomfort	noun	B1	63	l'inconfort, la gêne	sante	
+4734	discourage	discourage	verb	B1	63	décourager	verbe	
+4735	disgusting	disgusting	adjective	B1	63	dégoûtant	adj	
+4736	distinctly	distinctly	adverb	B1	63	distinctement	gram	
+4737	distribute	distribute	verb	B1	63	distribuer	verbe	
+4738	downstairs	downstairs	adjective	B1	63	du bas, du rez-de-chaussée	mais	
+4739	ecological	ecological	adjective	B1	63	écologique	nat	
+4740	electrical	electrical	adjective	B1	63	électrique	adj	
+4741	electronic	electronic	adjective	B1	63	électronique	adj	
+4742	enthusiasm	enthusiasm	noun	B1	63	l'enthousiasme	emo	
+4743	enthusiast	enthusiast	noun	B1	63	le passionné	lois	
+4744	eventually	eventually	adverb	B1	63	finalement (faux ami : pas « éventuellement »)	gram	
+4745	excellence	excellence	noun	B1	63	l'excellence	div	
+4746	excitement	excitement	noun	B1	63	l'excitation, l'enthousiasme	emo	
+4747	experience	experience	verb	B1	63	vivre, connaître (une expérience)	verbe	
+4748	experiment	experiment	noun	B1	63	l'expérience (scientifique)	eco	
+4749	extinction	extinction	noun	B1	63	l'extinction	nat	
+4750	feverishly	feverishly	adverb	B1	63	fébrilement	gram	
+4751	first lady	first lady	noun	B1	63	la première dame	met	
+4752	foundation	foundation	noun	B1	63	la fondation, les fondations	div	
+4753	frequently	frequently	adverb	B1	63	fréquemment	gram	
+4754	frustrated	frustrated	adjective	B1	63	frustré	emo	
+4755	historical	historical	adjective	B1	63	historique	adj	
+4756	illuminate	illuminate	verb	B1	63	illuminer	verbe	
+4757	impression	impression	noun	B1	63	l'impression	emo	
+4758	impressive	impressive	adjective	B1	63	impressionnant	adj	
+4759	incredible	incredible	adjective	B1	63	incroyable	adj	
+4760	incredibly	incredibly	adverb	B1	63	incroyablement	gram	
+4761	indirectly	indirectly	adverb	B1	63	indirectement	gram	
+4762	individual	individual	adjective	B1	63	individuel	adj	
+4763	industrial	industrial	adjective	B1	63	industriel	met	
+4764	inevitable	inevitable	adjective	B1	63	inévitable	adj	
+4765	infinitive	infinitive	noun	B1	63	l'infinitif	eco	
+4766	inspection	inspection	noun	B1	63	l'inspection	div	
+4767	instead of	instead of	preposition	B1	63	au lieu de	gram	
+4768	invitation	invitation	noun	B1	63	l'invitation	comm	
+4769	leadership	leadership	noun	B1	63	le leadership, la direction	met	
+4770	limitation	limitation	noun	B1	63	la limitation	div	
+4771	meaningful	meaningful	adjective	B1	63	significatif, qui a du sens	adj	
+4772	mechanical	mechanical	adjective	B1	63	mécanique	adj	
+4773	meditation	meditation	noun	B1	63	la méditation	sante	
+4774	membership	membership	noun	B1	63	l'adhésion	div	
+4775	motionless	motionless	adjective	B1	63	immobile	adj	
+4776	motivation	motivation	noun	B1	63	la motivation	emo	
+4777	noticeable	noticeable	adjective	B1	63	perceptible, notable	adj	
+4778	nutritious	nutritious	adjective	B1	64	nourrissant	alim	
+4779	occasional	occasional	adjective	B1	64	occasionnel	adj	
+4780	officially	officially	adverb	B1	64	officiellement	gram	
+4781	onto	onto/on to	preposition	B1	64	sur (avec mouvement)	gram	
+4782	opposition	opposition	noun	B1	64	l'opposition	div	
+4783	oppression	oppression	noun	B1	64	l'oppression	div	
+4784	personally	personally	adverb	B1	64	personnellement	gram	
+4785	persuasive	persuasive	adjective	B1	64	persuasif	adj	
+4786	phenomenon	phenomenon	noun	B1	64	le phénomène	div	
+4787	pleasantly	pleasantly	adverb	B1	64	agréablement	gram	
+4788	positively	positively	adverb	B1	64	positivement	gram	
+4789	possession	possession	noun	B1	64	la possession	div	
+4790	possessive	possessive	adjective	B1	64	possessif	adj	
+4791	productive	productive	adjective	B1	64	productif	adj	
+4792	proportion	proportion	noun	B1	64	la proportion	nb	
+4793	prosperity	prosperity	noun	B1	64	la prospérité	arg	
+4794	prosperous	prosperous	adjective	B1	64	prospère	arg	
+4795	protection	protection	noun	B1	64	la protection	div	
+4796	protective	protective	adjective	B1	64	protecteur	adj	
+4797	punishment	punishment	noun	B1	64	la punition	div	
+4798	reasonable	reasonable	adjective	B1	64	raisonnable	adj	
+4799	reflection	reflection	noun	B1	64	la réflexion, le reflet	div	
+4800	regulation	regulation	noun	B1	64	la réglementation	div	
+4801	relatively	relatively	adverb	B1	64	relativement	gram	
+4802	remarkable	remarkable	adjective	B1	64	remarquable	adj	
+4803	repeatedly	repeatedly	adverb	B1	64	à plusieurs reprises	gram	
+4804	reputation	reputation	noun	B1	64	la réputation	div	
+4805	retrospect	retrospect	noun	B1	64	le recul (in retrospect = avec le recul)	div	
+4806	ridiculous	ridiculous	adjective	B1	64	ridicule	adj	
+4807	separation	separation	noun	B1	64	la séparation	div	
+4808	similarity	similarity	noun	B1	64	la ressemblance	div	
+4809	strengthen	strengthen	verb	B1	64	renforcer	verbe	
+4810	substitute	substitute	noun	B1	64	le remplaçant	sport	
+4811	sufficient	sufficient	adjective	B1	64	suffisant	adj	
+4812	supportive	supportive	adjective	B1	64	encourageant, solidaire	emo	
+4813	supposedly	supposedly	adverb	B1	64	soi-disant	gram	
+4814	systematic	systematic	adjective	B1	64	systématique	adj	
+4815	throughout	throughout	preposition	B1	64	tout au long de, partout dans	gram	
+4816	thunderous	thunderous	adjective	B1	64	tonitruant	adj	
+4817	tournament	tournament	noun	B1	64	le tournoi	sport	
+4818	tremendous	tremendous	adjective	B1	64	énorme, formidable	adj	
+4819	turbulence	turbulence	noun	B1	64	les turbulences	transp	
+4820	underneath	underneath	preposition	B1	64	en dessous de	gram	
+4821	unemployed	unemployed	adjective	B1	64	au chômage	met	
+4822	unexpected	unexpected	adjective	B1	64	inattendu	adj	
+4823	unfriendly	unfriendly	adjective	B1	64	hostile, peu aimable	adj	
+4824	up-to-date	up-to-date	adjective	B1	64	à jour	adj	
+4825	vegetarian	vegetarian	adjective	B1	64	végétarien	alim	
+4826	widespread	widespread	adjective	B1	64	répandu	adj	
+4827	worthwhile	worthwhile	adjective	B1	64	qui en vaut la peine	adj	
+4828	acknowledge	acknowledge	verb	B1	64	reconnaître	verbe	
+4829	alternative	alternative	adjective	B1	64	alternatif	adj	
+4830	alternative	alternative	noun	B1	64	l'alternative, le choix	div	
+4831	arrangement	arrangement	noun	B1	64	l'arrangement, l'organisation	div	
+4832	beautifully	beautifully	adverb	B1	64	magnifiquement	gram	
+4833	challenging	challenging	adjective	B1	64	stimulant, exigeant	adj	
+4834	combination	combination	noun	B1	64	la combinaison	div	
+4835	competitive	competitive	adjective	B1	64	compétitif	adj	
+4836	complicated	complicated	adjective	B1	64	compliqué	adj	
+4837	composition	composition	noun	B1	64	la composition	eco	
+4838	continually	continually	adverb	B1	64	continuellement	gram	
+4839	dangerously	dangerously	adverb	B1	64	dangereusement	gram	
+4840	demonstrate	demonstrate	verb	B1	64	démontrer, manifester	verbe	
+4841	destruction	destruction	noun	B1	64	la destruction	div	
+4842	destructive	destructive	adjective	B1	64	destructeur	adj	
+4843	devastating	devastating	adjective	B1	64	dévastateur	adj	
+4844	distinction	distinction	noun	B1	64	la distinction	div	
+4845	distinguish	distinguish	verb	B1	64	distinguer	verbe	
+4846	disturbance	disturbance	noun	B1	64	le dérangement, le trouble	div	
+4847	embarrassed	embarrassed	adjective	B1	64	gêné	emo	
+4848	emotionally	emotionally	adverb	B1	64	émotionnellement	gram	
+4849	encouraging	encouraging	adjective	B1	64	encourageant	adj	
+4850	experienced	experienced	adjective	B1	64	expérimenté	adj	
+4851	exploration	exploration	noun	B1	64	l'exploration	voy	
+4852	extensively	extensively	adverb	B1	64	largement, abondamment	gram	
+4853	fashionable	fashionable	adjective	B1	64	à la mode	vet	
+4854	first-floor	first-floor	adjective	B1	64	du premier étage	mais	
+4855	frustration	frustration	noun	B1	64	la frustration	emo	
+4856	furthermore	furthermore	adverb	B1	64	de plus, en outre	gram	
+4857	genetically	genetically	adverb	B1	64	génétiquement	gram	
+4858	immediately	immediately	adverb	B1	64	immédiatement	gram	
+4859	improvement	improvement	noun	B1	64	l'amélioration	div	
+4860	independent	independent	adjective	B1	64	indépendant	adj	
+4861	informative	informative	adjective	B1	64	instructif	adj	
+4862	inscription	inscription	noun	B1	64	l'inscription	div	
+4863	interaction	interaction	noun	B1	64	l'interaction	div	
+4864	interviewee	interviewee	noun	B1	64	la personne interviewée	comm	
+4865	magnificent	magnificent	adjective	B1	64	magnifique	adj	
+4866	maintenance	maintenance	noun	B1	64	l'entretien, la maintenance	met	
+4867	measurement	measurement	noun	B1	64	la mesure	nb	
+4868	middle-aged	middle-aged	adjective	B1	64	d'âge mûr	fam	
+4869	mixing bowl	mixing bowl	noun	B1	64	le saladier, le bol à mélanger	mais	
+4870	mountaintop	mountaintop	noun	B1	64	le sommet de la montagne	nat	
+4871	nationalist	nationalist	noun	B1	64	le nationaliste	div	
+4872	negotiation	negotiation	noun	B1	64	la négociation	comm	
+4873	nervousness	nervousness	noun	B1	64	la nervosité	emo	
+4874	nonetheless	nonetheless	adverb	B1	64	néanmoins	gram	
+4875	noticeboard	noticeboard	noun	B1	64	le panneau d'affichage	eco	
+4876	observation	observation	noun	B1	64	l'observation	div	
+4877	out-of-date	out-of-date	adjective	B1	64	démodé, périmé	adj	
+4878	outstanding	outstanding	adjective	B1	64	exceptionnel	adj	
+4879	participant	participant	noun	B1	64	le participant	div	
+4880	participate	participate	verb	B1	64	participer	verbe	
+4881	permanently	permanently	adverb	B1	64	définitivement	gram	
+4882	possibility	possibility	noun	B1	64	la possibilité	div	
+4883	preparation	preparation	noun	B1	64	la préparation	div	
+4884	preposition	preposition	noun	B1	64	la préposition	eco	
+4885	probability	probability	noun	B1	64	la probabilité	nb	
+4886	remembrance	remembrance	noun	B1	64	le souvenir, la commémoration	div	
+4887	requirement	requirement	noun	B1	64	l'exigence	div	
+4888	reservation	reservation	noun	B1	64	la réservation	voy	
+4889	residential	residential	adjective	B1	64	résidentiel	ville	
+4890	respectable	respectable	adjective	B1	64	respectable	adj	
+4891	responsible	responsible	adjective	B1	64	responsable	adj	
+4892	second-hand	second-hand	adjective	B1	64	d'occasion	arg	
+4893	second-hand	second-hand	adverb	B1	64	d'occasion	arg	
+4894	spectacular	spectacular	adjective	B1	64	spectaculaire	adj	
+4895	substantial	substantial	adjective	B1	64	important, substantiel	adj	
+4896	surrounding	surrounding	adjective	B1	64	environnant	adj	
+4897	threatening	threatening	adjective	B1	64	menaçant	adj	
+4898	trustworthy	trustworthy	adjective	B1	64	digne de confiance	emo	
+4899	uncertainty	uncertainty	noun	B1	64	l'incertitude	div	
+4900	unfortunate	unfortunate	adjective	B1	65	malheureux, regrettable	adj	
+4901	willingness	willingness	noun	B1	65	la bonne volonté	emo	
+4902	accidentally	accidentally	adverb	B1	65	accidentellement	gram	
+4903	according to	according to	preposition	B1	65	selon	gram	
+4904	agricultural	agricultural	adjective	B1	65	agricole	nat	
+4905	appreciation	appreciation	noun	B1	65	l'appréciation, la reconnaissance	emo	
+4906	breakthrough	breakthrough	noun	B1	65	la percée, l'avancée	div	
+4907	carelessness	carelessness	noun	B1	65	la négligence	emo	
+4908	common sense	common sense	noun	B1	65	le bon sens	div	
+4909	congratulate	congratulate	verb	B1	65	féliciter	verbe	
+4910	consequently	consequently	adverb	B1	65	par conséquent	gram	
+4911	conservation	conservation	noun	B1	65	la protection (de la nature)	nat	
+4912	conservative	conservative	adjective	B1	65	conservateur	adj	
+4913	considerable	considerable	adjective	B1	65	considérable	adj	
+4914	constitution	constitution	noun	B1	65	la constitution	div	
+4915	construction	construction	noun	B1	65	la construction	ville	
+4916	continuously	continuously	adverb	B1	65	sans interruption	gram	
+4917	contribution	contribution	noun	B1	65	la contribution	div	
+4918	disagreement	disagreement	noun	B1	65	le désaccord	comm	
+4919	distribution	distribution	noun	B1	65	la distribution	div	
+4920	enthusiastic	enthusiastic	adjective	B1	65	enthousiaste	emo	
+4921	face to face	face to face	adverb	B1	65	face à face	gram	
+4922	face-to-face	face-to-face	adjective	B1	65	en face à face	adj	
+4923	geographical	geographical	adjective	B1	65	géographique	eco	
+4924	hard-working	hard-working	adjective	B1	65	travailleur	emo	
+4925	heart attack	heart attack	noun	B1	65	la crise cardiaque	sante	
+4926	humour	humor/humour	noun	B1	65	l'humour	emo	
+4927	inconvenient	inconvenient	adjective	B1	65	peu pratique, gênant	adj	
+4928	increasingly	increasingly	adverb	B1	65	de plus en plus	gram	
+4929	intermediate	intermediate	adjective	B1	65	intermédiaire	adj	
+4930	intermission	intermission	noun	B1	65	l'entracte	lois	
+4931	introduction	introduction	noun	B1	65	l'introduction	eco	
+4932	nevertheless	nevertheless	adverb	B1	65	néanmoins	gram	
+4933	northeastern	northeastern	adjective	B1	65	du nord-est	nat	
+4934	northwestern	northwestern	adjective	B1	65	du nord-ouest	nat	
+4935	occasionally	occasionally	adverb	B1	65	de temps en temps	gram	
+4936	overwhelming	overwhelming	adjective	B1	65	accablant, écrasant	adj	
+4937	particularly	particularly	adverb	B1	65	particulièrement	gram	
+4938	phrasal verb	phrasal verb	noun	B1	65	le verbe à particule	eco	
+4939	pocket money	pocket money	noun	B1	65	l'argent de poche	arg	
+4940	prescription	prescription	noun	B1	65	l'ordonnance	sante	
+4941	presentation	presentation	noun	B1	65	la présentation	eco	
+4942	preservation	preservation	noun	B1	65	la préservation	nat	
+4943	registration	registration	noun	B1	65	l'inscription	div	
+4944	relationship	relationship	noun	B1	65	la relation	fam	
+4945	satisfaction	satisfaction	noun	B1	65	la satisfaction	emo	
+4946	self-service	self-service	adjective	B1	65	en libre-service	arg	
+4947	significance	significance	noun	B1	65	l'importance, la signification	div	
+4948	subconscious	subconscious	adjective	B1	65	subconscient	adj	
+4949	superstition	superstition	noun	B1	65	la superstition	div	
+4950	surprisingly	surprisingly	adverb	B1	65	étonnamment	gram	
+4951	transitional	transitional	adjective	B1	65	transitoire, de transition	adj	
+4952	unbelievable	unbelievable	adjective	B1	65	incroyable	adj	
+4953	unexpectedly	unexpectedly	adverb	B1	65	de façon inattendue	gram	
+4954	uninterested	uninterested	adjective	B1	65	indifférent, pas intéressé	emo	
+4955	well-dressed	well-dressed	adjective	B1	65	bien habillé	vet	
+4956	approximately	approximately	adverb	B1	65	environ, approximativement	gram	
+4957	brainstorming	brainstorming	noun	B1	65	le remue-méninges	eco	
+4958	chronological	chronological	adjective	B1	65	chronologique	date	
+4959	concentration	concentration	noun	B1	65	la concentration	div	
+4960	consideration	consideration	noun	B1	65	la considération	div	
+4961	controversial	controversial	adjective	B1	65	controversé	adj	
+4962	demonstration	demonstration	noun	B1	65	la démonstration, la manifestation	div	
+4963	determination	determination	noun	B1	65	la détermination	emo	
+4964	embarrassment	embarrassment	noun	B1	65	l'embarras, la gêne	emo	
+4965	encouragement	encouragement	noun	B1	65	l'encouragement	emo	
+4966	environmental	environmental	adjective	B1	65	environnemental	nat	
+4967	establishment	establishment	noun	B1	65	l'établissement	div	
+4968	exchange rate	exchange rate	noun	B1	65	le taux de change	arg	
+4969	extraordinary	extraordinary	adjective	B1	65	extraordinaire	adj	
+4970	intentionally	intentionally	adverb	B1	65	intentionnellement	gram	
+4971	investigation	investigation	noun	B1	65	l'enquête	div	
+4972	involuntarily	involuntarily	adverb	B1	65	involontairement	gram	
+4973	Mediterranean	Mediterranean	noun	B1	65	la Méditerranée	nat	
+4974	message board	message board	noun	B1	65	le forum (en ligne)	comm	
+4975	old-fashioned	old-fashioned	adjective	B1	65	démodé, à l'ancienne	adj	
+4976	psychological	psychological	adjective	B1	65	psychologique	adj	
+4977	question mark	question mark	noun	B1	65	le point d'interrogation	eco	
+4978	questionnaire	questionnaire	noun	B1	65	le questionnaire	eco	
+4979	reunification	reunification	noun	B1	65	la réunification	div	
+4980	sportsmanship	sportsmanship	noun	B1	65	l'esprit sportif, le fair-play	sport	
+4981	technological	technological	adjective	B1	65	technologique	adj	
+4982	traditionally	traditionally	adverb	B1	65	traditionnellement	gram	
+4983	uninteresting	uninteresting	adjective	B1	65	inintéressant	adj	
+4984	unpredictable	unpredictable	adjective	B1	65	imprévisible	adj	
+4985	characteristic	characteristic	noun	B1	65	la caractéristique	div	
+4986	disappointment	disappointment	noun	B1	65	la déception	emo	
+4987	extreme sports	extreme sports	noun	B1	65	les sports extrêmes	sport	
+4988	install	install/instal	verb	B1	65	installer	verbe	
+4989	remote control	remote control	noun	B1	65	la télécommande	obj	
+4990	representative	representative	noun	B1	65	le représentant	met	
+4991	responsibility	responsibility	noun	B1	65	la responsabilité	div	
+4992	simultaneously	simultaneously	adverb	B1	65	simultanément	gram	
+4993	transformation	transformation	noun	B1	65	la transformation	div	
+4994	uncontrollable	uncontrollable	adjective	B1	65	incontrôlable	adj	
+4995	vice president	vice president	noun	B1	65	le vice-président	met	
+4996	analyse	analyze/analyse	verb	B1	65	analyser	verbe	
+4997	defence	defense/defence	noun	B1	65	la défense	div	
+4998	dialogue	dialog/dialogue	noun	B1	65	le dialogue	comm	
+4999	internationally	internationally	adverb	B1	65	internationalement	gram	
+5000	procrastination	procrastination	noun	B1	65	la procrastination	div	
+5001	definite article	definite article	noun	B1	65	l'article défini (the)	eco	
+5002	misunderstanding	misunderstanding	noun	B1	65	le malentendu	comm	
+5003	modal verb	modal verb/modal	noun	B1	65	le verbe modal	eco	
+5004	per cent	percent/per cent	noun	B1	65	le pourcentage, pour cent	nb	
+5005	memorise	memorize/memorise	verb	B1	65	mémoriser	verbe	
+5006	minimise	minimize/minimise	verb	B1	65	minimiser	verbe	
+5007	paralyse	paralyze/paralyse	verb	B1	65	paralyser	verbe	
+5008	programme	program/programme	verb	B1	65	programmer	verbe	
+5009	indefinite article	indefinite article	noun	B1	65	l'article indéfini (a, an)	eco	
+5010	emphasise	emphasize/emphasize	verb	B1	65	souligner, mettre l'accent sur	verbe	
+5011	recognise	recognize/recognise	verb	B1	65	reconnaître	verbe	
+5012	summarise	summarize/summarise	verb	B1	65	résumer	verbe	
+5013	connection	connection/connexion	noun	B1	65	la connexion, le lien	comm	
+5014	easy-going	easygoing/easy-going	adjective	B1	65	facile à vivre	emo	
+5015	favourable	favorable/favourable	adjective	B1	65	favorable	adj	
+5016	categorise	categorize/categorise	verb	B1	65	classer par catégories	verbe	
+5017	specialise	specialize/specialise	verb	B1	65	se spécialiser	verbe	
+5018	counselling	counseling/counselling	noun	B1	65	l'accompagnement psychologique, le conseil	sante	
+5019	characterise	characterize/characterise	verb	B1	65	caractériser	verbe	
+5020	organisation	organization/organisation	noun	B1	65	l'organisation	div	
+5021	acknowledgement	acknowledgment/acknowledgement	noun	B1	65	la reconnaissance, l'accusé de réception	comm	
+5022	pa	pa	noun	B2	66	papa (familier)	fam	
+5023	ban	ban	noun	B2	66	l'interdiction	div	
+5024	bio	bio	noun	B2	66	la biographie (courte)	eco	
+5025	DNA	DNA	noun	B2	66	l'ADN	eco	
+5026	god	god	noun	B2	66	le dieu	div	
+5027	jog	jog	noun	B2	66	le petit footing	sport	
+5028	lid	lid	noun	B2	66	le couvercle	mais	
+5029	pin	pin	noun	B2	66	l'épingle, le code PIN	obj	
+5030	rag	rag	noun	B2	66	le chiffon	mais	
+5031	rug	rug	noun	B2	66	le tapis	mais	
+5032	spa	spa	noun	B2	66	le spa	lois	
+5033	wit	wit	noun	B2	66	l'esprit (humour)	emo	
+5034	ally	ally	noun	B2	66	l'allié	div	
+5035	arch	arch	noun	B2	66	l'arche, la voûte	ville	
+5036	barn	barn	noun	B2	66	la grange	nat	
+5037	clam	clam	noun	B2	66	la palourde	alim	
+5038	crew	crew	noun	B2	66	l'équipage, l'équipe	met	
+5039	cube	cube	noun	B2	66	le cube	nb	
+5040	cuff	cuff	noun	B2	66	le poignet (de chemise), la manchette	vet	
+5041	dock	dock	noun	B2	66	le quai, le dock	voy	
+5042	dorm	dorm	noun	B2	66	le dortoir	eco	US
+5043	gook	gook	noun	B2	66	terme injurieux	div	EXCL
+5044	herb	herb	noun	B2	66	l'herbe aromatique	alim	
+5045	judo	judo	noun	B2	66	le judo	sport	
+5046	jump	jump	noun	B2	66	le saut	sport	
+5047	lava	lava	noun	B2	66	la lave	nat	
+5048	loan	loan	noun	B2	66	le prêt	arg	
+5049	mate	mate	noun	B2	66	le pote, le copain	fam	
+5050	mine	mine	noun	B2	66	la mine	nat	
+5051	navy	navy	noun	B2	66	la marine	met	
+5052	peel	peel	noun	B2	66	la peau, l'épluchure	alim	
+5053	plot	plot	noun	B2	66	l'intrigue, la parcelle	lois	
+5054	polo	polo	noun	B2	66	le polo	sport	
+5055	rite	rite	noun	B2	66	le rite	div	
+5056	stew	stew	noun	B2	66	le ragoût	alim	
+5057	toll	toll	noun	B2	66	le péage, le bilan (victimes)	transp	
+5058	trio	trio	noun	B2	66	le trio	lois	
+5059	wage	wage	noun	B2	66	le salaire	arg	
+5060	abuse	abuse	noun	B2	66	l'abus, la maltraitance	div	SENS
+5061	agony	agony	noun	B2	66	l'agonie, la souffrance	sante	
+5062	altar	altar	noun	B2	66	l'autel	div	
+5063	arena	arena	noun	B2	66	l'arène	sport	
+5064	audit	audit	noun	B2	66	l'audit	arg	
+5065	blast	blast	noun	B2	66	l'explosion, la rafale	div	
+5066	booth	booth	noun	B2	66	la cabine, le stand	ville	
+5067	boxer	boxer	noun	B2	66	le boxeur	sport	
+5068	canon	canon	noun	B2	66	le canon (règle, œuvres)	div	
+5069	cocoa	cocoa	noun	B2	66	le cacao	alim	
+5070	coral	coral	noun	B2	66	le corail	nat	
+5071	cough	cough	noun	B2	66	la toux	sante	
+5072	dwarf	dwarf	noun	B2	66	le nain	lois	
+5073	fleet	fleet	noun	B2	66	la flotte	transp	
+5074	genre	genre	noun	B2	66	le genre	lois	
+5075	grain	grain	noun	B2	66	le grain	nat	
+5076	label	label	noun	B2	66	l'étiquette	obj	
+5077	lease	lease	noun	B2	66	le bail	mais	
+5078	linen	linen	noun	B2	66	le linge, le lin	vet	
+5079	liner	liner	noun	B2	66	le paquebot	transp	
+5080	mango	mango	noun	B2	66	la mangue	alim	
+5081	micro	micro	noun	B2	66	le micro-ondes, le micro-ordinateur	obj	
+5082	nerve	nerve	noun	B2	66	le nerf, le courage	corps	
+5083	ozone	ozone	noun	B2	66	l'ozone	nat	
+5084	peach	peach	noun	B2	66	la pêche (fruit)	alim	
+5085	pearl	pearl	noun	B2	66	la perle	vet	
+5086	polio	polio	noun	B2	66	la polio	sante	
+5087	prose	prose	noun	B2	66	la prose	eco	
+5088	pulse	pulse	noun	B2	66	le pouls	corps	
+5089	quote	quote	noun	B2	66	la citation	comm	
+5090	rider	rider	noun	B2	66	le cavalier	sport	
+5091	route	route	noun	B2	66	l'itinéraire	transp	
+5092	salsa	salsa	noun	B2	66	la salsa	lois	
+5093	scuba	scuba	noun	B2	66	la plongée sous-marine	sport	
+5094	villa	villa	noun	B2	66	la villa	mais	
+5095	vomit	vomit	noun	B2	66	le vomi	sante	
+5096	voter	voter	noun	B2	66	l'électeur	div	
+5097	addict	addict	noun	B2	66	le toxicomane, l'accro	sante	SENS
+5098	advent	advent	noun	B2	66	l'avènement, l'Avent	date	
+5099	armful	armful	noun	B2	66	la brassée	nb	
+5100	axe	ax/axe	noun	B2	66	la hache	obj	
+5101	ballad	ballad	noun	B2	66	la ballade	lois	
+5102	ballet	ballet	noun	B2	66	le ballet	lois	
+5103	banker	banker	noun	B2	66	le banquier	met	
+5104	barley	barley	noun	B2	66	l'orge	nat	
+5105	bomber	bomber	noun	B2	66	le bombardier	transp	SENS
+5106	botany	botany	noun	B2	66	la botanique	eco	
+5107	burial	burial	noun	B2	66	l'enterrement	div	SENS
+5108	cellar	cellar	noun	B2	66	la cave	mais	
+5109	client	client	noun	B2	66	le client	arg	
+5110	corona	corona	noun	B2	66	la couronne (solaire)	nat	
+5111	crater	crater	noun	B2	66	le cratère	nat	
+5112	cubism	cubism	noun	B2	66	le cubisme	lois	
+5113	export	export	noun	B2	66	l'exportation	arg	
+5114	fabric	fabric	noun	B2	66	le tissu, l'étoffe	vet	
+5115	ghetto	ghetto	noun	B2	66	le ghetto	ville	
+5116	hijack	hijack	noun	B2	66	le détournement (d'avion)	div	SENS
+5117	iceman	iceman	noun	B2	66	l'homme des glaces	div	
+5118	keeper	keeper	noun	B2	66	le gardien	met	
+5119	laptop	laptop	noun	B2	66	l'ordinateur portable	obj	
+5120	legend	legend	noun	B2	66	la légende	lois	
+5121	manual	manual	noun	B2	66	le manuel	eco	
+5122	melody	melody	noun	B2	66	la mélodie	lois	
+5123	mutton	mutton	noun	B2	66	le mouton (viande)	alim	
+5124	orator	orator	noun	B2	66	l'orateur	comm	
+5125	outfit	outfit	noun	B2	66	la tenue	vet	
+5126	outing	outing	noun	B2	66	la sortie, l'excursion	lois	
+5127	packet	packet	noun	B2	66	le paquet	obj	
+5128	pastor	pastor	noun	B2	66	le pasteur	div	
+5129	pickle	pickle	noun	B2	66	le cornichon, la saumure	alim	
+5130	pirate	pirate	noun	B2	66	le pirate	lois	
+5131	plague	plague	noun	B2	66	la peste, le fléau	sante	
+5132	polity	polity	noun	B2	66	l'entité politique	div	
+5133	profit	profit	noun	B2	66	le bénéfice	arg	
+5134	racist	racist	noun	B2	66	le raciste	div	SENS
+5135	ranger	ranger	noun	B2	66	le garde forestier	met	
+5136	recipe	recipe	noun	B2	66	la recette	alim	
+5137	reform	reform	noun	B2	66	la réforme	div	
+5138	refuge	refuge	noun	B2	66	le refuge	div	
+5139	reggae	reggae	noun	B2	66	le reggae	lois	
+5140	rental	rental	noun	B2	66	la location	arg	
+5141	ritual	ritual	noun	B2	66	le rituel	div	
+5142	salary	salary	noun	B2	66	le salaire	arg	
+5143	seesaw	seesaw	noun	B2	66	la balançoire à bascule	lois	
+5144	seller	seller	noun	B2	66	le vendeur	arg	
+5145	sexism	sexism	noun	B2	66	le sexisme	div	
+5146	sonnet	sonnet	noun	B2	66	le sonnet	eco	
+5147	Soviet	Soviet	noun	B2	66	le Soviétique	div	
+5148	sprint	sprint	noun	B2	66	le sprint	sport	
+5149	stanza	stanza	noun	B2	66	la strophe	eco	
+5150	tatter	tatter	noun	B2	66	le lambeau	vet	
+5151	treaty	treaty	noun	B2	66	le traité	div	
+5152	tunnel	tunnel	noun	B2	66	le tunnel	transp	
+5153	tyrant	tyrant	noun	B2	66	le tyran	div	
+5154	aircrew	aircrew	noun	B2	66	l'équipage (d'avion)	transp	
+5155	ammonia	ammonia	noun	B2	66	l'ammoniac	nat	
+5156	assault	assault	noun	B2	66	l'agression	div	SENS
+5157	barrier	barrier	noun	B2	66	la barrière	div	
+5158	bidding	bidding	noun	B2	66	les enchères	arg	
+5159	blossom	blossom	noun	B2	66	la fleur (d'arbre)	nat	
+5160	bombard	bombard	noun	B2	66	le bombardement	div	SENS
+5161	bourbon	bourbon	noun	B2	66	le bourbon	alim	SENS
+5162	brewery	brewery	noun	B2	66	la brasserie	met	
+5163	bulimia	bulimia	noun	B2	66	la boulimie	sante	EXCL
+5164	captive	captive	noun	B2	66	le captif	div	
+5165	ceiling	ceiling	noun	B2	66	le plafond	mais	
+5166	cellist	cellist	noun	B2	66	le violoncelliste	met	
+5167	coconut	coconut	noun	B2	66	la noix de coco	alim	
+5168	cottage	cottage	noun	B2	66	le cottage, la petite maison	mais	
+5169	cyclist	cyclist	noun	B2	66	le cycliste	sport	
+5170	diploma	diploma	noun	B2	66	le diplôme	eco	
+5171	divorce	divorce	noun	B2	66	le divorce	fam	
+5172	doorway	doorway	noun	B2	66	l'embrasure de porte	mais	
+5173	drapery	drapery	noun	B2	66	les tentures	mais	
+5174	drought	drought	noun	B2	66	la sécheresse	meteo	
+5175	embassy	embassy	noun	B2	66	l'ambassade	voy	
+5176	firearm	firearm	noun	B2	66	l'arme à feu	div	SENS
+5177	foreman	foreman	noun	B2	66	le contremaître	met	
+5178	frigate	frigate	noun	B2	66	la frégate	transp	
+5179	gateway	gateway	noun	B2	66	la porte d'entrée, la passerelle	div	
+5180	hospice	hospice	noun	B2	66	l'établissement de soins palliatifs	sante	SENS
+5181	hygiene	hygiene	noun	B2	66	l'hygiène	sante	
+5182	karaoke	karaoke	noun	B2	66	le karaoké	lois	
+5183	maestro	maestro	noun	B2	66	le maestro	lois	
+5184	malaria	malaria	noun	B2	66	le paludisme	sante	
+5185	mansion	mansion	noun	B2	66	le manoir	mais	
+5186	masseur	masseur	noun	B2	66	le masseur	met	
+5187	missile	missile	noun	B2	66	le missile	div	SENS
+5188	outrage	outrage	noun	B2	66	l'indignation, le scandale	emo	
+5189	prefect	prefect	noun	B2	66	le préfet	met	
+5190	project	project	noun	B2	66	le projet	div	
+5191	pumpkin	pumpkin	noun	B2	66	la citrouille	alim	
+5192	radical	radical	noun	B2	66	le radical	div	
+5193	refugee	refugee	noun	B2	66	le réfugié	div	
+5194	replica	replica	noun	B2	66	la réplique (copie)	div	
+5195	reprint	reprint	noun	B2	66	la réimpression	comm	
+5196	scandal	scandal	noun	B2	66	le scandale	div	
+5197	scooter	scooter	noun	B2	66	le scooter, la trottinette	transp	
+5198	seminar	seminar	noun	B2	66	le séminaire	eco	
+5199	showbiz	showbiz	noun	B2	66	le show-business	lois	
+5200	soybean	soybean	noun	B2	66	le soja	alim	
+5201	speeder	speeder	noun	B2	66	le chauffard	transp	
+5202	stylist	stylist	noun	B2	66	le styliste, le coiffeur	met	
+5203	subplot	subplot	noun	B2	66	l'intrigue secondaire	lois	
+5204	synonym	synonym	noun	B2	66	le synonyme	eco	
+5205	thinker	thinker	noun	B2	66	le penseur	met	
+5206	trainee	trainee	noun	B2	66	le stagiaire	met	
+5207	trainer	trainer	noun	B2	66	l'entraîneur, la basket (chaussure)	sport	
+5208	tuition	tuition	noun	B2	67	les cours, les frais de scolarité	eco	
+5209	tyranny	tyranny	noun	B2	67	la tyrannie	div	
+5210	vaccine	vaccine	noun	B2	67	le vaccin	sante	
+5211	warship	warship	noun	B2	67	le navire de guerre	transp	
+5212	wartime	wartime	noun	B2	67	le temps de guerre	date	
+5213	workman	workman	noun	B2	67	l'ouvrier	met	
+5214	worship	worship	noun	B2	67	le culte, l'adoration	div	
+5215	alliance	alliance	noun	B2	67	l'alliance	div	
+5216	artistry	artistry	noun	B2	67	le talent artistique	lois	
+5217	assembly	assembly	noun	B2	67	l'assemblée, le montage	div	
+5218	backyard	backyard	noun	B2	67	l'arrière-cour, le jardin de derrière	mais	
+5219	birdcage	birdcage	noun	B2	67	la cage à oiseaux	ani	
+5220	burglary	burglary	noun	B2	67	le cambriolage	div	
+5221	cemetery	cemetery	noun	B2	67	le cimetière	ville	
+5222	cocktail	cocktail	noun	B2	67	le cocktail	alim	
+5223	commerce	commerce	noun	B2	67	le commerce	arg	
+5224	compress	compress	noun	B2	67	la compresse	sante	
+5225	conquest	conquest	noun	B2	67	la conquête	div	
+5226	contract	contract	noun	B2	67	le contrat	met	
+5227	cyberpet	cyberpet	noun	B2	67	l'animal virtuel	lois	
+5228	dictator	dictator	noun	B2	67	le dictateur	div	
+5229	disciple	disciple	noun	B2	67	le disciple	div	
+5230	download	download	noun	B2	67	le téléchargement	comm	
+5231	educator	educator	noun	B2	67	l'éducateur	met	
+5232	employee	employee	noun	B2	67	l'employé, le salarié	met	
+5233	employer	employer	noun	B2	67	l'employeur	met	
+5234	eruption	eruption	noun	B2	67	l'éruption	nat	
+5235	essayist	essayist	noun	B2	67	l'essayiste	met	
+5236	examinee	examinee	noun	B2	67	le candidat (à un examen)	eco	
+5237	explorer	explorer	noun	B2	67	l'explorateur	voy	
+5238	footnote	footnote	noun	B2	67	la note de bas de page	eco	
+5239	frontier	frontier	noun	B2	67	la frontière	voy	
+5240	gangster	gangster	noun	B2	67	le gangster	div	SENS
+5241	gardener	gardener	noun	B2	67	le jardinier	met	
+5242	habitant	habitant	noun	B2	67	l'habitant	ville	
+5243	handrail	handrail	noun	B2	67	la rampe, la main courante	mais	
+5244	hatching	hatching	noun	B2	67	l'éclosion	ani	
+5245	islander	islander	noun	B2	67	l'insulaire	div	
+5246	lawmaker	lawmaker	noun	B2	67	le législateur	met	
+5247	lecturer	lecturer	noun	B2	67	le maître de conférences	met	
+5248	listener	listener	noun	B2	67	l'auditeur	comm	
+5249	massacre	massacre	noun	B2	67	le massacre	div	SENS
+5250	metaphor	metaphor	noun	B2	67	la métaphore	eco	
+5251	minister	minister	noun	B2	67	le ministre	met	
+5252	narrator	narrator	noun	B2	67	le narrateur	eco	
+5253	neurosis	neurosis	noun	B2	67	la névrose	sante	
+5254	nutshell	nutshell	noun	B2	67	la coquille de noix (in a nutshell = en bref)	div	
+5255	obituary	obituary	noun	B2	67	la nécrologie	comm	SENS
+5256	official	official	noun	B2	67	le fonctionnaire, le responsable	met	
+5257	ornament	ornament	noun	B2	67	l'ornement, la décoration	mais	
+5258	overcoat	overcoat	noun	B2	67	le pardessus	vet	
+5259	particle	particle	noun	B2	67	la particule	eco	
+5260	pawnshop	pawnshop	noun	B2	67	le mont-de-piété	ville	
+5261	playmate	playmate	noun	B2	67	le camarade de jeu	fam	
+5262	province	province	noun	B2	67	la province	ville	
+5263	refinery	refinery	noun	B2	67	la raffinerie	met	
+5264	shipping	shipping	noun	B2	67	l'expédition (envoi), la navigation	transp	
+5265	showcase	showcase	noun	B2	67	la vitrine	lois	
+5266	snowball	snowball	noun	B2	67	la boule de neige	meteo	
+5267	sparerib	sparerib	noun	B2	67	le travers de porc	alim	
+5268	subtitle	subtitle	noun	B2	67	le sous-titre	lois	
+5269	syllable	syllable	noun	B2	67	la syllabe	eco	
+5270	theorist	theorist	noun	B2	67	le théoricien	met	
+5271	vocalist	vocalist	noun	B2	67	le chanteur (d'un groupe)	met	
+5272	addiction	addiction	noun	B2	67	la dépendance, l'addiction	sante	SENS
+5273	alcoholic	alcoholic	noun	B2	67	l'alcoolique	sante	SENS
+5274	anchorman	anchorman	noun	B2	67	le présentateur (télé)	met	
+5275	antivirus	antivirus	noun	B2	67	l'antivirus	comm	
+5276	applicant	applicant	noun	B2	67	le candidat (à un poste)	met	
+5277	astronomy	astronomy	noun	B2	67	l'astronomie	eco	
+5278	athletics	athletics	noun	B2	67	l'athlétisme	sport	
+5279	barometer	barometer	noun	B2	67	le baromètre	meteo	
+5280	bartender	bartender	noun	B2	67	le barman	met	
+5281	bathhouse	bathhouse	noun	B2	67	les bains publics	ville	
+5282	cathedral	cathedral	noun	B2	67	la cathédrale	ville	
+5283	colleague	colleague	noun	B2	67	le collègue	met	
+5284	commander	commander	noun	B2	67	le commandant	met	
+5285	craftsman	craftsman	noun	B2	67	l'artisan	met	
+5286	criticism	criticism	noun	B2	67	la critique	comm	
+5287	dandelion	dandelion	noun	B2	67	le pissenlit	nat	
+5288	deduction	deduction	noun	B2	67	la déduction	div	
+5289	dormitory	dormitory	noun	B2	67	le dortoir	eco	
+5290	editorial	editorial	noun	B2	67	l'éditorial	comm	
+5291	excursion	excursion	noun	B2	67	l'excursion	voy	
+5292	executive	executive	noun	B2	67	le cadre (dirigeant)	met	
+5293	explosive	explosive	noun	B2	67	l'explosif	div	SENS
+5294	ferryboat	ferryboat	noun	B2	67	le ferry	transp	
+5295	fireplace	fireplace	noun	B2	67	la cheminée (foyer)	mais	
+5296	guerrilla	guerrilla	noun	B2	67	la guérilla, le guérillero	div	SENS
+5297	guideline	guideline	noun	B2	67	la directive, la ligne directrice	div	
+5298	holocaust	holocaust	noun	B2	67	l'Holocauste	div	SENS
+5299	housewife	housewife	noun	B2	67	la femme au foyer	met	
+5300	implement	implement	noun	B2	67	l'outil, l'ustensile	obj	
+5301	inflation	inflation	noun	B2	67	l'inflation	arg	
+5302	influenza	influenza	noun	B2	67	la grippe (influenza)	sante	
+5303	injection	injection	noun	B2	67	la piqûre, l'injection	sante	
+5304	inspector	inspector	noun	B2	67	l'inspecteur	met	
+5305	mausoleum	mausoleum	noun	B2	67	le mausolée	ville	
+5306	messenger	messenger	noun	B2	67	le messager	comm	
+5307	monastery	monastery	noun	B2	67	le monastère	ville	
+5308	motorbike	motorbike	noun	B2	67	la moto	transp	
+5309	nightclub	nightclub	noun	B2	67	la boîte de nuit	lois	
+5310	paralysis	paralysis	noun	B2	67	la paralysie	sante	
+5311	pneumonia	pneumonia	noun	B2	67	la pneumonie	sante	
+5312	predictor	predictor	noun	B2	67	l'indicateur (de prévision)	div	
+5313	quotation	quotation	noun	B2	67	la citation, le devis	comm	
+5314	rainstorm	rainstorm	noun	B2	67	l'orage, la tempête de pluie	meteo	
+5315	residence	residence	noun	B2	67	la résidence	mais	
+5316	shipwreck	shipwreck	noun	B2	67	le naufrage	transp	
+5317	slaughter	slaughter	noun	B2	67	l'abattage, le carnage	div	SENS
+5318	spectacle	spectacle	noun	B2	67	le spectacle	lois	
+5319	spokesman	spokesman	noun	B2	67	le porte-parole	met	
+5320	statesman	statesman	noun	B2	67	l'homme d'État	met	
+5321	stimulant	stimulant	noun	B2	67	le stimulant	sante	
+5322	stockpile	stockpile	noun	B2	67	la réserve, le stock	arg	
+5323	territory	territory	noun	B2	67	le territoire	voy	
+5324	therapist	therapist	noun	B2	67	le thérapeute	met	
+5325	underwear	underwear	noun	B2	67	les sous-vêtements	vet	
+5326	waistcoat	waistcoat	noun	B2	67	le gilet	vet	
+5327	workbench	workbench	noun	B2	67	l'établi	obj	
+5328	worktable	worktable	noun	B2	67	la table de travail	mais	
+5329	accusation	accusation	noun	B2	67	l'accusation	div	
+5330	alcoholism	alcoholism	noun	B2	67	l'alcoolisme	sante	SENS
+5331	ambassador	ambassador	noun	B2	67	l'ambassadeur	met	
+5332	anticancer	anticancer	noun	B2	67	anticancéreux	sante	SENS
+5333	assessment	assessment	noun	B2	67	l'évaluation	eco	
+5334	bankruptcy	bankruptcy	noun	B2	67	la faillite	arg	
+5335	barbershop	barbershop	noun	B2	67	le salon de coiffure (hommes)	ville	
+5336	birthplace	birthplace	noun	B2	67	le lieu de naissance	div	
+5337	completion	completion	noun	B2	67	l'achèvement	div	
+5338	conference	conference	noun	B2	67	la conférence	eco	
+5339	confession	confession	noun	B2	67	l'aveu, la confession	div	
+5340	convention	convention	noun	B2	67	la convention, le congrès	div	
+5341	countryman	countryman	noun	B2	67	le compatriote	div	
+5342	cybercrime	cybercrime	noun	B2	67	la cybercriminalité	comm	
+5343	cyberspace	cyberspace	noun	B2	67	le cyberespace	comm	
+5344	diphtheria	diphtheria	noun	B2	67	la diphtérie	sante	
+5345	doorkeeper	doorkeeper	noun	B2	67	le portier	met	
+5346	enterprise	enterprise	noun	B2	67	l'entreprise, l'initiative	met	
+5347	expedition	expedition	noun	B2	67	l'expédition	voy	
+5348	gravestone	gravestone	noun	B2	67	la pierre tombale	div	SENS
+5349	helicopter	helicopter	noun	B2	67	l'hélicoptère	transp	
+5350	investment	investment	noun	B2	67	l'investissement	arg	
+5351	legislator	legislator	noun	B2	67	le législateur	met	
+5352	mum	mama/mamma	noun	B2	67	maman	fam	US
+5353	microscope	microscope	noun	B2	67	le microscope	eco	
+5354	newscaster	newscaster	noun	B2	67	le présentateur du journal	met	
+5355	outpatient	outpatient	noun	B2	67	le patient externe	sante	
+5356	paintbrush	paintbrush	noun	B2	67	le pinceau	lois	
+5357	pawnbroker	pawnbroker	noun	B2	67	le prêteur sur gages	met	
+5358	penicillin	penicillin	noun	B2	67	la pénicilline	sante	
+5359	pillowcase	pillowcase	noun	B2	67	la taie d'oreiller	mais	
+5360	playwright	playwright	noun	B2	67	le dramaturge	met	
+5361	programmer	programmer	noun	B2	67	le programmeur	met	
+5362	quarantine	quarantine	noun	B2	67	la quarantaine (isolement)	sante	
+5363	relaxation	relaxation	noun	B2	67	la détente	lois	
+5364	retirement	retirement	noun	B2	67	la retraite	met	
+5365	saleswoman	saleswoman	noun	B2	67	la vendeuse	met	
+5366	shoplifter	shoplifter	noun	B2	67	le voleur à l'étalage	div	
+5367	silverware	silverware	noun	B2	67	l'argenterie	mais	
+5368	skateboard	skateboard	noun	B2	67	le skateboard (la planche)	sport	
+5369	smokestack	smokestack	noun	B2	67	la cheminée d'usine	met	
+5370	starvation	starvation	noun	B2	67	la famine	sante	SENS
+5371	supervisor	supervisor	noun	B2	67	le superviseur	met	
+5372	tablecloth	tablecloth	noun	B2	67	la nappe	mais	
+5373	transistor	transistor	noun	B2	67	le transistor	obj	
+5374	translator	translator	noun	B2	67	le traducteur	met	
+5375	windshield	windshield	noun	B2	67	le pare-brise	transp	US
+5376	acquisition	acquisition	noun	B2	67	l'acquisition	arg	
+5377	battlefield	battlefield	noun	B2	67	le champ de bataille	div	
+5378	broadcaster	broadcaster	noun	B2	67	le présentateur, le diffuseur	met	
+5379	bureaucracy	bureaucracy	noun	B2	67	la bureaucratie	div	
+5380	certificate	certificate	noun	B2	67	le certificat	eco	
+5381	cyberaddict	cyberaddict	noun	B2	67	l'accro à internet	comm	
+5382	cyberschool	cyberschool	noun	B2	67	l'école en ligne	eco	
+5383	distributor	distributor	noun	B2	67	le distributeur	arg	
+5384	housekeeper	housekeeper	noun	B2	67	la gouvernante, l'intendant	met	
+5385	housemaster	housemaster	noun	B2	67	le responsable d'internat	eco	
+5386	interpreter	interpreter	noun	B2	67	l'interprète	met	
+5387	legislation	legislation	noun	B2	67	la législation	div	
+5388	manufacture	manufacture	noun	B2	67	la fabrication	met	
+5389	masterpiece	masterpiece	noun	B2	67	le chef-d'œuvre	lois	
+5390	merchandise	merchandise	noun	B2	67	la marchandise	arg	
+5391	millionaire	millionaire	noun	B2	67	le millionnaire	arg	
+5392	nourishment	nourishment	noun	B2	67	la nourriture, l'alimentation	alim	
+5393	paratrooper	paratrooper	noun	B2	68	le parachutiste	met	
+5394	programming	programming	noun	B2	68	la programmation	comm	
+5395	resignation	resignation	noun	B2	68	la démission	met	
+5396	salesperson	salesperson	noun	B2	68	le vendeur	met	
+5397	shoplifting	shoplifting	noun	B2	68	le vol à l'étalage	div	
+5398	spokeswoman	spokeswoman	noun	B2	68	la porte-parole	met	
+5399	subjunctive	subjunctive	noun	B2	68	le subjonctif	eco	
+5400	translation	translation	noun	B2	68	la traduction	eco	
+5401	woodcarving	woodcarving	noun	B2	68	la sculpture sur bois	lois	
+5402	anchorperson	anchorperson	noun	B2	68	le présentateur, la présentatrice	met	
+5403	chemotherapy	chemotherapy	noun	B2	68	la chimiothérapie	sante	SENS
+5404	commonwealth	commonwealth	noun	B2	68	le Commonwealth	div	
+5405	enrol	enroll/enrol	verb	B2	68	s'inscrire	verbe	
+5406	headquarters	headquarters	noun	B2	68	le siège social, le quartier général	met	
+5407	manufacturer	manufacturer	noun	B2	68	le fabricant	met	
+5408	salesmanship	salesmanship	noun	B2	68	l'art de vendre	arg	
+5409	skateboarder	skateboarder	noun	B2	68	le skateur	sport	
+5410	subcontinent	subcontinent	noun	B2	68	le sous-continent	nat	
+5411	tuberculosis	tuberculosis	noun	B2	68	la tuberculose	sante	
+5412	tumour	tumor/tumour	noun	B2	68	la tumeur	sante	SENS
+5413	accommodation	accommodation	noun	B2	68	le logement	mais	
+5414	antipollution	antipollution	noun	B2	68	antipollution	nat	
+5415	biotechnology	biotechnology	noun	B2	68	la biotechnologie	eco	
+5416	certification	certification	noun	B2	68	la certification	eco	
+5417	comprehension	comprehension	noun	B2	68	la compréhension	eco	
+5418	decomposition	decomposition	noun	B2	68	la décomposition	nat	
+5419	deforestation	deforestation	noun	B2	68	la déforestation	nat	
+5420	impressionism	impressionism	noun	B2	68	l'impressionnisme	lois	
+5421	impressionist	impressionist	noun	B2	68	l'impressionniste	lois	
+5422	microcomputer	microcomputer	noun	B2	68	le micro-ordinateur	obj	
+5423	qualification	qualification	noun	B2	68	la qualification, le diplôme	eco	
+5424	scholasticism	scholasticism	noun	B2	68	la scolastique	eco	
+5425	undergraduate	undergraduate	noun	B2	68	l'étudiant (en licence)	eco	
+5426	superintendent	superintendent	noun	B2	68	le directeur, le gardien d'immeuble	met	
+5427	jeweller	jeweler/jeweller	noun	B2	68	le bijoutier	met	
+5428	labourer	laborer/labourer	noun	B2	68	l'ouvrier, le manœuvre	met	
+5429	aluminium	aluminum/aluminium	noun	B2	68	l'aluminium	nat	
+5430	diarrhoea	diarrhea/diarrhoea	noun	B2	68	la diarrhée	sante	
+5431	cybercafé	cybercafe/cybercafé	noun	B2	68	le cybercafé	ville	
+5432	italicise	italicize/italicise	verb	B2	68	mettre en italique	verbe	
+5433	net surfer	netsurfer/net surfer	noun	B2	68	l'internaute	comm	
+5434	archaeologist	archaeologist/archeologist	noun	B2	68	l'archéologue	met	
+5435	ow	ow	noun	B2	68	aïe !	comm	
+5436	ox	ox	noun	B2	68	le bœuf (animal)	ani	
+5437	pH	pH	noun	B2	68	le pH	eco	
+5438	pi	pi	noun	B2	68	pi (π)	nb	
+5439	aim	aim	verb	B2	68	viser	verbe	
+5440	ash	ash	noun	B2	68	la cendre, le frêne	nat	
+5441	awe	awe	noun	B2	68	la crainte respectueuse, l'émerveillement	emo	
+5442	ban	ban	verb	B2	68	interdire	verbe	
+5443	bid	bid	verb	B2	68	enchérir, faire une offre	verbe	
+5444	bow	bow	verb	B2	68	s'incliner, saluer	verbe	
+5445	bud	bud	noun	B2	68	le bourgeon	nat	
+5446	bum	bum	noun	B2	68	les fesses (familier)	corps	SENS
+5447	bun	bun	noun	B2	68	le petit pain au lait	alim	
+5448	dim	dim	adjective	B2	68	faible (lumière), sombre	adj	
+5449	dip	dip	verb	B2	68	tremper	verbe	
+5450	dye	dye	noun	B2	68	la teinture	vet	
+5451	far	far	adjective	B2	68	lointain	adj	
+5452	fat	fat	noun	B2	68	la graisse	alim	
+5453	fit	fit	noun	B2	68	la crise, l'accès	sante	
+5454	fox	fox	noun	B2	68	le renard	ani	
+5455	gum	gum	noun	B2	68	la gencive, le chewing-gum	corps	
+5456	hay	hay	noun	B2	68	le foin	nat	
+5457	hug	hug	noun	B2	68	le câlin	emo	
+5458	icy	icy	adjective	B2	68	glacé, verglacé	meteo	
+5459	jam	jam	verb	B2	68	bloquer, coincer	verbe	
+5460	jaw	jaw	noun	B2	68	la mâchoire	corps	
+5461	lap	lap	noun	B2	68	les genoux (assis), le tour (de piste)	corps	
+5462	mix	mix	noun	B2	68	le mélange	div	
+5463	nod	nod	verb	B2	68	hocher la tête	verbe	
+5464	now	now	conjunction	B2	68	maintenant que	gram	
+5465	nut	nut	noun	B2	68	la noix, l'écrou	alim	
+5466	odd	odd	adjective	B2	68	bizarre, impair	adj	
+5467	owl	owl	noun	B2	68	la chouette, le hibou	ani	
+5468	pad	pad	noun	B2	68	le bloc-notes, le coussinet	eco	
+5469	paw	paw	noun	B2	68	la patte	ani	
+5470	pee	pee	verb	B2	68	faire pipi	verbe	SENS
+5471	peg	peg	noun	B2	68	la pince à linge, la patère	mais	
+5472	pop	pop	verb	B2	68	éclater, faire un saut (pop in)	verbe	
+5473	ram	ram	noun	B2	68	le bélier	ani	
+5474	rib	rib	noun	B2	68	la côte (os)	corps	
+5475	rim	rim	noun	B2	68	le bord, la jante	div	
+5476	rip	rip	verb	B2	68	déchirer	verbe	
+5477	row	row	verb	B2	68	ramer	verbe	
+5478	rub	rub	verb	B2	68	frotter	verbe	
+5479	sag	sag	noun	B2	68	l'affaissement	div	
+5480	saw	saw	verb	B2	68	scier	verbe	
+5481	say	say	noun	B2	68	le mot à dire (have a say)	comm	
+5482	sob	sob	verb	B2	68	sangloter	verbe	
+5483	sue	sue	verb	B2	68	poursuivre en justice	verbe	
+5484	tag	tag	noun	B2	68	l'étiquette, le chat (jeu)	obj	
+5485	tan	tan	noun	B2	68	le bronzage	corps	
+5486	tap	tap	verb	B2	68	tapoter	verbe	
+5487	tip	tip	verb	B2	68	donner un pourboire, incliner	verbe	
+5488	ton	ton	noun	B2	68	la tonne	nb	
+5489	tub	tub	noun	B2	68	la baignoire, le pot	mais	
+5490	tug	tug	noun	B2	68	la traction, le remorqueur	transp	
+5491	vow	vow	noun	B2	68	le vœu, le serment	comm	
+5492	wed	wed	verb	B2	68	se marier	verbe	
+5493	win	win	noun	B2	68	la victoire	sport	
+5494	zip	zip	noun	B2	68	la fermeture éclair	vet	
+5495	ache	ache	verb	B2	68	faire mal (avoir mal)	verbe	
+5496	acid	acid	noun	B2	68	l'acide	nat	
+5497	axis	axis	noun	B2	68	l'axe	nb	
+5498	bare	bare	verb	B2	68	dénuder, montrer	verbe	
+5499	bark	bark	verb	B2	68	aboyer	verbe	
+5500	beak	beak	noun	B2	68	le bec	ani	
+5501	beam	beam	noun	B2	68	le rayon, la poutre	div	
+5502	beat	beat	noun	B2	68	le battement, le rythme	lois	
+5503	bend	bend	noun	B2	68	le virage, la courbe	transp	
+5504	bind	bind	verb	B2	68	lier, attacher	verbe	
+5505	blur	blur	verb	B2	68	brouiller, rendre flou	verbe	
+5506	bold	bold	noun	B2	68	le gras (texte)	eco	
+5507	bolt	bolt	noun	B2	68	le verrou, l'éclair	mais	
+5508	bolt	bolt	verb	B2	68	verrouiller, filer	verbe	
+5509	bony	bony	adjective	B2	68	osseux	corps	
+5510	brag	brag	noun	B2	68	la vantardise	emo	
+5511	buzz	buzz	noun	B2	68	le bourdonnement	ani	
+5512	buzz	buzz	verb	B2	68	bourdonner	verbe	
+5513	cane	cane	noun	B2	68	la canne	obj	
+5514	cast	cast	noun	B2	68	la distribution (acteurs), le plâtre	lois	
+5515	cast	cast	verb	B2	68	jeter, distribuer les rôles	verbe	
+5516	chew	chew	verb	B2	68	mâcher	verbe	
+5517	chip	chip	noun	B2	68	la frite, la puce, l'éclat	alim	
+5518	chop	chop	verb	B2	68	hacher, couper	verbe	
+5519	clap	clap	verb	B2	68	applaudir, taper (des mains)	verbe	
+5520	clog	clog	verb	B2	68	boucher	verbe	
+5521	coma	coma	noun	B2	68	le coma	sante	SENS
+5522	comb	comb	verb	B2	68	peigner	verbe	
+5523	cone	cone	noun	B2	68	le cône	nb	
+5524	cool	cool	verb	B2	68	refroidir	verbe	
+5525	cope	cope	verb	B2	68	faire face, s'en sortir	verbe	
+5526	core	core	noun	B2	68	le cœur, le noyau	div	
+5527	crab	crab	noun	B2	68	le crabe	ani	
+5528	cure	cure	verb	B2	68	guérir	verbe	
+5529	curl	curl	noun	B2	68	la boucle (cheveux)	corps	
+5530	daft	daft	adjective	B2	68	idiot, bête	adj	
+5531	damn	damn	adjective	B2	68	fichu (juron)	adj	EXCL
+5532	damn	damn	adverb	B2	68	vachement (juron)	gram	EXCL
+5533	damn	damn	interjection	B2	68	zut ! (juron)	comm	EXCL
+5534	dash	dash	noun	B2	68	le tiret, la course rapide	eco	
+5535	dash	dash	verb	B2	68	se précipiter	verbe	
+5536	data	data	noun	B2	68	les données	comm	
+5537	dawn	dawn	noun	B2	68	l'aube	date	
+5538	dear	dear	noun	B2	68	le chéri, mon cher	fam	
+5539	deck	deck	noun	B2	68	le pont (bateau), le jeu de cartes	transp	
+5540	deem	deem	verb	B2	68	juger, estimer	verbe	
+5541	deep	deep	adjective	B2	68	profond	adj	
+5542	deer	deer	noun	B2	68	le cerf, le chevreuil	ani	
+5543	defy	defy	verb	B2	68	défier	verbe	
+5544	dime	dime	noun	B2	68	la pièce de 10 cents	arg	US
+5545	doom	doom	noun	B2	68	la ruine, le destin funeste	div	
+5546	dose	dose	noun	B2	68	la dose	sante	
+5547	dove	dove	noun	B2	68	la colombe	ani	
+5548	down	down	adjective	B2	68	déprimé, en panne	emo	
+5549	duel	duel	noun	B2	68	le duel	div	
+5550	dumb	dumb	adjective	B2	68	bête, muet	adj	
+5551	ease	ease	noun	B2	68	la facilité, l'aisance	div	
+5552	ease	ease	verb	B2	68	soulager, apaiser	verbe	
+5553	edit	edit	noun	B2	68	la modification	comm	
+5554	edit	edit	verb	B2	68	modifier, éditer	verbe	
+5555	envy	envy	verb	B2	68	envier	verbe	
+5556	evil	evil	adjective	B2	68	maléfique, mauvais	adj	
+5557	evil	evil	noun	B2	68	le mal	div	
+5558	fame	fame	noun	B2	68	la célébrité, la renommée	lois	
+5559	fate	fate	noun	B2	68	le destin	div	
+5560	fear	fear	verb	B2	68	craindre	verbe	
+5561	feat	feat	noun	B2	68	l'exploit	div	
+5562	file	file	verb	B2	68	classer, déposer	verbe	
+5563	fine	fine	adverb	B2	68	bien (ça va bien)	gram	
+5564	fine	fine	verb	B2	68	mettre une amende	verbe	
+5565	fire	fire	verb	B2	68	renvoyer, licencier, tirer	verbe	
+5566	flap	flap	verb	B2	68	battre (des ailes)	verbe	
+5567	flat	flat	adverb	B2	68	à plat, catégoriquement	gram	
+5568	flaw	flaw	noun	B2	68	le défaut	div	
+5569	flax	flax	noun	B2	68	le lin	nat	
+5570	flee	flee	verb	B2	68	s'enfuir	verbe	
+5571	flip	flip	verb	B2	68	retourner, feuilleter	verbe	
+5572	foul	foul	adjective	B2	68	infect, irrégulier (faute)	adj	
+5573	free	free	verb	B2	68	libérer	verbe	
+5574	fume	fume	noun	B2	68	la vapeur, les émanations	nat	
+5575	funk	funk	noun	B2	68	le funk	lois	
+5576	gang	gang	noun	B2	68	la bande, le gang	div	
+5577	gasp	gasp	noun	B2	68	le souffle coupé, le halètement	emo	
+5578	gaze	gaze	noun	B2	69	le regard fixe	corps	
+5579	gear	gear	noun	B2	69	l'équipement, la vitesse (voiture)	transp	
+5580	germ	germ	noun	B2	69	le microbe	sante	
+5581	glee	glee	noun	B2	69	la joie, l'allégresse	emo	
+5582	glow	glow	noun	B2	69	la lueur	div	
+5583	goat	goat	noun	B2	69	la chèvre	ani	
+5584	good	good	noun	B2	69	le bien	div	
+5585	grim	grim	adjective	B2	69	sinistre, sombre	adj	
+5586	grin	grin	noun	B2	69	le grand sourire	emo	
+5587	grip	grip	noun	B2	69	la prise, l'emprise	div	
+5588	grip	grip	verb	B2	69	saisir, agripper	verbe	
+5589	gulp	gulp	noun	B2	69	la gorgée	alim	
+5590	guts	guts	noun	B2	69	le cran, les tripes	emo	
+5591	hail	hail	verb	B2	69	grêler, héler	verbe	
+5592	hang	hang	noun	B2	69	le coup de main (get the hang of = piger)	div	
+5593	harm	harm	noun	B2	69	le mal, le tort	div	
+5594	heap	heap	noun	B2	69	le tas	div	
+5595	heap	heap	verb	B2	69	entasser	verbe	
+5596	hell	hell	noun	B2	69	l'enfer	div	SENS
+5597	hemp	hemp	noun	B2	69	le chanvre	nat	
+5598	hint	hint	noun	B2	69	l'indice, l'allusion	div	
+5599	hone	hone	noun	B2	69	la pierre à aiguiser	obj	
+5600	hood	hood	noun	B2	69	la capuche, le capot	vet	
+5601	hook	hook	noun	B2	69	le crochet, l'hameçon	obj	
+5602	hook	hook	verb	B2	69	accrocher	verbe	
+5603	hush	hush	verb	B2	69	faire taire	verbe	
+5604	icon	icon	noun	B2	69	l'icône	comm	
+5605	idle	idle	adjective	B2	69	oisif, inactif	adj	
+5606	inch	inch	verb	B2	69	avancer petit à petit	verbe	
+5607	itch	itch	verb	B2	69	démanger	verbe	
+5608	jury	jury	noun	B2	69	le jury	div	
+5609	keen	keen	adjective	B2	69	passionné, enthousiaste	emo	
+5610	knot	knot	noun	B2	69	le nœud	obj	
+5611	lack	lack	verb	B2	69	manquer de	verbe	
+5612	lame	lame	adjective	B2	69	boiteux, nul	adj	
+5613	lark	lark	noun	B2	69	l'alouette, la blague	ani	
+5614	lawn	lawn	noun	B2	69	la pelouse	mais	
+5615	leak	leak	noun	B2	69	la fuite	mais	
+5616	leak	leak	verb	B2	69	fuir (liquide)	verbe	
+5617	lean	lean	verb	B2	69	se pencher, s'appuyer	verbe	
+5618	leap	leap	noun	B2	69	le bond	div	
+5619	leek	leek	noun	B2	69	le poireau	alim	
+5620	lest	lest	conjunction	B2	69	de peur que	gram	
+5621	lick	lick	verb	B2	69	lécher	verbe	
+5622	limb	limb	noun	B2	69	le membre (bras, jambe)	corps	
+5623	line	line	verb	B2	69	border, doubler (vêtement)	verbe	
+5624	ling	ling	noun	B2	69	la lingue (poisson), la bruyère	ani	
+5625	list	list	verb	B2	69	énumérer	verbe	
+5626	load	load	verb	B2	69	charger	verbe	
+5627	lush	lush	adjective	B2	69	luxuriant	nat	
+5628	make	make	noun	B2	69	la marque (de voiture)	arg	
+5629	mask	mask	noun	B2	69	le masque	vet	
+5630	mass	mass	noun	B2	69	la masse, la messe	div	
+5631	mean	mean	noun	B2	69	la moyenne	nb	
+5632	mess	mess	verb	B2	69	mettre en désordre	verbe	
+5633	mill	mill	noun	B2	69	le moulin	nat	
+5634	mint	mint	noun	B2	69	la menthe	alim	
+5635	mist	mist	noun	B2	69	la brume	meteo	
+5636	mock	mock	adjective	B2	69	faux, simulé	adj	
+5637	muse	muse	verb	B2	69	songer, rêvasser	verbe	
+5638	nano	nano	noun	B2	69	le nano (nanomètre)	nb	
+5639	neat	neat	adjective	B2	69	soigné, bien rangé	adj	
+5640	need	need	noun	B2	69	le besoin	div	
+5641	next	next	pronoun	B2	69	le suivant	gram	
+5642	oath	oath	noun	B2	69	le serment	comm	
+5643	obey	obey	verb	B2	69	obéir	verbe	
+5644	once	once	conjunction	B2	69	une fois que	gram	
+5645	oral	oral	adjective	B2	69	oral	adj	
+5646	oval	oval	adjective	B2	69	ovale	nb	
+5647	part	part	verb	B2	69	séparer, se quitter	verbe	
+5648	pave	pave	verb	B2	69	paver	verbe	
+5649	peak	peak	noun	B2	69	le pic, le sommet	nat	
+5650	peel	peel	verb	B2	69	éplucher	verbe	
+5651	peep	peep	noun	B2	69	le coup d'œil furtif	corps	
+5652	peer	peer	noun	B2	69	le pair, l'égal	fam	
+5653	pine	pine	noun	B2	69	le pin	nat	
+5654	pint	pint	noun	B2	69	la pinte	nb	
+5655	plug	plug	verb	B2	69	brancher	verbe	
+5656	plum	plum	noun	B2	69	la prune	alim	
+5657	plus	plus	noun	B2	69	le plus, l'avantage	div	
+5658	pose	pose	noun	B2	69	la pose	lois	
+5659	posh	posh	adjective	B2	69	chic, huppé	adj	
+5660	prom	prom	noun	B2	69	le bal de fin d'année	lois	US
+5661	quit	quit	adjective	B2	69	quitte	adj	
+5662	rack	rack	noun	B2	69	l'étagère, le porte-bagages	mais	
+5663	ramp	ramp	noun	B2	69	la rampe	transp	
+5664	rape	rape	noun	B2	69	terme exclu	div	EXCL
+5665	rape	rape	verb	B2	69	terme exclu	div	EXCL
+5666	rash	rash	adjective	B2	69	irréfléchi	adj	
+5667	rate	rate	verb	B2	69	noter, évaluer	verbe	
+5668	rear	rear	adjective	B2	69	arrière	adj	
+5669	redo	redo	verb	B2	69	refaire	verbe	
+5670	reed	reed	noun	B2	69	le roseau	nat	
+5671	risk	risk	verb	B2	69	risquer	verbe	
+5672	roam	roam	noun	B2	69	l'itinérance	div	
+5673	roar	roar	verb	B2	69	rugir	verbe	
+5674	rock	rock	verb	B2	69	bercer, se balancer	verbe	
+5675	roll	roll	verb	B2	69	rouler	verbe	
+5676	rosy	rosy	adjective	B2	69	rose, prometteur	adj	
+5677	rule	rule	verb	B2	69	gouverner, régner	verbe	
+5678	sack	sack	verb	B2	69	renvoyer, virer	verbe	
+5679	sage	sage	noun	B2	69	la sauge, le sage	alim	
+5680	sail	sail	verb	B2	69	naviguer	verbe	
+5681	scan	scan	verb	B2	69	scanner, parcourir	verbe	
+5682	scar	scar	noun	B2	69	la cicatrice	corps	
+5683	seal	seal	noun	B2	69	le phoque, le sceau	ani	
+5684	sexy	sexy	adjective	B2	69	sexy	adj	SENS
+5685	shed	shed	noun	B2	69	la cabane, la remise	mais	
+5686	sigh	sigh	verb	B2	69	soupirer	verbe	
+5687	skim	skim	verb	B2	69	survoler, écrémer	verbe	
+5688	skip	skip	verb	B2	69	sauter (à la corde), sécher (un cours)	verbe	
+5689	slam	slam	verb	B2	69	claquer	verbe	
+5690	slap	slap	noun	B2	69	la gifle	div	
+5691	slap	slap	verb	B2	69	gifler	verbe	
+5692	snap	snap	verb	B2	69	casser net, claquer	verbe	
+5693	soak	soak	noun	B2	69	le trempage	div	
+5694	soak	soak	verb	B2	69	tremper	verbe	
+5695	soar	soar	verb	B2	69	s'envoler, monter en flèche	verbe	
+5696	soil	soil	noun	B2	69	le sol, la terre	nat	
+5697	solo	solo	adjective	B2	69	en solo	adj	
+5698	solo	solo	adverb	B2	69	en solo	gram	
+5699	solo	solo	noun	B2	69	le solo	lois	
+5700	sort	sort	verb	B2	69	trier	verbe	
+5701	span	span	verb	B2	69	s'étendre sur	verbe	
+5702	spin	spin	verb	B2	69	tourner	verbe	
+5703	spot	spot	verb	B2	69	repérer	verbe	
+5704	spur	spur	noun	B2	69	l'éperon (on the spur of the moment = sur un coup de tête)	div	
+5705	stab	stab	verb	B2	69	poignarder	verbe	SENS
+5706	suck	suck	verb	B2	69	sucer, aspirer	verbe	
+5707	swan	swan	noun	B2	69	le cygne	ani	
+5708	tack	tack	verb	B2	69	punaiser	verbe	
+5709	tail	tail	noun	B2	69	la queue	ani	
+5710	tame	tame	adjective	B2	69	apprivoisé	ani	
+5711	test	test	verb	B2	69	tester	verbe	
+5712	that	that	adverb	B2	69	si, aussi (pas si loin)	gram	
+5713	time	time	verb	B2	69	chronométrer	verbe	
+5714	toil	toil	verb	B2	69	peiner, travailler dur	verbe	
+5715	tomb	tomb	noun	B2	69	le tombeau	div	
+5716	tray	tray	noun	B2	69	le plateau	mais	
+5717	trek	trek	noun	B2	69	le trek, la randonnée	voy	
+5718	trip	trip	verb	B2	69	trébucher	verbe	
+5719	unto	unto	preposition	B2	69	à (ancien : unto)	gram	
+5720	urge	urge	verb	B2	69	exhorter, pousser	verbe	
+5721	user	user	noun	B2	69	l'utilisateur	comm	
+5722	very	very	adjective	B2	69	même (the very day = le jour même)	adj	
+5723	wait	wait	noun	B2	69	l'attente	div	
+5724	want	want	noun	B2	69	le manque, le besoin	div	
+5725	wasp	wasp	noun	B2	69	la guêpe	ani	
+5726	weed	weed	noun	B2	69	la mauvaise herbe	nat	
+5727	whip	whip	verb	B2	69	fouetter, battre (en neige)	verbe	
+5728	will	will	noun	B2	69	la volonté, le testament	div	
+5729	wind	wind	verb	B2	69	enrouler, remonter (une montre)	verbe	
+5730	wink	wink	noun	B2	69	le clin d'œil	comm	
+5731	wipe	wipe	verb	B2	69	essuyer	verbe	
+5732	wire	wire	verb	B2	69	câbler	verbe	
+5733	wolf	wolf	noun	B2	69	le loup	ani	
+5734	worm	worm	noun	B2	69	le ver	ani	
+5735	yawn	yawn	noun	B2	69	le bâillement	corps	
+5736	yawn	yawn	verb	B2	69	bâiller	verbe	
+5737	yell	yell	verb	B2	69	hurler	verbe	
+5738	zoom	zoom	noun	B2	69	le zoom	obj	
+5739	acute	acute	adjective	B2	69	aigu	adj	
+5740	adore	adore	verb	B2	69	adorer	verbe	
+5741	adorn	adorn	verb	B2	69	orner	verbe	
+5742	alert	alert	verb	B2	69	alerter	verbe	
+5743	alter	alter	verb	B2	69	modifier	verbe	
+5744	amaze	amaze	verb	B2	69	stupéfier	verbe	
+5745	ample	ample	adjective	B2	69	ample, largement suffisant	adj	
+5746	amuse	amuse	verb	B2	69	amuser	verbe	
+5747	await	await	verb	B2	69	attendre	verbe	
+5748	badge	badge	noun	B2	69	le badge, l'insigne	obj	
+5749	balky	balky	adjective	B2	69	récalcitrant	adj	
+5750	berry	berry	noun	B2	69	la baie (fruit)	alim	
+5751	blade	blade	noun	B2	69	la lame	obj	
+5752	blast	blast	verb	B2	69	retentir, faire exploser	verbe	
+5753	blaze	blaze	noun	B2	69	le brasier, l'incendie	nat	
+5754	blaze	blaze	verb	B2	69	flamber	verbe	
+5755	blend	blend	noun	B2	69	le mélange	div	
+5756	blink	blink	verb	B2	69	cligner des yeux	verbe	
+5757	blurt	blurt	noun	B2	69	la parole lâchée sans réfléchir	comm	
+5758	blush	blush	verb	B2	69	rougir	verbe	
+5759	boost	boost	noun	B2	69	l'élan, le coup de pouce	div	
+5760	boost	boost	verb	B2	69	stimuler, booster	verbe	
+5761	bossy	bossy	adjective	B2	69	autoritaire	emo	
+5762	brake	brake	verb	B2	69	freiner	verbe	
+5763	breed	breed	noun	B2	70	la race (animal)	ani	
+5764	bully	bully	verb	B2	70	harceler, brutaliser	verbe	
+5765	cable	cable	noun	B2	70	le câble	obj	
+5766	carve	carve	verb	B2	70	sculpter, découper	verbe	
+5767	cause	cause	noun	B2	70	la cause	div	
+5768	cease	cease	verb	B2	70	cesser	verbe	
+5769	cello	cello	noun	B2	70	le violoncelle	lois	
+5770	chase	chase	verb	B2	70	poursuivre, chasser	verbe	
+5771	cheat	cheat	verb	B2	70	tricher	verbe	
+5772	chief	chief	noun	B2	70	le chef	met	
+5773	chunk	chunk	noun	B2	70	le gros morceau	div	
+5774	coach	coach	verb	B2	70	entraîner	verbe	
+5775	colon	colon	noun	B2	70	les deux-points (:), le côlon	eco	
+5776	crack	crack	noun	B2	70	la fissure	div	
+5777	crack	crack	verb	B2	70	fissurer, craquer	verbe	
+5778	crawl	crawl	verb	B2	70	ramper	verbe	
+5779	creek	creek	noun	B2	70	la crique, le ruisseau	nat	
+5780	dated	dated	adjective	B2	70	démodé	adj	
+5781	debit	debit	noun	B2	70	le débit	arg	
+5782	debit	debit	verb	B2	70	débiter	verbe	
+5783	decay	decay	verb	B2	70	pourrir, se détériorer	verbe	
+5784	denim	denim	noun	B2	70	le jean (tissu), le denim	vet	
+5785	dense	dense	adjective	B2	70	dense	adj	
+5786	devil	devil	noun	B2	70	le diable	div	
+5787	doubt	doubt	verb	B2	70	douter	verbe	
+5788	dowry	dowry	noun	B2	70	la dot	fam	
+5789	drain	drain	noun	B2	70	l'égout, la canalisation	mais	
+5790	drain	drain	verb	B2	70	égoutter, vider	verbe	
+5791	dread	dread	verb	B2	70	redouter	verbe	
+5792	droop	droop	noun	B2	70	l'affaissement	div	
+5793	eagle	eagle	noun	B2	70	l'aigle	ani	
+5794	elect	elect	verb	B2	70	élire	verbe	
+5795	elite	elite	noun	B2	70	l'élite	div	
+5796	equal	equal	noun	B2	70	l'égal	div	
+5797	equal	equal	verb	B2	70	égaler	verbe	
+5798	equip	equip	verb	B2	70	équiper	verbe	
+5799	erect	erect	adjective	B2	70	droit, dressé	adj	
+5800	erupt	erupt	verb	B2	70	entrer en éruption	verbe	
+5801	ethic	ethic	noun	B2	70	l'éthique	div	
+5802	exalt	exalt	verb	B2	70	exalter, glorifier	verbe	
+5803	excel	excel	verb	B2	70	exceller	verbe	
+5804	exile	exile	noun	B2	70	l'exil	div	
+5805	faint	faint	verb	B2	70	s'évanouir	verbe	
+5806	faith	faith	noun	B2	70	la foi	div	
+5807	fatal	fatal	adjective	B2	70	fatal, mortel	adj	
+5808	fixed	fixed	adjective	B2	70	fixe	adj	
+5809	flame	flame	noun	B2	70	la flamme	nat	
+5810	flash	flash	noun	B2	70	l'éclair, le flash	div	
+5811	flash	flash	verb	B2	70	clignoter, flasher	verbe	
+5812	flesh	flesh	noun	B2	70	la chair	corps	
+5813	fluid	fluid	adjective	B2	70	fluide	adj	
+5814	focus	focus	noun	B2	70	le centre d'intérêt, la mise au point	div	
+5815	folly	folly	noun	B2	70	la folie, la bêtise	div	
+5816	force	force	verb	B2	70	forcer	verbe	
+5817	found	found	verb	B2	70	fonder	verbe	
+5818	frame	frame	verb	B2	70	encadrer	verbe	
+5819	fraud	fraud	noun	B2	70	la fraude	div	
+5820	freak	freak	verb	B2	70	paniquer (freak out)	verbe	
+5821	funky	funky	adjective	B2	70	funky, branché	adj	
+5822	gaudy	gaudy	adjective	B2	70	criard, voyant	adj	
+5823	glare	glare	noun	B2	70	l'éblouissement, le regard noir	div	
+5824	gleam	gleam	noun	B2	70	la lueur	div	
+5825	godly	godly	adjective	B2	70	pieux	div	
+5826	gorge	gorge	noun	B2	70	la gorge (vallée)	nat	
+5827	grade	grade	verb	B2	70	noter, classer	verbe	
+5828	grand	grand	adjective	B2	70	grandiose	adj	
+5829	grasp	grasp	noun	B2	70	la prise, la compréhension	div	
+5830	grief	grief	noun	B2	70	le chagrin, le deuil	emo	
+5831	gross	gross	adjective	B2	70	dégoûtant, brut	adj	
+5832	guard	guard	verb	B2	70	garder, surveiller	verbe	
+5833	hairy	hairy	adjective	B2	70	poilu	corps	
+5834	haste	haste	noun	B2	70	la hâte	div	
+5835	haunt	haunt	verb	B2	70	hanter	verbe	
+5836	hedge	hedge	noun	B2	70	la haie	nat	
+5837	hover	hover	verb	B2	70	planer	verbe	
+5838	idiot	idiot	noun	B2	70	l'idiot	div	
+5839	imply	imply	verb	B2	70	impliquer, sous-entendre	verbe	
+5840	incur	incur	verb	B2	70	encourir, subir	verbe	
+5841	index	index	noun	B2	70	l'index (livre), l'indice	eco	
+5842	inert	inert	adjective	B2	70	inerte	adj	
+5843	infer	infer	verb	B2	70	déduire	verbe	
+5844	input	input	noun	B2	70	l'entrée (de données), la contribution	comm	
+5845	issue	issue	verb	B2	70	délivrer, émettre	verbe	
+5846	joint	joint	noun	B2	70	l'articulation, le joint	corps	
+5847	juror	juror	noun	B2	70	le juré	div	
+5848	kneel	kneel	verb	B2	70	s'agenouiller	verbe	
+5849	known	known	adjective	B2	70	connu	adj	
+5850	lance	lance	noun	B2	70	la lance	obj	
+5851	laser	laser	noun	B2	70	le laser	obj	
+5852	later	later	adjective	B2	70	ultérieur	adj	
+5853	leash	leash	noun	B2	70	la laisse	ani	
+5854	least	least	pronoun	B2	70	le moins	gram	
+5855	level	level	verb	B2	70	niveler, égaliser	verbe	
+5856	lobby	lobby	noun	B2	70	le hall, le lobby	mais	
+5857	lousy	lousy	adjective	B2	70	minable, nul	adj	
+5858	lower	lower	verb	B2	70	baisser	verbe	
+5859	madam	madam	noun	B2	70	madame	comm	
+5860	major	major	noun	B2	70	le commandant, la matière principale	met	
+5861	means	means	noun	B2	70	le moyen	div	
+5862	media	media	noun	B2	70	les médias	comm	
+5863	mercy	mercy	noun	B2	70	la pitié, la miséricorde	emo	
+5864	merge	merge	verb	B2	70	fusionner	verbe	
+5865	midst	midst	noun	B2	70	le milieu (in the midst of = au milieu de)	div	
+5866	mimic	mimic	noun	B2	70	l'imitateur	lois	
+5867	mogul	mogul	noun	B2	70	le magnat, la bosse (ski)	met	
+5868	moody	moody	adjective	B2	70	lunatique	emo	
+5869	moral	moral	adjective	B2	70	moral	adj	
+5870	mount	mount	verb	B2	70	monter, organiser	verbe	
+5871	mover	mover	noun	B2	70	le déménageur	met	
+5872	muddy	muddy	adjective	B2	70	boueux	nat	
+5873	naval	naval	adjective	B2	70	naval	transp	
+5874	needy	needy	adjective	B2	70	dans le besoin	arg	
+5875	noble	noble	adjective	B2	70	noble	adj	
+5876	nomad	nomad	noun	B2	70	le nomade	voy	
+5877	olive	olive	noun	B2	70	l'olive	alim	
+5878	ounce	ounce	noun	B2	70	l'once	nb	
+5879	outdo	outdo	verb	B2	70	surpasser	verbe	
+5880	panel	panel	noun	B2	70	le panneau, le jury	div	
+5881	panic	panic	verb	B2	70	paniquer	verbe	
+5882	patch	patch	noun	B2	70	la pièce (tissu), le carré (potager)	vet	
+5883	pedal	pedal	noun	B2	70	la pédale	transp	
+5884	petty	petty	adjective	B2	70	mesquin, insignifiant	adj	
+5885	phase	phase	noun	B2	70	la phase	div	
+5886	picky	picky	adjective	B2	70	difficile (exigeant)	emo	
+5887	pitch	pitch	noun	B2	70	le terrain, la hauteur (son)	sport	
+5888	pitch	pitch	verb	B2	70	lancer, planter (tente)	verbe	
+5889	plead	plead	verb	B2	70	plaider, supplier	verbe	
+5890	pluck	pluck	verb	B2	70	cueillir, plumer	verbe	
+5891	porch	porch	noun	B2	70	le porche	mais	
+5892	pound	pound	verb	B2	70	marteler, cogner	verbe	
+5893	prawn	prawn	noun	B2	70	la crevette (grosse)	alim	
+5894	price	price	verb	B2	70	fixer le prix	verbe	
+5895	prick	prick	noun	B2	70	la piqûre (légère)	div	SENS
+5896	prime	prime	adjective	B2	70	principal, de premier choix	adj	
+5897	prior	prior	adjective	B2	70	antérieur, préalable	adj	
+5898	probe	probe	noun	B2	70	la sonde, l'enquête	div	
+5899	punch	punch	noun	B2	70	le coup de poing, le punch	div	
+5900	punch	punch	verb	B2	70	donner un coup de poing	verbe	
+5901	queer	queer	adjective	B2	70	étrange (ancien sens)	adj	SENS
+5902	query	query	noun	B2	70	la question, la requête	comm	
+5903	queue	queue	verb	B2	70	faire la queue	verbe	
+5904	quiet	quiet	noun	B2	70	le calme, le silence	div	
+5905	quote	quote	verb	B2	70	citer	verbe	
+5906	radar	radar	noun	B2	70	le radar	obj	
+5907	rally	rally	noun	B2	70	le rassemblement, le rallye	div	
+5908	range	range	verb	B2	70	aller de… à…, varier	verbe	
+5909	rebel	rebel	noun	B2	70	le rebelle	div	
+5910	rebel	rebel	verb	B2	70	se rebeller	verbe	
+5911	relay	relay	noun	B2	70	le relais	sport	
+5912	relic	relic	noun	B2	70	la relique	div	
+5913	rhyme	rhyme	verb	B2	70	rimer	verbe	
+5914	ridge	ridge	noun	B2	70	la crête	nat	
+5915	risky	risky	adjective	B2	70	risqué	adj	
+5916	rival	rival	noun	B2	70	le rival	div	
+5917	roast	roast	adjective	B2	70	rôti	alim	
+5918	rocky	rocky	adjective	B2	70	rocheux	nat	
+5919	round	round	preposition	B2	70	autour de	gram	
+5920	round	round	verb	B2	70	arrondir, contourner	verbe	
+5921	rural	rural	adjective	B2	70	rural	nat	
+5922	rusty	rusty	adjective	B2	70	rouillé	adj	
+5923	salon	salon	noun	B2	70	le salon (de coiffure, de beauté)	ville	
+5924	salty	salty	adjective	B2	70	salé	alim	
+5925	scent	scent	noun	B2	70	le parfum, l'odeur	div	
+5926	screw	screw	verb	B2	70	visser	verbe	
+5927	sense	sense	verb	B2	70	sentir, pressentir	verbe	
+5928	shaky	shaky	adjective	B2	70	tremblant, fragile	adj	
+5929	sharp	sharp	adverb	B2	70	pile (à cinq heures pile)	gram	
+5930	shell	shell	verb	B2	70	écosser, bombarder	verbe	
+5931	shift	shift	noun	B2	70	le changement, le poste (de travail)	met	
+5932	shock	shock	verb	B2	70	choquer	verbe	
+5933	shrug	shrug	verb	B2	70	hausser les épaules	verbe	
+5934	since	since	adverb	B2	70	depuis (depuis lors)	gram	
+5935	slang	slang	noun	B2	70	l'argot	comm	
+5936	slash	slash	noun	B2	70	la barre oblique, l'entaille	eco	
+5937	slice	slice	verb	B2	70	trancher	verbe	
+5938	slide	slide	verb	B2	70	glisser	verbe	
+5939	smash	smash	verb	B2	70	fracasser	verbe	
+5940	sneak	sneak	verb	B2	70	se faufiler	verbe	
+5941	sneer	sneer	noun	B2	70	le ricanement	emo	
+5942	sniff	sniff	verb	B2	70	renifler	verbe	
+5943	snore	snore	noun	B2	70	le ronflement	sante	
+5944	snore	snore	verb	B2	70	ronfler	verbe	
+5945	solar	solar	adjective	B2	70	solaire	nat	
+5946	sound	sound	adjective	B2	70	sain, solide	adj	
+5947	spare	spare	adjective	B2	70	de rechange, libre	adj	
+5948	spare	spare	verb	B2	71	épargner, accorder	verbe	
+5949	spark	spark	noun	B2	71	l'étincelle	div	
+5950	spite	spite	noun	B2	71	la rancune (in spite of = malgré)	emo	
+5951	split	split	verb	B2	71	diviser, partager	verbe	
+5952	spray	spray	noun	B2	71	le spray, les embruns	obj	
+5953	spray	spray	verb	B2	71	vaporiser	verbe	
+5954	squad	squad	noun	B2	71	l'équipe, la brigade	met	
+5955	stack	stack	noun	B2	71	la pile	div	
+5956	stain	stain	noun	B2	71	la tache	mais	
+5957	stain	stain	verb	B2	71	tacher	verbe	
+5958	stake	stake	noun	B2	71	l'enjeu, le pieu	div	
+5959	stamp	stamp	verb	B2	71	tamponner, taper du pied	verbe	
+5960	state	state	adjective	B2	71	public, d'État	adj	
+5961	state	state	verb	B2	71	déclarer, affirmer	verbe	
+5962	steer	steer	verb	B2	71	diriger, piloter	verbe	
+5963	stern	stern	adjective	B2	71	sévère	adj	
+5964	stick	stick	noun	B2	71	le bâton	obj	
+5965	stiff	stiff	adjective	B2	71	raide	adj	
+5966	stink	stink	verb	B2	71	puer	verbe	
+5967	stock	stock	noun	B2	71	le stock, l'action (Bourse)	arg	
+5968	stool	stool	noun	B2	71	le tabouret	mais	
+5969	store	store	verb	B2	71	stocker, ranger	verbe	
+5970	strip	strip	verb	B2	71	dépouiller, se déshabiller	verbe	
+5971	stuff	stuff	verb	B2	71	fourrer, farcir	verbe	
+5972	surge	surge	noun	B2	71	la poussée, la montée soudaine	div	
+5973	sweep	sweep	verb	B2	71	balayer	verbe	
+5974	swift	swift	adjective	B2	71	rapide, prompt	adj	
+5975	swing	swing	noun	B2	71	la balançoire, le swing	lois	
+5976	swing	swing	verb	B2	71	se balancer	verbe	
+5977	taunt	taunt	noun	B2	71	la raillerie	emo	
+5978	tease	tease	verb	B2	71	taquiner	verbe	
+5979	theme	theme	noun	B2	71	le thème	eco	
+5980	thigh	thigh	noun	B2	71	la cuisse	corps	
+5981	tight	tight	adverb	B2	71	fort (serré)	gram	
+5982	times	times	preposition	B2	71	fois (multiplication)	nb	
+5983	torch	torch	noun	B2	71	la lampe de poche, la torche	obj	
+5984	tough	tough	adjective	B2	71	dur, robuste	adj	
+5985	toxic	toxic	adjective	B2	71	toxique	adj	
+5986	trace	trace	verb	B2	71	tracer, retrouver	verbe	
+5987	track	track	verb	B2	71	suivre la trace de	verbe	
+5988	trade	trade	verb	B2	71	échanger, faire du commerce	verbe	
+5989	trail	trail	verb	B2	71	traîner, suivre	verbe	
+5990	trait	trait	noun	B2	71	le trait (de caractère)	emo	
+5991	tramp	tramp	noun	B2	71	le vagabond	div	
+5992	tread	tread	verb	B2	71	marcher sur	verbe	
+5993	treat	treat	verb	B2	71	traiter, offrir	verbe	
+5994	trial	trial	noun	B2	71	l'essai, le procès	div	
+5995	tribe	tribe	noun	B2	71	la tribu	div	
+5996	trick	trick	verb	B2	71	duper	verbe	
+5997	troop	troop	noun	B2	71	la troupe	div	
+5998	trunk	trunk	noun	B2	71	le tronc, la trompe, le coffre	nat	
+5999	trust	trust	noun	B2	71	la confiance	emo	
+6000	tulip	tulip	noun	B2	71	la tulipe	nat	
+6001	tutor	tutor	noun	B2	71	le précepteur, le tuteur	met	
+6002	untie	untie	verb	B2	71	dénouer	verbe	
+6003	upset	upset	verb	B2	71	contrarier, renverser	verbe	
+6004	urban	urban	adjective	B2	71	urbain	ville	
+6005	usher	usher	verb	B2	71	placer (des gens), conduire	verbe	
+6006	utter	utter	verb	B2	71	prononcer, proférer	verbe	
+6007	valid	valid	adjective	B2	71	valide	adj	
+6008	value	value	verb	B2	71	estimer, apprécier	verbe	
+6009	venue	venue	noun	B2	71	le lieu (d'un événement)	ville	
+6010	verse	verse	noun	B2	71	le couplet, le vers	lois	
+6011	verse	verse	verb	B2	71	versifier (verse oneself in = se familiariser)	verbe	
+6012	vital	vital	adjective	B2	71	vital	adj	
+6013	waist	waist	noun	B2	71	la taille (du corps)	corps	
+6014	water	water	verb	B2	71	arroser	verbe	
+6015	weary	weary	adjective	B2	71	las, fatigué	emo	
+6016	weave	weave	noun	B2	71	le tissage	vet	
+6017	wheat	wheat	noun	B2	71	le blé	nat	
+6018	widen	widen	verb	B2	71	élargir	verbe	
+6019	widow	widow	noun	B2	71	la veuve	fam	
+6020	width	width	noun	B2	71	la largeur	nb	
+6021	witty	witty	adjective	B2	71	spirituel, plein d'esprit	emo	
+6022	worse	worse	noun	B2	71	le pire	div	
+6023	worst	worst	adverb	B2	71	le plus mal	gram	
+6024	wound	wound	verb	B2	71	blesser	verbe	
+6025	wreck	wreck	noun	B2	71	l'épave	transp	
+6026	X-ray	X-ray	noun	B2	71	la radio (radiographie)	sante	
+6027	yacht	yacht	noun	B2	71	le yacht	transp	
+6028	yearn	yearn	verb	B2	71	aspirer à, désirer	verbe	
+6029	yield	yield	verb	B2	71	céder, rapporter (produire)	verbe	
+6030	yummy	yummy	adjective	B2	71	miam, délicieux	alim	
+6031	zebra	zebra	noun	B2	71	le zèbre	ani	
+6032	absurd	absurd	adjective	B2	71	absurde	adj	
+6033	access	access	verb	B2	71	accéder à	verbe	
+6034	actual	actual	adjective	B2	71	réel (faux ami : pas « actuel »)	adj	
+6035	anchor	anchor	noun	B2	71	l'ancre, le présentateur	transp	
+6036	appeal	appeal	verb	B2	71	faire appel, plaire	verbe	
+6037	arctic	arctic	adjective	B2	71	arctique	nat	
+6038	arouse	arouse	verb	B2	71	éveiller, susciter	verbe	
+6039	artery	artery	noun	B2	71	l'artère	corps	
+6040	aspire	aspire	verb	B2	71	aspirer à	verbe	
+6041	assert	assert	verb	B2	71	affirmer	verbe	
+6042	assess	assess	verb	B2	71	évaluer	verbe	
+6043	assure	assure	verb	B2	71	assurer, rassurer	verbe	
+6044	backup	backup	noun	B2	71	la sauvegarde, le renfort	comm	
+6045	ballot	ballot	noun	B2	71	le scrutin, le bulletin de vote	div	
+6046	barren	barren	adjective	B2	71	stérile, aride	nat	
+6047	beagle	beagle	noun	B2	71	le beagle	ani	
+6048	bellow	bellow	verb	B2	71	beugler	verbe	
+6049	bestow	bestow	verb	B2	71	accorder, conférer	verbe	
+6050	betray	betray	verb	B2	71	trahir	verbe	
+6051	bikini	bikini	noun	B2	71	le bikini	vet	
+6052	bloody	bloody	adjective	B2	71	sanglant (juron britannique)	adj	EXCL
+6053	bloody	bloody	adverb	B2	71	vachement (juron britannique)	gram	EXCL
+6054	bottle	bottle	verb	B2	71	mettre en bouteille	verbe	
+6055	bounce	bounce	noun	B2	71	le rebond	div	
+6056	breezy	breezy	adjective	B2	71	venteux, enjoué	adj	
+6057	browse	browse	verb	B2	71	parcourir, naviguer (internet)	verbe	
+6058	bruise	bruise	noun	B2	71	le bleu (ecchymose)	sante	
+6059	budget	budget	adjective	B2	71	économique, petit budget	arg	
+6060	bumper	bumper	noun	B2	71	le pare-chocs	transp	
+6061	burden	burden	verb	B2	71	accabler	verbe	
+6062	burgle	burgle	verb	B2	71	cambrioler	verbe	
+6063	bustle	bustle	verb	B2	71	s'affairer	verbe	
+6064	calmly	calmly	adverb	B2	71	calmement	gram	
+6065	carbon	carbon	noun	B2	71	le carbone	nat	
+6066	caring	caring	adjective	B2	71	attentionné	emo	
+6067	catchy	catchy	adjective	B2	71	entraînant	lois	
+6068	cheeky	cheeky	adjective	B2	71	effronté, culotté	emo	
+6069	cherry	cherry	noun	B2	71	la cerise	alim	
+6070	clause	clause	noun	B2	71	la proposition (grammaire), la clause	eco	
+6071	clumsy	clumsy	adjective	B2	71	maladroit	emo	
+6072	coarse	coarse	adjective	B2	71	grossier, rêche	adj	
+6073	copper	copper	noun	B2	71	le cuivre	nat	
+6074	cornet	cornet	noun	B2	71	le cornet (de glace), le cornet à pistons	alim	
+6075	costly	costly	adjective	B2	71	coûteux	arg	
+6076	coward	coward	noun	B2	71	le lâche	emo	
+6077	crease	crease	noun	B2	71	le pli (froissé)	vet	
+6078	creepy	creepy	adjective	B2	71	qui donne la chair de poule	emo	
+6079	cruise	cruise	verb	B2	71	faire une croisière, rouler tranquillement	verbe	
+6080	cursor	cursor	noun	B2	71	le curseur	comm	
+6081	dearly	dearly	adverb	B2	71	tendrement, chèrement	gram	
+6082	decade	decade	noun	B2	71	la décennie	date	
+6083	decent	decent	adjective	B2	71	correct, convenable	adj	
+6084	deduce	deduce	verb	B2	71	déduire	verbe	
+6085	defeat	defeat	noun	B2	71	la défaite	sport	
+6086	dental	dental	adjective	B2	71	dentaire	sante	
+6087	deputy	deputy	noun	B2	71	l'adjoint	met	
+6088	desire	desire	verb	B2	71	désirer	verbe	
+6089	detach	detach	verb	B2	71	détacher	verbe	
+6090	detect	detect	verb	B2	71	détecter	verbe	
+6091	devote	devote	verb	B2	71	consacrer	verbe	
+6092	digest	digest	noun	B2	71	le résumé, le condensé	comm	
+6093	divert	divert	verb	B2	71	détourner	verbe	
+6094	donate	donate	verb	B2	71	faire un don	verbe	
+6095	donkey	donkey	noun	B2	71	l'âne	ani	
+6096	double	double	noun	B2	71	le double, le sosie	div	
+6097	double	double	verb	B2	71	doubler	verbe	
+6098	doubly	doubly	adverb	B2	71	doublement	gram	
+6099	dreamy	dreamy	adjective	B2	71	rêveur	emo	
+6100	employ	employ	verb	B2	71	employer	verbe	
+6101	energy	energy	noun	B2	71	l'énergie	div	
+6102	engulf	engulf	verb	B2	71	engloutir	verbe	
+6103	equity	equity	noun	B2	71	l'équité, les capitaux propres	arg	
+6104	estate	estate	noun	B2	71	le domaine, la propriété	mais	
+6105	ethnic	ethnic	adjective	B2	71	ethnique	div	
+6106	evolve	evolve	verb	B2	71	évoluer	verbe	
+6107	exceed	exceed	verb	B2	71	dépasser	verbe	
+6108	exotic	exotic	adjective	B2	71	exotique	adj	
+6109	expert	expert	adjective	B2	71	expert	adj	
+6110	export	export	verb	B2	71	exporter	verbe	
+6111	eyelid	eyelid	noun	B2	71	la paupière	corps	
+6112	factor	factor	noun	B2	71	le facteur (élément)	div	
+6113	falter	falter	verb	B2	71	vaciller, hésiter	verbe	
+6114	faulty	faulty	adjective	B2	71	défectueux	adj	
+6115	fed up	fed up	adjective	B2	71	en avoir marre	emo	
+6116	fellow	fellow	adjective	B2	71	compagnon (fellow students = camarades)	adj	
+6117	female	female	noun	B2	71	la femelle, la femme	fam	
+6118	fierce	fierce	adjective	B2	71	féroce	adj	
+6119	filial	filial	adjective	B2	71	filial	fam	
+6120	finely	finely	adverb	B2	71	finement	gram	
+6121	fiscal	fiscal	adjective	B2	71	fiscal	arg	
+6122	fondly	fondly	adverb	B2	71	tendrement	gram	
+6123	frugal	frugal	adjective	B2	71	économe, frugal	arg	
+6124	gaiety	gaiety	noun	B2	71	la gaieté	emo	
+6125	genius	genius	noun	B2	71	le génie	div	
+6126	gently	gently	adverb	B2	71	doucement	gram	
+6127	glacis	glacis	noun	B2	71	le glacis	div	
+6128	glocal	glocal	adjective	B2	71	« glocal » (global et local)	adj	
+6129	gloomy	gloomy	adjective	B2	71	sombre, morose	emo	
+6130	gossip	gossip	verb	B2	71	bavarder, commérer	verbe	
+6131	grieve	grieve	verb	B2	71	être en deuil, avoir du chagrin	verbe	
+6132	hammer	hammer	verb	B2	71	marteler	verbe	
+6133	harrow	harrow	noun	B2	71	la herse	obj	
+6134	helper	helper	noun	B2	72	l'assistant, l'aide	met	
+6135	hijack	hijack	verb	B2	72	détourner (un avion)	verbe	SENS
+6136	holder	holder	noun	B2	72	le détenteur, le support	div	
+6137	hollow	hollow	adjective	B2	72	creux	adj	
+6138	hourly	hourly	adjective	B2	72	horaire (toutes les heures)	date	
+6139	hugely	hugely	adverb	B2	72	énormément	gram	
+6140	humane	humane	adjective	B2	72	humain (bienveillant)	adj	
+6141	humble	humble	adjective	B2	72	humble	emo	
+6142	humbug	humbug	noun	B2	72	la blague, le bonbon à la menthe	div	
+6143	hybrid	hybrid	adjective	B2	72	hybride	adj	
+6144	hyphen	hyphen	noun	B2	72	le trait d'union	eco	
+6145	import	import	verb	B2	72	importer	verbe	
+6146	impose	impose	verb	B2	72	imposer	verbe	
+6147	inborn	inborn	adjective	B2	72	inné	adj	
+6148	indent	indent	verb	B2	72	mettre en retrait (texte)	verbe	
+6149	infant	infant	noun	B2	72	le nourrisson	fam	
+6150	infect	infect	verb	B2	72	infecter	verbe	
+6151	innate	innate	adjective	B2	72	inné	adj	
+6152	inside	inside	adjective	B2	72	intérieur	adj	
+6153	inside	inside	noun	B2	72	l'intérieur	div	
+6154	insult	insult	noun	B2	72	l'insulte	comm	
+6155	insult	insult	verb	B2	72	insulter	verbe	
+6156	intent	intent	adjective	B2	72	résolu (intent on = déterminé à)	adj	
+6157	invoke	invoke	verb	B2	72	invoquer	verbe	
+6158	lastly	lastly	adverb	B2	72	enfin, pour finir	gram	
+6159	latter	latter	adjective	B2	72	dernier (des deux)	adj	
+6160	linger	linger	verb	B2	72	s'attarder	verbe	
+6161	litter	litter	noun	B2	72	les détritus, la litière	mais	
+6162	living	living	noun	B2	72	la vie, le gagne-pain	arg	
+6163	luxury	luxury	adjective	B2	72	de luxe	arg	
+6164	lyrics	lyrics	noun	B2	72	les paroles (d'une chanson)	lois	
+6165	madame	madame	noun	B2	72	madame	comm	
+6166	malady	malady	noun	B2	72	la maladie, le mal	sante	
+6167	manual	manual	adjective	B2	72	manuel	adj	
+6168	margin	margin	noun	B2	72	la marge	eco	
+6169	master	master	noun	B2	72	le maître	div	
+6170	mature	mature	adjective	B2	72	mûr, adulte	adj	
+6171	mentor	mentor	noun	B2	72	le mentor	met	
+6172	merger	merger	noun	B2	72	la fusion (d'entreprises)	arg	
+6173	metric	metric	adjective	B2	72	métrique	nb	
+6174	mighty	mighty	adjective	B2	72	puissant	adj	
+6175	modest	modest	adjective	B2	72	modeste	emo	
+6176	mortal	mortal	adjective	B2	72	mortel	adj	
+6177	mortar	mortar	noun	B2	72	le mortier	ville	
+6178	motion	motion	noun	B2	72	le mouvement, la motion	div	
+6179	moving	moving	adjective	B2	72	émouvant, en mouvement	emo	
+6180	mumble	mumble	noun	B2	72	le marmonnement	comm	
+6181	mumble	mumble	verb	B2	72	marmonner	verbe	
+6182	murmur	murmur	noun	B2	72	le murmure	comm	
+6183	mutter	mutter	noun	B2	72	le marmonnement	comm	
+6184	mutter	mutter	verb	B2	72	marmonner	verbe	
+6185	nerves	nerves	noun	B2	72	le trac, les nerfs	emo	
+6186	nicely	nicely	adverb	B2	72	joliment, gentiment	gram	
+6187	nought	nought	noun	B2	72	le zéro	nb	
+6188	object	object	verb	B2	72	s'opposer, objecter	verbe	
+6189	obsess	obsess	verb	B2	72	obséder	verbe	
+6190	offend	offend	verb	B2	72	offenser	verbe	
+6191	openly	openly	adverb	B2	72	ouvertement	gram	
+6192	orchid	orchid	noun	B2	72	l'orchidée	nat	
+6193	outlet	outlet	noun	B2	72	la prise (électrique), le débouché	div	
+6194	output	output	noun	B2	72	la production, le rendement	met	
+6195	overly	overly	adverb	B2	72	trop, excessivement	gram	
+6196	packed	packed	adjective	B2	72	bondé, emballé	adj	
+6197	pallet	pallet	noun	B2	72	la palette	obj	
+6198	papaya	papaya	noun	B2	72	la papaye	alim	
+6199	parade	parade	noun	B2	72	le défilé	lois	
+6200	patron	patron	noun	B2	72	le mécène, le client	div	
+6201	pebble	pebble	noun	B2	72	le galet	nat	
+6202	piracy	piracy	noun	B2	72	le piratage, la piraterie	div	
+6203	poison	poison	verb	B2	72	empoisonner	verbe	
+6204	polish	polish	noun	B2	72	le cirage, le vernis	mais	
+6205	ponder	ponder	verb	B2	72	réfléchir, méditer	verbe	
+6206	postal	postal	adjective	B2	72	postal	comm	
+6207	potent	potent	adjective	B2	72	puissant	adj	
+6208	powder	powder	verb	B2	72	poudrer	verbe	
+6209	praise	praise	verb	B2	72	faire l'éloge de	verbe	
+6210	prance	prance	noun	B2	72	la cabriole	div	
+6211	prompt	prompt	adjective	B2	72	rapide, ponctuel	adj	
+6212	prompt	prompt	noun	B2	72	l'invite, le souffleur	comm	
+6213	prompt	prompt	verb	B2	72	inciter, provoquer	verbe	
+6214	proven	proven	adjective	B2	72	prouvé	adj	
+6215	racism	racism	noun	B2	72	le racisme	div	SENS
+6216	radium	radium	noun	B2	72	le radium	nat	
+6217	rafter	rafter	noun	B2	72	le chevron (charpente)	mais	
+6218	rattle	rattle	noun	B2	72	le hochet, le cliquetis	obj	
+6219	ravage	ravage	noun	B2	72	les ravages	div	
+6220	reckon	reckon	verb	B2	72	estimer, penser	verbe	
+6221	refute	refute	verb	B2	72	réfuter	verbe	
+6222	regard	regard	noun	B2	72	l'égard (with regard to = concernant)	div	
+6223	regime	regime	noun	B2	72	le régime (politique)	div	
+6224	regret	regret	noun	B2	72	le regret	emo	
+6225	rejoin	rejoin	verb	B2	72	rejoindre	verbe	
+6226	relief	relief	noun	B2	72	le soulagement	emo	
+6227	remark	remark	noun	B2	72	la remarque	comm	
+6228	resign	resign	verb	B2	72	démissionner	verbe	
+6229	resume	resume	verb	B2	72	reprendre	verbe	
+6230	retard	retard	verb	B2	72	terme exclu	div	EXCL
+6231	retina	retina	noun	B2	72	la rétine	corps	
+6232	review	review	verb	B2	72	réviser, examiner, critiquer	verbe	
+6233	revive	revive	verb	B2	72	ranimer	verbe	
+6234	reward	reward	verb	B2	72	récompenser	verbe	
+6235	riddle	riddle	noun	B2	72	la devinette	lois	
+6236	rocket	rocket	noun	B2	72	la fusée	transp	
+6237	rubble	rubble	noun	B2	72	les décombres	div	
+6238	scheme	scheme	noun	B2	72	le projet, le système	div	
+6239	screen	screen	verb	B2	72	projeter, dépister	verbe	
+6240	scythe	scythe	noun	B2	72	la faux	obj	
+6241	sector	sector	noun	B2	72	le secteur	div	
+6242	seldom	seldom	adverb	B2	72	rarement	gram	
+6243	select	select	verb	B2	72	sélectionner	verbe	
+6244	serene	serene	adjective	B2	72	serein	emo	
+6245	serial	serial	adjective	B2	72	en série, de feuilleton	adj	
+6246	sexual	sexual	adjective	B2	72	sexuel	div	SENS
+6247	shabby	shabby	adjective	B2	72	miteux	adj	
+6248	shaken	shaken	adjective	B2	72	secoué	emo	
+6249	shield	shield	noun	B2	72	le bouclier	obj	
+6250	shower	shower	verb	B2	72	se doucher	verbe	
+6251	shrink	shrink	noun	B2	72	le psy (familier)	met	
+6252	shrink	shrink	verb	B2	72	rétrécir	verbe	
+6253	sketch	sketch	verb	B2	72	esquisser, croquer	verbe	
+6254	slight	slight	adjective	B2	72	léger	adj	
+6255	sliver	sliver	noun	B2	72	l'éclat, la fine tranche	div	
+6256	sloppy	sloppy	adjective	B2	72	négligé, bâclé	adj	
+6257	sneeze	sneeze	verb	B2	72	éternuer	verbe	
+6258	soaked	soaked	adjective	B2	72	trempé	adj	
+6259	splash	splash	noun	B2	72	l'éclaboussure, le plouf	div	
+6260	spread	spread	verb	B2	72	étaler, répandre	verbe	
+6261	squash	squash	noun	B2	72	la courge, le squash, le sirop	alim	
+6262	squash	squash	verb	B2	72	écraser	verbe	
+6263	starve	starve	verb	B2	72	mourir de faim	verbe	
+6264	steely	steely	adjective	B2	72	d'acier	adj	
+6265	stingy	stingy	adjective	B2	72	radin	emo	
+6266	stitch	stitch	noun	B2	72	le point (couture), le point de côté	vet	
+6267	strain	strain	verb	B2	72	tendre, égoutter	verbe	
+6268	strait	strait	noun	B2	72	le détroit	nat	
+6269	strand	strand	noun	B2	72	le brin, la mèche	div	
+6270	stress	stress	verb	B2	72	insister sur, stresser	verbe	
+6271	stride	stride	verb	B2	72	marcher à grands pas	verbe	
+6272	strive	strive	verb	B2	72	s'efforcer	verbe	
+6273	stroke	stroke	noun	B2	72	le coup, l'AVC, la nage	sante	
+6274	stroke	stroke	verb	B2	72	caresser	verbe	
+6275	submit	submit	verb	B2	72	soumettre	verbe	
+6276	subtle	subtle	adjective	B2	72	subtil	adj	
+6277	suburb	suburb	noun	B2	72	la banlieue	ville	
+6278	superb	superb	adjective	B2	72	superbe	adj	
+6279	supply	supply	verb	B2	72	fournir	verbe	
+6280	tackle	tackle	verb	B2	72	s'attaquer à, plaquer	verbe	
+6281	tanned	tanned	adjective	B2	72	bronzé	corps	
+6282	tattoo	tattoo	noun	B2	72	le tatouage	corps	
+6283	tender	tender	adjective	B2	72	tendre	adj	
+6284	thesis	thesis	noun	B2	72	la thèse	eco	
+6285	thirst	thirst	noun	B2	72	la soif	alim	
+6286	though	though	adverb	B2	72	pourtant (en fin de phrase)	gram	
+6287	thread	thread	noun	B2	72	le fil	vet	
+6288	thrill	thrill	noun	B2	72	le frisson (d'excitation)	emo	
+6289	throat	throat	noun	B2	72	la gorge	corps	
+6290	tickle	tickle	verb	B2	72	chatouiller	verbe	
+6291	timing	timing	noun	B2	72	le moment choisi, le timing	date	
+6292	tiptoe	tiptoe	verb	B2	72	marcher sur la pointe des pieds	verbe	
+6293	trader	trader	noun	B2	72	le commerçant, le trader	met	
+6294	tremor	tremor	noun	B2	72	la secousse, le tremblement	nat	
+6295	tricky	tricky	adjective	B2	72	délicat, compliqué	adj	
+6296	trophy	trophy	noun	B2	72	le trophée	sport	
+6297	tropic	tropic	adjective	B2	72	tropical	nat	
+6298	trusty	trusty	adjective	B2	72	fidèle, fiable	adj	
+6299	unease	unease	noun	B2	72	le malaise	emo	
+6300	uneven	uneven	adjective	B2	72	inégal	adj	
+6301	united	united	adjective	B2	72	uni	adj	
+6302	unkind	unkind	adjective	B2	72	méchant, pas gentil	adj	
+6303	unlike	unlike	preposition	B2	72	contrairement à	gram	
+6304	unload	unload	verb	B2	72	décharger	verbe	
+6305	unlock	unlock	verb	B2	72	déverrouiller	verbe	
+6306	unrest	unrest	noun	B2	72	l'agitation, les troubles	div	
+6307	unsafe	unsafe	adjective	B2	72	dangereux	adj	
+6308	unsure	unsure	adjective	B2	72	pas sûr	emo	
+6309	unwise	unwise	adjective	B2	72	imprudent	adj	
+6310	update	update	noun	B2	72	la mise à jour	comm	
+6311	vacant	vacant	adjective	B2	72	libre, vacant	adj	
+6312	vanish	vanish	verb	B2	72	disparaître	verbe	
+6313	vanity	vanity	noun	B2	72	la vanité	emo	
+6314	varied	varied	adjective	B2	72	varié	adj	
+6315	verbal	verbal	adjective	B2	72	verbal	eco	
+6316	versus	versus	preposition	B2	72	contre (versus)	gram	
+6317	viewer	viewer	noun	B2	72	le téléspectateur	lois	
+6318	virtue	virtue	noun	B2	72	la vertu	div	
+6319	walker	walker	noun	B2	73	le promeneur, le marcheur	lois	
+6320	walnut	walnut	noun	B2	73	la noix	alim	
+6321	weaken	weaken	verb	B2	73	affaiblir	verbe	
+6322	weakly	weakly	adverb	B2	73	faiblement	gram	
+6323	worsen	worsen	verb	B2	73	empirer	verbe	
+6324	abolish	abolish	verb	B2	73	abolir	verbe	
+6325	adopted	adopted	adjective	B2	73	adopté	fam	
+6326	advance	advance	noun	B2	73	l'avance, le progrès	div	
+6327	adverse	adverse	adjective	B2	73	défavorable	adj	
+6328	ageless	ageless	adjective	B2	73	sans âge	adj	
+6329	amongst	amongst	preposition	B2	73	parmi	gram	
+6330	amplify	amplify	verb	B2	73	amplifier	verbe	
+6331	analogy	analogy	noun	B2	73	l'analogie	eco	
+6332	analyst	analyst	noun	B2	73	l'analyste	met	
+6333	anguish	anguish	noun	B2	73	l'angoisse	emo	
+6334	animate	animate	verb	B2	73	animer	verbe	
+6335	antique	antique	adjective	B2	73	ancien, d'époque	adj	
+6336	balance	balance	verb	B2	73	équilibrer	verbe	
+6337	bargain	bargain	verb	B2	73	marchander	verbe	
+6338	bearing	bearing	noun	B2	73	le maintien, le rapport, le roulement	div	
+6339	benefit	benefit	verb	B2	73	profiter, bénéficier	verbe	
+6340	billion	billion	noun	B2	73	le milliard	nb	
+6341	bizarre	bizarre	adjective	B2	73	bizarre	adj	
+6342	blindly	blindly	adverb	B2	73	aveuglément	gram	
+6343	boiling	boiling	adjective	B2	73	bouillant	adj	
+6344	bombing	bombing	noun	B2	73	le bombardement	div	SENS
+6345	bookish	bookish	adjective	B2	73	studieux, rat de bibliothèque	emo	
+6346	booklet	booklet	noun	B2	73	la brochure	comm	
+6347	bracket	bracket	noun	B2	73	la parenthèse, la tranche	eco	
+6348	bravery	bravery	noun	B2	73	la bravoure	emo	
+6349	breakup	breakup	noun	B2	73	la rupture	fam	
+6350	broaden	broaden	verb	B2	73	élargir	verbe	
+6351	broadly	broadly	adverb	B2	73	largement, en gros	gram	
+6352	browser	browser	noun	B2	73	le navigateur (internet)	comm	
+6353	butcher	butcher	verb	B2	73	massacrer, abattre	verbe	SENS
+6354	cabinet	cabinet	noun	B2	73	le meuble à tiroirs, le gouvernement (ministres)	mais	
+6355	caption	caption	noun	B2	73	la légende (d'image)	comm	
+6356	caravan	caravan	noun	B2	73	la caravane	transp	
+6357	carpool	carpool	noun	B2	73	le covoiturage	transp	
+6358	cascade	cascade	noun	B2	73	la cascade	nat	
+6359	certify	certify	verb	B2	73	certifier	verbe	
+6360	chaotic	chaotic	adjective	B2	73	chaotique	adj	
+6361	chimney	chimney	noun	B2	73	la cheminée (conduit)	mais	
+6362	circuit	circuit	noun	B2	73	le circuit	div	
+6363	clarify	clarify	verb	B2	73	clarifier	verbe	
+6364	classic	classic	noun	B2	73	le classique	lois	
+6365	closure	closure	noun	B2	73	la fermeture	div	
+6366	comment	comment	verb	B2	73	commenter	verbe	
+6367	commute	commute	verb	B2	73	faire la navette (domicile-travail)	verbe	
+6368	compile	compile	verb	B2	73	compiler	verbe	
+6369	compute	compute	verb	B2	73	calculer	verbe	
+6370	conceal	conceal	verb	B2	73	dissimuler	verbe	
+6371	concede	concede	verb	B2	73	concéder	verbe	
+6372	conceit	conceit	noun	B2	73	la vanité, la prétention	emo	
+6373	concern	concern	verb	B2	73	concerner, inquiéter	verbe	
+6374	condemn	condemn	verb	B2	73	condamner	verbe	
+6375	conduct	conduct	verb	B2	73	diriger, mener	verbe	
+6376	confess	confess	verb	B2	73	avouer	verbe	
+6377	confine	confine	verb	B2	73	confiner	verbe	
+6378	consent	consent	noun	B2	73	le consentement	div	
+6379	console	console	verb	B2	73	consoler	verbe	
+6380	consult	consult	verb	B2	73	consulter	verbe	
+6381	content	content	adjective	B2	73	content, satisfait	emo	
+6382	convert	convert	verb	B2	73	convertir	verbe	
+6383	correct	correct	verb	B2	73	corriger	verbe	
+6384	corrupt	corrupt	adjective	B2	73	corrompu	adj	
+6385	costume	costume	noun	B2	73	le costume, le déguisement	vet	
+6386	counter	counter	noun	B2	73	le comptoir, le jeton	ville	
+6387	cripple	cripple	noun	B2	73	terme exclu	div	EXCL
+6388	crossly	crossly	adverb	B2	73	avec mauvaise humeur	gram	
+6389	crucial	crucial	adjective	B2	73	crucial	adj	
+6390	cruelly	cruelly	adverb	B2	73	cruellement	gram	
+6391	cruelty	cruelty	noun	B2	73	la cruauté	emo	
+6392	darling	darling	adjective	B2	73	adorable, chéri	adj	
+6393	darling	darling	noun	B2	73	le chéri, la chérie	fam	
+6394	daytime	daytime	noun	B2	73	la journée (de jour)	date	
+6395	deceive	deceive	verb	B2	73	tromper	verbe	
+6396	decline	decline	verb	B2	73	refuser, décliner	verbe	
+6397	deficit	deficit	noun	B2	73	le déficit	arg	
+6398	delight	delight	verb	B2	73	ravir	verbe	
+6399	densely	densely	adverb	B2	73	densément	gram	
+6400	deposit	deposit	verb	B2	73	déposer	verbe	
+6401	descend	descend	verb	B2	73	descendre	verbe	
+6402	desktop	desktop	noun	B2	73	l'ordinateur de bureau, le bureau (écran)	comm	
+6403	despise	despise	verb	B2	73	mépriser	verbe	
+6404	destiny	destiny	noun	B2	73	le destin	div	
+6405	devoted	devoted	adjective	B2	73	dévoué	emo	
+6406	dignify	dignify	verb	B2	73	honorer, rendre digne	verbe	
+6407	dignity	dignity	noun	B2	73	la dignité	emo	
+6408	dilemma	dilemma	noun	B2	73	le dilemme	div	
+6409	dismiss	dismiss	verb	B2	73	renvoyer, rejeter	verbe	
+6410	dispute	dispute	noun	B2	73	le différend	comm	
+6411	disrupt	disrupt	verb	B2	73	perturber	verbe	
+6412	divided	divided	adjective	B2	73	divisé	adj	
+6413	divorce	divorce	verb	B2	73	divorcer	verbe	
+6414	dropout	dropout	noun	B2	73	le décrocheur (scolaire)	eco	
+6415	dynamic	dynamic	adjective	B2	73	dynamique	adj	
+6416	eagerly	eagerly	adverb	B2	73	avec impatience	gram	
+6417	elegant	elegant	adjective	B2	73	élégant	adj	
+6418	embrace	embrace	noun	B2	73	l'étreinte	emo	
+6419	endorse	endorse	verb	B2	73	soutenir, approuver	verbe	
+6420	enforce	enforce	verb	B2	73	faire respecter	verbe	
+6421	enhance	enhance	verb	B2	73	améliorer, renforcer	verbe	
+6422	entitle	entitle	verb	B2	73	donner droit à, intituler	verbe	
+6423	exclaim	exclaim	verb	B2	73	s'exclamer	verbe	
+6424	exclude	exclude	verb	B2	73	exclure	verbe	
+6425	execute	execute	verb	B2	73	exécuter	verbe	
+6426	exhaust	exhaust	noun	B2	73	le pot d'échappement	transp	
+6427	exhibit	exhibit	verb	B2	73	exposer (œuvres)	verbe	
+6428	explode	explode	verb	B2	73	exploser	verbe	
+6429	exploit	exploit	verb	B2	73	exploiter	verbe	
+6430	extract	extract	noun	B2	73	l'extrait	eco	
+6431	extract	extract	verb	B2	73	extraire	verbe	
+6432	eyebrow	eyebrow	noun	B2	73	le sourcil	corps	
+6433	eyelash	eyelash	noun	B2	73	le cil	corps	
+6434	faculty	faculty	noun	B2	73	la faculté	eco	
+6435	feature	feature	verb	B2	73	mettre en vedette, figurer	verbe	
+6436	federal	federal	adjective	B2	73	fédéral	div	
+6437	finance	finance	noun	B2	73	la finance	arg	
+6438	firstly	firstly	adverb	B2	73	premièrement	gram	
+6439	fluency	fluency	noun	B2	73	l'aisance (à parler)	comm	
+6440	flutter	flutter	noun	B2	73	le battement (d'ailes)	div	
+6441	foresee	foresee	verb	B2	73	prévoir	verbe	
+6442	frankly	frankly	adverb	B2	73	franchement	gram	
+6443	furious	furious	adjective	B2	73	furieux	emo	
+6444	genuine	genuine	adjective	B2	73	authentique, sincère	adj	
+6445	getaway	getaway	noun	B2	73	la fuite, l'escapade	voy	
+6446	glorify	glorify	verb	B2	73	glorifier	verbe	
+6447	gradual	gradual	adjective	B2	73	progressif	adj	
+6448	growing	growing	adjective	B2	73	croissant	adj	
+6449	gunshot	gunshot	noun	B2	73	le coup de feu	div	SENS
+6450	handout	handout	noun	B2	73	le polycopié, la distribution	eco	
+6451	hastily	hastily	adverb	B2	73	à la hâte	gram	
+6452	hunting	hunting	noun	B2	73	la chasse	lois	
+6453	ideally	ideally	adverb	B2	73	idéalement	gram	
+6454	imagery	imagery	noun	B2	73	l'imagerie, les images	lois	
+6455	immerse	immerse	verb	B2	73	plonger, immerger	verbe	
+6456	immoral	immoral	adjective	B2	73	immoral	adj	
+6457	impulse	impulse	noun	B2	73	l'impulsion	emo	
+6458	incense	incense	noun	B2	73	l'encens	div	
+6459	indulge	indulge	verb	B2	73	se faire plaisir, gâter	verbe	
+6460	inflate	inflate	verb	B2	73	gonfler	verbe	
+6461	inhabit	inhabit	verb	B2	73	habiter, peupler	verbe	
+6462	inherit	inherit	verb	B2	73	hériter	verbe	
+6463	initial	initial	adjective	B2	73	initial	adj	
+6464	injured	injured	adjective	B2	73	blessé	sante	
+6465	inspect	inspect	verb	B2	73	inspecter	verbe	
+6466	intrude	intrude	verb	B2	73	s'imposer, déranger	verbe	
+6467	justify	justify	verb	B2	73	justifier	verbe	
+6468	landing	landing	noun	B2	73	l'atterrissage, le palier	transp	
+6469	laundry	laundry	noun	B2	73	la lessive, le linge	mais	
+6470	lawsuit	lawsuit	noun	B2	73	le procès	div	
+6471	leaflet	leaflet	noun	B2	73	le prospectus	comm	
+6472	lengthy	lengthy	adjective	B2	73	long, interminable	adj	
+6473	leopard	leopard	noun	B2	73	le léopard	ani	
+6474	liberal	liberal	adjective	B2	73	libéral, généreux	adj	
+6475	lighten	lighten	verb	B2	73	alléger, éclaircir	verbe	
+6476	literal	literal	adjective	B2	73	littéral	eco	
+6477	loosely	loosely	adverb	B2	73	vaguement, librement	gram	
+6478	lowland	lowland	noun	B2	73	la plaine, les basses terres	nat	
+6479	madness	madness	noun	B2	73	la folie	div	
+6480	magnify	magnify	verb	B2	73	grossir, agrandir	verbe	
+6481	massage	massage	noun	B2	73	le massage	sante	
+6482	mastery	mastery	noun	B2	73	la maîtrise	div	
+6483	microbe	microbe	noun	B2	73	le microbe	sante	
+6484	mixture	mixture	noun	B2	73	le mélange	div	
+6485	morally	morally	adverb	B2	73	moralement	gram	
+6486	mortify	mortify	verb	B2	73	mortifier	verbe	
+6487	musical	musical	noun	B2	73	la comédie musicale	lois	
+6488	mutable	mutable	adjective	B2	73	changeant	adj	
+6489	mystify	mystify	verb	B2	73	déconcerter	verbe	
+6490	naughty	naughty	adjective	B2	73	vilain, coquin	emo	
+6491	neglect	neglect	noun	B2	73	la négligence	div	
+6492	neither	neither	adverb	B2	73	non plus	gram	
+6493	neither	neither	conjunction	B2	73	ni (neither… nor = ni… ni)	gram	
+6494	neither	neither	determiner	B2	73	aucun des deux	gram	
+6495	neither	neither	pronoun	B2	73	ni l'un ni l'autre	gram	
+6496	nominee	nominee	noun	B2	73	le nominé, le candidat	lois	
+6497	nostril	nostril	noun	B2	73	la narine	corps	
+6498	nourish	nourish	verb	B2	73	nourrir	verbe	
+6499	novelty	novelty	noun	B2	73	la nouveauté	div	
+6500	nursery	nursery	noun	B2	73	la crèche, la pépinière	eco	
+6501	offhand	offhand	adverb	B2	73	au pied levé, sans réfléchir	gram	
+6502	Olympia	Olympia	noun	B2	73	Olympie	div	
+6503	outback	outback	noun	B2	73	l'arrière-pays (australien)	nat	
+6504	outcome	outcome	noun	B2	74	le résultat	div	
+6505	outgrow	outgrow	verb	B2	74	devenir trop grand pour	verbe	
+6506	outline	outline	noun	B2	74	le contour, les grandes lignes	eco	
+6507	outlive	outlive	verb	B2	74	survivre à	verbe	
+6508	outlook	outlook	noun	B2	74	la perspective, les prévisions	div	
+6509	outside	outside	adjective	B2	74	extérieur	adj	
+6510	outside	outside	noun	B2	74	l'extérieur	div	
+6511	overall	overall	adjective	B2	74	global, d'ensemble	adj	
+6512	overall	overall	adverb	B2	74	dans l'ensemble	gram	
+6513	overlap	overlap	noun	B2	74	le chevauchement	div	
+6514	pancake	pancake	noun	B2	74	la crêpe	alim	
+6515	paradox	paradox	noun	B2	74	le paradoxe	div	
+6516	patriot	patriot	noun	B2	74	le patriote	div	
+6517	payment	payment	noun	B2	74	le paiement	arg	
+6518	penalty	penalty	noun	B2	74	la pénalité, le penalty	sport	
+6519	penguin	penguin	noun	B2	74	le manchot, le pingouin	ani	
+6520	pension	pension	noun	B2	74	la retraite (pension)	arg	
+6521	persist	persist	verb	B2	74	persister	verbe	
+6522	picture	picture	verb	B2	74	imaginer, se représenter	verbe	
+6523	plumber	plumber	noun	B2	74	le plombier	met	
+6524	portion	portion	noun	B2	74	la portion	alim	
+6525	precede	precede	verb	B2	74	précéder	verbe	
+6526	present	present	verb	B2	74	présenter	verbe	
+6527	pretend	pretend	adjective	B2	74	pour de faux, imaginaire	adj	
+6528	prevail	prevail	verb	B2	74	prévaloir	verbe	
+6529	primary	primary	adjective	B2	74	primaire, principal	adj	
+6530	process	process	verb	B2	74	traiter	verbe	
+6531	profile	profile	noun	B2	74	le profil	div	
+6532	project	project	verb	B2	74	projeter, prévoir	verbe	
+6533	prosper	prosper	verb	B2	74	prospérer	verbe	
+6534	protest	protest	verb	B2	74	protester	verbe	
+6535	proudly	proudly	adverb	B2	74	fièrement	gram	
+6536	pudding	pudding	noun	B2	74	le dessert, le pudding	alim	
+6537	pursuit	pursuit	noun	B2	74	la poursuite, l'activité	div	
+6538	puzzled	puzzled	adjective	B2	74	perplexe	emo	
+6539	quarrel	quarrel	noun	B2	74	la dispute	comm	
+6540	quarrel	quarrel	verb	B2	74	se disputer	verbe	
+6541	radiate	radiate	verb	B2	74	rayonner	verbe	
+6542	rainbow	rainbow	noun	B2	74	l'arc-en-ciel	meteo	
+6543	readily	readily	adverb	B2	74	volontiers, facilement	gram	
+6544	recruit	recruit	verb	B2	74	recruter	verbe	
+6545	refrain	refrain	noun	B2	74	le refrain	lois	
+6546	refresh	refresh	noun	B2	74	le rafraîchissement (de page)	comm	
+6547	related	related	adjective	B2	74	lié, apparenté	adj	
+6548	relieve	relieve	verb	B2	74	soulager	verbe	
+6549	remains	remains	noun	B2	74	les restes	div	
+6550	repaint	repaint	noun	B2	74	le nouveau coup de peinture	mais	
+6551	repress	repress	verb	B2	74	réprimer	verbe	
+6552	reprove	reprove	verb	B2	74	réprimander	verbe	
+6553	retreat	retreat	noun	B2	74	la retraite (repli), le refuge	div	
+6554	retreat	retreat	verb	B2	74	battre en retraite	verbe	
+6555	revenge	revenge	noun	B2	74	la vengeance	emo	
+6556	revenue	revenue	noun	B2	74	les revenus, les recettes	arg	
+6557	reverse	reverse	verb	B2	74	inverser, faire marche arrière	verbe	
+6558	revival	revival	noun	B2	74	le renouveau, la reprise	div	
+6559	revolve	revolve	verb	B2	74	tourner autour	verbe	
+6560	rightly	rightly	adverb	B2	74	à juste titre	gram	
+6561	royalty	royalty	noun	B2	74	la royauté, les droits d'auteur	div	
+6562	ruinous	ruinous	adjective	B2	74	ruineux	arg	
+6563	scarlet	scarlet	noun	B2	74	l'écarlate	col	
+6564	scratch	scratch	verb	B2	74	gratter, rayer	verbe	
+6565	scrooge	scrooge	noun	B2	74	le grippe-sou	emo	
+6566	segment	segment	noun	B2	74	le segment	div	
+6567	senator	senator	noun	B2	74	le sénateur	met	
+6568	servant	servant	noun	B2	74	le serviteur, le domestique	met	
+6569	setback	setback	noun	B2	74	le revers, le contretemps	div	
+6570	sharply	sharply	adverb	B2	74	brusquement, nettement	gram	
+6571	shatter	shatter	verb	B2	74	briser, fracasser	verbe	
+6572	signify	signify	verb	B2	74	signifier	verbe	
+6573	sincere	sincere	adjective	B2	74	sincère	emo	
+6574	skilled	skilled	adjective	B2	74	qualifié, habile	met	
+6575	skylark	skylark	noun	B2	74	l'alouette des champs	ani	
+6576	skyward	skyward	adverb	B2	74	vers le ciel	gram	
+6577	soaking	soaking	adjective	B2	74	trempé	adj	
+6578	solvent	solvent	noun	B2	74	le solvant	nat	
+6579	sparrow	sparrow	noun	B2	74	le moineau	ani	
+6580	species	species	noun	B2	74	l'espèce	ani	
+6581	specify	specify	verb	B2	74	préciser	verbe	
+6582	sponsor	sponsor	verb	B2	74	sponsoriser, parrainer	verbe	
+6583	squeeze	squeeze	verb	B2	74	presser	verbe	
+6584	stagger	stagger	noun	B2	74	la démarche chancelante	div	
+6585	stammer	stammer	verb	B2	74	bégayer	verbe	
+6586	standby	standby	adjective	B2	74	de secours, en attente	adj	
+6587	startle	startle	verb	B2	74	faire sursauter	verbe	
+6588	subside	subside	verb	B2	74	se calmer, baisser	verbe	
+6589	sunbeam	sunbeam	noun	B2	74	le rayon de soleil	meteo	
+6590	suspect	suspect	verb	B2	74	soupçonner	verbe	
+6591	suspend	suspend	verb	B2	74	suspendre	verbe	
+6592	sustain	sustain	verb	B2	74	maintenir, soutenir	verbe	
+6593	tabloid	tabloid	adjective	B2	74	à sensation (presse)	comm	
+6594	tabloid	tabloid	noun	B2	74	le journal à sensation	comm	
+6595	tactile	tactile	adjective	B2	74	tactile	adj	
+6596	terrace	terrace	noun	B2	74	la terrasse, la rangée de maisons	mais	
+6597	testify	testify	verb	B2	74	témoigner	verbe	
+6598	therapy	therapy	noun	B2	74	la thérapie	sante	
+6599	thickly	thickly	adverb	B2	74	en couche épaisse	gram	
+6600	thirdly	thirdly	adverb	B2	74	troisièmement	gram	
