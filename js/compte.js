@@ -38,7 +38,7 @@
   // CAPTCHA Cloudflare Turnstile (v11.25, audit de sécurité E1, demande du 10/12/2026) : clé publique du site (« Site Key »),
   // donnée par le tableau de bord Cloudflare › Turnstile. Vide = pas de CAPTCHA (rien ne s'affiche, aucun jeton n'est envoyé).
   // La clé SECRÈTE ne va jamais ici : elle se colle dans Supabase › Authentication › Attack Protection.
-  var CLE_TURNSTILE = '';
+  var CLE_TURNSTILE = '0x4AAAAAAGpo8h4yKcAm8nGT'; // widget « Ludoaventura », domaine florito32.github.io (10/12/2026)
 
   // ---------- Fusion de deux progressions (logique pure) ----------
   // local : progression de l'appareil ; distant : celle du compte ; base : ce que l'appareil a déjà envoyé au compte
@@ -324,8 +324,11 @@
   // (https://developers.cloudflare.com/turnstile/). Il est envoyé dans « gotrue_meta_security.captcha_token », comme le fait
   // la bibliothèque officielle supabase-js. Un jeton ne sert qu'une fois : le cadre est remis à zéro après chaque envoi.
   // Google n'est pas concerné (la connexion passe par la page de Google). Les tests imitent Turnstile (tests/captcha.spec.js)
-  // et peuvent fixer la clé avec window.AVENTURA_CLE_TURNSTILE.
-  var cleCaptcha = typeof window.AVENTURA_CLE_TURNSTILE === 'string' ? window.AVENTURA_CLE_TURNSTILE : CLE_TURNSTILE;
+  // et peuvent fixer la clé avec window.AVENTURA_CLE_TURNSTILE. Sans elle, les navigateurs pilotés (tests automatiques,
+  // navigator.webdriver) n'affichent pas le cadre : le vrai Turnstile ne répondrait pas en CI. Aucune faille : c'est Supabase
+  // qui exige le jeton, un robot qui ne l'envoie pas est refusé.
+  var cleCaptcha = typeof window.AVENTURA_CLE_TURNSTILE === 'string' ? window.AVENTURA_CLE_TURNSTILE
+    : (navigator.webdriver ? '' : CLE_TURNSTILE);
   var captchas = {};        // id de la zone → { widget, jeton, attente: [fonctions qui attendent le jeton] }
   var turnstileCharge = null;
   function chargerTurnstile() {

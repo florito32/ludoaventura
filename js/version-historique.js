@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.26', date: '2026-12-10', changes: [
+    "Sécurité : la vérification « Je suis humain » (Cloudflare Turnstile) apparaît maintenant sous les formulaires de connexion par e-mail, de création de compte et de renvoi de l’e-mail. Le plus souvent elle se valide seule.",
+    "Paramètres › RGPD : une ligne explique cette vérification."
+  ] },
   { v: '11.25', date: '2026-12-10', changes: [
     "Sécurité : la connexion par e-mail, la création de compte, le renvoi de l’e-mail de validation et « Mot de passe oublié » sont prêts pour une vérification « Je suis humain » (Cloudflare Turnstile), qui bloque les robots. Le plus souvent elle se fait seule, au pire il faut cocher une case : jamais de puzzle.",
     "Elle s’affichera dès que sa clé sera réglée. Rien ne change pour l’instant. La connexion avec Google n’est pas concernée."
