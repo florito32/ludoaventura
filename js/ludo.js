@@ -180,10 +180,10 @@
     }
     if (r.etape === 'lancer' && c && c.attente) {
       return { cle: cle, cible: $('tour-actions').querySelector('button'),
-        texte: 'Pas grave ! Lis la bonne réponse, puis touche « J’ai compris » : le dé FAIBLE se lance (1 à 3 points).' };
+        texte: 'Pas grave ! Lis la bonne réponse, puis touche « J’ai compris » : le dé FAIBLE apparaît, tu le lances en glissant ton doigt dessus (1 à 3 points).' };
     }
     if (r.etape === 'lancer') {
-      return { cle: cle, texte: 'Le dé se lance tout seul : le dé FORT (4 à 6 points) après une bonne réponse, le dé FAIBLE (1 à 3) après une erreur.' };
+      return { cle: cle, texte: 'Un dé apparaît : appuie dessus et fais glisser ton doigt pour le lancer. Dé FORT (4 à 6 points) après une bonne réponse, dé FAIBLE (1 à 3) après une erreur.' };
     }
     var o = p.aventure.objet; // le dé donne des pierres, des épées… selon l'aventure (demande du 09/11/2026)
     return { cle: cle, texte: 'Le chiffre du dé, c’est le nombre de ' + o.des + ' pour l’équipe : le compte est en haut à gauche. Il en faut assez avant d’arriver à la dernière croix !' };

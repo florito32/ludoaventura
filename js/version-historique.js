@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.19', date: '2026-12-10', changes: [
+    "Le dé se lance au doigt : après la réponse, un dé apparaît sur le plateau. Appuie dessus et, sans lever le doigt, fais-le glisser : le dé part dans le sens de ton glissement, roule et s’arrête sur un chiffre. Ensuite, les points sont comptés comme avant.",
+    "Plus de lancer automatique. Au clavier : Entrée ou Espace sur le dé.",
+    "Le son du dé qui tombe se place à la fin de l’animation et se termine en même temps qu’elle."
+  ] },
   { v: '11.18', date: '2026-12-03', changes: [
     "Plateau : la flamme (ou la construction de l’aventure) remplit maintenant le parchemin blanc, sans aucune écriture dessus. Le nom de l’aventure n’y est plus écrit.",
     "Le comptage des points devient une petite pastille sous le parchemin : la forme de l’aventure, le chiffre rouge et une jauge orange. L’encadré en haut à gauche disparaît.",

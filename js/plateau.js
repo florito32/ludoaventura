@@ -1698,6 +1698,7 @@
     $('de-plateau').hidden = true;
     $('reaction').hidden = true;
     partie.roule = false;
+    desarmerDe();
   }
 
   // Points (en % du plateau) du trajet de la case « de » à la case « a » en suivant la route.
@@ -1908,7 +1909,8 @@
         $('carte-tableau').hidden = true;
         $('btn-tableau').setAttribute('aria-expanded', 'false');
         rendre();
-        lancerDe(r.de);
+        // v11.19 : le joueur lance lui-même le dé (sauf évaluation et tests à lancer automatique).
+        if (partie.eval || DE_AUTO) lancerDe(r.de); else armerDe();
       });
     } else if (r.etape === 'lancer') {
       // Après « Bonne / Mauvaise réponse » : ni commentaire ni bouton (v4.3), le dé se lance tout seul.
@@ -2040,9 +2042,96 @@
     if (partie.carte && partie.carte.attente) return; // le joueur n'a pas encore touché « J'ai compris »
     var de = r.de;
     clearTimeout(minuteurDe);
-    minuteurDe = setTimeout(function () { minuteurDe = null; lancerDe(de); }, DELAI_AUTO_DE);
+    // v11.19 : après « Bravo ! » / « Oups ! », le dé apparaît et c'est le joueur qui le lance au doigt.
+    // Lancer automatique seulement pour l'évaluation (pas de dé) et les tests (window.AVENTURA_AUTO_DE).
+    if (partie.eval || DE_AUTO) minuteurDe = setTimeout(function () { minuteurDe = null; lancerDe(de); }, DELAI_AUTO_DE);
+    else minuteurDe = setTimeout(function () { minuteurDe = null; armerDe(); }, DUREE_REACTION);
     minuteurs.push(minuteurDe);
   }
+
+  // ---------- Dé lancé au doigt (v11.19, demande du 10/12/2026) ----------
+  // Le dé attend sur le plateau. Le joueur appuie dessus et, sans lever le doigt, le fait glisser : au-delà d'un petit seuil
+  // le dé est lancé dans le sens du glissement. Clavier : Entrée ou Espace sur le dé. Un simple toucher ne lance rien.
+  var DE_AUTO = typeof window.AVENTURA_AUTO_DE === 'number';
+  var geste = { id: null, x0: 0, y0: 0, dx: 0, dy: 0, pts: [] };
+  var INCLINAISON = { x: -26, y: -32 }; // dé au repos : trois faces visibles
+
+  function seuilGeste() { return Math.max(40, $('de-plateau').offsetWidth * 0.8); }
+  function inclinaison(ax, ay) { return 'rotateX(' + Math.round(ax) + 'deg) rotateY(' + Math.round(ay) + 'deg)'; }
+
+  function armerDe() {
+    var r = partie.regles;
+    if (!r || r.etape !== 'lancer' || partie.roule || partie.deArme || partie.eval) return;
+    partie.deArme = true;
+    majPlein();
+    $('tour-actions').innerHTML = '';
+    var zone = $('de-plateau'), cube = construireCube(r.de);
+    zone.hidden = false;
+    zone.classList.remove('pose', 'tenu');
+    zone.classList.add('attente');
+    zone.dataset.valeur = '';
+    zone.style.top = ''; zone.style.left = ''; zone.style.translate = '';
+    $('de-gain').textContent = '';
+    cube.style.transform = inclinaison(INCLINAISON.x, INCLINAISON.y);
+    zone.setAttribute('role', 'button');
+    zone.setAttribute('tabindex', '0');
+    zone.setAttribute('aria-hidden', 'false');
+    zone.setAttribute('aria-label', 'Lancer le dé ' + r.de.toUpperCase() + ' : appuie dessus et glisse ton doigt, ou appuie sur Entrée.');
+  }
+
+  function desarmerDe() {
+    partie.deArme = false;
+    geste.id = null;
+    var zone = $('de-plateau');
+    if (!zone) return;
+    zone.classList.remove('attente', 'tenu');
+    zone.style.translate = '';
+    ['role', 'tabindex', 'aria-label'].forEach(function (a) { zone.removeAttribute(a); });
+    zone.setAttribute('aria-hidden', 'true');
+  }
+
+  // Le dé suit le doigt et s'incline dans le sens du glissement.
+  function suivreDoigt() {
+    $('de-plateau').style.translate = geste.dx + 'px ' + geste.dy + 'px';
+    $('de3d').style.transform = inclinaison(INCLINAISON.x - geste.dy * 1.2, INCLINAISON.y + geste.dx * 1.2);
+  }
+  function relacherDe() {
+    geste.id = null;
+    var zone = $('de-plateau');
+    zone.classList.remove('tenu');
+    zone.style.translate = '';
+    if (partie.deArme) $('de3d').style.transform = inclinaison(INCLINAISON.x, INCLINAISON.y);
+  }
+  function lancerAuDoigt() {
+    var r = partie.regles, n = Math.hypot(geste.dx, geste.dy) || 1;
+    var g = { dx: geste.dx, dy: geste.dy, ux: geste.dx / n, uy: geste.dy / n };
+    if (n === 1 && !geste.dx && !geste.dy) { g.ux = 1; g.uy = 0; }
+    geste.id = null; // le doigt peut rester appuyé : la suite du glissement est ignorée
+    lancerDe(r.de, g);
+  }
+  (function () {
+    var zone = $('de-plateau');
+    zone.addEventListener('pointerdown', function (e) {
+      if (!partie.deArme || partie.roule || (e.button || 0) > 0) return;
+      geste.id = e.pointerId; geste.x0 = e.clientX; geste.y0 = e.clientY; geste.dx = 0; geste.dy = 0;
+      try { zone.setPointerCapture(e.pointerId); } catch (x) { /* capture impossible : le glissement reste suivi sur le dé */ }
+      zone.classList.add('tenu');
+      e.preventDefault();
+    });
+    zone.addEventListener('pointermove', function (e) {
+      if (geste.id !== e.pointerId) return;
+      geste.dx = e.clientX - geste.x0; geste.dy = e.clientY - geste.y0;
+      suivreDoigt();
+      if (Math.hypot(geste.dx, geste.dy) >= seuilGeste()) lancerAuDoigt();
+    });
+    zone.addEventListener('pointerup', function (e) { if (geste.id === e.pointerId) relacherDe(); });
+    zone.addEventListener('pointercancel', function (e) { if (geste.id === e.pointerId) relacherDe(); });
+    zone.addEventListener('keydown', function (e) {
+      if (!partie.deArme || (e.key !== 'Enter' && e.key !== ' ')) return;
+      e.preventDefault();
+      lancerDe(partie.regles.de);
+    });
+  })();
 
   // Après le lancer : pause de lecture, puis joueur suivant (ou résultat de la partie).
   function enchainer() {
@@ -2862,13 +2951,15 @@
   }
 
   // Lance le dé demandé par la règle : il roule sur le plateau, puis ses points s'ajoutent à l'équipe.
-  function lancerDe(type) {
+  // geste (v11.19) : { dx, dy, ux, uy } = glissement du doigt ; absent (clavier, tests) : le dé arrive du bord du plateau.
+  function lancerDe(type, geste) {
     var r = partie.regles;
     if (r.etape !== 'lancer' || r.de !== type || partie.roule) return;
     if (partie.eval) { clearTimeout(minuteurDe); minuteurDe = null; suiteEval(); return; } // v10.49 : pas de dé, on passe à la question suivante
     clearTimeout(minuteurDe); minuteurDe = null; // lancé (par les tests) avant le lancer automatique
     partie.roule = true;
-    if (window.Sons) { window.Sons.jouer('de'); window.Sons.vibrer(100); } // v10.61 : son du dé + vibration de 0,1 s
+    var departCube = $('de3d').style.transform || 'rotateX(0deg) rotateY(0deg)'; // inclinaison du dé tenu au doigt
+    desarmerDe();
     majPlein(); // v9.0 : le plateau revient pour le dé
     $('tour-actions').innerHTML = '';
     var v = window.Des.lancer(type);
@@ -2885,6 +2976,9 @@
     zone.style.top = ''; zone.style.left = ''; // repart de sa place d'origine (voir degagerDe)
     var fin = 'rotateX(' + (ORIENTATIONS[k][0] - 720) + 'deg) rotateY(' + (ORIENTATIONS[k][1] - 1080) + 'deg)';
     var calme = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var anime = !(calme || DUREE_DE < 100 || !cube.animate);
+    // v10.61 : vibration de 0,1 s au lancer. v11.19 : le son du dé tombe à la fin de l'animation (il se termine avec elle).
+    if (window.Sons) { window.Sons.vibrer(100); window.Sons.jouer('de', { finDans: anime ? DUREE_DE : 0 }); }
 
     function poser() {
       cube.style.transform = fin;
@@ -2900,16 +2994,27 @@
     }
 
     zone.classList.remove('pose');
-    if (calme || DUREE_DE < 100 || !cube.animate) { poser(); return; }
-    // Le dé arrive depuis le bord du plateau en roulant et en rebondissant, puis se pose.
-    zone.animate([
-      { transform: 'translate(-260%, -120%) scale(.7)' },
-      { transform: 'translate(-90%, 10%) scale(1)', offset: 0.45 },
-      { transform: 'translate(-30%, -25%) scale(1.05)', offset: 0.65 },
-      { transform: 'translate(0, 0) scale(1)' }
-    ], { duration: DUREE_DE, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    if (!anime) { poser(); return; }
+    if (geste) {
+      // Lancé au doigt : le dé part de là où le doigt l'a mené, file dans le sens du glissement, rebondit et se pose à sa place.
+      var D = zone.offsetWidth || 60;
+      zone.animate([
+        { transform: 'translate(' + geste.dx + 'px, ' + geste.dy + 'px) scale(1.2)' },
+        { transform: 'translate(' + Math.round(geste.dx + geste.ux * D * 1.8) + 'px, ' + Math.round(geste.dy + geste.uy * D * 1.8 - D * 0.4) + 'px) scale(1.05)', offset: 0.4 },
+        { transform: 'translate(' + Math.round(-geste.ux * D * 0.5) + 'px, ' + Math.round(-geste.uy * D * 0.35) + 'px) scale(1)', offset: 0.72 },
+        { transform: 'translate(0, 0) scale(1)' }
+      ], { duration: DUREE_DE, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    } else {
+      // Le dé arrive depuis le bord du plateau en roulant et en rebondissant, puis se pose.
+      zone.animate([
+        { transform: 'translate(-260%, -120%) scale(.7)' },
+        { transform: 'translate(-90%, 10%) scale(1)', offset: 0.45 },
+        { transform: 'translate(-30%, -25%) scale(1.05)', offset: 0.65 },
+        { transform: 'translate(0, 0) scale(1)' }
+      ], { duration: DUREE_DE, easing: 'cubic-bezier(.2,.7,.3,1)' });
+    }
     var anim = cube.animate([
-      { transform: 'rotateX(0deg) rotateY(0deg)' },
+      { transform: geste ? departCube : 'rotateX(0deg) rotateY(0deg)' },
       { transform: fin }
     ], { duration: DUREE_DE, easing: 'cubic-bezier(.15,.6,.25,1)' });
     anim.onfinish = poser;
