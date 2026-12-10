@@ -35,6 +35,10 @@
   var CLE_SESSION = 'ludoaventura-session'; // jetons de connexion (localStorage : on reste connecté)
   var CLE_BASE = 'ludoaventura-compte';     // { uid, total, gemmes, quand } : dernière progression envoyée au compte
   var CLE_PLUS_TARD = 'ludoaventura-pseudo-plus-tard'; // sessionStorage : « Plus tard » touché, on ne redemande pas avant la prochaine ouverture
+  // CAPTCHA Cloudflare Turnstile (v11.25, audit de sécurité E1, demande du 10/12/2026) : clé publique du site (« Site Key »),
+  // donnée par le tableau de bord Cloudflare › Turnstile. Vide = pas de CAPTCHA (rien ne s'affiche, aucun jeton n'est envoyé).
+  // La clé SECRÈTE ne va jamais ici : elle se colle dans Supabase › Authentication › Attack Protection.
+  var CLE_TURNSTILE = '';
 
   // ---------- Fusion de deux progressions (logique pure) ----------
   // local : progression de l'appareil ; distant : celle du compte ; base : ce que l'appareil a déjà envoyé au compte
@@ -312,8 +316,77 @@
     location.href = URL_SUPABASE + '/auth/v1/authorize?provider=google&redirect_to=' + encodeURIComponent(adresseRetour());
   }
   // Messages d'erreur du service, en français.
+  // ---------- CAPTCHA (Cloudflare Turnstile, v11.25) ----------
+  // Quand le CAPTCHA est activé dans Supabase (Authentication › Attack Protection), la connexion par e-mail, la création de
+  // compte, le renvoi de l'e-mail de validation et « Mot de passe oublié » exigent un jeton CAPTCHA
+  // (https://supabase.com/docs/guides/auth/auth-captcha). Le jeton vient d'un petit cadre Turnstile placé dans chaque
+  // formulaire : le plus souvent il se valide seul, au pire il demande de cocher une case, jamais de puzzle
+  // (https://developers.cloudflare.com/turnstile/). Il est envoyé dans « gotrue_meta_security.captcha_token », comme le fait
+  // la bibliothèque officielle supabase-js. Un jeton ne sert qu'une fois : le cadre est remis à zéro après chaque envoi.
+  // Google n'est pas concerné (la connexion passe par la page de Google). Les tests imitent Turnstile (tests/captcha.spec.js)
+  // et peuvent fixer la clé avec window.AVENTURA_CLE_TURNSTILE.
+  var cleCaptcha = typeof window.AVENTURA_CLE_TURNSTILE === 'string' ? window.AVENTURA_CLE_TURNSTILE : CLE_TURNSTILE;
+  var captchas = {};        // id de la zone → { widget, jeton, attente: [fonctions qui attendent le jeton] }
+  var turnstileCharge = null;
+  function chargerTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (!turnstileCharge) turnstileCharge = new Promise(function (ok, ko) {
+      var s = document.createElement('script');
+      s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      s.onload = function () { if (window.turnstile) ok(window.turnstile); else ko(new Error('captcha')); };
+      s.onerror = function () { turnstileCharge = null; ko(new Error('captcha')); };
+      document.head.appendChild(s);
+    });
+    return turnstileCharge;
+  }
+  // Affiche le cadre Turnstile dans la zone (une seule fois par zone).
+  function preparerCaptcha(zone) {
+    var el = $(zone);
+    if (!cleCaptcha || !el || captchas[zone]) return;
+    var c = captchas[zone] = { widget: null, jeton: '', attente: [] };
+    el.hidden = false;
+    chargerTurnstile().then(function (ts) {
+      c.widget = ts.render(el, {
+        sitekey: cleCaptcha, language: 'fr', theme: 'light', size: 'flexible',
+        callback: function (j) { c.jeton = j; var a = c.attente; c.attente = []; a.forEach(function (f) { f(j); }); },
+        'expired-callback': function () { c.jeton = ''; },
+        'error-callback': function () { c.jeton = ''; }
+      });
+    }).catch(function () { delete captchas[zone]; el.hidden = true; }); // réessayé au prochain affichage
+  }
+  function erreurCaptcha() { var e = new Error('captcha'); e.code = 'captcha_local'; return e; }
+  // Jeton de la zone : tout de suite s'il est prêt, sinon on attend le cadre (20 s au plus). null si pas de CAPTCHA.
+  function jetonCaptcha(zone) {
+    if (!cleCaptcha) return Promise.resolve(null);
+    preparerCaptcha(zone);
+    var c = captchas[zone];
+    if (!c) return Promise.reject(erreurCaptcha());
+    if (c.jeton) return Promise.resolve(c.jeton);
+    return new Promise(function (ok, ko) {
+      var minuterie = setTimeout(function () { c.attente = c.attente.filter(function (f) { return f !== fini; }); ko(erreurCaptcha()); }, 20000);
+      function fini(j) { clearTimeout(minuterie); ok(j); }
+      c.attente.push(fini);
+    });
+  }
+  function jetonUtilise(zone) {
+    var c = captchas[zone]; if (!c) return;
+    c.jeton = '';
+    if (c.widget !== null && window.turnstile) { try { window.turnstile.reset(c.widget); } catch (e) { /* cadre déjà retiré */ } }
+  }
+  // Appel au service d'authentification protégé par le CAPTCHA de la zone.
+  function appelProtege(zone, chemin, options) {
+    return jetonCaptcha(zone).then(function (jeton) {
+      if (jeton) options.corps = Object.assign({}, options.corps, { gotrue_meta_security: { captcha_token: jeton } });
+      var p = appel(chemin, options);
+      p.then(function () { jetonUtilise(zone); }, function () { jetonUtilise(zone); });
+      return p;
+    });
+  }
+
   function traduire(e) {
     var m = String(e && e.message || ''), c = e && e.code;
+    if (c === 'captcha_local') return 'La vérification « Je suis humain » n’est pas prête : attends qu’elle soit cochée (sous le formulaire), puis réessaie.';
+    if (c === 'captcha_failed' || /captcha/i.test(m)) return 'La vérification « Je suis humain » a échoué : réessaie dans un instant.';
     if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'Adresse e-mail ou mot de passe incorrect.';
     if (c === 'email_not_confirmed' || /not confirmed/i.test(m)) return 'Ton compte attend encore sa validation : ouvre l’e-mail reçu et touche « Valider mon compte ».';
     if (c === 'weak_password' || /password should/i.test(m)) return 'Mot de passe trop faible : au moins 6 caractères.';
@@ -335,7 +408,7 @@
   function action(promesse) { occupe(true); return promesse.catch(function (e) { dire(traduire(e), 'erreur'); }).then(function () { occupe(false); majPage(); }); }
   function seConnecter() {
     var f = verifier(true); if (!f) return;
-    action(appel('/auth/v1/token?grant_type=password', { methode: 'POST', corps: { email: f.email, password: f.mdp } }).then(function (s) { $('compte-mdp').value = ''; return connecteAvec(s); })
+    action(appelProtege('compte-captcha', '/auth/v1/token?grant_type=password', { methode: 'POST', corps: { email: f.email, password: f.mdp } }).then(function (s) { $('compte-mdp').value = ''; return connecteAvec(s); })
       .catch(function (e) {
         // Compte pas encore validé : on remontre l'écran « Vérifie tes e-mails » (avec « Renvoyer l'e-mail »).
         if (e.code === 'email_not_confirmed' || /not confirmed/i.test(e.message)) { emailAttente = f.email; mode = 'attente'; dire(traduire(e), 'erreur'); return; }
@@ -354,7 +427,7 @@
     // Pseudo libre ? (vérifié avant la création ; la base le revérifie : s'il est pris entre-temps, elle en donne un automatique.)
     action(appel('/rest/v1/rpc/pseudo_disponible', { methode: 'POST', corps: { p_pseudo: pseudo } }).then(function (dispo) {
       if (dispo !== 'ok') { dire(MESSAGES_PSEUDO[dispo === 'pris' ? 'pris' : 'invalide'], 'erreur'); $('creation-pseudo').focus(); return; }
-      return appel('/auth/v1/signup?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { email: email, password: mdp, data: { pseudo: pseudo } } }).then(function (r) {
+      return appelProtege('creation-captcha', '/auth/v1/signup?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { email: email, password: mdp, data: { pseudo: pseudo } } }).then(function (r) {
         $('creation-mdp').value = ''; $('creation-mdp2').value = '';
         if (r && r.access_token) return connecteAvec(r, 'Compte créé, tu es connecté.');
         emailAttente = email; mode = 'attente'; dire('');
@@ -363,13 +436,13 @@
   }
   // « Renvoyer l'e-mail » de validation (écran d'attente, ou connexion refusée car adresse pas encore validée).
   function renvoyer(email) {
-    action(appel('/auth/v1/resend?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { type: 'signup', email: email } }).then(function () {
+    action(appelProtege('attente-captcha', '/auth/v1/resend?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { type: 'signup', email: email } }).then(function () {
       dire('C’est reparti : un nouvel e-mail vient d’être envoyé à ' + email + '.', 'ok');
     }));
   }
   function oublie() {
     var f = verifier(false); if (!f) return;
-    action(appel('/auth/v1/recover?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { email: f.email } }).then(function () {
+    action(appelProtege('compte-captcha', '/auth/v1/recover?redirect_to=' + encodeURIComponent(adresseRetour()), { methode: 'POST', corps: { email: f.email } }).then(function () {
       dire('Si un compte existe pour ' + f.email + ', un e-mail vient de partir avec un lien pour choisir un nouveau mot de passe.', 'ok');
     }));
   }
@@ -435,6 +508,11 @@
     $('compte-validation').hidden = mode !== 'validation';
     $('compte-bienvenue').hidden = mode !== 'bienvenue';
     $('compte-nouveau-bloc').hidden = mode !== 'nouveau';
+    // CAPTCHA (v11.25) : le cadre Turnstile se prépare dès que son formulaire est visible.
+    if ($('rgpd-captcha')) $('rgpd-captcha').hidden = !cleCaptcha;
+    if (!$('compte-invite').hidden) preparerCaptcha('compte-captcha');
+    if (!$('compte-creation').hidden) preparerCaptcha('creation-captcha');
+    if (!$('compte-attente').hidden) preparerCaptcha('attente-captcha');
     $('attente-email').textContent = emailAttente;
     var qui = session && session.user && session.user.email ? session.user.email : 'ton compte';
     $('bienvenue-email').textContent = qui;

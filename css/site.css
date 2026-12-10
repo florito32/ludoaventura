@@ -1631,6 +1631,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .compte-ou::before, .compte-ou::after { content: ""; flex: 1; border-top: var(--contour-fin) solid var(--parchemin-bord); }
 .compte-form { display: grid; gap: 6px; }
 .compte-form label { font-weight: 700; }
+/* v11.25 : cadre Turnstile (« Je suis humain ») ; il prend toute la largeur du formulaire (taille « flexible », 300 px au moins). */
+.compte-captcha { min-height: 65px; max-width: 100%; margin: 4px 0; }
+.compte-captcha[hidden] { display: none; }
 .compte-form input[type="email"], .compte-form input[type="password"], .compte-form input[type="text"] {
   font: inherit; font-size: 1rem; min-height: 48px; padding: 8px 12px; width: 100%; min-width: 0;
   border: var(--contour-fin) solid var(--encre); border-radius: 10px; background: #fff; color: var(--encre);

@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.25', date: '2026-12-10', changes: [
+    "Sécurité : la connexion par e-mail, la création de compte, le renvoi de l’e-mail de validation et « Mot de passe oublié » sont prêts pour une vérification « Je suis humain » (Cloudflare Turnstile), qui bloque les robots. Le plus souvent elle se fait seule, au pire il faut cocher une case : jamais de puzzle.",
+    "Elle s’affichera dès que sa clé sera réglée. Rien ne change pour l’instant. La connexion avec Google n’est pas concernée."
+  ] },
   { v: '11.24', date: '2026-12-10', changes: [
     "Nouvelle matière : Anglais (anglais britannique), avec sa première sous-matière, le Vocabulaire (9 800 mots, niveaux 1 à 100). Quatre jeux : Image → mot (pictogrammes), Mot anglais → français (bouton 🔊 pour entendre le mot avec une voix anglaise), Relier les paires et L’intrus. « Suivre ma progression », « Personnaliser » (le bouton « Tout » de la famille Vocabulaire = tout mélangé) et « Évaluer » (5 questions) marchent déjà ; les autres sous-matières arriveront une par une.",
     "Mon compte : une jauge Anglais en plus ; l’Anglais compte dans le niveau moyen de chaque joueur.",
