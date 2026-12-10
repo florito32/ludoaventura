@@ -209,8 +209,7 @@
   </section>
 
   <!-- ÉCRAN de présentation (v11.5, demande du 03/12/2026, backlog lignes 671 à 675) : « Commencer l'aventure » ouvre d'abord le choix
-       Solo (un seul joueur, sa progression) ou Multijoueur (jusqu'à 4 joueurs). Boutons : panneaux de bois, proposition A de la page de test
-       (bleu #3ca2e2 et vert #2fc175, contour 1 px, ombre 1 px, 1,5° d'inclinaison, clous). js/plateau.js (demarrer). -->
+       Solo (un seul joueur, sa progression) ou Multijoueur (jusqu'à 4 joueurs). Boutons : pancartes illustrées (v11.21, images de l'utilisateur). js/plateau.js (demarrer). -->
   <section class="ecran page" id="ecran-mode" aria-labelledby="titre-mode" hidden>
     <header class="barre">
       <button type="button" class="btn-retour" data-retour-accueil><span aria-hidden="true">←</span> Accueil</button>
@@ -219,17 +218,12 @@
     </header>
     <div class="page-corps mode-corps">
       <div class="mode-choix">
+        <!-- v11.21 : pancartes illustrées (img/accueil/panneau-solo.webp et panneau-multijoueur.webp) ; le texte est dans l'image, doublé d'un texte masqué pour les lecteurs d'écran. -->
         <div class="mode-cell">
-          <button type="button" class="btn-mode mode-solo" id="btn-solo">
-            <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 24 32" focusable="false"><g><path d="M3.5 30c0-10 3.5-14 8.5-14s8.5 4 8.5 14z" fill="#d9332b" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="8" r="6" fill="#d9332b" stroke="#3b2a1e" stroke-width="1.8"/><ellipse cx="10" cy="6" rx="1.8" ry="2.4" fill="#fff" opacity=".55"/></g></svg></span>
-            <span class="mode-txt"><b>Solo</b><small>1 joueur</small></span>
-          </button>
+          <button type="button" class="btn-panneau btn-mode mode-solo" id="btn-solo"><img src="img/accueil/panneau-solo.webp" alt="" width="800" height="174"><span class="visually-hidden">Solo, 1 joueur</span></button>
         </div>
         <div class="mode-cell">
-          <button type="button" class="btn-mode mode-multi" id="btn-multi">
-            <span class="mode-ico" aria-hidden="true"><svg viewBox="0 0 66 32" focusable="false"><g transform="translate(42 2) scale(.9)"><path d="M3.5 30c0-10 3.5-14 8.5-14s8.5 4 8.5 14z" fill="#f2c230" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="8" r="6" fill="#f2c230" stroke="#3b2a1e" stroke-width="1.8"/><ellipse cx="10" cy="6" rx="1.8" ry="2.4" fill="#fff" opacity=".55"/></g><g transform="translate(28 0) scale(.95)"><path d="M3.5 30c0-10 3.5-14 8.5-14s8.5 4 8.5 14z" fill="#2e9a4a" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="8" r="6" fill="#2e9a4a" stroke="#3b2a1e" stroke-width="1.8"/><ellipse cx="10" cy="6" rx="1.8" ry="2.4" fill="#fff" opacity=".55"/></g><g transform="translate(14 2) scale(.9)"><path d="M3.5 30c0-10 3.5-14 8.5-14s8.5 4 8.5 14z" fill="#2a62c9" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="8" r="6" fill="#2a62c9" stroke="#3b2a1e" stroke-width="1.8"/><ellipse cx="10" cy="6" rx="1.8" ry="2.4" fill="#fff" opacity=".55"/></g><g><path d="M3.5 30c0-10 3.5-14 8.5-14s8.5 4 8.5 14z" fill="#d9332b" stroke="#3b2a1e" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="8" r="6" fill="#d9332b" stroke="#3b2a1e" stroke-width="1.8"/><ellipse cx="10" cy="6" rx="1.8" ry="2.4" fill="#fff" opacity=".55"/></g></svg></span>
-            <span class="mode-txt"><b>Multijoueur</b><small>2 à 4 joueurs</small></span>
-          </button>
+          <button type="button" class="btn-panneau btn-mode mode-multi" id="btn-multi"><img src="img/accueil/panneau-multijoueur.webp" alt="" width="800" height="191"><span class="visually-hidden">Multijoueur, de 2 à 4 joueurs</span></button>
         </div>
       </div>
     </div>
