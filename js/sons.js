@@ -17,6 +17,7 @@
 
   var prefs = lire();
   var ctx = null, gain = null, tampons = {}, chargement = {}, actifs = [];
+  var contenu = {}; // début et fin (s) de la partie audible de chaque son, mesurés au décodage (v11.19)
   var historique = []; // derniers sons / vibrations demandés (utile aux tests)
 
   function lire() {
@@ -63,12 +64,37 @@
     chargement[nom] = true;
     racine.fetch(FICHIERS[nom]).then(function (r) { return r.arrayBuffer(); }).then(function (octets) {
       return new Promise(function (ok, ko) { c.decodeAudioData(octets, ok, ko); });
-    }).then(function (t) { tampons[nom] = t; }).catch(function () { chargement[nom] = false; });
+    }).then(function (t) { tampons[nom] = t; contenu[nom] = mesurer(t); }).catch(function () { chargement[nom] = false; });
   }
 
+  // v11.19 : le son du dé a ~1 s de silence avant le bruit, puis ~2 s de silence après. On mesure où le son est audible
+  // (fenêtres de 20 ms, seuil = 25 % du pic (un léger tic vers 0,5 s est ignoré)) pour pouvoir le caler sur la fin d'une animation.
+  function mesurer(t) {
+    var d = t.getChannelData(0), fen = Math.max(1, Math.round(t.sampleRate * 0.02)), e = [], max = 0, i, k, s, n;
+    for (i = 0; i + fen <= d.length; i += fen) {
+      for (s = 0, k = i; k < i + fen; k++) s += d[k] * d[k];
+      n = Math.sqrt(s / fen); e.push(n); if (n > max) max = n;
+    }
+    var premier = -1, dernier = -1;
+    e.forEach(function (v, j) { if (v > max * 0.25) { if (premier < 0) premier = j; dernier = j; } });
+    if (premier < 0) return { debut: 0, fin: t.duration };
+    return { debut: premier * 0.02, fin: (dernier + 1) * 0.02 };
+  }
+  // Quand lancer un son pour que sa partie audible se termine dans finDansMs : { delai, decalage } en secondes.
+  // Trop court pour attendre : on démarre tout de suite en sautant le silence du début (jamais plus que ce silence).
+  function caler(finDansMs, debut, fin) {
+    var d = finDansMs / 1000 - fin;
+    return d >= 0 ? { delai: d, decalage: 0 } : { delai: 0, decalage: Math.min(-d, debut) };
+  }
+  function pret(nom) { return !!tampons[nom]; }
+
   // Joue un son (de, reussite, rate, etoile) au volume réglé ; sans effet si le volume est à 0 ou si le son n'est pas prêt.
-  function jouer(nom) {
-    historique.push({ son: nom, t: Date.now() }); if (historique.length > 200) historique.shift();
+  // options.finDans (ms) : le son se termine avec l'animation qui finit dans ce délai (le dé tombe à la fin du roulé).
+  function jouer(nom, options) {
+    var trace = { son: nom, t: Date.now() };
+    historique.push(trace); if (historique.length > 200) historique.shift();
+    var fin = options && typeof options.finDans === 'number' ? options.finDans : null;
+    if (fin !== null) trace.finDans = fin;
     if (!prefs.anim) return;
     var c = contexte();
     if (!c || !FICHIERS[nom]) return;
@@ -76,9 +102,11 @@
     if (c.state === 'suspended' && c.resume) { try { c.resume(); } catch (e) { /* tant pis */ } }
     try {
       var s = c.createBufferSource();
+      var plan = fin !== null && contenu[nom] ? caler(fin, contenu[nom].debut, contenu[nom].fin) : { delai: 0, decalage: 0 };
+      trace.delai = plan.delai; trace.decalage = plan.decalage;
       s.buffer = tampons[nom]; s.connect(gain);
       s.onended = function () { var i = actifs.indexOf(s); if (i >= 0) actifs.splice(i, 1); };
-      actifs.push(s); s.start(0);
+      actifs.push(s); s.start(c.currentTime + plan.delai, plan.decalage);
     } catch (e) { /* son impossible : sans importance */ }
   }
 
@@ -108,6 +136,6 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) arreter(); });
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, reveiller, { once: true, passive: true }); });
 
-  racine.Sons = { jouer: jouer, vibrer: vibrer, arreter: arreter, reglages: reglages, regler: regler, volumeVoix: volumeVoix,
+  racine.Sons = { jouer: jouer, vibrer: vibrer, arreter: arreter, pret: pret, caler: caler, contenu: function (n) { return contenu[n]; }, reglages: reglages, regler: regler, volumeVoix: volumeVoix,
     NIVEAUX: NIVEAUX, historique: historique };
 })(this);

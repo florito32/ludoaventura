@@ -758,6 +758,19 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
   font: 800 clamp(1.3rem, 4cqw, 2.6rem)/1 "Rockwell", "Roboto Slab", Georgia, serif; color: #fff;
   text-shadow: 0 2px 0 var(--encre), 0 0 8px var(--encre);
 }
+/* v11.19 : le dé attend le joueur, qui le lance en appuyant dessus puis en glissant le doigt. */
+.de-plateau.attente { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  transform: scale(1.3); animation: de-attend 1.2s ease-in-out infinite; outline-offset: 8px; }
+.de-plateau.attente::before { content: ""; position: absolute; inset: -35%; } /* zone de toucher plus large que le dé */
+.de-plateau.attente.tenu { cursor: grabbing; animation: none; transform: scale(1.5); }
+.de-plateau.attente.tenu .de3d { filter: drop-shadow(0 8px 6px rgb(0 0 0 / .35)); }
+@keyframes de-attend { 50% { transform: scale(1.3) translateY(-12%); } }
+.de-invite { display: none; position: absolute; top: 132%; left: 50%; transform: translateX(-50%); margin: 0; width: max-content;
+  max-width: min(64cqw, 15em); text-align: center; pointer-events: none;
+  font: 800 clamp(.8rem, 2.4cqw, 1.2rem)/1.2 "Rockwell", "Roboto Slab", Georgia, serif; color: #fff;
+  text-shadow: 0 2px 0 var(--encre), 0 0 8px var(--encre); }
+.de-plateau.attente:not(.tenu) .de-invite { display: block; }
+@media (prefers-reduced-motion: reduce) { .de-plateau.attente { animation: none; } }
 .de-plateau.pose .de-gain { animation: monte .8s ease-out; }
 @keyframes monte { from { opacity: 0; transform: translate(-40%, -50%) scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .de-plateau.pose .de-gain { animation: none; } }
