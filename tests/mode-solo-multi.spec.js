@@ -17,7 +17,7 @@ async function pasDeDebordement(page) {
   expect(sw).toBeLessThanOrEqual(cw);
 }
 
-test('écran Solo / Multijoueur : deux boutons seulement, entièrement visibles, « Multijoueur » jamais coupé', async ({ page }) => {
+test('écran Solo / Multijoueur : deux pancartes seulement, entières et nettes', async ({ page }) => {
   await ouvrirMode(page, 1);
   const solo = page.locator('#btn-solo'), multi = page.locator('#btn-multi');
   await expect(solo).toContainText('Solo');
@@ -27,10 +27,15 @@ test('écran Solo / Multijoueur : deux boutons seulement, entièrement visibles,
   await expect(solo).toBeInViewport({ ratio: 1 });
   await expect(multi).toBeInViewport({ ratio: 1 });
   expect(await page.locator('.mode-choix button').count()).toBe(2);
-  // Le mot « Multijoueur » tient sur une ligne, sans dépasser du panneau.
-  const mot = await multi.locator('b').evaluate((b) => { const r = b.getBoundingClientRect(), p = b.closest('button').getBoundingClientRect(); return { h: r.height, ligne: parseFloat(getComputedStyle(b).lineHeight) || r.height, dedans: r.left >= p.left && r.right <= p.right }; });
-  expect(mot.dedans).toBe(true);
-  expect(mot.h).toBeLessThan(mot.ligne * 1.6);
+  // v11.21 : pancartes illustrées (images fournies) : image chargée, entièrement dans son bouton, ni déformée ni coupée.
+  for (const [btn, nom] of [[solo, 'panneau-solo'], [multi, 'panneau-multijoueur']]) {
+    const img = btn.locator('img');
+    await expect(img).toHaveAttribute('src', new RegExp(nom + '\\.webp$'));
+    const m = await img.evaluate((i) => { const r = i.getBoundingClientRect(), p = i.closest('button').getBoundingClientRect(); return { ok: i.complete && i.naturalWidth > 0, dedans: r.left >= p.left - 1 && r.right <= p.right + 1, ratio: r.width / r.height, natif: i.naturalWidth / i.naturalHeight }; });
+    expect(m.ok).toBe(true);
+    expect(m.dedans).toBe(true);
+    expect(Math.abs(m.ratio - m.natif)).toBeLessThan(0.05);
+  }
   await pasDeDebordement(page);
 });
 

@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.22', date: '2026-12-10', changes: [
+    "Écran « Comment veux-tu jouer ? » : les deux pancartes Solo et Multijoueur sont remplacées par tes illustrations (pancarte rouge avec un pion, pancarte bleue avec quatre pions)."
+  ] },
   { v: '11.21', date: '2026-12-10', changes: [
     "Nouveau mini-jeu « Lire l’heure », dans une nouvelle catégorie du même nom, juste après « Quiz ». Un cadran d’horloge (le cadran « Classique » à aiguille des heures bleue) et 10 niveaux : heures pile, demi-heures, quarts d’heure, minutes de 5 en 5, minute exacte, ajouter des minutes, avancer et reculer, durées, heures et minutes, puis expert (heures sur 24 h).",
     "Chaque partie : 10 questions à 4 réponses (une seule bonne). Selon le niveau, les réponses sont des heures écrites, des cadrans ou des durées. La bonne réponse passe en vert, une mauvaise en rouge, avec une courte explication ; 10 étoiles en fin de partie.",

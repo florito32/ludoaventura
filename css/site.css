@@ -3219,9 +3219,10 @@ main { min-height: 0; overflow: hidden; }
 #ecran-minijeux .carte-page.minijeux { flex: 0 1 auto; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 
 /* ---------- Écran Solo / Multijoueur (v11.5, demande du 03/12/2026) ----------
-   Proposition A de la page de test : panneaux de bois, Solo bleu #3ca2e2, Multijoueur vert #2fc175, contour 1 px, ombre 1 px,
-   arrondi 13 px, inclinaison 1,5°, texture 0,6, clous. Texte limité par la largeur du panneau (cqi) : « Multijoueur » ne se coupe jamais. */
+   v11.22 (10/12/2026) : deux pancartes illustrées fournies par l'utilisateur (img/accueil/panneau-solo.webp, panneau-multijoueur.webp),
+   sur le style .btn-panneau de l'accueil. Largeur limitée par la hauteur de l'écran pour que les deux tiennent toujours sans défilement. */
 .mode-corps { display: grid; place-items: center; align-content: center; padding: 8px 12px; }
+<<<<<<< HEAD
 .mode-choix { width: min(100%, 560px); display: grid; gap: clamp(16px, 4vh, 34px); }
 .mode-cell { container-type: inline-size; min-width: 0; }
 .btn-mode {
@@ -3285,3 +3286,7 @@ main { min-height: 0; overflow: hidden; }
 .mjh-retour.faux { color: var(--rouge-texte, #b3261e); }
 .mjh-suite { width: 100%; max-width: 460px; }
 @media (max-height: 700px) { .mjh-cadran { width: min(40vw, 150px); } .mjh-vus.deux .mjh-cadran { width: min(30vw, 120px); } }
+=======
+.mode-choix { width: min(100%, 560px, calc((100vh - 120px) * 2)); display: grid; gap: clamp(14px, 4vh, 30px); }
+.mode-cell { min-width: 0; }
+>>>>>>> c0862ee (v11.19 : pancartes Solo et Multijoueur illustrées (images de l'utilisateur))
