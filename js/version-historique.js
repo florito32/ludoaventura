@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.29', date: '2026-12-10', changes: [
+    "Sécurité : plus aucune adresse e-mail dans le code ; l’historique des versions n’est montré qu’au compte reconnu « auteur » par la base (audit F3)."
+  ] },
   { v: '11.28', date: '2026-12-10', changes: [
     "Sécurité : les noms, identifiants et compteurs de la progression sont vérifiés à la lecture et échappés avant d’être affichés (audit F4)."
   ] },

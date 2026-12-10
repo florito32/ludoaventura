@@ -3,10 +3,13 @@
 const { test, expect } = require('./base');
 const A = require('./aide');
 
-const ADMIN = { access_token: 'x', refresh_token: 'y', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'fborel64@gmail.com' } };
+const ADMIN = { access_token: 'x', refresh_token: 'y', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'auteur@example.com' } };
+// Audit F3 (10/12/2026) : la base (est_admin, imitée ici) reconnaît l'auteur.
+const estAdmin = (page) => page.route('https://qxaaqcivtnhikppwmgdh.supabase.co/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: new URL(route.request().url()).pathname === '/rest/v1/rpc/est_admin' ? 'true' : '[]' }));
 const chevauche = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < b.y + b.height && a.y + a.height > b.y;
 
 test('la version (même pour l’auteur) n’est visible nulle part sauf dans Paramètres › Aide, pas même sur le plateau @smoke', async ({ page }) => {
+  await estAdmin(page);
   await page.addInitScript((s) => { try { localStorage.setItem('ludoaventura-session', JSON.stringify(s)); } catch (e) { /* */ } }, ADMIN);
   await A.lancerPartie(page, { joueurs: 1 });
   await expect(page.locator('#ecran-plateau')).toBeVisible();
