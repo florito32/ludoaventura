@@ -1,0 +1,80 @@
+/* Styles de outils/propositions-bordures.html, sortis de la page pour la CSP (audit M3, 10/12/2026). */
+/* Page de test — épaisseur des bordures (demande du 30/11/2026).
+   A = le jeu actuel (contours 3 px). B = tes réglages en direct. Les scènes reprennent de vrais écrans du jeu.
+   « Copier mes choix » en bas : colle le texte dans la discussion. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--rouge-texte:#a8161b;--jaune:#ffe600;--bleu:#1c3473}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:1px solid var(--encre);border-radius:999px;padding:4px 12px;cursor:pointer;flex:none;min-height:32px}
+.intro{max-width:1240px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.panneau{max-width:1240px;margin:10px auto;padding:12px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px}
+.panneau h2{font-size:1.05rem;margin-bottom:8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button,.onglets button,.action{font:800 .9rem system-ui;background:var(--parchemin);color:var(--encre);border:1px solid var(--encre);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:40px}
+.presets button[aria-pressed=true],.onglets button[aria-pressed=true]{background:var(--encre);color:#fff}
+.action.principal{background:var(--vert);color:#fff;border-color:var(--vert)}
+.curseurs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin-top:12px}
+label.ch{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:700;min-width:0}
+label.ch output{font-weight:400;color:var(--encre-douce)}
+input[type=range]{width:100%;accent-color:var(--vert);min-height:30px}
+select{font:inherit;padding:5px 6px;border:1px solid var(--parchemin-bord);border-radius:8px;background:#fff;color:var(--encre);min-height:38px;max-width:100%}
+.onglets{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.zone{max-width:1240px;margin:0 auto;padding:0 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media (max-width:900px){.zone{grid-template-columns:minmax(0,1fr)}}
+.cote{min-width:0}
+.cote>h2{font-size:1.05rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.pastille{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--encre);color:#fff;font-family:system-ui;flex:none}
+.cadre-ecran{display:flex;justify-content:center;overflow:hidden;border-radius:10px}
+
+/* ---------- La scène : tout dépend des variables --cb, --cc, --ct, --ci, --sep, --ob, --oc, --r ---------- */
+.scene{--trait:var(--encre);width:var(--largeur,360px);max-width:100%;min-height:560px;background:var(--vert);padding:14px;display:flex;flex-direction:column;gap:12px;container-type:inline-size;position:relative}
+.scene .cadre{background:var(--parchemin);border:var(--cc) solid var(--trait);border-radius:calc(var(--r) + 2px);box-shadow:0 var(--oc) 0 var(--sc-c);padding:14px;display:flex;flex-direction:column;gap:10px}
+.scene .cadre.doux{background:#fff}
+.scene h3{font-size:1.25rem}
+.scene p{margin:0;font-size:.95rem}
+.scene .btn{font:800 1rem "Rockwell",Georgia,serif;letter-spacing:.02em;min-height:48px;padding:10px 18px;border-radius:var(--r);border:var(--cb) solid var(--trait);box-shadow:0 var(--ob) 0 var(--sc-b);cursor:pointer;color:var(--encre);background:#fff;transition:transform .06s,box-shadow .06s}
+.scene .btn:active{transform:translateY(calc(var(--ob)*.75));box-shadow:0 calc(var(--ob)*.25) 0 var(--sc-b)}
+.scene .btn.rouge{background:var(--rouge);color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.scene .btn.bleu{background:var(--bleu);color:#fff}
+.scene .btn.jaune{background:var(--jaune)}
+.scene .btn.vert{background:#1f7a3a;color:#fff}
+.scene .btn.faux{color:var(--rouge-texte)}
+.scene .btn.petit{min-height:40px;font-size:.88rem;padding:6px 12px}
+.scene .champ{font:inherit;min-height:44px;padding:6px 10px;background:#fff;border:var(--ci) solid var(--trait);border-radius:calc(var(--r)*.7);color:var(--encre);width:100%}
+.scene .sep{border:0;border-top:var(--sep) dashed var(--parchemin-bord);margin:2px 0;height:0;width:100%}
+.scene .sep.plein{border-top-style:solid}
+.scene .jauge{height:18px;background:#fff;border:var(--ci) solid var(--trait);border-radius:99px;overflow:hidden}
+.scene .jauge span{display:block;height:100%;background:var(--vert)}
+.scene .tuiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.scene .tuile{position:relative;aspect-ratio:1;display:grid;place-items:center;align-content:center;gap:2px;font:800 .8rem system-ui;background:var(--parchemin);border:var(--ct) solid var(--trait);border-radius:var(--r);box-shadow:0 var(--ob) 0 var(--sc-t);text-align:center;padding:4px}
+.scene .tuile .em{font-size:1.8rem;line-height:1}
+.scene .i{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:50%;background:var(--rouge);color:#fff;font:800 .85rem system-ui;display:grid;place-items:center;border:var(--ct) solid var(--trait)}
+.scene .rangee{display:flex;gap:10px;flex-wrap:wrap}
+.scene .rangee>*{flex:1 1 120px}
+.scene .avatar{width:56px;height:56px;border-radius:50%;background:#cfe6f3;border:var(--ct) solid var(--trait);display:grid;place-items:center;font-size:1.8rem;flex:none}
+.scene .ligne{display:flex;align-items:center;gap:12px}
+.scene .mot{font:800 2rem "Rockwell",Georgia,serif;text-align:center;letter-spacing:.12em;padding:8px;background:#fff;border:var(--ci) solid var(--trait);border-radius:calc(var(--r)*.7)}
+.scene .reponses{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.scene .voile{position:absolute;inset:0;background:rgb(0 0 0/.45);display:grid;place-items:center;padding:16px}
+.scene .voile .cadre{width:100%}
+.scene .pied{display:flex;justify-content:space-between;align-items:center;color:#fff;font:700 .8rem system-ui}
+.scene .pied .v{background:#fff;color:var(--encre);border:var(--ci) solid var(--trait);border-radius:99px;padding:2px 10px}
+/* Quand un trait est supprimé (0 px), on garde un léger relief doux pour que les formes restent lisibles */
+.scene.sans-cadre .cadre{box-shadow:0 6px 18px rgb(0 0 0/.28)}
+.scene.sans-tuile .tuile{box-shadow:0 3px 10px rgb(0 0 0/.25)}
+.scene.sans-bouton .btn{box-shadow:0 var(--ob) 0 rgb(0 0 0/.3)}
+.scene.sans-bouton .btn.jaune,.scene.sans-bouton .btn:not(.rouge):not(.bleu):not(.vert){outline:1px solid rgb(0 0 0/.12)}
+
+/* ---------- Bas de page ---------- */
+.choix{max-width:1240px;margin:8px auto 24px;padding:14px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px;display:grid;gap:10px}
+.choix textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--parchemin-bord);border-radius:8px}
+.choix pre{margin:0;white-space:pre-wrap;background:#faf6ea;border:1px dashed var(--parchemin-bord);border-radius:8px;padding:10px;font-size:.85rem;max-height:300px;overflow:auto}
+dialog{border:1px solid var(--encre);border-radius:12px;max-width:min(92vw,520px);padding:16px}
+dialog h2{font-size:1.2rem;margin-bottom:8px}
+dialog ul{margin:4px 0 12px;padding-left:20px}

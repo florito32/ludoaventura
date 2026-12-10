@@ -102,7 +102,7 @@
         var n = jeu.q.paniers[k], g = grille(n), cases = '';
         for (var i = 0; i < n; i++) cases += '<span class="mjp-objet" aria-hidden="true">' + emoji + '</span>';
         h += '<button type="button" class="mjp-panier" data-p="' + k + '" aria-label="' + (k ? 'Panier de droite' : 'Panier de gauche') + ' : ' + n + ' ' + OBJETS[jeu.q.o][1] + '">' +
-          '<span class="mjp-grille" style="--c:' + g.c + ';--l:' + g.l + '">' + cases + '</span></button>';
+          '<span class="mjp-grille" data-css="--c:' + g.c + ';--l:' + g.l + '">' + cases + '</span></button>';
       }
       jeu.aire.innerHTML = h;
     }

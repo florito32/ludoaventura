@@ -1,0 +1,36 @@
+/* Styles de outils/propositions-aventure-themes.html, sortis de la page pour la CSP (audit M3, 10/12/2026). */
+/* Page de test (demande du 30/11/2026) : choisir les thèmes de fond et les teintes de l'« Aventure des multiplications ».
+   Chaque niveau tirera un thème et une teinte au hasard parmi ceux gardés (ex. Chevalier + Rose). « Copier mes choix » en bas. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--jaune:#ffe600}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 10px;cursor:pointer;flex:none}
+.intro,.bloc{max-width:1240px;margin:12px auto 0;padding:0 16px}
+.intro p{margin:0 0 6px;color:var(--encre-douce)}
+.bloc>h2{font-size:1.2rem;margin-bottom:4px}
+.aide{margin:0 0 8px;font-size:.9rem;color:var(--encre-douce)}
+.reglages{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:10px 14px}
+.reglages label{display:flex;align-items:center;gap:8px;font-weight:700;min-height:40px;cursor:pointer}
+.reglages input{width:20px;height:20px;accent-color:var(--vert)}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.carte{background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:8px;display:grid;gap:6px;min-width:0}
+.carte.apercu{border-color:var(--encre);box-shadow:0 3px 0 var(--encre)}
+.carte canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;border:2px solid var(--encre);border-radius:10px;cursor:pointer;background:#cde}
+.carte label{display:flex;align-items:center;gap:8px;font-weight:800;min-height:40px;cursor:pointer}
+.carte input{width:22px;height:22px;accent-color:var(--vert);flex:none}
+textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:2px solid var(--parchemin-bord);border-radius:10px;background:#fff;color:var(--encre)}
+.action{font:800 1rem system-ui;min-height:48px;padding:6px 22px;border-radius:14px;border:2px solid var(--encre);background:#fff;color:var(--encre);cursor:pointer;box-shadow:0 3px 0 var(--encre)}
+.action.principal{background:var(--rouge);color:#fff}
+.action:active{transform:translateY(1px);box-shadow:0 1px 0 var(--encre)}
+.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
+pre#sortie{white-space:pre-wrap;word-break:break-word;background:#fff;border:2px dashed var(--parchemin-bord);border-radius:10px;padding:10px;margin:0 0 24px;font:600 .9rem/1.4 system-ui}
+dialog{border:3px solid var(--encre);border-radius:14px;max-width:min(92vw,460px);background:var(--parchemin);color:var(--encre)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog h2{font-size:1.15rem;margin-bottom:6px}
+dialog ul{margin:0 0 10px;padding-left:18px}
+@media (prefers-reduced-motion:reduce){.carte canvas{scroll-behavior:auto}}

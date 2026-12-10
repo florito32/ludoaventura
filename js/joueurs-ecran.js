@@ -50,7 +50,7 @@
     var s = J.scoreMatiere(j, m.id), n = J.niveauDe(s), arrondi = Math.round(s * 10) / 10;
     return '<div class="jm m-' + m.id + '"><span class="jm-nom" id="mat-' + esc(j.id) + '-' + m.id + '">' + m.nom + '</span>' +
       '<div class="jm-barre" role="meter" aria-labelledby="mat-' + esc(j.id) + '-' + m.id + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + arrondi +
-      '" aria-valuetext="niveau ' + n + ', ' + arrondi + ' sur 100"><i style="width:' + s + '%"></i></div>' +
+      '" aria-valuetext="niveau ' + n + ', ' + arrondi + ' sur 100"><i data-css="width:' + s + '%"></i></div>' +
       '<span class="jm-val">Niv. ' + n + ' · ' + Math.floor(s) + '</span></div>';
   }
   function pluriel(n, un, plusieurs) { return n + ' ' + (n > 1 ? plusieurs : un); }

@@ -93,6 +93,8 @@ test('v5.1 : les points du dé sont noirs, sur le dé FORT comme sur le dé FAIB
     else await page.getByRole('button', { name: 'J’ai compris' }).click(); // « J'ai compris » lance le dé FAIBLE
     const couleurs = await page.locator('#de3d .face i').evaluateAll((p) => [...new Set(p.map((x) => getComputedStyle(x).backgroundColor))]);
     expect(couleurs).toEqual(['rgb(0, 0, 0)']);
+    // Audit M3 : chaque point garde sa place (grid-area recopié par js/styles-en-ligne.js, la CSP refusant style="…").
+    expect(await page.locator('#de3d .face i').evaluateAll((p) => p.length > 0 && p.every((x) => x.style.gridArea !== ''))).toBe(true);
     await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).waitFor();
   }
 });

@@ -2,46 +2,13 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<!-- Audit de sécurité M3 (10/12/2026) : page de test publiée avec le site, même règle que le jeu pour les scripts (fichiers du site seulement).
+     Styles : 'unsafe-inline' gardé ici seulement, car les aperçus réglables écrivent des style="…" calculés ; aucun script ne peut s'en servir. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ludoaventura — Aventure des multiplications : thèmes de fond et teintes</title>
 <link rel="icon" href="data:,">
-<style>
-/* Page de test (demande du 30/11/2026) : choisir les thèmes de fond et les teintes de l'« Aventure des multiplications ».
-   Chaque niveau tirera un thème et une teinte au hasard parmi ceux gardés (ex. Chevalier + Rose). « Copier mes choix » en bas. */
-:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--jaune:#ffe600}
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
-h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
-:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
-header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
-header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
-#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 10px;cursor:pointer;flex:none}
-.intro,.bloc{max-width:1240px;margin:12px auto 0;padding:0 16px}
-.intro p{margin:0 0 6px;color:var(--encre-douce)}
-.bloc>h2{font-size:1.2rem;margin-bottom:4px}
-.aide{margin:0 0 8px;font-size:.9rem;color:var(--encre-douce)}
-.reglages{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:10px 14px}
-.reglages label{display:flex;align-items:center;gap:8px;font-weight:700;min-height:40px;cursor:pointer}
-.reglages input{width:20px;height:20px;accent-color:var(--vert)}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-.carte{background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:8px;display:grid;gap:6px;min-width:0}
-.carte.apercu{border-color:var(--encre);box-shadow:0 3px 0 var(--encre)}
-.carte canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;border:2px solid var(--encre);border-radius:10px;cursor:pointer;background:#cde}
-.carte label{display:flex;align-items:center;gap:8px;font-weight:800;min-height:40px;cursor:pointer}
-.carte input{width:22px;height:22px;accent-color:var(--vert);flex:none}
-textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:2px solid var(--parchemin-bord);border-radius:10px;background:#fff;color:var(--encre)}
-.action{font:800 1rem system-ui;min-height:48px;padding:6px 22px;border-radius:14px;border:2px solid var(--encre);background:#fff;color:var(--encre);cursor:pointer;box-shadow:0 3px 0 var(--encre)}
-.action.principal{background:var(--rouge);color:#fff}
-.action:active{transform:translateY(1px);box-shadow:0 1px 0 var(--encre)}
-.ligne{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0}
-pre#sortie{white-space:pre-wrap;word-break:break-word;background:#fff;border:2px dashed var(--parchemin-bord);border-radius:10px;padding:10px;margin:0 0 24px;font:600 .9rem/1.4 system-ui}
-dialog{border:3px solid var(--encre);border-radius:14px;max-width:min(92vw,460px);background:var(--parchemin);color:var(--encre)}
-dialog::backdrop{background:rgb(0 0 0/.45)}
-dialog h2{font-size:1.15rem;margin-bottom:6px}
-dialog ul{margin:0 0 10px;padding-left:18px}
-@media (prefers-reduced-motion:reduce){.carte canvas{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="propositions-aventure-themes.css">
 </head>
 <body>
 <header class="page">
@@ -88,101 +55,6 @@ dialog ul{margin:0 0 10px;padding-left:18px}
 </dialog>
 
 <script src="../js/mj-aventure-themes.js"></script>
-<script>
-(function () {
-  'use strict';
-  var T = window.MJAventureThemes, W = 400, H = 240, G = 200;
-  var $ = function (id) { return document.getElementById(id); };
-  var themes = T.THEMES, teintes = T.TEINTES;
-  var gardeT = {}, gardeC = {}, apercuTheme = 'chevalier', apercuTeinte = 'bleu', cam = 0, temps = 0, anim = null, derniere = 0;
-  themes.forEach(function (t) { gardeT[t.id] = true; });
-  teintes.forEach(function (t) { gardeC[t.id] = true; });
-  var reduit = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduit) $('animer').checked = false;
-
-  // Construit les cartes (un canvas + une case à cocher chacune).
-  function carte(conteneur, id, nom, garde, surChoix, surCoche) {
-    var d = document.createElement('div'); d.className = 'carte'; d.dataset.id = id;
-    d.innerHTML = '<canvas width="' + W * 2 + '" height="' + H * 2 + '" role="button" tabindex="0" aria-label="Aperçu : ' + nom + '"></canvas>' +
-      '<label><input type="checkbox" checked> ' + nom + '</label>';
-    var cv = d.querySelector('canvas'), cb = d.querySelector('input');
-    cv.addEventListener('click', function () { surChoix(id); });
-    cv.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); surChoix(id); } });
-    cb.addEventListener('change', function () { surCoche(id, cb.checked); });
-    conteneur.appendChild(d);
-    return d;
-  }
-  themes.forEach(function (t) {
-    carte($('themes'), t.id, t.nom, true, function (id) { apercuTheme = id; maj(); }, function (id, v) { gardeT[id] = v; maj(); });
-  });
-  teintes.forEach(function (c) {
-    carte($('teintes'), c.id, c.nom, true, function (id) { apercuTeinte = id; maj(); }, function (id, v) { gardeC[id] = v; maj(); });
-  });
-
-  // Un petit personnage et une caisse pour juger la lisibilité sur le décor.
-  function scene(ctx, p) {
-    ctx.fillStyle = p.terre; ctx.fillRect(0, G, W, H - G);
-    ctx.fillStyle = p.terreFonce; for (var dx = 10; dx < W - 6; dx += 26) ctx.fillRect(dx, G + 22 + (dx % 3) * 5, 5, 4);
-    ctx.fillStyle = p.herbe; ctx.fillRect(0, G, W, 11);
-    ctx.lineWidth = 2.25; ctx.strokeStyle = '#3b2a1e'; ctx.beginPath(); ctx.moveTo(0, G); ctx.lineTo(W, G); ctx.stroke();
-    ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, G + 11); ctx.lineTo(W, G + 11); ctx.stroke();
-    // caisse parchemin
-    ctx.fillStyle = '#f6eedb'; ctx.beginPath(); ctx.rect(250, G - 84, 52, 30); ctx.fill(); ctx.lineWidth = 2.25; ctx.stroke();
-    ctx.fillStyle = '#3b2a1e'; ctx.font = '800 15px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('7×8', 276, G - 68);
-    // personnage
-    var x = 70, y = G - 30;
-    ctx.fillStyle = '#1d2433'; ctx.fillRect(x + 3, y + 24, 6, 6); ctx.fillRect(x + 11, y + 24, 6, 6);
-    ctx.fillStyle = '#2f9e5b'; ctx.beginPath(); ctx.rect(x - 1, y + 10, 22, 15); ctx.fill(); ctx.lineWidth = 1.8; ctx.stroke();
-    ctx.fillStyle = '#f1c9a0'; ctx.beginPath(); ctx.arc(x + 10, y + 7, 8, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = '#e3262a'; ctx.beginPath(); ctx.ellipse(x + 10, y + 2, 10, 5, 0, Math.PI, 0); ctx.fill(); ctx.stroke();
-  }
-  function dessiner(canvas, idTheme, idTeinte) {
-    var ctx = canvas.getContext('2d'), classique = $('classique').checked;
-    ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
-    T.dessinerFond(ctx, W, H, G, cam, idTheme, idTeinte, classique, temps);
-    scene(ctx, T.palette(idTeinte, classique));
-  }
-  function tout() {
-    Array.prototype.forEach.call($('themes').children, function (d) { dessiner(d.querySelector('canvas'), d.dataset.id, apercuTeinte); });
-    Array.prototype.forEach.call($('teintes').children, function (d) { dessiner(d.querySelector('canvas'), apercuTheme, d.dataset.id); });
-  }
-  function nom(liste, id) { return liste.filter(function (x) { return x.id === id; })[0].nom; }
-  function texte() {
-    var kt = themes.filter(function (t) { return gardeT[t.id]; }).map(function (t) { return t.nom; });
-    var kc = teintes.filter(function (t) { return gardeC[t.id]; }).map(function (t) { return t.nom; });
-    var c = $('commentaire').value.trim();
-    return 'Aventure des multiplications — thèmes et teintes\nThèmes gardés (' + kt.length + ') : ' + (kt.join(', ') || 'aucun') +
-      '\nThèmes écartés : ' + (themes.filter(function (t) { return !gardeT[t.id]; }).map(function (t) { return t.nom; }).join(', ') || 'aucun') +
-      '\nTeintes gardées (' + kc.length + ') : ' + (kc.join(', ') || 'aucune') +
-      '\nTeintes écartées : ' + (teintes.filter(function (t) { return !gardeC[t.id]; }).map(function (t) { return t.nom; }).join(', ') || 'aucune') +
-      '\nSol : ' + ($('classique').checked ? 'vert classique' : 'de la couleur de la teinte') + (c ? '\nCommentaire : ' + c : '');
-  }
-  function maj() {
-    Array.prototype.forEach.call($('themes').children, function (d) { d.classList.toggle('apercu', d.dataset.id === apercuTheme); });
-    Array.prototype.forEach.call($('teintes').children, function (d) { d.classList.toggle('apercu', d.dataset.id === apercuTeinte); });
-    $('n-themes').textContent = themes.filter(function (t) { return gardeT[t.id]; }).length;
-    $('n-teintes').textContent = teintes.filter(function (t) { return gardeC[t.id]; }).length;
-    $('nom-apercu-theme').textContent = nom(themes, apercuTheme);
-    $('sortie').textContent = texte();
-    tout();
-  }
-  function boucle(t) {
-    if (!$('animer').checked) { anim = null; return; }
-    var dt = Math.min(50, t - derniere); cam += dt * 0.06; temps += dt / 1000; derniere = t; tout(); anim = requestAnimationFrame(boucle);
-  }
-  function relancer() { if (anim) cancelAnimationFrame(anim); anim = null; derniere = performance.now(); if ($('animer').checked) anim = requestAnimationFrame(boucle); else tout(); }
-  $('animer').addEventListener('change', relancer);
-  $('classique').addEventListener('change', maj);
-  $('commentaire').addEventListener('input', function () { $('sortie').textContent = texte(); });
-  $('copier').addEventListener('click', function () {
-    var txt = texte(), msg = $('copie-msg');
-    function secours() { msg.textContent = 'Sélectionne le texte ci-dessous et copie-le.'; var r = document.createRange(); r.selectNodeContents($('sortie')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); }
-    try { navigator.clipboard.writeText(txt).then(function () { msg.textContent = 'Copié ! Colle-le dans la discussion.'; }, secours); } catch (e) { secours(); }
-  });
-  $('version').addEventListener('click', function () { $('dlg').showModal(); });
-  $('dlg-fermer').addEventListener('click', function () { $('dlg').close(); });
-  maj(); relancer();
-})();
-</script>
+<script src="propositions-aventure-themes.js"></script>
 </body>
 </html>

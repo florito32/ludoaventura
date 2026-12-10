@@ -59,6 +59,7 @@
     var finEchelle = fin_ / taille, arc = R.courbe * largeur;
     var debutVol = R.pop * (N - 1) + R.popDuree + R.pause;
     var NS = 'http://www.w3.org/2000/svg';
+    function styler(el, css) { css.split(';').forEach(function (d) { var k = d.indexOf(':'); if (k > 0) el.style.setProperty(d.slice(0, k), d.slice(k + 1)); }); }
 
     function arrive(x) {
       etat.arrivees++;
@@ -69,8 +70,9 @@
       etat.anims.push(a);
       var e = document.createElement('div');
       e.className = 'envol-eclat';
-      e.style.cssText = 'left:' + (tx - fin_ * 0.6) + 'px;top:' + (ty - fin_ * 0.6) + 'px;width:' + fin_ * 1.2 + 'px;height:' + fin_ * 1.2 + 'px';
       o.couche.appendChild(e); etat.els.push(e);
+      // Audit M3 : propriétés posées une à une (style.cssText est refusé par la CSP stricte du jeu).
+      styler(e, 'left:' + (tx - fin_ * 0.6) + 'px;top:' + (ty - fin_ * 0.6) + 'px;width:' + fin_ * 1.2 + 'px;height:' + fin_ * 1.2 + 'px');
       var b = e.animate([{ transform: 'scale(.3)', opacity: 0.95 }, { transform: 'scale(1.7)', opacity: 0 }], { duration: 420, easing: 'ease-out', fill: 'forwards' });
       b.onfinish = function () { if (e.parentNode) e.parentNode.removeChild(e); };
       etat.anims.push(b);
@@ -83,8 +85,9 @@
       var x = document.createElementNS(NS, 'svg');
       x.setAttribute('class', 'envol-forme'); x.setAttribute('aria-hidden', 'true'); x.setAttribute('viewBox', '0 0 48 48');
       x.innerHTML = '<use href="#' + o.symbole + '"/>';
-      x.style.cssText = 'left:' + (sx - taille / 2) + 'px;top:' + (sy - taille / 2) + 'px;width:' + taille + 'px;height:' + taille + 'px;z-index:' + i;
+      // Audit M3 : forme SVG stylée APRÈS son ajout à la page (Firefox relit le style d'un SVG à l'insertion et le refuserait sous CSP).
       o.couche.appendChild(x); etat.els.push(x);
+      styler(x, 'left:' + (sx - taille / 2) + 'px;top:' + (sy - taille / 2) + 'px;width:' + taille + 'px;height:' + taille + 'px;z-index:' + i);
       // 1. la forme se pose au centre, avec un petit rebond
       etat.anims.push(x.animate([{ transform: 'scale(0)', opacity: 0 }, { transform: 'scale(1.18)', opacity: 1, offset: 0.7 }, { transform: 'scale(1)', opacity: 1 }],
         { duration: R.popDuree, delay: i * R.pop, easing: 'ease-out', fill: 'both' }));
