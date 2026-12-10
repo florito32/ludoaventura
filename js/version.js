@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '11.28';
+  var VERSION = '11.29';
 
   // L'historique (ce qui a changé à chaque version) est dans js/version-historique.js, chargé au premier clic.
 
@@ -31,21 +31,35 @@
     return dialog;
   }
 
-  // v9.5 (17/11/2026) : le numéro de version et l'historique ne sont montrés qu'au compte de l'auteur.
-  // Simple masquage d'affichage (pas une protection : le fichier reste public), lu dans la session
-  // enregistrée par js/compte.js.
-  var ADMIN = 'fborel64@gmail.com';
-  function estAdmin() {
+  // v9.5 (17/11/2026) : le numéro de version cliquable et l'historique ne sont montrés qu'au compte de l'auteur.
+  // Audit de sécurité F3 (10/12/2026, choix de l'utilisateur) : plus d'adresse e-mail dans le code. La base dit si le compte connecté est
+  // « auteur » : fonction est_admin() de Supabase (table admins, outils/supabase/20261210_admins.sql), appelée avec le jeton du joueur ;
+  // la réponse dépend de auth.uid(), que le navigateur ne peut pas choisir. Une session inventée dans le stockage n'a pas de jeton valable :
+  // la base refuse, rien ne s'affiche. Ce n'est qu'un masquage d'affichage : l'historique (js/version-historique.js) reste un fichier public.
+  var verdict = { uid: null, promesse: null };
+  function uidSession() {
     try {
       var s = JSON.parse(localStorage.getItem('ludoaventura-session') || 'null');
-      return !!(s && s.user && String(s.user.email || '').toLowerCase() === ADMIN);
-    } catch (e) { return false; }
+      return (s && s.user && typeof s.user.id === 'string' && s.user.id) || null;
+    } catch (e) { return null; }
+  }
+  // Promesse : vrai si la base confirme le rôle « auteur » du compte connecté. Une seule demande par compte et par ouverture du jeu.
+  function estAdmin() {
+    var uid = uidSession();
+    if (!uid || !window.Compte || !window.Compte.rpc) { verdict = { uid: null, promesse: null }; return Promise.resolve(false); }
+    if (verdict.uid !== uid || !verdict.promesse) {
+      verdict = { uid: uid, promesse: window.Compte.rpc('est_admin', {}).then(function (r) { return r === true; }, function () {
+        verdict.promesse = null; // erreur réseau : on redemandera au prochain rafraîchissement
+        return false;
+      }) };
+    }
+    return verdict.promesse;
   }
 
   var dialog = null;
-  function rafraichir() {
+  function rafraichir() { return estAdmin().then(afficher); }
+  function afficher(admin) {
     var slots = document.querySelectorAll('[data-version]');
-    var admin = estAdmin();
     slots.forEach(function (slot) {
       slot.hidden = !admin;
       // v10.91 : dans Paramètres › Aide, le badge de l'administrateur prend la place du numéro simple (data-remplace = id de ce numéro).

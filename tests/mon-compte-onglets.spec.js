@@ -432,8 +432,10 @@ test('Aide : politique de confidentialité, mentions légales, crédits et versi
 });
 
 test('Aide : le détail de la version (historique) n’apparaît que pour l’administrateur', async ({ page }) => {
-  await preparer(page, { session: { ...SESSION, user: { ...UTILISATEUR, email: 'fborel64@gmail.com' } } });
+  await preparer(page, { session: SESSION });
   await service(page);
+  // Audit F3 (10/12/2026) : c'est la base qui reconnaît l'auteur (est_admin), plus l'adresse e-mail.
+  await page.route(SERVICE + '/rest/v1/rpc/est_admin', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: 'true' }));
   await page.goto('./');
   await page.locator('#btn-parametres').click();
   await page.locator('#onglet-aide').click();

@@ -21,7 +21,7 @@ const chevauche = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < 
 
 test('accueil : ni version, ni pied de page, ni « Didacticiel » ; la pastille de Ludo reste en bas à gauche @smoke', async ({ page }) => {
   // Compte de l'auteur : c'est lui qui voyait la version dans le pied de l'accueil.
-  await accueil(page, { session: { access_token: 'x', refresh_token: 'y', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'fborel64@gmail.com' } } });
+  await accueil(page, { session: { access_token: 'x', refresh_token: 'y', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'auteur@example.com' } } });
   await expect(page.locator('.pied p')).toBeHidden();
   await expect(page.locator('#ecran-accueil .version-badge')).toHaveCount(0);
   expect(await page.locator('footer.pied').evaluate((f) => f.getBoundingClientRect().height)).toBe(0); // plus de bandeau vert en bas
