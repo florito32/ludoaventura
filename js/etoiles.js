@@ -87,11 +87,52 @@
   function recNormal(r) {
     var e = recVide();
     if (r && typeof r === 'object') CHAMPS_REC.forEach(function (k) { if (r[k] !== undefined && r[k] !== null) e[k] = r[k]; });
-    return e;
+    return assainirTresor(e);
   }
   function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
   function num(x) { return typeof x === 'number' && isFinite(x) ? x : 0; }
   function lst(x) { return Array.isArray(x) ? x : []; }
+
+  // ---------- Données remises en forme avant affichage (audit de sécurité F4, 10/12/2026) ----------
+  // Le trésor et les joueurs viennent du stockage de l'appareil ou du compte : leur titulaire peut les modifier à la main. Plusieurs
+  // écrans les insèrent dans le HTML (compteurs, identifiants dans des attributs, clés de dates dans des boutons). On les remet donc dans
+  // leur forme attendue à la lecture : compteurs en nombres, clés (jours, niveaux, défis) et identifiants de joueurs au format connu,
+  // noms sans les signes du HTML (< > & ", déjà refusés à la saisie, js/joueurs.js). Les écrans échappent aussi ce qu'ils affichent.
+  var CLE_SURE = /^[0-9A-Za-z_:.-]{1,40}$/;
+  var ID_JOUEUR = /^[A-Za-z0-9_-]{1,40}$/;
+  // Valeurs d'une table « clé → nombre » : une valeur qui n'est pas un nombre devient 0 (la clé reste : un coffre ouvert le reste) ;
+  // null est gardé là où il a un sens (méga coffre gagné, pas encore ouvert) ; une clé au format inconnu est écartée.
+  function tableNombres(o, nullPermis) {
+    var r = {}, x = obj(o);
+    Object.keys(x).forEach(function (k) {
+      if (!CLE_SURE.test(k)) return;
+      r[k] = x[k] === null && nullPermis ? null : num(x[k]);
+    });
+    return r;
+  }
+  function assainirTresor(e) {
+    e.total = num(e.total);
+    e.gemmes = num(e.gemmes);
+    e.parJour = tableNombres(e.parJour);
+    e.coffresJour = tableNombres(e.coffresJour);
+    e.coffresNiveau = tableNombres(e.coffresNiveau);
+    e.coffresMega = tableNombres(e.coffresMega, true);
+    var d = {}, x = obj(e.defis);
+    Object.keys(x).forEach(function (j) { if (CLE_SURE.test(j)) d[j] = tableNombres(x[j]); });
+    e.defis = d;
+    e.visites = lst(e.visites).filter(function (v) { return typeof v === 'string' && CLE_SURE.test(v); });
+    if (e.simplesDepuis !== null && e.simplesDepuis !== undefined && !(typeof e.simplesDepuis === 'number' && isFinite(e.simplesDepuis))) e.simplesDepuis = 1;
+    return e;
+  }
+  // Joueurs du compte : un joueur à l'identifiant inconnu est écarté (il ne peut venir que d'une modification à la main) ;
+  // nom et personnage redeviennent du texte simple.
+  function assainirJoueurs(l) {
+    return lst(l).filter(function (j) { return j && typeof j === 'object' && typeof j.id === 'string' && ID_JOUEUR.test(j.id); }).map(function (j) {
+      j.nom = String(j.nom == null ? '' : j.nom).replace(/[<>&"]/g, '').slice(0, 40) || 'Joueur';
+      if (typeof j.perso !== 'string' || !CLE_SURE.test(j.perso)) delete j.perso;
+      return j;
+    });
+  }
   function union(a, b) { var r = lst(a).slice(); lst(b).forEach(function (x) { if (r.indexOf(x) < 0) r.push(x); }); return r; }
   // Fusion de deux trésors d'un même joueur (deux appareils, ou migration) : on garde le meilleur des deux, sans rien
   // compter deux fois (le plus grand total, les coffres ouverts d'un côté ou de l'autre…). js/compte.js corrige ensuite
@@ -170,6 +211,8 @@
     try { d = JSON.parse(this.stockage && this.stockage.getItem(CLE) || 'null'); } catch (e) { d = null; }
     var e = vide();
     if (d && d.v === 1) for (var k in e) if (d[k] !== undefined) e[k] = d[k];
+    assainirTresor(e); // audit F4 : compteurs, clés et joueurs remis dans leur forme attendue
+    e.joueurs = assainirJoueurs(e.joueurs);
     if (e.simplesDepuis === null) e.simplesDepuis = niveau(e.total).niveau;
     migrer(e);
     return e;
@@ -439,7 +482,7 @@
   };
 
   var api = {
-    CLE: CLE, recVide: recVide, recNormal: recNormal, fusionnerRec: fusionnerRec, fusionnerFavoris: fusionnerFavoris, COFFRES: COFFRES, SERIE_MEGA: SERIE_MEGA, GEMMES: GEMMES, CHANCE_GEMME: CHANCE_GEMME, Compte: Compte,
+    CLE: CLE, recVide: recVide, assainirTresor: assainirTresor, assainirJoueurs: assainirJoueurs, recNormal: recNormal, fusionnerRec: fusionnerRec, fusionnerFavoris: fusionnerFavoris, COFFRES: COFFRES, SERIE_MEGA: SERIE_MEGA, GEMMES: GEMMES, CHANCE_GEMME: CHANCE_GEMME, Compte: Compte,
     seuil: seuil, pas: pas, niveau: niveau, coffreDuNiveau: coffreDuNiveau, prochainCoffre: prochainCoffre, prochainGrosCoffre: prochainGrosCoffre, jour: jour
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

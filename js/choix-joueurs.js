@@ -57,7 +57,7 @@
         // Une poubelle par joueur dès qu'il y en a plusieurs (mode libre) ; un joueur seul : aucun bouton.
         var poubelle = !opts.fixe && slots.length > 1;
         h += '<div class="cj-ligne joueur-' + coul + (j ? '' : ' vide') + '" data-place="' + i + '">' +
-          (j ? '<img class="cj-avatar" src="' + p.image + '" alt="" width="58" height="58">' : '') +
+          (j ? '<img class="cj-avatar" src="' + esc(p.image) + '" alt="" width="58" height="58">' : '') +
           '<div class="cj-qui"><div class="cj-etiq">Joueur ' + (i + 1) + ' · pion ' + coul + '</div>' +
           (j ? '<div class="cj-nom"' + (e && e.matiere ? ' data-matiere="' + esc(e.matiere) + '"' : '') + '>' + esc(j.nom) + '</div>' + (mat ? '<div class="cj-niv">' + mat + '</div>' : '') : '<div class="cj-niv">Choisis un joueur</div>') + '</div>' +
           // « Changer » n'existe plus : seule une place vide propose « Choisir » (et, en défi ou partie rapide, les places imposées).
@@ -72,8 +72,8 @@
         h += '<div class="cj-choix" role="group" aria-label="Joueurs du compte pour le joueur ' + (ouvert + 1) + '"><p class="cj-titre">Quel joueur du compte ?</p><div class="cj-profils">';
         liste.forEach(function (j) {
           var pris = slots.indexOf(j.id) >= 0 && slots[ouvert] !== j.id, p = perso(j.perso);
-          h += '<button type="button" class="cj-profil" data-choisir="' + j.id + '"' + (pris ? ' disabled' : '') + (slots[ouvert] === j.id ? ' aria-pressed="true"' : '') + '>' +
-            '<img src="' + p.image + '" alt="" width="52" height="52"><span class="cj-pnom">' + esc(j.nom) + '</span>' +
+          h += '<button type="button" class="cj-profil" data-choisir="' + esc(j.id) + '"' + (pris ? ' disabled' : '') + (slots[ouvert] === j.id ? ' aria-pressed="true"' : '') + '>' +
+            '<img src="' + esc(p.image) + '" alt="" width="52" height="52"><span class="cj-pnom">' + esc(j.nom) + '</span>' +
             (pris ? '<small>Déjà dans la partie</small>' : '') + '</button>';
         });
         if (opts.surCreer) h += '<button type="button" class="cj-profil cj-creer" data-creer="1"><span aria-hidden="true">＋</span><small>Créer un joueur</small></button>';

@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.28', date: '2026-12-10', changes: [
+    "Sécurité : les noms, identifiants et compteurs de la progression sont vérifiés à la lecture et échappés avant d’être affichés (audit F4)."
+  ] },
   { v: '11.27', date: '2026-12-10', changes: [
     "Sécurité : la fenêtre « Connecte-toi pour jouer » s’ouvre aussi pour les navigateurs pilotés par un programme (robots), qui en étaient dispensés. Seuls les tests automatiques du jeu l’écartent encore, à leur façon. Rien ne change pour les joueurs."
   ] },
