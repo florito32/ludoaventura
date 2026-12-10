@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: npm ci
-      # Laisse le CDN de GitHub Pages se rafraîchir.
-      - run: sleep 60
+      # Attend que le cache de GitHub Pages serve la version du dépôt (sinon js/maj-auto.js recharge la page pendant les tests).
+      - run: node outils/attendre-mise-en-ligne.js
       - run: npm run test:live
         env: { HOME: /root }
