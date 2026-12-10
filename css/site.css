@@ -1625,7 +1625,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .compte-message.ok { border-color: #1f7a3a; color: #145128; }
 .compte-message.erreur { border-color: var(--rouge-texte); color: var(--rouge-texte); }
 .btn-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; width: 100%; }
-.g-logo { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; border: var(--contour-fin) solid var(--encre); font: 800 1rem/1 system-ui, sans-serif; color: #1a56c4; }
+/* Logo Google (v11.19) : image fournie par l'utilisateur, 18 px, 10 px d'écart avec le texte (choix du 10/12/2026). */
+.g-logo { width: 18px; height: 18px; flex: none; display: block; }
 .compte-ou { margin: 2px 0; display: flex; align-items: center; gap: 10px; color: var(--encre-douce); font-size: .9rem; }
 .compte-ou::before, .compte-ou::after { content: ""; flex: 1; border-top: var(--contour-fin) solid var(--parchemin-bord); }
 .compte-form { display: grid; gap: 6px; }
