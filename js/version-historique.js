@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.20', date: '2026-12-10', changes: [
+    "Création de compte : le bouton « Continuer avec Google » est de retour, en haut du formulaire « Créer mon compte » et dans la carte « Pas encore de compte ? », avec « ou avec ton adresse e-mail » dessous.",
+    "Le vrai logo Google remplace la lettre G, en plus petit (18 px), sur les trois boutons Google."
+  ] },
   { v: '11.19', date: '2026-12-10', changes: [
     "Le dé se lance au doigt : après la réponse, un dé apparaît sur le plateau. Appuie dessus et, sans lever le doigt, fais-le glisser : le dé part dans le sens de ton glissement, roule et s’arrête sur un chiffre. Ensuite, les points sont comptés comme avant.",
     "Plus de lancer automatique. Au clavier : Entrée ou Espace sur le dé.",

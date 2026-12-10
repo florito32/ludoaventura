@@ -100,7 +100,7 @@ test('accueil : boutons « Mon compte » et rouage, écran Paramètres (connexio
   }
   await bouton.click();
   await expect(page.getByRole('heading', { name: 'Paramètres' })).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Continuer avec Google' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Continuer avec Google' }).first()).toBeVisible();
   await expect(page.locator('#compte-email')).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
   const r = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();

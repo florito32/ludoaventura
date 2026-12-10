@@ -473,7 +473,8 @@
 
   $('btn-compte').addEventListener('click', function () { ouvrirVue('compte'); });
   $('btn-parametres').addEventListener('click', function () { ouvrirVue('parametres'); });
-  $('compte-google').addEventListener('click', google);
+  // Le même bouton « Continuer avec Google » sert à se connecter et à créer le compte (v11.19) : Google crée le compte à la 1re connexion.
+  ['compte-google', 'compte-google-carte', 'creation-google'].forEach(function (id) { $(id).addEventListener('click', google); });
   $('compte-form').addEventListener('submit', function (e) { e.preventDefault(); seConnecter(); });
   $('compte-creer').addEventListener('click', function () {
     $('creation-email').value = $('compte-email').value.trim(); // adresse déjà tapée : reprise
