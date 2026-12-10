@@ -1,6 +1,6 @@
 // v11.13 (demande du 03/12/2026) : dans la fenêtre « Qui joue ? », l'écart entre la dernière bulle joueur et « C'est parti »
 // est le même qu'entre « C'est parti » et « Annuler ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 
 test('Qui joue ? : même écart bulle joueur → « C’est parti » et « C’est parti » → « Annuler »', async ({ page }) => {

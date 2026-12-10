@@ -1,6 +1,6 @@
 // v10.93 (demande du 02/12/2026) : la version n'est que dans Paramètres › Aide ; bouton plein écran qui ne passe plus sur les boutons de
 // l'accueil ; mini-jeux sans phrase « 10 étoiles » ; « Qui joue ? » sans « Joueur 1 · pion rouge ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const A = require('./aide');
 
 const ADMIN = { access_token: 'x', refresh_token: 'y', expires_at: Math.floor(Date.now() / 1000) + 3600, user: { id: 'u1', email: 'fborel64@gmail.com' } };

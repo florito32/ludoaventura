@@ -1,6 +1,6 @@
 // Histoire (v7.1, BACKLOG lignes 271 et 275) : matière, niveau, jeux rangés par périodes (l'Antiquité d'abord),
 // contenu propre à chaque niveau, chiffres romains, et le format « Qui suis-je ? » (points sans dé).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const S = require('../js/savoirs.js');
 const H = require('../js/histoire.js');
 const { rapide, versReglages, valider, lancer, ouvrirNeuf, cocher, choisir } = require('./aide');

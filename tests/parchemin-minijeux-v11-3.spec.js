@@ -1,5 +1,5 @@
 // v11.3 (demande du 02/12/2026) : page « Mini-jeux » : le parchemin reste fixe à la taille de l'écran, le contenu défile dedans (pas de déformation).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('mini-jeux : parchemin fixe dans l\'écran, la liste défile à l\'intérieur @smoke', async ({ page }) => {
   await page.goto('./');

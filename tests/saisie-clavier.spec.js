@@ -3,7 +3,7 @@
 // les nombres ont le pavé numérique (v9.0), les lettres le clavier à lettres. Ces tests vérifient que le clavier
 // du téléphone ne s'ouvre plus et que tout tient à l'écran, même en paysage.
 // Le clavier virtuel n'existe pas dans le navigateur de test : on le simule en réduisant la zone visible.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, conjugaison, maths, lancer } = require('./aide');
 
 async function partie(page, reglage) {

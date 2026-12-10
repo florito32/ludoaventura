@@ -1,5 +1,5 @@
 // Aventures : 10 aventures, objectif selon difficulté × joueurs, affichage sur le rouleau.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const A = require('../js/aventures.js');
 const { lancerPartie, versReglages, cocherTout, ouvrirNeuf } = require('./aide');
 

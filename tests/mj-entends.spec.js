@@ -1,7 +1,7 @@
 // Mini-jeu « J’entends le chiffre » (v10.83, demande du 30/11/2026, backlog ligne 579) : js/mj-entends.js.
 // La voix dit « Touche le sept. » (Voix.lire, simulée ici), réponse au pavé de 1 à 10 ; 1 point par bonne réponse, 3 cœurs, une minute ; record dans la table
 // commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu = null) {

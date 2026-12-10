@@ -3,7 +3,7 @@
 //  - étoiles gagnées : un son toutes les 0,1 s avec de petites vibrations ;
 //  - Paramètres › Sons : volume de l'animation, volume de la voix, vibration à 4 niveaux (gardés sur l'appareil) ;
 //  - tout s'arrête quand le joueur quitte l'écran en cours.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, lancerPartie, lancerLeDe } = require('./aide');
 
 const ETAT = (total) => JSON.stringify({ v: 1, total, journal: [], parJour: {}, coffresJour: {}, coffresNiveau: {}, defis: {}, parties: [] });

@@ -1,5 +1,5 @@
 // Repro : défi solo réussi sans rien quitter → ne doit jamais afficher « Tu as quitté ce défi ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, lancerLeDe, lancerDefiJour } = require('./aide');
 
 async function gagner(page) {

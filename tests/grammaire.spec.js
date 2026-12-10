@@ -1,6 +1,6 @@
 // Grammaire (v6.54, demande de l'utilisateur du 12/11/2026, backlog lignes 258 à 267).
 // Français → Grammaire : un niveau (Facile à Expert) et des petits jeux cochés, un tiré au hasard à chaque carte.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const G = require('../js/grammaire.js');
 const Q = require('../js/questions.js');
 const D = require('../js/defis.js');

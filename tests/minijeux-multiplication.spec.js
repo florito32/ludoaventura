@@ -1,6 +1,6 @@
 // Mini-jeux « Course aux étoiles » et « Aventure des multiplications » (v10.44, demande du 24/11/2026) : repris du dépôt
 // florito32/minijeux, dans la charte d'Aventura. Chaque partie terminée (gagnée ou perdue) rapporte 10 étoiles, sans toucher à la progression.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function accueil(page) {

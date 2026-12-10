@@ -3,7 +3,7 @@
 // v10.30 (backlog ligne 453) : plus de compteur sur l'accueil ; les étoiles volent vers le bouton « Mon compte ».
 // Les coffres s'ouvrent dans la carte du joueur : plus d'envol vers l'accueil après un coffre.
 // Durée : 1 seconde pour 10 étoiles. « Rejouer » : pas d'animation, les étoiles sont déjà dans le compte.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, lancerPartie, lancerLeDe } = require('./aide');
 
 const ETAT = (total) => JSON.stringify({ v: 1, total, journal: [], parJour: {}, coffresJour: {}, coffresNiveau: {}, defis: {}, parties: [] });

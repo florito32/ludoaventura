@@ -1,5 +1,5 @@
 // Dés : faces conformes aux règles, lancer à l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const Des = require('../js/des.js');
 const { repondre, lancerPartie, rapide, lancerLeDe } = require('./aide');
 

@@ -4,7 +4,7 @@
 //  - Orthographe « Voyelles » / « Consonnes » : « Écouter » et « Voir le mot » l'un sous l'autre poussaient le clavier vers le bas ;
 //  - Géographie « Carte du monde » (quiz) : une réponse longue (« République démocratique du Congo ») sur 3 lignes.
 // Ici, chaque fois : l'encadré du tour ne défile pas et aucun bouton de la carte ne sort de l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, lancerDefiJour, versReglages, cocherJoueur, lancer } = require('./aide');
 
 const TAILLES = [[844, 390], [667, 375], [480, 480]];

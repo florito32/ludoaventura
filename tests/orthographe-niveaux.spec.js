@@ -2,7 +2,7 @@
 // Choix de l'utilisateur : Facile = séries 1 et 2 du fichier des cartes, Moyen = série 3,
 // Difficile = série 4 et Expert = série 5 (nouveaux mots, outils/mots_niveaux.py).
 // Le niveau se choisit sur l'écran de la matière, tout de suite sous « Orthographe / Conjugaison ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, ouvrirNeuf, cocher, choisir } = require('./aide');
 const C = require('../js/cartes.js');
 const D = require('../js/defis.js');

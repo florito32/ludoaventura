@@ -3,7 +3,7 @@
 // Choix de l'utilisateur : touches comme le pavé, MAJUSCULES, 6 par ligne, au moins 18 lettres (réponse + au moins
 // 5 pièges) dans l'ordre alphabétique, une case par signe (espace, tiret, apostrophe compris), é è ê, - et ’,
 // ⌫, « Tout effacer », espace, Valider.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const CL = require('../js/clavier-lettres.js');
 const S = require('../js/savoirs.js');
 require('../js/geographie.js');

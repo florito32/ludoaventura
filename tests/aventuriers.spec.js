@@ -1,6 +1,6 @@
 // Aventuriers et choix des joueurs (v10.27) : 10 portraits ; la préparation choisit parmi les joueurs du compte
 // (étape 1 « Qui joue ? », proposition A) ; le personnage vient du profil du joueur.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const P = require('../js/aventuriers.js');
 const { cocherTout, valider, creerJoueurs, versReglages, personnaliser } = require('./aide');
 

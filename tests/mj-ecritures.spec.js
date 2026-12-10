@@ -1,7 +1,7 @@
 // Mini-jeu « Un son, des écritures » (v10.90, demande du 30/11/2026, backlog ligne 579) : js/mj-ecritures.js.
 // La voix dit « Touche une façon d’écrire le son. in. Comme dans lapin. » (Voix.lire, simulée ici), réponse parmi 4 écritures ; 1 point par bonne réponse, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 const SONS = [{ son: 'in', ex: 'lapin', e: ['in', 'ain', 'ein', 'im', 'un'] }, { son: 'an', ex: 'maman', e: ['an', 'en', 'am', 'em'] }, { son: 'o', ex: 'vélo', e: ['o', 'au', 'eau'] },
   { son: 'è', ex: 'fraise', e: ['è', 'ai', 'ei', 'ê'] }, { son: 'é', ex: 'bébé', e: ['é', 'er', 'ez'] }, { son: 'on', ex: 'ballon', e: ['on', 'om'] }];

@@ -1,7 +1,7 @@
 // Mini-jeu « Les bulles » (v10.66, demande du 30/11/2026, backlog ligne 584) : js/mj-bulles.js.
 // 10 bulles à éclater dans l'ordre (du plus petit chiffre au plus grand), vagues successives ; v10.70 : 10 niveaux au choix (1 à 10, 1 à 20 … 1 à 100), le même à chaque vague,
 // 1 point par bulle, 3 cœurs, une minute, record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 // duree / compte / pauseVague : raccourcis des tests (window.AVENTURA_BULLES).

@@ -1,7 +1,7 @@
 // Mode « Mini-jeux » (v10.41, demande du 24/11/2026) : l'accueil propose « Mini-jeux » (à la place de Baby jeux, après Partie
 // rapide solo) ; le joueur choisit un mini-jeu, son profil (« Qui joue ? »), joue, et gagne 10 étoiles par partie terminée,
 // sans plateau, sans pion, sans matière ni progression.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function accueil(page) {

@@ -1,6 +1,6 @@
 // Étape 3 : les écrans de réglages remplissent la place (v6.4, lignes 81 à 85 du backlog) :
 // choix centrés, grands, rangés en lignes régulières, sans défiler ni laisser l'écran presque vide.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, maths, orthographe, matiere, conjugaison, cocher, valider } = require('./aide');
 
 // Boîtes (x, y, largeur, hauteur) des choix visibles d'un groupe.

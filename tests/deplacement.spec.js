@@ -1,5 +1,5 @@
 // Déplacement des personnages : ils suivent la route d'une croix à l'autre (pas en ligne droite), en 1,5 s.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, lancerPartie, attendreJoueur, lancerLeDe } = require('./aide');
 
 // Distance (en % de la largeur du plateau) d'un point à une ligne brisée.

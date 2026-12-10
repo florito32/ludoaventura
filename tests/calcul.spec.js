@@ -1,6 +1,6 @@
 // Mathématiques (v5.7) : matière choisie à l'étape 3, signes, nombres 1 à 10, niveau = nombre de signes,
 // formule à la pioche, réponse écrite par le joueur et corrigée par le jeu, puis dé automatique.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const K = require('../js/calcul.js');
 const { rapide, versReglages, valider, maths, cocherJoueur, lancer, lancerLeDe, ouvrirNeuf, cocher, choisir, personnaliser } = require('./aide');
 

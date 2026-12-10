@@ -4,7 +4,7 @@
 // Pour chaque taille d'écran (petit téléphone → ordinateur) : la page ne défile pas, aucun cadre visible ne défile, rien n'est coupé
 // et aucun bouton ne sort de l'écran, dans les mini-jeux, la préparation et une question « Attrape la lettre ».
 // Seules « Mon compte » et « Mes coffres » (pages longues) gardent un défilement DANS leur cadre (choix de l'utilisateur, 30/11/2026).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue, personnaliser, babyMatiere, valider } = require('./aide');
 
 const TAILLES = [[360, 640], [390, 664], [390, 844], [412, 915], [320, 568], [480, 480], [844, 390], [667, 375], [768, 1024], [1366, 800]];

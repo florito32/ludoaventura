@@ -1,7 +1,7 @@
 // v10.36 (demande du 24/11/2026, backlog lignes 475 à 479) : à l'étape 1 de la préparation, chaque joueur a 2 boutons,
 // « Suivre ma progression » (seulement la matière) et « Personnaliser » (matière, niveau 1 à 10, réglages) ; le bouton
 // « Choisir l'aventure » n'apparaît en bas que lorsque tous les joueurs ont fini de se préparer.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, ouvrirNeuf, creerJoueurs, personnaliser, suivreMaProgression, valider, cocher } = require('./aide');
 
 const ETAT = {

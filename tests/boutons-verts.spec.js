@@ -1,5 +1,5 @@
 // Demande du 03/12/2026 : boutons de validation verts (#418320, contraste ≥ 4,5:1 avec le texte blanc) et centrés.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages } = require('./aide');
 
 test('boutons de validation : verts et centrés, sans débordement', async ({ page }) => {

@@ -1,5 +1,5 @@
 // Référencement : balises essentielles présentes et cohérentes.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('balises SEO présentes @smoke', async ({ page }) => {
   await page.goto('./');

@@ -1,6 +1,6 @@
 // Questions d'histoire et de géographie écrites en vraies phrases (demande du 17/11/2026, BACKLOG) :
 // jamais de deux-points dans une question, plus de « Lequel va avec : « … » ? », articles accordés.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const S = require('../js/savoirs.js');
 const A = require('../js/articles.js');
 require('../js/geographie.js');

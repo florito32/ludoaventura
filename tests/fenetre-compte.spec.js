@@ -1,7 +1,7 @@
 // Fenêtre de connexion au lancement (v10.3, demande du 17/11/2026, backlog ligne 405).
 // Tant que le joueur n'est pas connecté, une fenêtre centrée propose « Se connecter », « Créer un compte »
 // (v10.58 : plus de « Jouer en invité »), à chaque ouverture du jeu ; elle ne se ferme pas avec Échap. Le service Supabase est imité (aucun appel réel).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const AxeBuilder = require('@axe-core/playwright').default;
 
 const SERVICE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';

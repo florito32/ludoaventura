@@ -1,5 +1,5 @@
 // v10.39 (demande du 24/11/2026, règle 1) : fenêtre de 5 niveaux autour du niveau du profil, logique seule.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const F = require('../js/progression-fenetre.js');
 
 test.describe('fenêtre de « Suivre ma progression »', () => {

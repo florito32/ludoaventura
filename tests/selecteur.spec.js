@@ -2,7 +2,7 @@
 // personnalisée tient sur UN seul écran : « Ma matière », « Et plus précisément », « Mon niveau » (étoiles), puis « Valider ».
 // Les cases rondes et leur logique (js/plateau.js) ne changent pas ; js/selecteur.js ne fait que l'affichage (boutons illustrés, étoiles).
 // (Remplace les tests des onglets et bandeaux déroulants de la v10.13.)
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, cocher, choisir, creerJoueurs } = require('./aide');
 
 // Rien ne déborde de l'écran ni de la zone des réglages.

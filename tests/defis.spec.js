@@ -1,5 +1,5 @@
 // Défis du jour (v6.37, demande du 10/11/2026, backlog lignes 166 à 168).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const D = require('../js/defis.js');
 const A = require('../js/aventures.js');
 const { rapide, lancerLeDe, quiJoue, creerJoueurs, lancerDefiJour } = require('./aide');

@@ -3,7 +3,7 @@
 // e-mail, modifiable dans « Mon compte » ; pseudo automatique (compte Google) proposé à la prochaine ouverture du jeu.
 // Le service Supabase est imité (page.route) : aucun appel réseau réel. Les règles de la base (unicité, pseudo automatique,
 // classements) sont testées dans la base elle-même (voir la pull request).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const AxeBuilder = require('@axe-core/playwright').default;
 const C = require('../js/compte.js');
 

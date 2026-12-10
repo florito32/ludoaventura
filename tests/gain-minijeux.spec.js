@@ -1,7 +1,7 @@
 // v10.62 (demande du 26/11/2026) : quand on finit un mini-jeu et qu'on revient à l'accueil, l'animation des étoiles gagnées
 // (« ⭐ +10 étoiles » au centre, étoiles qui volent vers « Mon compte ») se joue, avec le son d'étoile et les vibrations
 // (js/recompenses.js → animerGain, js/sons.js). Plusieurs parties de suite = un seul envol du cumul.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 // Imite le vibreur (le navigateur de test n'en a pas) et garde chaque appel.

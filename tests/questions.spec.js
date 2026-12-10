@@ -1,5 +1,5 @@
 // Types de questions : épeler, nombre de lettres, syllabes, consonnes, voyelles, première lettre, lettres muettes, réécrire.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const Q = require('../js/questions.js');
 const C = require('../js/cartes.js');
 const { rapide, lancerLeDe, versReglages, cocherJoueur, lancer } = require('./aide');

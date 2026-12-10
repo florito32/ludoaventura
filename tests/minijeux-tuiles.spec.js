@@ -2,7 +2,7 @@
 // Une tuile = l'icône et le nom, rien d'autre ; la pastille « i » (ronde, fond rouge, « i » blanc) ouvre une fenêtre avec le nom du jeu,
 // son explication et une capture d'écran de la partie (img/minijeux/<id>.webp) ; la fenêtre se ferme (Fermer, Échap, clic à côté).
 // Vaut pour tous les jeux de Minijeux.JEUX, y compris ceux qui viendront.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function liste(page) {

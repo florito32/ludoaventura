@@ -1,6 +1,6 @@
 // v7.0 (demande du 04/11/2026) : en orthographe, nombre de lettres, nombre de syllabes, consonnes,
 // voyelles et lettres muettes s'écrivent ; le jeu corrige. « Réécrire le mot » s'écrit (dictée, v6.31) ; « Épeler à l'oral » n'existe plus (v6.38).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const Q = require('../js/questions.js');
 const C = require('../js/cartes.js');
 const { rapide, lancerLeDe, versReglages, cocherJoueur, lancer, grammaire } = require('./aide');

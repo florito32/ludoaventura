@@ -1,6 +1,6 @@
 // Mini-jeux : bandes de fond des catégories (v11.x, demande du 03/12/2026, choix de l'utilisateur sur la page de test) :
 // bandes impaires vert #3f7a46 à 25 %, paires ocre #b5651d à 22 % ; la liste ne déborde pas de l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 
 test('Mini-jeux : bandes plus marquées (vert 25 %, ocre 22 %) en alternance', async ({ page }) => {

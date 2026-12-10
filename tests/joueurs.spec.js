@@ -1,7 +1,7 @@
 // Joueurs d'un compte (v10.26, demande du 23/11/2026, backlog lignes 438 à 449).
 // Règles : sous-matière sur 100, matière = moyenne, niveau par tranches de 10 (0-9 → 1 … 100 → 10), tout le monde part à 0.
 // Vue « Mon compte » : proposition A (une colonne de cartes, jauges en barre). Le service Supabase est imité (aucun appel réel).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const AxeBuilder = require('@axe-core/playwright').default;
 const J = require('../js/joueurs.js');
 const C = require('../js/compte.js');

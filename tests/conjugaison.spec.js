@@ -1,6 +1,6 @@
 // Conjugaison (v5.8) : Français → Conjugaison, temps rangés par mode, groupes, niveau ;
 // carte = pronom + verbe + temps, réponse écrite et corrigée ; si faux : « ? » (tableau) et « J'ai compris ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const V = require('../js/conjugaison.js');
 const { rapide, versReglages, valider, conjugaison, matiere, lancer, lancerLeDe, cocher, choisir } = require('./aide');
 

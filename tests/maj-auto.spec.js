@@ -2,7 +2,7 @@
 //  - version en ligne identique : aucun rechargement ;
 //  - version en ligne plus récente : un seul rechargement (jamais de boucle) ;
 //  - vérification impossible au lancement : elle est refaite à la première interaction.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const enLigne = (v) => (route) => route.fulfill({ contentType: 'application/javascript', body: "var VERSION = '" + v + "';" });
 

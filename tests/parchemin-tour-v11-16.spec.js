@@ -2,7 +2,7 @@
 //  - plus de bulle rectangulaire aux coins arrondis, plus de liseré de couleur, plus d'ombre rectangulaire ;
 //  - le parchemin est un cadre « border-image » (comme les autres grandes surfaces), sur téléphone, carré, tablette et ordinateur ;
 //  - rien ne dépasse de l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, maths, lancer } = require('./aide');
 
 test('Tour de jeu : parchemin aux bords irréguliers, sans bulle arrondie ni liseré, sans débordement @smoke', async ({ page }) => {

@@ -1,7 +1,7 @@
 // Mini-jeu « Les syllabes » (v10.89, demande du 30/11/2026, backlog ligne 579) : js/mj-syllabes.js.
 // La voix dit « Touche la syllabe. ba. ba. » (Voix.lire, simulée ici), réponse parmi 4 syllabes ; 1 point par bonne réponse, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 const SYLL = [...'bdflmnprstv'].flatMap((c) => [...'aiou'].map((v) => c + v));
 

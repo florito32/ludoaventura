@@ -1,6 +1,6 @@
 // Histoire et Géographie, écran des jeux (v10.13, demande du 18/11/2026) : présenté comme les temps de la conjugaison,
 // une colonne (un cadre) par famille, tout visible sans défiler. Noms entiers sur une ligne, rien ne dépasse en largeur.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, ouvrirNeuf, cocher } = require('./aide');
 
 async function versJeux(page, matiere) {

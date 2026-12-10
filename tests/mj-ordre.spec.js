@@ -1,7 +1,7 @@
 // Mini-jeu « Du plus petit au plus grand » (demande du 30/11/2026, backlog ligne 579) : js/mj-ordre.js.
 // 4 chiffres différents (1 à 10) en désordre à toucher du plus petit au plus grand ; 1 point par suite rangée, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu = null) {

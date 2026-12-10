@@ -1,6 +1,6 @@
 // Page de test « Bandes des mini-jeux » (demande du 03/12/2026) : outils/propositions-bandes-minijeux.html.
 // Elle doit s'ouvrir sans erreur, ne jamais déborder de l'écran (4 formats), régler couleur et opacité de chaque bande, copier les choix.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 async function sansDebordement(page) {
   const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

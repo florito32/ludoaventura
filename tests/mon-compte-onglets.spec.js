@@ -1,7 +1,7 @@
 // « Mon compte » et « Paramètres » (v10.32, demande du 23/11/2026, backlog lignes 459 à 465 ; scindés en v10.58, demande du 26/11/2026) :
 // « Mon compte » = Profil et joueurs ; « Paramètres » (le rouage) = Connexion | Sons | RGPD | Aide | Contact (Sons : v10.61).
 // Le service Supabase est imité (aucun appel réel).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const J = require('../js/joueurs.js');
 const C = require('../js/compte.js');
 

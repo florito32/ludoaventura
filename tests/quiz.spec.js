@@ -2,7 +2,7 @@
 // v10.91 (demande du 02/12/2026) : un quiz par thème (tuiles du mode Mini-jeux) ; la préparation ne demande que le niveau.
 // Niveau 1 à 10 ; 10 questions (niveaux 1 à 5) ou 15 (niveaux 6 à 10) ; 4 réponses dont une bonne ;
 // 15 s par question ; vert / rouge, pause de 3 s, page qui se tourne ; score ; enregistrement Supabase et phrase de félicitations.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, { pause = 40, duree = null, reduit = true } = {}) {

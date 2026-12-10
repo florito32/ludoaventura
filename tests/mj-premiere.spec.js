@@ -1,7 +1,7 @@
 // Mini-jeu « La première lettre » (v10.86, demande du 30/11/2026, backlog ligne 579) : js/mj-premiere.js.
 // Une image (Baby.MOTS) et la voix « Par quelle lettre commence le mot banane ? » (Voix.lire, simulée ici), réponse parmi 4 lettres ; 1 point par bonne réponse, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 

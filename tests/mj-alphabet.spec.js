@@ -1,7 +1,7 @@
 // Mini-jeu « Alphabet dans l'ordre » (v10.72, demande du 30/11/2026, backlog ligne 595) : js/mj-alphabet.js.
 // Mêmes règles que « Les bulles » : 10 bulles-lettres à éclater dans l'ordre alphabétique (tout l'alphabet), vagues, 1 point par bulle, 3 cœurs,
 // une minute ; écriture au choix à la préparation ; record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, cfg = { duree: 60, compte: 0, pauseVague: 0 }, avantJeu = null) {

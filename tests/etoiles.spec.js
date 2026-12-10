@@ -1,5 +1,5 @@
 // Étoiles, niveaux et coffres (v6.36, demande du 10/11/2026, backlog lignes 164 à 173).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const E = require('../js/etoiles.js');
 const { repondre, lancerPartie, lancerLeDe, rapide, ouvrirNeuf, mesEtoiles, coffresJoueur, carteJoueur, creerJoueurs } = require('./aide');
 

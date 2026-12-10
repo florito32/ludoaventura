@@ -1,6 +1,6 @@
 // Mentions légales (LCEN) : depuis la v10.32 (demande du 23/11/2026), le lien et les crédits ne sont plus dans le pied de page de
 // l'accueil : ils sont dans « Mon compte » › « Aide et mentions légales » (voir aussi tests/mon-compte-onglets.spec.js).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 async function ouvrirAide(page) {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });

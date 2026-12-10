@@ -1,6 +1,6 @@
 // Compte en ligne et sauvegarde de la progression (v9.4, backlog lignes 346 à 349).
 // Le service Supabase est imité (page.route) : aucun appel réseau réel pendant les tests.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const AxeBuilder = require('@axe-core/playwright').default;
 const C = require('../js/compte.js');
 

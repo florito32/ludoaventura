@@ -1,6 +1,6 @@
 // Charte v10.64 (demande du 30/11/2026, backlog lignes 574 à 576) : bordures « très fin » et boutons Bois / Relief doux dans tout le jeu.
 // Les épaisseurs viennent des variables de css/site.css (--contour, --contour-fin, --ombre, --bouton-trait) ; rien ne doit déborder.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 
 test('Charte : variables fines, boutons bois et relief doux, mini-jeux sans débordement', async ({ page }) => {

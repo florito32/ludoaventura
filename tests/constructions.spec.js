@@ -1,5 +1,5 @@
 // Construction de l'aventure : elle avance avec les points et est complète à l'objectif.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const K = require('../js/constructions.js');
 const A = require('../js/aventures.js');
 const { repondre, lancerPartie, lancerLeDe } = require('./aide');

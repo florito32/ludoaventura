@@ -2,7 +2,7 @@
 // Une ligne par catégorie (un jeu peut être dans plusieurs) ; téléphone : la ligne défile de droite à gauche, tablette et ordinateur :
 // elle passe à la ligne ; étoile en haut à gauche de la tuile (comme le « i » en haut à droite) → la ligne « Favoris » en premier ;
 // recherche par début de nom, de thème ou de mot-clé.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 
 async function liste(page) {

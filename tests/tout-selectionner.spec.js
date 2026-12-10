@@ -1,5 +1,5 @@
 // « Tout sélectionner » des packs et des questions d'orthographe (v6.27, demande du 09/11/2026).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, orthographe, valider } = require('./aide');
 
 test('orthographe : « Tout sélectionner » coche tous les packs puis toutes les questions, et redevient « Tout désélectionner » @smoke', async ({ page }) => {

@@ -1,5 +1,5 @@
 // Corrections d'affichage du plateau (demandes du 02/11/2026).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerPartie } = require('./aide');
 
 test('les points cumulés sont écrits une seule fois, en rouge (pas d\'ombre décalée)', async ({ page }) => {

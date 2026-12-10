@@ -1,5 +1,5 @@
 // Difficulté « progression » de l'Histoire et de la Géographie, de 1 à 100 (demande du 23/11/2026) : logique seule, aucun écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const fs = require('fs');
 const path = require('path');
 const P = require('../js/progression-savoirs.js');

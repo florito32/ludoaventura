@@ -1,5 +1,5 @@
 // Partie rapide (v6.43, backlog lignes 202 à 205) ; solo, niveau, aventure du niveau, fin « Recommencer » / « Accueil » (v6.45, lignes 207 à 215).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const R = require('../js/rapide.js');
 const K = require('../js/calcul.js');
 const V = require('../js/conjugaison.js');

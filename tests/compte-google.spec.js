@@ -1,6 +1,6 @@
 // Bouton « Continuer avec Google » à la création du compte (v11.19, backlog ligne 698, demande du 10/12/2026).
 // Le service Supabase est imité (page.route) : aucun appel réseau réel.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const SERVICE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';
 
