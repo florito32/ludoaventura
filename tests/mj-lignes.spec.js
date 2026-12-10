@@ -18,10 +18,10 @@ const ligne = (page, cat) => page.locator('.mj-ligne[data-cat="' + cat + '"]');
 const noms = (page, cat) => ligne(page, cat).locator('.minijeu-nom').allTextContents();
 const estTelephone = (page) => page.evaluate(() => matchMedia('(max-width: 600px), (max-height: 520px) and (orientation: landscape)').matches);
 
-test('Liste : 11 lignes dans l’ordre validé, un jeu peut figurer dans plusieurs lignes @smoke', async ({ page }) => {
+test('Liste : 12 lignes dans l’ordre validé (« Lire l’heure » juste après « Quiz », v11.19), un jeu peut figurer dans plusieurs lignes @smoke', async ({ page }) => {
   await liste(page);
   const titres = await page.locator('.mj-ligne-titre').allTextContents();
-  expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
+  expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Lire l’heure', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
   await expect(page.locator('.mj-ligne[data-cat="favoris"]')).toHaveCount(0); // pas de favori : pas de ligne
   expect(await noms(page, 'lettres')).toEqual(['La fabrique à mots', 'Chasse aux lettres', 'Alphabet dans l’ordre', 'La lettre qui manque', 'J’entends la lettre', 'La première lettre', 'Grandes et petites', 'Voyelle ou consonne', 'Les syllabes', 'Un son, des écritures']);
   expect(await ligne(page, 'chiffres').locator('.minijeu-carte').count()).toBe(10);
@@ -38,6 +38,7 @@ test('Liste : 11 lignes dans l’ordre validé, un jeu peut figurer dans plusieu
   expect(quiz).toHaveLength(12);
   expect(quiz).toContain('Quiz Renaissance');
   expect(quiz).toContain('Quiz Géo France');
+  expect(await noms(page, 'heure')).toEqual(['Lire l’heure']); // v11.19 : une catégorie à elle, avec un seul jeu
 });
 
 test('Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne @smoke', async ({ page }) => {

@@ -14,6 +14,7 @@
 // l'écran) avec, à côté, une pastille « i » rouge qui ouvre une fenêtre : nom du jeu, explication (champ « aide ») et capture d'écran
 // de la partie (img/minijeux/<id>.webp, faite par outils/captures_minijeux.py). Ça vaut pour tous les jeux de JEUX, y compris les futurs.
 // v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec étoile « favori » et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
+// v11.19 (10/12/2026) : « Lire l'heure » (js/mj-heures.js), seul jeu de la nouvelle catégorie « Lire l'heure ».
 // Pour en ajouter un : une ligne dans JEUX (avec « cats » et « mots ») (+ sa capture : python3 outils/captures_minijeux.py <id>), et soit sa fonction de départ dans DEPARTS (elle rend { carte, titre… }), soit un champ
 // « module » : un script qui expose window.X.monter(hote, { fini(gagne, ligneHtml) }) et rend { detruire() }.
 (function () {
@@ -47,7 +48,9 @@
     { id: 'grandes', nom: 'Grandes et petites', icone: '🔗', cats: ['lettres', 'minute', 'relier'], mots: 'majuscules minuscules relier lettres', module: 'MJGrandes', aide: 'Touche une MAJUSCULE, puis la minuscule qui lui correspond : A et a, B et b… 1 minute, 3 cœurs.' },
     { id: 'voyelle', nom: 'Voyelle ou consonne', icone: '🅰️', cats: ['lettres', 'minute'], mots: 'voyelles consonnes lettres grammaire', module: 'MJVoyelle', aide: 'Une lettre s’affiche : est-ce une voyelle (A, E, I, O, U) ou une consonne ? Touche le bon bouton. 1 minute, 3 cœurs.' },
     { id: 'syllabes', nom: 'Les syllabes', icone: '🗣️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'syllabe écouter voix sons lire', module: 'MJSyllabes', aide: 'Écoute la syllabe dite par la voix (🔊 pour la réécouter) : ba, di, mo… Touche-la parmi quatre. 1 minute, 3 cœurs.' },
-    { id: 'ecritures', nom: 'Un son, des écritures', icone: '✏️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'son écritures orthographe écouter voix lire', module: 'MJEcritures', aide: 'Écoute le son dit par la voix (🔊 pour le réécouter) : in, an, o… Touche une façon de l’écrire parmi quatre : IN, AIN, UN… 1 minute, 3 cœurs.' }
+    { id: 'ecritures', nom: 'Un son, des écritures', icone: '✏️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'son écritures orthographe écouter voix lire', module: 'MJEcritures', aide: 'Écoute le son dit par la voix (🔊 pour le réécouter) : in, an, o… Touche une façon de l’écrire parmi quatre : IN, AIN, UN… 1 minute, 3 cœurs.' },
+    // v11.19 (demande du 10/12/2026) : « Lire l'heure », dans sa propre catégorie ; 10 niveaux, 10 questions à 4 réponses (js/mj-heures.js).
+    { id: 'heures', nom: 'Lire l’heure', icone: '🕒', cats: ['heure'], mots: 'heure heures horloge cadran minutes montre temps durée lire', module: 'MJHeures', aide: 'Lis l’heure sur le cadran et touche la bonne réponse parmi quatre : une heure, un cadran ou une durée. 10 niveaux, des heures pile jusqu’aux calculs de minutes. 10 questions par partie.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
 
@@ -61,6 +64,7 @@
     { id: 'lettres', nom: 'Lettres', icone: '🔤' },
     { id: 'chiffres', nom: 'Chiffres', icone: '🔢' },
     { id: 'quiz', nom: 'Quiz', icone: '❓' },
+    { id: 'heure', nom: 'Lire l’heure', icone: '🕒' }, // v11.19 : juste après Quiz (choix de l'utilisateur du 10/12/2026)
     { id: 'calcul', nom: 'Calcul', icone: '➕' },
     { id: 'multiplication', nom: 'Multiplication', icone: '✖️' },
     { id: 'ecouter', nom: 'Écouter', icone: '👂' },
