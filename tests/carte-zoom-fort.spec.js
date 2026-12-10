@@ -1,7 +1,7 @@
 // v9.5 (demande du 17/11/2026) : sur les cartes à toucher, on peut zoomer assez fort pour toucher un tout petit
 // pays (Israël sur la carte du monde) sans se tromper ; la carte du monde est plus haute sur téléphone ;
 // après la réponse, la carte se zoome sur la bonne zone.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, ouvrirNeuf, lancer, cocher } = require('./aide');
 
 async function questionIsrael(page) {

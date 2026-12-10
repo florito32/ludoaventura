@@ -1,7 +1,7 @@
 // Mini-jeu « Attrape le chiffre » (v10.63, demande du 30/11/2026, backlog lignes 579 et 580) : js/mj-chiffres.js.
 // Même jeu que la Chasse aux lettres avec des chiffres : préparation (10 chiffres, hasard, record), minute de jeu (13 chiffres dont un tiers demandés,
 // toucher = 2 disparaissent, 2 apparaissent), pas de plafond, fin, record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 // duree / delai / compte : raccourcis des tests (window.AVENTURA_CHIFFRES).

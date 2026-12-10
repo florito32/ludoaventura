@@ -1,7 +1,7 @@
 // Didacticiel de Ludo (v11.2, demande du 02/12/2026) : il démarre à la première connexion avec un compte, sur l'accueil.
 //   Mon compte (premier joueur, matières, étoiles, coffres) puis les trois boutons de l'accueil, puis la pastille d'aide.
 // Visuel retenu sur la page de test : voile noir à 62 %, zone à toucher en clair, flèche pleine jaune, bulle BD qui part de la bouche de Ludo.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 // Ici, c'est le premier lancement qu'on teste : Ludo ne s'est pas encore présenté (les autres tests le supposent présenté).
 test.use({ storageState: { cookies: [], origins: [] } });

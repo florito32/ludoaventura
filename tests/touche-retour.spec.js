@@ -1,6 +1,6 @@
 // Touche « précédent » du téléphone ou de la tablette (v6.23, demande du 04/11/2026) :
 // elle ramène à l'étape précédente au lieu de fermer l'application.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerPartie, valider } = require('./aide');
 
 const titrePrepa = (page) => page.getByRole('heading', { name: 'Préparer la partie' });

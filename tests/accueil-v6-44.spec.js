@@ -1,6 +1,6 @@
 // Accueil v6.44 (demande du 10/11/2026, backlog lignes 212 à 214) :
 // plus d'encadré « Un jeu éducatif d'aventure, à jouer en équipe », puis (24/11/2026) plus de « Partie rapide solo » et « Défi du jour » en bleu.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('accueil : pas d’accroche, pas de partie rapide, « Défi du jour » en panneau bleu, tout tient dans l’écran', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });

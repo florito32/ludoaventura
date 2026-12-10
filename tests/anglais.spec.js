@@ -1,7 +1,7 @@
 // Matière Anglais, sous-matière Vocabulaire (v11.24, demande du 10/12/2026, BACKLOG lignes 708 à 723 ; plan : doc du projet
 // « anglais-structure ») : générateur des 4 formats prêts (js/anglais.js), mots jamais posés (SENS, EXCL, US), pictogrammes,
 // branchement dans la préparation (« Suivre ma progression », « Personnaliser »), la carte, la voix anglaise et l'évaluation.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const fs = require('fs');
 const path = require('path');
 const A = require('../js/anglais.js');

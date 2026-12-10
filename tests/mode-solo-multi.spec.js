@@ -2,7 +2,7 @@
 //  - Solo : un seul joueur (un profil du compte, « Changer » possible, pas d'« Ajouter ») ; après sa préparation, on va
 //    directement au choix de l'aventure, sans revenir à la préparation du joueur.
 //  - Multijoueur : jusqu'à 4 joueurs ; après chaque joueur on revient à l'étape 1 ; « Choisir l'aventure » quand tous sont prêts.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const A = require('./aide');
 
 async function ouvrirMode(page, joueurs) {

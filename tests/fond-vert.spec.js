@@ -2,7 +2,7 @@
 //  - l'image img/fond-vert.webp est le fond fixe de la page (derrière le contenu) ;
 //  - elle se charge vraiment (pas de fichier manquant) ;
 //  - aucun débordement horizontal sur la préparation de partie, aux 4 formats.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('fond vert : image chargée, fixe, derrière le contenu, sans débordement @smoke', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* stockage bloqué */ } });

@@ -1,7 +1,7 @@
 // Baby jeux (v9.1, demande du 16/11/2026, backlog lignes 355 à 362) : petits jeux de lettres et de chiffres.
 // v10.41 (demande du 24/11/2026) : Lettres et Chiffres sont des matières de l'aventure (« Personnaliser » et « Suivre ma progression »),
 // sans niveau ; « La fabrique à mots » est un mini-jeu (tests/minijeux.spec.js).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const B = require('../js/baby.js');
 const { rapide, lancerBaby, creerJoueurs, personnaliser, suivreMaProgression, cocher, valider, babyMatiere } = require('./aide');
 

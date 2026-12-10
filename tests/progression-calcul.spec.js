@@ -1,5 +1,5 @@
 // Difficulté « progression » des calculs, de 1 à 100 (demandes du 23/11/2026 et du 24/11/2026, règle 3) : logique seule, aucun écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const P = require('../js/progression-calcul.js');
 const K = require('../js/calcul.js');
 

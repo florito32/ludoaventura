@@ -1,6 +1,6 @@
 // Ludo, le guide (v6.9) : l'aide à la demande (bulle + flèche rouge) quand on touche la pastille de Ludo, en bas à gauche.
 // v11.2 : le didacticiel du premier lancement est refait dans js/didacticiel.js (tests/didacticiel.spec.js).
-const { test, expect } = require('@playwright/test');
+const { test, expect, sansFenetre } = require('./base');
 const A = require('./aide');
 
 const bulle = (page) => page.locator('#ludo-bulle');
@@ -181,6 +181,7 @@ for (const taille of [null, { width: 360, height: 640 }, { width: 915, height: 4
 test('écran de 320 px : la bulle d’aide de Ludo ne cache ni « Mon compte » ni « Paramètres » ni la pastille', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 320, height: 568 }, isMobile: true, hasTouch: true,
     storageState: { cookies: [], origins: [{ origin: new URL(process.env.BASE_URL || 'http://127.0.0.1:4173/').origin, localStorage: [{ name: 'ludo-vu', value: '1' }] }] } });
+  await sansFenetre(ctx); // contexte fait à la main : le drapeau des tests n'y est pas tout seul (tests/base.js)
   const page = await ctx.newPage();
   await page.goto('./');
   await page.locator('#ludo-bouton').click();

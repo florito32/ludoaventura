@@ -2,7 +2,7 @@
 //  - les boutons « Commencer l'aventure », « Défi du jour » et « Mini-jeux » sont des images de panneaux (texte masqué pour les lecteurs d'écran) ;
 //  - fenêtres, cartes des écrans et blocs de préparation utilisent l'image de parchemin ; les petits éléments gardent la couleur unie ;
 //  - rien ne dépasse de l'écran (téléphone, carré, tablette, ordinateur).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 async function accueil(page) {
   await page.goto('./');

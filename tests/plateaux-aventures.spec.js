@@ -1,7 +1,7 @@
 // v11.17 (demande du 03/12/2026) : chaque aventure a son plateau illustré (img/plateaux/<id>.webp).
 // Le joueur choisit son histoire, valide, et la partie commence sur le plateau correspondant.
 // Les 10 plateaux ont le même parcours : DÉPART, 4 croix et l'arrivée tombent sur les croix rouges de chaque image.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerPartie } = require('./aide');
 
 const AVENTURES = [

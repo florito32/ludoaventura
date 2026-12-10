@@ -1,5 +1,5 @@
 // Numéro de version + historique au clic, réservés au compte de l'auteur (v9.5, 17/11/2026).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 // Session enregistrée comme le fait js/compte.js (jetons factices : seul l'e-mail compte ici).
 function session(email) {

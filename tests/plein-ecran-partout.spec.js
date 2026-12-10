@@ -1,7 +1,7 @@
 // v10.70 (demande du 30/11/2026) :
 //  1. le bouton « plein écran » est en bas à droite sur TOUTES les pages (accueil, compte, mini-jeux, préparation, plateau) ;
 //  2. sur ordinateur seulement, le plateau n'est plus plaqué en haut : il est centré en hauteur.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, lancerPartie, creerJoueurs } = require('./aide');
 
 // Le bouton est caché si le navigateur ne sait pas faire de plein écran (ex. iPhone) : on ne teste que s'il le sait.

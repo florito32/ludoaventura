@@ -1,7 +1,7 @@
 // Mini-jeux : les favoris sont rangés dans le COMPTE, pas sur l'appareil (v11.7, demande du 03/12/2026).
 // Une personne qui se connecte sur un autre appareil (ordinateur, tablette, téléphone) retrouve ses favoris.
 // Le service Supabase est imité (page.route) : aucun appel réseau réel.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 const C = require('../js/compte.js');
 const E = require('../js/etoiles.js');

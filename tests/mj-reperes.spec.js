@@ -1,7 +1,7 @@
 // Mini-jeu « Chasse aux lettres » (v10.54, demande du 25/11/2026, backlog lignes 532 à 541) : js/mj-reperes.js.
 // Préparation (lettre, casse, style, hasard, record du profil), partie d'une minute (13 lettres immobiles dont un tiers demandées,
 // toucher = disparaît + nouvelle ailleurs, une lettre non demandée change toutes les 2 s), pas de plafond de quantité, fin, record gardé dans Supabase (simulé ici) et bouton « Retour à l'accueil ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 // duree / delai / compte : raccourcis des tests (window.AVENTURA_REPERES) ; le délai de décompte est de 700 ms en vrai.

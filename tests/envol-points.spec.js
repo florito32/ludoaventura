@@ -1,6 +1,6 @@
 // Envol des points (v10.15, backlog ligne 429) : en fin de tour, une forme par point gagné (flamme, pierre…) se pose
 // au centre du plateau, puis vole en 1 s vers l'image des points en rétrécissant ; le comptage monte à chaque arrivée.
-const { test, expect } = require('@playwright/test');
+const { test, expect, sansFenetre } = require('./base');
 const Envol = require('../js/envol.js');
 const { repondre, lancerPartie, lancerLeDe } = require('./aide');
 
@@ -108,6 +108,7 @@ test('quitter la partie pendant l\'envol (Menu → Retour à l\'accueil) : plus 
 
 test('mouvement réduit : pas de forme volante, les points s\'affichent d\'un coup', async ({ browser }) => {
   const ctx = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: 1366, height: 800 } });
+  await sansFenetre(ctx); // contexte fait à la main : le drapeau des tests n'y est pas tout seul (tests/base.js)
   const page = await ctx.newPage();
   await page.addInitScript(() => { window.AVENTURA_PAUSE = 80; window.AVENTURA_AUTO_DE = 600000; });
   page.__rapide = true;

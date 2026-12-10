@@ -3,7 +3,7 @@
 // fusionnée dans le compte, puis la ligne invité est supprimée. Le jeu enregistre aussi la localisation approximative du compte
 // (fonction « localiser »), jamais celle d'un invité. Le service Supabase est imité (page.route) : aucun appel réel.
 // Les règles de la base (numérotation, suppression réservée aux anonymes) sont testées dans la base (voir la pull request).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const SERVICE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';
 const INVITE = { id: 'aaaaaaaa-0000-0000-0000-000000000001', email: null, is_anonymous: true };

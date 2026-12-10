@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.27', date: '2026-12-10', changes: [
+    "Sécurité : la fenêtre « Connecte-toi pour jouer » s’ouvre aussi pour les navigateurs pilotés par un programme (robots), qui en étaient dispensés. Seuls les tests automatiques du jeu l’écartent encore, à leur façon. Rien ne change pour les joueurs."
+  ] },
   { v: '11.26', date: '2026-12-10', changes: [
     "Sécurité : la vérification « Je suis humain » (Cloudflare Turnstile) apparaît maintenant sous les formulaires de connexion par e-mail, de création de compte et de renvoi de l’e-mail. Le plus souvent elle se valide seule.",
     "Paramètres › RGPD : une ligne explique cette vérification."

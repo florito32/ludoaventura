@@ -1,5 +1,5 @@
 // Accessibilité : audit axe-core (WCAG 2.1 A et AA) sur l'accueil et le plateau.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerPartie, personnaliser, cocherTout, creerJoueurs } = require('./aide');
 const AxeBuilder = require('@axe-core/playwright').default;
 

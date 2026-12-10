@@ -1,7 +1,7 @@
 // Page de test « Préparer la partie » (demande du 02/12/2026) : outils/propositions-preparation.html.
 // 4 apparences jouables sur un seul écran ; elle doit s'ouvrir sans erreur, ne jamais déborder (4 formats),
 // réagir aux réglages en direct, et copier les choix.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 async function sansDebordement(page) {
   const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

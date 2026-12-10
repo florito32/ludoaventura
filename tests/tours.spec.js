@@ -1,5 +1,5 @@
 // Tours de jeu : pioche dans son tas, bonne / mauvaise réponse, dé, points cumulés, fin de partie.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const R = require('../js/regles.js');
 const { repondre, lancerPartie, attendreJoueur, rapide, lancerLeDe } = require('./aide');
 

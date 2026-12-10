@@ -1,6 +1,6 @@
 // Synthèse vocale (v9.5, demande du 17/11/2026) : texte préparé (pauses, prononciation), découpé en phrases,
 // meilleure voix française choisie, et le même bouton « Écouter » pour les maths, le français et l'histoire.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const V = require('../js/voix.js');
 const { rapide, versReglages, valider, maths, lancer, ouvrirNeuf, cocher } = require('./aide');
 

@@ -3,7 +3,7 @@
 //  - plus de bouton « Didacticiel avec Ludo » : la pastille de Ludo reste en bas à gauche, comme sur chaque page ;
 //  - un petit coffre qui remue dans l'angle de « Mon compte » quand un coffre attend d'être ouvert, rien sinon ;
 //  - sur téléphone, le bonhomme de « Mon compte » est au centre de la pastille.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 // Ludo s'est déjà présenté (premier démarrage passé) : pas de bulle sur l'accueil.
 async function accueil(page, options = {}) {

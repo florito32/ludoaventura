@@ -4,7 +4,7 @@
 //  6. une partie ratée ne fait pas bouger la progression (à plusieurs : le +1 suit la part individuelle, l'équipe ne compte pas ;
 //     les étoiles, elles, suivent la réussite de la partie).
 // Les parties sont « fabriquées » (points posés dans l'historique, partie à l'état « fin »), puis la page est rechargée.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, ouvrirNeuf, lancerDefiJour, suivreMaProgression } = require('./aide');
 
 const JOUEURS = [

@@ -1,7 +1,7 @@
 // Mini-jeu « Relier dés et chiffres » (v10.82, demande du 30/11/2026, backlog ligne 579) : js/mj-relier.js.
 // 4 dés (1 à 6 points) et 4 chiffres en désordre ; on touche un dé puis son chiffre (ou l'inverse) ; 1 point par paire juste, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu = null) {

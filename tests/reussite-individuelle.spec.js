@@ -1,5 +1,5 @@
 // v10.28 (backlog ligne 446) : à plusieurs, chaque joueur a sa part de l'objectif de l'équipe (objectif ÷ nombre de joueurs).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, lancerPartie, repondre, lancerLeDe } = require('./aide');
 
 async function jouerJusquALaFin(page) {

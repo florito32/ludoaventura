@@ -1,7 +1,7 @@
 // Pages de test « Bordures » et « Boutons » (demande du 30/11/2026, backlog lignes 574 et 575) :
 // outils/propositions-bordures.html et outils/propositions-boutons.html.
 // Elles doivent s'ouvrir sans erreur, ne jamais déborder de l'écran (4 formats), réagir aux réglages et copier les choix.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 async function sansDebordement(page) {
   const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

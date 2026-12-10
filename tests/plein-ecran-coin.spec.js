@@ -1,7 +1,7 @@
 // v10.21 (demande du 18/11/2026) :
 //  1. le bouton « plein écran » est en bas à droite de l'écran, il ne cache rien du plateau (le menu reste sur le plateau) ;
 //  2. sur téléphone, après une réponse, la correction n'est jamais coupée en bas de l'encadré du tour.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, lancer, ouvrirNeuf, cocher } = require('./aide');
 
 // Plateau d'une partie de Géographie en mode Quiz, jeu « Drapeaux » (g05) : la question est un drapeau, 4 réponses.

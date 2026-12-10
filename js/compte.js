@@ -324,11 +324,12 @@
   // (https://developers.cloudflare.com/turnstile/). Il est envoyé dans « gotrue_meta_security.captcha_token », comme le fait
   // la bibliothèque officielle supabase-js. Un jeton ne sert qu'une fois : le cadre est remis à zéro après chaque envoi.
   // Google n'est pas concerné (la connexion passe par la page de Google). Les tests imitent Turnstile (tests/captcha.spec.js)
-  // et peuvent fixer la clé avec window.AVENTURA_CLE_TURNSTILE. Sans elle, les navigateurs pilotés (tests automatiques,
-  // navigator.webdriver) n'affichent pas le cadre : le vrai Turnstile ne répondrait pas en CI. Aucune faille : c'est Supabase
-  // qui exige le jeton, un robot qui ne l'envoie pas est refusé.
+  // et peuvent fixer la clé avec window.AVENTURA_CLE_TURNSTILE. Sans elle, les tests du jeu (drapeau AVENTURA_TESTS_SANS_FENETRE
+  // injecté par tests/base.js) n'affichent pas le cadre : le vrai Turnstile ne répondrait pas en CI. Audit E2 : plus d'exception
+  // pour les navigateurs pilotés (navigator.webdriver), un robot ordinaire a le cadre comme tout le monde. De toute façon c'est
+  // Supabase qui exige le jeton : un robot qui ne l'envoie pas est refusé.
   var cleCaptcha = typeof window.AVENTURA_CLE_TURNSTILE === 'string' ? window.AVENTURA_CLE_TURNSTILE
-    : (navigator.webdriver ? '' : CLE_TURNSTILE);
+    : (window.AVENTURA_TESTS_SANS_FENETRE === true ? '' : CLE_TURNSTILE);
   var captchas = {};        // id de la zone → { widget, jeton, attente: [fonctions qui attendent le jeton] }
   var turnstileCharge = null;
   function chargerTurnstile() {
@@ -811,8 +812,9 @@
   // tant que le joueur n'est pas connecté, la fenêtre propose seulement « Se connecter » ou « Créer un compte », elle ne se ferme
   // pas avec Échap et revient dès que le joueur quitte l'écran « Mon compte » sans être connecté. Un ancien invité (connexion
   // anonyme gardée sur l'appareil) est invité à créer son compte : sa progression est fusionnée dans le compte.
-  // Les tests automatiques (navigator.webdriver) ne la voient pas, sauf s'ils la demandent (AVENTURA_FENETRE_COMPTE) :
-  // sinon elle couvrirait l'accueil de tous les autres tests.
+  // Audit de sécurité E2 (10/12/2026) : plus d'exception pour les navigateurs automatisés (navigator.webdriver) : un robot la voit
+  // comme tout le monde. Les tests Playwright l'écartent en injectant AVENTURA_TESTS_SANS_FENETRE avant le chargement (tests/base.js),
+  // sauf ceux qui la demandent (AVENTURA_FENETRE_COMPTE). Cette fenêtre reste un confort : la vraie protection doit venir du serveur.
   var fenetre = $('fenetre-compte');
   function fermerFenetre() { if (fenetre && fenetre.open) fenetre.close(); }
   function ouvrirCompte(m, champ) {
@@ -827,8 +829,7 @@
   }
   function fenetreAuLancement() {
     if (!fenetre || reel()) return;
-    var auto = typeof navigator !== 'undefined' && navigator.webdriver;
-    if (auto && window.AVENTURA_FENETRE_COMPTE !== true) return;
+    if (window.AVENTURA_TESTS_SANS_FENETRE === true && window.AVENTURA_FENETRE_COMPTE !== true) return;
     $('fenetre-compte-texte').textContent = invite()
       ? 'Le mode invité s’arrête. Crée ton compte avec ton adresse e-mail (ou connecte-toi) : tu gardes tout ce que tu as gagné.'
       : 'Connecte-toi ou crée ton compte pour jouer : tes étoiles, tes coffres et tes niveaux te suivent sur tous tes appareils.';

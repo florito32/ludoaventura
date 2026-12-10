@@ -2,7 +2,7 @@
 //  - plus de petits commentaires sous les niveaux, sous le mode et dans les titres des réglages ;
 //  - (l'écran de la partie rapide solo a été retiré le 24/11/2026, ligne 519 ; reste le tirage des cartes) ;
 //  - la toute première question de la partie s'appelle « Première question ».
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const R = require('../js/rapide.js');
 const { rapide, versReglages, cocherJoueur, lancer, repondre, lancerLeDe, cocher } = require('./aide');
 

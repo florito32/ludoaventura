@@ -6,7 +6,7 @@
 //    et « J'ai compris » restent visibles (téléphone et tablette).
 //  - Plateau : plus de bandeau en haut, le plateau est en haut de l'écran, le menu est sur le plateau à droite ;
 //    bouton plein écran quand le navigateur sait le faire.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerBaby } = require('./aide');
 
 async function ouvrir(page, jeu, chiffres, { calme = true } = {}) {

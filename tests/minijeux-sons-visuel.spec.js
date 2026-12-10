@@ -3,7 +3,7 @@
 //  2. la voix : un clic sur un phonème le fait dire 0,5 s ;
 //  3. la fenêtre « i » : l'image du jeu précédent ne reste plus visible une fraction de seconde ;
 //  4. la capture d'écran de « Les sons » montre le jeu corrigé (img/minijeux/sons.webp).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs } = require('./aide');
 
 const JEUX = ['completer', 'son', 'intrus', 'position', 'relier', 'trier'];

@@ -1,6 +1,6 @@
 // Géographie (v7.0, BACKLOG lignes 258 à 262 ; refonte v8.0, lignes 308 à 320) : matière, niveau, mode Quiz / Normal,
 // jeux en familles, et les formats de carte (relier, choix multiples, question ouverte, ordre, vrai ou faux, classer, carte).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const S = require('../js/savoirs.js');
 require('../js/geographie.js');
 const { rapide, versReglages, valider, lancer, lancerLeDe, ouvrirNeuf, cocher, choisir } = require('./aide');

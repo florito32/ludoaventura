@@ -1,7 +1,7 @@
 // Mini-jeu « Lire l'heure » (v11.19, demande du 10/12/2026, backlog lignes 699 à 701) : js/mj-heures.js.
 // Catégorie « Lire l'heure » juste après « Quiz » ; 10 niveaux ; 10 questions à 4 réponses (heures écrites, cadrans ou durées), une seule bonne ;
 // la bonne passe en vert, une mauvaise en rouge, avec une explication ; fin : score sur 10 et 10 étoiles.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page) {

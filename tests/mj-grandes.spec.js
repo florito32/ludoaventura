@@ -1,7 +1,7 @@
 // Mini-jeu « Grandes et petites » (v10.87, demande du 30/11/2026, backlog ligne 579) : js/mj-grandes.js.
 // 4 majuscules et 4 minuscules en désordre ; on touche une majuscule puis sa minuscule (ou l'inverse) ; 1 point par paire juste, 3 cœurs, une minute ;
 // record dans la table commune des mini-jeux (enregistrer_mj / record_mj, simulée ici).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 
 async function ouvrir(page, cfg = { duree: 60, compte: 0, pause: 0 }, avantJeu = null) {

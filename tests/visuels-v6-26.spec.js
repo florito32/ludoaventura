@@ -2,7 +2,7 @@
 // - le bouton « Piocher une carte » devient « Question suivante » ;
 // - le dé et son « +N » ne cachent plus le message écrit sur le plateau (ni l'encadré des points) ;
 // - sur téléphone, la case de réponse (et son contour de focus) et « Valider » restent dans le cadre de la carte.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, rapide, versReglages, conjugaison, cocherJoueur, lancer, lancerLeDe } = require('./aide');
 
 // Deux rectangles se chevauchent-ils ? (1 px de tolérance)

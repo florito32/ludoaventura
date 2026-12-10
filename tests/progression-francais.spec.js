@@ -1,5 +1,5 @@
 // Difficulté « progression » du Français, de 1 à 100 (demande du 23/11/2026) : logique seule, aucun écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const P = require('../js/progression-francais.js');
 const Cartes = require('../js/cartes.js');
 const Conj = require('../js/conjugaison.js');

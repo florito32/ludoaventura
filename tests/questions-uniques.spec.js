@@ -1,6 +1,6 @@
 // Questions uniques (demande du 03/12/2026) : dans une même partie, la même question n'est jamais posée deux fois
 // (avant : tirage au hasard sans mémoire, une partie d'Antiquité a posé deux fois la même question).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const S = require('../js/savoirs.js');
 require('../js/histoire.js');
 const U = require('../js/questions-uniques.js');

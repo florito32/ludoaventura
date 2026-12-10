@@ -1,6 +1,6 @@
 // Jeu dans le navigateur uniquement (v6.48, demande du 12/11/2026) : plus d'application installable,
 // plus de bouton « Installer l'application », plus de copie hors ligne ; l'ancienne est nettoyée.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('plus installable : ni manifeste, ni mode application, ni bouton d\'installation @smoke', async ({ page, request }) => {
   await page.goto('./');

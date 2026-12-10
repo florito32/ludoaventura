@@ -1,7 +1,7 @@
 // Nouvelles questions d'histoire (v10.14, demande du 18/11/2026, BACKLOG lignes 425 à 427) : questions écrites par l'utilisateur,
 // reformulées en 15 mots au plus, avec 3 mauvaises réponses (mode Quiz), ajoutées aux jeux existants (js/histoire-*.js,
 // fabriqués par outils/histoire_questions.py). Mode Normal : question ouverte dès Difficile, sinon vrai ou faux ; frise pour les dates.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const S = require('../js/savoirs.js');
 require('../js/histoire.js');
 const { rapide, versReglages, valider, lancer, ouvrirNeuf, cocher } = require('./aide');

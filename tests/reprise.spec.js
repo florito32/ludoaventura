@@ -1,6 +1,6 @@
 // La partie continue après un rafraîchissement, un changement de page ou une mise en veille ;
 // elle ne repart de l'accueil que si l'onglet est fermé (stockage de session, demande du 02/11/2026).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, lancerPartie, attendreJoueur, rapide, lancerLeDe, versReglages, cocherJoueur, valider, orthographe, personnaliser } = require('./aide');
 
 async function unTour(page) {

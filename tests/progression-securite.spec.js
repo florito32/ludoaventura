@@ -3,7 +3,7 @@
 // joueurs / journal / parties / visites n'ont pas le bon type ; toute écriture d'un compte anonyme ; toute suppression directe.
 // Ces tests imitent le service Supabase AVEC ces mêmes règles (page.route) et vérifient que la sauvegarde et le chargement
 // de la progression marchent toujours. Le comportement de la vraie base a été vérifié en SQL (voir la pull request).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const SERVICE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';
 const REEL = { id: '11111111-2222-3333-4444-555555555555', email: 'joueur@example.com' };

@@ -1,6 +1,6 @@
 // Baby jeux › Les chiffres › Les doigts (v10.7, demande du 17/11/2026) : mains noir sur blanc (Openclipart « Count on fingers », CC0)
 // à la place des mains dessinées en code (jugées moches). 1 à 5 : une main ; 6 à 10 : deux mains (5 + le reste).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerBaby } = require('./aide');
 
 async function ouvrir(page, n) {

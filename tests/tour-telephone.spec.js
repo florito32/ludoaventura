@@ -2,7 +2,7 @@
 // quand la correction ou le tableau « ? » ne tiennent plus sous le plateau, l'encadré remonte sur le plateau.
 // v6.8 (ligne 86 du backlog) : sur TOUS les écrans (ordinateur, paysage compris), jamais de défilement,
 // et chaque bouton du tour de jeu est entièrement à l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, rapide, versReglages, valider, maths, conjugaison, cocherJoueur, lancer } = require('./aide');
 
 // Rien ne dépasse : ni la page, ni l'encadré du tour de jeu (rien de caché qu'il faudrait faire défiler).

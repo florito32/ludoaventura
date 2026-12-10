@@ -1,6 +1,6 @@
 // v11.19 (demande du 10/12/2026) : le joueur lance lui-même le dé : il appuie dessus et fait glisser son doigt.
 // Le son du dé tombe à la fin de l'animation et se termine avec elle.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { repondre, lancerPartie } = require('./aide');
 
 const DUREE = 700;

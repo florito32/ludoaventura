@@ -1,6 +1,6 @@
 // v9.0 (demande du 16/11/2026) : Mathématiques → « Calcul mental » ou « Problèmes » ; problèmes racontés sur les
 // thèmes de l'utilisateur ; pavé numérique pour toute réponse en nombre ; question en plein écran sur téléphone et tablette.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const K = require('../js/calcul.js');
 const P = require('../js/problemes.js');
 const { rapide, versReglages, valider, lancer, cocherJoueur, cocher } = require('./aide');

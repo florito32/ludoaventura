@@ -1,5 +1,5 @@
 // Zoom de la carte à toucher (v7.2, BACKLOG ligne 277) : après un zoom, toucher une zone la choisit bien.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, versReglages, valider, ouvrirNeuf, lancer, cocher } = require('./aide');
 test('carte à toucher zoomée (v7.2) : un vrai toucher (doigt ou souris) choisit bien la zone visée', async ({ page }, info) => {
   await rapide(page); await ouvrirNeuf(page); await versReglages(page, 1);

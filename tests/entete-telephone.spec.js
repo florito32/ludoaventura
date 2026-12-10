@@ -2,7 +2,7 @@
 // v10.30 (23/11/2026, backlog ligne 453) : rien de chiffré sur l'accueil.
 // v10.36 (24/11/2026, backlog ligne 477) : le défi du jour n'est plus dans la barre du haut : c'est un rectangle jaune juste sous
 // « Commencer l'aventure » (bleu depuis le 24/11/2026, ligne 519). Il ne reste en haut que le compte.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 test('accueil : le compte tient en haut, le défi du jour est sous « Commencer », sans débordement ; aucun nombre @smoke', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });

@@ -1,6 +1,6 @@
 // v10.29 (backlog lignes 446 et 448) : les joueurs du compte jouent la partie ; +1 point à la sous-matière jouée de chaque profil
 // qui a réussi sa part (objectif ÷ nombre de joueurs), que l'équipe réussisse ou non.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, lancerPartie, repondre, lancerLeDe } = require('./aide');
 
 const ETAT = {

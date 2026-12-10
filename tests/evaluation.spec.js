@@ -2,7 +2,7 @@
 // « Évaluer » une matière. Séries de 5 questions sans plateau (Français 15, Maths 10, Histoire 15, Géographie 20), niveau 1 à 100
 // trouvé par dichotomie (25, 50, 75, puis le milieu de l'intervalle), niveau de la série donné à toutes ses
 // sous-matières : celles qui sont plus basses montent, celles qui sont plus hautes demandent au joueur (garder / prendre).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, ouvrirNeuf } = require('./aide');
 const E = require('../js/evaluation.js');
 const J = require('../js/joueurs.js');

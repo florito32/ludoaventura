@@ -1,5 +1,5 @@
 // Cartes JEU : 5 packs × 3 niveaux depuis l'Excel, choix par joueur, dictée, lecture vocale.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const C = require('../js/cartes.js');
 const { repondre, rapide, lancerLeDe, versReglages, cocherJoueur, orthographe, valider, lancer, cocher, personnaliser } = require('./aide');
 

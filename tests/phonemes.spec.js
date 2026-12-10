@@ -1,6 +1,6 @@
 // Phonèmes (v7.3), devenus un mini-jeu « Les sons » en v10.43 (demande du 24/11/2026) : plus de matière dans l'aventure,
 // plus de sous-matière dans le profil. Le moteur (6 jeux) est testé ici ; l'écran du mini-jeu juste après.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const P = require('../js/phonemes.js');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');
 

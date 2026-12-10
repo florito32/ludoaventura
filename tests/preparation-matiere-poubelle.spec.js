@@ -3,7 +3,7 @@
 //    « Suivre ma progression » n'affichent plus de niveau ;
 //  - un seul joueur : aucun bouton (ni « Changer », ni poubelle) ; plusieurs joueurs : une poubelle tout à droite de chaque ligne ;
 //  - le bouton « Changer » a disparu de la préparation ; rien ne déborde de l'écran.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { rapide, ouvrirNeuf, suivreMaProgression } = require('./aide');
 
 const ETAT = {

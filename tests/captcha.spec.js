@@ -2,7 +2,7 @@
 // Supabase et Turnstile sont imités (page.route) : aucun appel réseau réel pendant les tests.
 // Avec une clé de site (window.AVENTURA_CLE_TURNSTILE), chaque envoi protégé porte un jeton neuf dans
 // gotrue_meta_security.captcha_token ; sans clé (cas actuel tant que la clé n'est pas réglée), rien ne change.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const SERVICE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';
 const UTILISATEUR = { id: '11111111-2222-3333-4444-555555555555', email: 'joueur@example.com' };

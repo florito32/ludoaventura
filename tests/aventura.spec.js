@@ -1,6 +1,6 @@
 // Visuel Aventura : accueil façon boîte, puis plateau avec les pions sur DÉPART.
 // Formats testés : téléphone, téléphone carré, tablette, ordinateur (playwright.config.js).
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 const { lancerPartie } = require('./aide');
 
 // Vérifie qu'une image est réellement chargée et affichée.
