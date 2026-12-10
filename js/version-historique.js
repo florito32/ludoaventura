@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.33', date: '2026-12-11', changes: [
+    "Anglais : nouvelle sous-matière Orthographe, avec 5 jeux : Lettre manquante, Mot mélangé, Dictée (la voix anglaise dit le mot), Lequel est bien écrit ? et Mots qui se prononcent pareil (see / sea, their / there / they’re…).",
+    "Chaque question d’orthographe donne un indice : la traduction du mot, et son image quand il en a une. Les réponses écrites se donnent avec le clavier à lettres du jeu.",
+    "« Suivre ma progression » mêle le Vocabulaire, l’Écoute et l’Orthographe ; la sous-matière la plus faible revient un peu plus souvent.",
+    "« Évaluer Anglais » : la première série devient « Vocabulaire et Orthographe » (5 questions, en alternance) ; la jauge Anglais compte aussi l’Orthographe."
+  ] },
   { v: '11.32', date: '2026-12-11', changes: [
     "Le dé 3D est mieux fait : les sommets ne sont plus transparents (on voyait le plateau à travers les coins), coins un peu moins ronds, léger relief sur les faces et points en creux."
   ] },

@@ -1,5 +1,5 @@
 // Matière Anglais (demande de l'utilisateur du 10/12/2026, BACKLOG lignes 708 à 723 ; plan : doc du projet « anglais-structure »).
-// 6 sous-matières notées de 0 à 100 (js/joueurs.js) ; seul le Vocabulaire est prêt pour l'instant (choix du 10/12 : la matière
+// 6 sous-matières notées de 0 à 100 (js/joueurs.js) ; Vocabulaire (v11.24), Écoute (v11.31) et Orthographe (v11.33) sont prêts (choix du 10/12 : la matière
 // est visible tout de suite avec ce qui est prêt, les autres sous-matières s'ajoutent au fur et à mesure).
 // Les cartes sont des cartes « savoir » (même dessin que la Géographie et l'Histoire, js/savoirs-carte.js) :
 //   Q = 4 choix, R = relier 4 paires. Chaque format a une plage de niveaux (1 à 100) validée par l'utilisateur ; un jeu choisi
@@ -14,12 +14,18 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-vocabulaire.js') : { MOTS: [], PICTOS: {} };
   }
   var VOC = vocabulaire();
+  // Orthographe (v11.33) : banque des mots qui se prononcent pareil (js/anglais-homophones.js, écrite à la main).
+  function homophones() {
+    if (racine && racine.AnglaisHomophones) return racine.AnglaisHomophones;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-homophones.js') : { GROUPES: [] };
+  }
+  var HOMO = homophones().GROUPES || [];
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
     { id: 'vocab', nom: 'Vocabulaire', icone: '📚', pret: true },
     { id: 'ecoute', nom: 'Écoute', icone: '👂', pret: true },
-    { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: false },
+    { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: true }, // v11.33 (choix du 10/12/2026 : sous-matière suivante)
     { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: false },
     { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: false },
     { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: false }
@@ -42,6 +48,15 @@
       { id: 'son-vf', nom: 'Vrai ou faux', icone: '✅', bas: 5, haut: 100, pret: false },
       { id: 'dialogue', nom: 'Petit dialogue → question', icone: '💬', bas: 20, haut: 100, pret: false },
       { id: 'mot-manquant', nom: 'Le mot qui manque', icone: '✏️', bas: 15, haut: 100, pret: false }
+    ],
+    // v11.33 : Orthographe (formats et plages validés le 10/12/2026). Lettre manquante, Mot mélangé et Dictée se répondent avec
+    // le clavier à lettres du jeu (format O) ; Lequel est bien écrit ? et Mots qui se prononcent pareil sont des choix (format Q).
+    ortho: [
+      { id: 'lettre', nom: 'Lettre manquante', icone: '🔡', bas: 1, haut: 60, pret: true },
+      { id: 'melange', nom: 'Mot mélangé', icone: '🔀', bas: 5, haut: 70, pret: true },
+      { id: 'dictee', nom: 'Dictée', icone: '🎧', bas: 10, haut: 100, pret: true },
+      { id: 'bienecrit', nom: 'Lequel est bien écrit ?', icone: '✅', bas: 10, haut: 100, pret: true },
+      { id: 'homophones', nom: 'Mots qui se prononcent pareil', icone: '👯', bas: 20, haut: 100, pret: true }
     ]
   };
   // Thèmes qui forment une vraie « famille » de mots pour L'intrus (les thèmes fourre-tout — petits mots, verbes, adjectifs,
@@ -60,6 +75,23 @@
   // Un mot anglais peut apparaître deux fois (nom et verbe) : pour les pictogrammes, on garde sa ligne la plus basse.
   var AVEC_IMAGE = [], vusImage = {};
   MOTS.forEach(function (m) { if (PICTOS[m[EN]] && !vusImage[m[EN]]) { vusImage[m[EN]] = true; AVEC_IMAGE.push(m); } });
+
+  // Orthographe (v11.33) : mots d'un seul tenant (3 à 14 lettres, sans sigle comme TV), une fois chacun (sa ligne la plus basse) ;
+  // on écarte ceux dont la traduction contient le mot anglais (« (futur) will : … I will come ») : l'indice donnerait la réponse.
+  var MOTS_ORTHO = [], vusOrtho = {};
+  MOTS.forEach(function (m) {
+    var w = m[EN], k = w.toLowerCase();
+    if (!/^[A-Za-z]{3,14}$/.test(w) || w === w.toUpperCase() || vusOrtho[k]) return;
+    if (m[FR].toLowerCase().indexOf(k) >= 0) return;
+    vusOrtho[k] = true;
+    MOTS_ORTHO.push(m);
+  });
+  // Tous les mots anglais connus (pour qu'une « faute » ne soit jamais un vrai mot de la liste).
+  var DICO = {};
+  MOTS.forEach(function (m) { m[EN].toLowerCase().split(/[\s\-]+/).forEach(function (x) { DICO[x] = true; }); });
+  // Phrases des homophones : [rang, phrase, mot attendu, niveau, groupe] (niveau à la même place que dans MOTS).
+  var PHRASES_HOMO = [];
+  HOMO.forEach(function (g, k) { g[2].forEach(function (p, i) { PHRASES_HOMO.push([k * 10 + i, p[0], p[1], g[0], k]); }); });
 
   // ---------- Hasard (remplaçable par les tests) ----------
   var hasard = Math.random;
@@ -104,6 +136,77 @@
     liste.forEach(function (x) { var k = cle(x); if (res.length < n && !vu[k]) { vu[k] = true; res.push(x); } });
     return res;
   }
+
+  // ---------- Outils de l'Orthographe ----------
+  var VOYELLES = 'aeiou';
+  function consonne(ch) { return /[a-z]/.test(ch) && VOYELLES.indexOf(ch) < 0; }
+  // Lettre à cacher (Lettre manquante) : au-dessus du niveau 15, les lettres « pièges » sortent trois fois plus souvent
+  // (voyelle après la 1re lettre, lettre muette : k de kn-, w de wr-, b de -mb, h de wh- ou -gh-, 2e lettre d'une consonne double, e final).
+  function positionTrou(w, niveau) {
+    var l = w.toLowerCase(), poids = [], total = 0;
+    for (var i = 0; i < l.length; i++) {
+      var p = 1;
+      if (niveau > 15) {
+        var ch = l.charAt(i);
+        if (i > 0 && VOYELLES.indexOf(ch) >= 0) p = 3;
+        if ((i === 0 && /^(kn|wr)/.test(l)) || (ch === 'b' && i === l.length - 1 && l.charAt(i - 1) === 'm') ||
+          (ch === 'h' && (l.charAt(i - 1) === 'w' || l.charAt(i - 1) === 'g')) || (i > 0 && consonne(ch) && l.charAt(i - 1) === ch) ||
+          (ch === 'e' && i === l.length - 1)) p = 3;
+      }
+      poids.push(p); total += p;
+    }
+    var r = hasard() * total;
+    for (var k = 0; k < poids.length; k++) { r -= poids[k]; if (r < 0) return k; }
+    return l.length - 1;
+  }
+  // Une « faute » qui est en fait l'écriture américaine (color, center, organize…) ou une autre écriture admise (organize,
+  // judgment) ne doit jamais être proposée comme fausse.
+  function variante(l, x) {
+    return [l.replace(/our/g, 'or'), l.replace(/re$/, 'er'), l.replace(/res$/, 'ers'), l.replace(/is(e|ed|es|ing|ation|ations)$/, 'iz$1'),
+      l.replace(/iz/g, 'is'), l.replace(/ll(ed|ing|er|ers)$/, 'l$1'), l.replace(/ogue$/, 'og'), l.replace(/ence$/, 'ense'),
+      l.replace(/ae/g, 'e'), l.replace(/oe/g, 'e'), l.replace(/mme$/, 'm'), l.replace(/gement/, 'gment'), l.replace(/eing$/, 'ing'),
+      l.replace(/yse$/, 'yze'), l.replace(/ey$/, 'y')].indexOf(x) >= 0;
+  }
+  // 3 fausses écritures plausibles d'un mot : d'abord les fautes « typiques » (consonne doublée ou dédoublée, ie/ei, lettre muette
+  // oubliée, ea/ee, -ful/-full, -tion/-sion, -able/-ible…), puis voyelles changées, puis deux lettres inversées.
+  var REGLES = [[/ie/g, 'ei'], [/ei/g, 'ie'], [/^kn/g, 'n'], [/^wr/g, 'r'], [/mb$/g, 'm'], [/^wh/g, 'w'], [/gh/g, ''], [/ph/g, 'f'],
+    [/f/g, 'ph'], [/ck/g, 'k'], [/ea/g, 'ee'], [/ee/g, 'ea'], [/ai/g, 'ay'], [/ay/g, 'ai'], [/ou/g, 'ow'], [/ow/g, 'ou'], [/oo/g, 'u'],
+    [/au/g, 'aw'], [/ful$/g, 'full'], [/tion$/g, 'sion'], [/sion$/g, 'tion'], [/ous$/g, 'us'], [/able$/g, 'ible'], [/ible$/g, 'able'],
+    [/ance$/g, 'ence'], [/ence$/g, 'ance'], [/ant$/g, 'ent'], [/ent$/g, 'ant'], [/er$/g, 'or'], [/or$/g, 'er'], [/ar$/g, 'er'],
+    [/le$/g, 'el'], [/el$/g, 'le'], [/y$/g, 'ey'], [/y$/g, 'ie'], [/c([aou])/g, 'k$1'], [/k([aou])/g, 'c$1'], [/ce$/g, 'se'], [/e$/g, ''],
+    [/^([a-z]{1,4}[aiou][^aeiouy])$/g, '$1e'], [/ch/g, 'sh'], [/qu/g, 'kw'], [/x/g, 'cks'], [/ss/g, 's'], [/([aeiou])s([aeiou])/g, '$1ss$2'], [/(.)y/g, '$1i']];
+  function fautes(w, n) {
+    var l = w.toLowerCase(), typiques = [], voyelles = [], inversions = [], vu = {};
+    function garder(t, x) {
+      if (!x || x === l || x.length < 3 || vu[x] || DICO[x] || /(.)\1\1/.test(x) || variante(l, x)) return;
+      vu[x] = true; t.push(x);
+    }
+    var i;
+    for (i = 0; i < l.length; i++) {
+      var a = l.charAt(i), b = l.charAt(i + 1);
+      if (consonne(a) && a === b) garder(typiques, l.slice(0, i) + l.slice(i + 1));                  // consonne dédoublée
+      if (i > 0 && consonne(a) && a !== b && l.charAt(i - 1) !== a && VOYELLES.indexOf(l.charAt(i - 1)) >= 0 && b && VOYELLES.indexOf(b) >= 0)
+        garder(typiques, l.slice(0, i + 1) + a + l.slice(i + 1));                                     // consonne doublée
+    }
+    REGLES.forEach(function (r) {
+      var re = new RegExp(r[0].source, 'g'), m;
+      while ((m = re.exec(l)) !== null) {
+        garder(typiques, l.slice(0, m.index) + m[0].replace(new RegExp(r[0].source), r[1]) + l.slice(m.index + m[0].length));
+        if (re.lastIndex === m.index) re.lastIndex++;
+      }
+    });
+    var AUTRE = { a: 'e', e: 'a', i: 'e', o: 'u', u: 'o' };
+    for (i = 1; i < l.length; i++) {
+      var v = l.charAt(i);
+      if (AUTRE[v] && !(v === 'e' && i === l.length - 1)) garder(voyelles, l.slice(0, i) + AUTRE[v] + l.slice(i + 1));                     // voyelle changée
+      if (VOYELLES.indexOf(v) >= 0 && VOYELLES.indexOf(l.charAt(i - 1)) >= 0) garder(voyelles, l.slice(0, i) + l.slice(i + 1)); // voyelle oubliée
+    }
+    for (i = 1; i < l.length - 1; i++) if (l.charAt(i) !== l.charAt(i + 1)) garder(inversions, l.slice(0, i) + l.charAt(i + 1) + l.charAt(i) + l.slice(i + 2));
+    var res = melanger(typiques).concat(melanger(voyelles), melanger(inversions)).slice(0, n);
+    // Même majuscule que le mot (Monday → Mondey).
+    return w.charAt(0) !== l.charAt(0) ? res.map(function (x) { return x.charAt(0).toUpperCase() + x.slice(1); }) : res;
+  }
+  function majuscule(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
 
   // ---------- Formats du Vocabulaire ----------
   var GENERATEURS = {
@@ -204,6 +307,72 @@
         };
       }
       return null;
+    },
+
+    // ---------- Formats de l'Orthographe (v11.33) ----------
+    // Tous donnent un indice : le pictogramme du mot s'il en a un, et sa traduction (le mot à écrire n'est jamais ambigu).
+    // Lettre manquante : le mot avec un trou, on écrit la lettre (clavier à lettres, une case).
+    lettre: function (bas, haut) {
+      var cibles = piocheDans(MOTS_ORTHO, bas, haut, 1);
+      if (!cibles.length) return null;
+      var m = auHasard(cibles), w = m[EN], pos = positionTrou(w, m[NIV]), lettre = w.charAt(pos).toLowerCase();
+      return {
+        format: 'O', jeuAnglais: 'lettre', ortho: true, exact: true, consigne: 'Quelle lettre manque dans ce mot anglais ?',
+        trou: [w.slice(0, pos), w.slice(pos + 1)], picto: PICTOS[w] || null, indice: m[FR], attendu: lettre,
+        bonne: lettre + ' (' + w + ' = ' + m[FR] + ')', niveauAnglais: m[NIV], cle: 'en|lettre|' + w + '|' + pos
+      };
+    },
+    // Mot mélangé : les lettres en désordre (en majuscules), on écrit le mot.
+    melange: function (bas, haut) {
+      var cibles = piocheDans(MOTS_ORTHO, bas, haut, 1, function (x) { return x[EN].length <= 12 && /(.).*[^\1]/.test(x[EN]); });
+      if (!cibles.length) return null;
+      var m = auHasard(cibles), w = m[EN], L = w.toUpperCase().split(''), t = L;
+      for (var k = 0; k < 12 && t.join('') === L.join(''); k++) t = melanger(L);
+      if (t.join('') === L.join('')) return null;
+      return {
+        format: 'O', jeuAnglais: 'melange', ortho: true, exact: true, consigne: 'Remets les lettres dans l’ordre : quel est ce mot anglais ?',
+        lettres: t, picto: PICTOS[w] || null, indice: m[FR], attendu: w.toLowerCase(), bonne: w + ' (' + m[FR] + ')',
+        niveauAnglais: m[NIV], cle: 'en|melange|' + w
+      };
+    },
+    // Dictée : la voix anglaise dit le mot (tout de suite, puis avec 🔊), on l'écrit sans le voir.
+    dictee: function (bas, haut) {
+      var cibles = piocheDans(MOTS_ORTHO, bas, haut, 1);
+      if (!cibles.length) return null;
+      var m = auHasard(cibles), w = m[EN];
+      return {
+        format: 'O', jeuAnglais: 'dictee', ortho: true, exact: true, dictee: true, consigne: 'Écoute et écris le mot anglais.',
+        indice: m[FR], dire: w, attendu: w.toLowerCase(), bonne: w + ' (' + m[FR] + ')', niveauAnglais: m[NIV], cle: 'en|dictee|' + w
+      };
+    },
+    // Lequel est bien écrit ? : 4 écritures du mot dont la traduction est donnée, une seule juste.
+    bienecrit: function (bas, haut) {
+      for (var essai = 0; essai < 20; essai++) {
+        var cibles = piocheDans(MOTS_ORTHO, bas, haut, 1, function (x) { return x[EN].length >= 4; });
+        if (!cibles.length) return null;
+        var m = auHasard(cibles), w = m[EN], f = fautes(w, 3);
+        if (f.length < 3) continue;
+        return {
+          format: 'Q', jeuAnglais: 'bienecrit', ortho: true, langOptions: 'en', consigne: 'Quelle est la bonne écriture de ce mot anglais ?', indice: m[FR],
+          options: melanger([w].concat(f)), bonne: w, explication: w + ' = ' + m[FR] + '.', dire: w, niveauAnglais: m[NIV],
+          cle: 'en|bienecrit|' + w
+        };
+      }
+      return null;
+    },
+    // Mots qui se prononcent pareil : une phrase à trous, les mots du groupe (2 ou 3) au choix ; la correction donne le sens de chacun.
+    homophones: function (bas, haut) {
+      var cibles = piocheDans(PHRASES_HOMO, bas, haut, 1);
+      if (!cibles.length) return null;
+      var p = auHasard(cibles), g = HOMO[p[4]], debut = p[1].indexOf('___') === 0;
+      var forme = function (x) { return debut ? majuscule(x) : x; };
+      var complete = p[1].replace('___', forme(p[2]));
+      return {
+        format: 'Q', jeuAnglais: 'homophones', ortho: true, langOptions: 'en', consigne: 'Complète la phrase avec le bon mot.',
+        phraseAnglaise: p[1], options: melanger(g[1].map(function (x) { return forme(x[0]); })), bonne: forme(p[2]),
+        explication: complete + ' (' + g[1].map(function (x) { return x[0] + ' = ' + x[1]; }).join(' ; ') + ')',
+        dire: complete, niveauAnglais: p[3], cle: 'en|homophones|' + p[1]
+      };
     }
   };
 
@@ -247,6 +416,7 @@
 
   var api = {
     SOUS_MATIERES: SOUS_MATIERES, FORMATS: FORMATS, FAMILLES_INTRUS: FAMILLES_INTRUS, MOTS: MOTS, PICTOS: PICTOS, AVEC_IMAGE: AVEC_IMAGE,
+    MOTS_ORTHO: MOTS_ORTHO, HOMOPHONES: HOMO, fautes: fautes, variante: variante,
     format: format, dansPlage: dansPlage, generer: generer, formatsPrets: formatsPrets, sousMatieresPretes: sousMatieresPretes,
     jeuxSavoirs: jeuxSavoirs, familles: familles,
     regler: function (f) { hasard = f || Math.random; }

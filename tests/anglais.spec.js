@@ -11,15 +11,16 @@ const E = require('../js/evaluation.js');
 const { rapide, ouvrirNeuf, versReglages, valider, cocher, lancer, lancerLeDe, suivreMaProgression } = require('./aide');
 
 const FORMATS = ['image', 'traduction', 'relier', 'intrus'];
-// Écoute (v11.31) : un seul format prêt pour l'instant.
-const PRETS = FORMATS.map((f) => ['vocab', f]).concat([['ecoute', 'son-image']]);
+// Écoute (v11.31) : un seul format prêt pour l'instant ; Orthographe (v11.33) : 5 formats.
+const ORTHO = ['lettre', 'melange', 'dictee', 'bienecrit', 'homophones'];
+const PRETS = FORMATS.map((f) => ['vocab', f]).concat([['ecoute', 'son-image']], ORTHO.map((f) => ['ortho', f]));
 const JEUX = PRETS.map(([s, f]) => 'en-' + s + '-' + f);
 
 test.describe('générateur', () => {
   test.beforeEach(() => test.skip(test.info().project.name !== 'ordinateur', 'test de logique : un seul format suffit'));
 
   test('chaque format prêt donne une carte à chaque niveau 1 à 100 : 4 choix distincts (ou 4 paires), la bonne réponse dedans', () => {
-    for (const [sous, f] of PRETS) {
+    for (const [sous, f] of PRETS.filter(([x]) => x !== 'ortho')) { // l'Orthographe a son propre test (formats O et 2-3 choix)
       for (let n = 1; n <= 100; n++) {
         for (let k = 0; k < 8; k++) {
           const c = A.generer(sous, f, n, n);
@@ -61,7 +62,7 @@ test.describe('générateur', () => {
       'son-image': [1, 40], 'son-traduction': [10, 100], 'son-vf': [5, 100], dialogue: [20, 100], 'mot-manquant': [15, 100] });
     expect(A.formatsPrets('ecoute').map((f) => f.id)).toEqual(['son-image']);
     expect(A.generer('ecoute', 'son-vf', 20, 20)).toBeNull();
-    expect(A.sousMatieresPretes().map((x) => x.id)).toEqual(['vocab', 'ecoute']);
+    expect(A.sousMatieresPretes().map((x) => x.id)).toEqual(['vocab', 'ecoute', 'ortho']);
   });
 
   test('Écoute, « J\'entends → je touche l\'image » : le mot est dit, jamais écrit ; 4 pictogrammes différents, nommés en français', () => {
@@ -101,11 +102,11 @@ test.describe('générateur', () => {
     }
   });
 
-  test('le moteur des savoirs tire les cartes d\'anglais : un jeu par format, familles Vocabulaire et Écoute', () => {
+  test('le moteur des savoirs tire les cartes d\'anglais : un jeu par format, familles Vocabulaire, Écoute et Orthographe', () => {
     A.jeuxSavoirs().forEach((j) => { if (!S.trouver(j.id)) S.ajouter([j]); });
     const jeux = S.jeuxDe('anglais');
     expect(jeux.map((j) => j.id)).toEqual(JEUX);
-    expect(new Set(jeux.map((j) => j.famille))).toEqual(new Set(['vocab', 'ecoute']));
+    expect(new Set(jeux.map((j) => j.famille))).toEqual(new Set(['vocab', 'ecoute', 'ortho']));
     const c = S.generer({ jeux: ['en-vocab-traduction'], mode: 'quiz', fenetre: { bas: 11, haut: 15 } }, 'anglais');
     expect(c.type).toBe('savoir');
     expect(c.jeu).toBe('en-vocab-traduction');
@@ -113,15 +114,89 @@ test.describe('générateur', () => {
     expect(c.niveauAnglais >= 11 && c.niveauAnglais <= 15).toBe(true);
   });
 
-  test('profil et évaluation : Anglais = Vocabulaire et Écoute (sous-matières prêtes), compté dans le niveau moyen', () => {
+  test('profil et évaluation : Anglais = Vocabulaire, Écoute et Orthographe (sous-matières prêtes), compté dans le niveau moyen', () => {
     const m = J.matiere('anglais');
-    expect(m.subs.map((s) => s.id)).toEqual(['vocab', 'ecoute']);
-    const j = { niv: { 'anglais.vocab': 40, 'anglais.ecoute': 20, 'maths.calcul': 0 } };
+    expect(m.subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho']);
+    const j = { niv: { 'anglais.vocab': 40, 'anglais.ecoute': 20, 'anglais.ortho': 30, 'maths.calcul': 0 } };
     expect(J.scoreMatiere(j, 'anglais')).toBe(30);
     expect(J.scoreGlobal(j)).toBe(30 / J.MATIERES.length);
     const e = E.nouvelle('anglais');
     expect(E.nbQuestions(e)).toBe(10);
-    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab'], ['ecoute']]);
+    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute']]);
+  });
+
+  // ---------- Orthographe (v11.33) ----------
+  test('Orthographe : chaque format donne une carte à chaque niveau 1 à 100, dans sa plage, avec son indice', () => {
+    const plages = Object.fromEntries(A.FORMATS.ortho.map((f) => [f.id, [f.bas, f.haut]]));
+    expect(plages).toEqual({ lettre: [1, 60], melange: [5, 70], dictee: [10, 100], bienecrit: [10, 100], homophones: [20, 100] });
+    for (const f of ORTHO) {
+      const [bas, haut] = plages[f];
+      for (let n = 1; n <= 100; n++) {
+        for (let k = 0; k < 4; k++) {
+          const c = A.generer('ortho', f, n, n);
+          expect(c, f + ' ' + n).not.toBeNull();
+          expect(c.ortho).toBe(true);
+          expect(c.sousAnglais).toBe('ortho');
+          expect(c.niveauAnglais >= bas && c.niveauAnglais <= haut, f + ' ' + n + ' → ' + c.niveauAnglais).toBe(true);
+          if (f !== 'homophones') expect(c.indice.length).toBeGreaterThan(0);
+          if (c.format === 'O') {
+            expect(c.exact).toBe(true);
+            expect(c.attendu).toMatch(/^[a-z]+$/);
+          } else {
+            expect(c.format).toBe('Q');
+            expect(new Set(c.options).size).toBe(c.options.length);
+            expect(c.options).toContain(c.bonne);
+          }
+          if (f === 'lettre') expect((c.trou[0] + c.attendu + c.trou[1]).toLowerCase()).toBe(c.bonne.split('(')[1].split(' = ')[0].toLowerCase());
+          if (f === 'melange') {
+            expect([...c.lettres].sort().join('')).toBe([...c.attendu.toUpperCase()].sort().join(''));
+            expect(c.lettres.join('')).not.toBe(c.attendu.toUpperCase());
+          }
+          if (f === 'dictee') expect(c.dire.toLowerCase()).toBe(c.attendu);
+          if (f === 'bienecrit') expect(c.options).toHaveLength(4);
+          if (f === 'homophones') expect(c.phraseAnglaise.split('___')).toHaveLength(2);
+        }
+      }
+    }
+  });
+
+  test('Lequel est bien écrit ? : les fausses écritures ne sont ni de vrais mots de la liste, ni l\'écriture américaine', () => {
+    const dico = new Set();
+    A.MOTS.forEach((m) => m[1].toLowerCase().split(/[\s-]+/).forEach((x) => dico.add(x)));
+    for (const w of A.MOTS_ORTHO.map((m) => m[1]).filter((w) => w.length >= 4)) {
+      for (const f of A.fautes(w, 3)) {
+        expect(f.toLowerCase()).not.toBe(w.toLowerCase());
+        expect(dico.has(f.toLowerCase()), w + ' → ' + f).toBe(false);
+      }
+    }
+    for (const [w, us] of [['colour', 'color'], ['centre', 'center'], ['organise', 'organize'], ['travelling', 'traveling'], ['catalogue', 'catalog']]) {
+      expect(A.variante(w, us)).toBe(true);
+      expect(A.fautes(w, 50)).not.toContain(us);
+    }
+    expect(A.fautes('yellow', 3)).toHaveLength(3);
+    expect(A.fautes('Wednesday', 3).every((f) => /^W/.test(f))).toBe(true); // même majuscule que le mot
+  });
+
+  test('Mots qui se prononcent pareil : chaque phrase a un trou et sa réponse est un mot du groupe', () => {
+    expect(A.HOMOPHONES.length).toBeGreaterThanOrEqual(60);
+    for (const [niv, mots, phrases] of A.HOMOPHONES) {
+      expect(niv >= 20 && niv <= 100).toBe(true);
+      expect(mots.length >= 2 && mots.length <= 3).toBe(true);
+      const ids = mots.map((m) => m[0]);
+      for (const [p, r] of phrases) {
+        expect(p.split('___'), p).toHaveLength(2);
+        expect(ids, p).toContain(r);
+      }
+      for (const id of ids) expect(phrases.some((p) => p[1] === id), id).toBe(true); // chaque mot du groupe est demandé au moins une fois
+    }
+  });
+
+  test('l\'écriture doit être exacte en orthographe d\'anglais (majuscules et espaces autour ignorées)', () => {
+    const c = { format: 'O', exact: true, attendu: 'colour' };
+    expect(S.juste({ ...c, reponseDonnee: ' Colour ' })).toBe(true);
+    expect(S.juste({ ...c, reponseDonnee: 'color' })).toBe(false);
+    expect(S.juste({ ...c, reponseDonnee: 'colours' })).toBe(false);
+    expect(S.juste({ format: 'O', exact: true, attendu: 'lemon', reponseDonnee: 'mon' })).toBe(false); // « le » de tête n'est pas retiré
   });
 });
 
@@ -137,13 +212,19 @@ async function ouvrir(page, etat) {
   await ouvrirNeuf(page);
   return erreurs;
 }
+// Écrit une réponse avec le clavier à lettres du jeu (une touche par lettre), puis Valider.
+async function taperClavier(page, mot) {
+  await expect(page.locator('#cases-reponse .case-l')).toHaveCount(mot.length);
+  for (const ch of mot) await page.locator('#clavier-grille [data-cl="' + ch + '"]').click();
+  await page.getByRole('button', { name: 'Valider', exact: true }).click();
+}
 async function pasDeDebordement(page) {
   const d = await page.evaluate(() => ({ l: document.documentElement.scrollWidth, v: window.innerWidth }));
   expect(d.l).toBeLessThanOrEqual(d.v);
 }
 
-test('« Suivre ma progression » en Anglais : cartes de Vocabulaire et d’Écoute autour du niveau du profil', async ({ page }) => {
-  const erreurs = await ouvrir(page, ETAT({ 'anglais.vocab': 30, 'anglais.ecoute': 30 }));
+test('« Suivre ma progression » en Anglais : cartes de Vocabulaire, d’Écoute et d’Orthographe autour du niveau du profil', async ({ page }) => {
+  const erreurs = await ouvrir(page, ETAT({ 'anglais.vocab': 30, 'anglais.ecoute': 30, 'anglais.ortho': 30 }));
   await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
   await page.locator('#btn-multi').click();
   await suivreMaProgression(page, 0, 'anglais');
@@ -154,11 +235,12 @@ test('« Suivre ma progression » en Anglais : cartes de Vocabulaire et d’Éco
     const j = window.Aventura.partie.joueurs[0], cartes = [];
     for (let i = 0; i < 40; i++) {
       const c = window.Aventura.piocherCarte(j);
-      cartes.push(c && { type: c.type, matiere: c.matiere, jeu: c.jeu, niv: c.niveauAnglais, fen: c.fenetre });
+      cartes.push(c && { type: c.type, matiere: c.matiere, jeu: c.jeu, niv: c.niveauAnglais, fen: c.fenetre, sous: c.sousAnglais });
     }
     return { cartes, sous: Object.keys(j.sous) };
   });
-  expect(r.sous.every((k) => ['anglais.vocab', 'anglais.ecoute'].includes(k))).toBe(true);
+  expect(r.sous.every((k) => ['anglais.vocab', 'anglais.ecoute', 'anglais.ortho'].includes(k))).toBe(true);
+  expect(r.cartes.some((c) => c.sous === 'ortho')).toBe(true);
   for (const c of r.cartes) {
     expect(c.type).toBe('savoir');
     expect(c.matiere).toBe('anglais');
@@ -169,7 +251,27 @@ test('« Suivre ma progression » en Anglais : cartes de Vocabulaire et d’Éco
   expect(erreurs).toEqual([]);
 });
 
-test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 jeux) et Écoute (1 jeu), puis une carte jouée jusqu\'au bout', async ({ page }) => {
+test('« Suivre ma progression » en Anglais : la sous-matière la plus faible sort plus souvent (poids 2 contre 1)', async ({ page }) => {
+  test.skip(test.info().project.name !== 'ordinateur', 'test de tirage : un format suffit');
+  const erreurs = await ouvrir(page, ETAT({ 'anglais.vocab': 60, 'anglais.ecoute': 60, 'anglais.ortho': 10 }));
+  await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+  await page.locator('#btn-multi').click();
+  await suivreMaProgression(page, 0, 'anglais');
+  await page.getByRole('button', { name: 'Choisir l\'aventure' }).click();
+  await page.getByRole('button', { name: 'Lancer la partie' }).click();
+  await page.getByRole('heading', { name: 'Le plateau' }).waitFor();
+  const ortho = await page.evaluate(() => {
+    const j = window.Aventura.partie.joueurs[0];
+    let n = 0;
+    for (let i = 0; i < 300; i++) { const c = window.Aventura.piocherCarte(j); if (c.sousAnglais === 'ortho') n++; }
+    return n / 300;
+  });
+  expect(ortho).toBeGreaterThan(0.38); // poids 2 sur 4 : 1/2 attendu (1/3 sans pondération)
+  expect(ortho).toBeLessThan(0.62);
+  expect(erreurs).toEqual([]);
+});
+
+test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 jeux), Écoute (1 jeu) et Orthographe (5 jeux), puis une carte jouée jusqu\'au bout', async ({ page }) => {
   const erreurs = await ouvrir(page, ETAT({}));
   await versReglages(page, 1);
   await cocher(page, '#matieres', 'anglais');
@@ -179,11 +281,13 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
   await valider(page);
   await expect(page.locator('#reglages-titre')).toContainText('Anglais, les jeux');
   const familles = page.locator('#savoir-liste .famille:not([hidden])');
-  await expect(familles).toHaveCount(2);
+  await expect(familles).toHaveCount(3);
   await expect(familles.nth(0).locator('.famille-nom')).toContainText('Vocabulaire');
   await expect(familles.nth(0).locator('.pack:not([hidden]) input')).toHaveCount(4);
   await expect(familles.nth(1).locator('.famille-nom')).toContainText('Écoute');
   await expect(familles.nth(1).locator('.pack:not([hidden]) input')).toHaveCount(1);
+  await expect(familles.nth(2).locator('.famille-nom')).toContainText('Orthographe');
+  await expect(familles.nth(2).locator('.pack:not([hidden]) input')).toHaveCount(5);
   // « Tout » de la famille = « Tout mélangé ».
   await familles.nth(0).locator('.btn-tout-famille').click();
   expect((await page.evaluate(() => window.Aventura.partie.savoirs[0].anglais.jeux)).sort()).toEqual(FORMATS.map((f) => 'en-vocab-' + f).sort());
@@ -204,7 +308,8 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
     expect(await page.evaluate(() => [window.Voix.dernier, window.Voix.derniereLangue])).toEqual([c.motAnglais, 'en-GB']);
   }
   await pasDeDebordement(page);
-  await page.locator('#carte-savoir .btn-option', { hasText: c.bonne }).first().click();
+  // Bouton exact (hasText prenait aussi « avoir lieu » pour « avoir »).
+  await page.locator('#carte-savoir .btn-option[data-option="' + c.bonne.replace(/"/g, '\\"') + '"]').click();
   await expect(page.locator('#carte-reponse')).toContainText('Bonne réponse');
   await expect(page.locator('#carte-reponse')).toContainText(c.motAnglais + ' = ' + c.bonne);
   expect(erreurs).toEqual([]);
@@ -306,7 +411,7 @@ test('Crédits : sources du vocabulaire et des pictogrammes', async ({ page }) =
   expect(credits).toContain('Twemoji');
 });
 
-test('Évaluer Anglais : 5 questions de Vocabulaire puis 5 d\'Écoute, niveaux enregistrés dans les deux', async ({ page }) => {
+test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alternance, puis 5 d\'Écoute, niveaux enregistrés', async ({ page }) => {
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   await rapide(page, { autoDe: 60, pause: 60 });
@@ -320,17 +425,19 @@ test('Évaluer Anglais : 5 questions de Vocabulaire puis 5 d\'Écoute, niveaux e
   await expect(page.locator('#eval-titre')).toHaveText('Évaluation · Anglais · Léa');
   let avant = null;
   for (let k = 1; k <= 10; k++) {
-    await expect(page.locator('#eval-compte')).toContainText('Question ' + k + ' sur 10 · ' + (k <= 5 ? 'Vocabulaire' : 'Écoute'));
+    await expect(page.locator('#eval-compte')).toContainText('Question ' + k + ' sur 10 · ' + (k <= 5 ? 'Vocabulaire et Orthographe' : 'Écoute'));
     await page.locator('#carte-savoir').waitFor({ state: 'visible' });
     // La carte de la question k (et non celle d'avant, encore à l'écran un court instant).
     await expect.poll(() => page.evaluate(() => window.Aventura.partie.carte && window.Aventura.partie.carte.cle)).not.toBe(avant);
-    await expect(page.locator('#carte-savoir .btn-option:not([disabled]), #carte-savoir .relier-g:not([disabled])').first()).toBeVisible();
+    await expect(page.locator('#carte-savoir .btn-option:not([disabled]), #carte-savoir .relier-g:not([disabled]), #cases-reponse .case-l').first()).toBeVisible();
     const c = await page.evaluate(() => window.Aventura.partie.carte);
     avant = c.cle;
     expect(c.matiere).toBe('anglais');
-    expect(c.sousAnglais).toBe(k <= 5 ? 'vocab' : 'ecoute');
+    expect(c.sousAnglais).toBe(k <= 5 ? (k % 2 ? 'vocab' : 'ortho') : 'ecoute'); // hypothèse à valider : alternance dans la série
     // Toujours juste : 25, 50, 75 puis la moitié haute.
-    if (c.format === 'R') {
+    if (c.format === 'O') {
+      await taperClavier(page, c.attendu);
+    } else if (c.format === 'R') {
       for (let i = 0; i < 4; i++) {
         await page.locator('.relier-g[data-g="' + i + '"]').click();
         await page.locator('.relier-d[data-d="' + c.bonnes[i].replace(/"/g, '\\"') + '"]').click();
@@ -347,5 +454,63 @@ test('Évaluer Anglais : 5 questions de Vocabulaire puis 5 d\'Écoute, niveaux e
   const niv = await page.evaluate(() => JSON.parse(localStorage.getItem('ludoaventura-etoiles')).joueurs[0].niv);
   expect(niv['anglais.vocab']).toBeGreaterThan(75);
   expect(niv['anglais.ecoute']).toBeGreaterThan(75);
+  expect(niv['anglais.ortho']).toBe(niv['anglais.vocab']);
+  expect(erreurs).toEqual([]);
+});
+
+test('Orthographe d\'anglais : chaque format s\'affiche sans déborder et se joue (clavier à lettres, dictée dite tout de suite)', async ({ page }) => {
+  const erreurs = await ouvrir(page, ETAT({}));
+  await versReglages(page, 1);
+  await cocher(page, '#matieres', 'anglais');
+  await valider(page);
+  await page.locator('#savoir-jeux').waitFor();
+  await page.locator('#btn-tout-savoir').click();
+  await lancer(page);
+  await page.getByRole('heading', { name: 'Le plateau' }).waitFor();
+  for (const f of ORTHO) {
+    const suivante = page.getByRole('button', { name: /^(Première question|Question suivante)$/ });
+    await expect(page.locator('#fin').or(suivante).first()).toBeVisible();
+    if (await page.locator('#fin').isVisible()) await page.getByRole('button', { name: 'Rejouer cette aventure' }).click();
+    await page.evaluate((id) => { window.Aventura.partie.savoirs[0].anglais.jeux = [id]; }, 'en-ortho-' + f);
+    await suivante.click();
+    await page.locator('#carte-piochee').waitFor();
+    const c = await page.evaluate(() => window.Aventura.partie.carte);
+    expect(c.jeu).toBe('en-ortho-' + f);
+    await expect(page.locator('#carte-titre')).toHaveText(/^Anglais · /);
+    await expect(page.locator('.sujet-ortho')).toBeVisible();
+    if (f === 'lettre') await expect(page.locator('.mot-trou .trou')).toHaveCount(1);
+    if (f === 'melange') await expect(page.locator('.lettre-melee')).toHaveCount(c.lettres.length);
+    if (f === 'homophones') await expect(page.locator('.phrase-anglaise .trou-mot')).toHaveCount(1);
+    if (f !== 'homophones') await expect(page.locator('.indice-anglais')).toContainText(c.indice);
+    if (f === 'dictee') {
+      await expect(page.locator('.mot-trou, .lettre-melee')).toHaveCount(0); // le mot n'est jamais écrit
+      if (await page.evaluate(() => window.Voix.disponible())) {
+        expect(await page.evaluate(() => [window.Voix.dernier, window.Voix.derniereLangue])).toEqual([c.dire, 'en-GB']);
+        await page.evaluate(() => { window.Voix.dernier = ''; });
+        await page.locator('.btn-dictee-anglais').click();
+        expect(await page.evaluate(() => window.Voix.dernier)).toBe(c.dire);
+      }
+    }
+    const deborde = await page.evaluate(() => {
+      const b = document.getElementById('carte-savoir'), z = b.getBoundingClientRect(), out = [];
+      if (document.documentElement.scrollWidth > window.innerWidth) out.push('page');
+      b.querySelectorAll('button, img, span, p').forEach((e) => {
+        const r = e.getBoundingClientRect();
+        if (r.width && (r.left < z.left - 2 || r.right > z.right + 2)) out.push(e.className || e.tagName);
+      });
+      return out.slice(0, 5);
+    });
+    expect(deborde, f).toEqual([]);
+    if (c.format === 'O') {
+      // Le clavier à lettres du jeu propose les lettres de la réponse (une case par lettre).
+      await expect(page.locator('#clavier')).toBeVisible();
+      await taperClavier(page, c.attendu);
+      await expect(page.locator('#carte-reponse')).toContainText('Bonne réponse');
+    } else {
+      await page.locator('#carte-savoir .btn-option[data-option="' + c.bonne.replace(/"/g, '\\"') + '"]').click();
+      await expect(page.locator('#carte-reponse')).toContainText(c.explication);
+    }
+    await lancerLeDe(page);
+  }
   expect(erreurs).toEqual([]);
 });

@@ -69,6 +69,7 @@
       .replace(/^(saint|sainte)\b/g, 'st').replace(/\b(saint|sainte)\b/g, 'st')
       .replace(/[^a-z0-9]/g, '');
   }
+  function exacte(t) { return String(t).toLowerCase().replace(/[\u2019`´]/g, "'").replace(/\s+/g, ' ').trim(); }
   function ouverteJuste(texte, attendu) {
     var n = normaliser(texte);
     if (!n) return false;
@@ -391,6 +392,8 @@
     if (c.format === 'R') return c.liens.every(function (d, i) { return d === c.bonnes[i]; });
     if (c.format === 'F') return c.places.every(function (k, i) { return k !== null && c.elements[k] === c.bonnes[i]; });
     if (c.format === 'K') return c.rangs.every(function (r, i) { return r === c.bonnes[i]; });
+    // Orthographe d'anglais (v11.33) : c.exact → l'écriture doit être exacte (seules les majuscules et les espaces autour sont ignorées).
+    if (c.format === 'O' && c.exact) return exacte(c.reponseDonnee || '') === exacte(c.attendu);
     if (c.format === 'O') return ouverteJuste(c.reponseDonnee || '', c.attendu);
     if (c.format === 'C') return c.touche === c.bonne;
     return c.reponseDonnee === c.bonne; // Q, V, I

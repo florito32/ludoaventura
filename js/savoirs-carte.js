@@ -49,6 +49,7 @@
   // Ce qu'on demande (drapeau, monument…) au-dessus des réponses.
   // v8.0 : en mode Quiz, la carte avec la zone en vert, les indices de « Qui suis-je ? », la question de « Classer ».
   function sujet(c) {
+    if (c.ortho) return sujetOrtho(c);
     if (c.image === 'drapeau' && c.sujet) return '<p class="savoir-sujet">' + drapeau(c.sujet, 'grand') + '</p>';
     if (c.verte) return carteGeo(c, false, c.verte);
     if (c.indicesQuiz) return '<ol class="indices">' + c.indicesQuiz.map(function (t, k) { return '<li><span class="indice-num">Indice ' + (k + 1) + '</span> ' + esc(t) + '</li>'; }).join('') + '</ol>';
@@ -64,6 +65,23 @@
     if (c.picto) return '<p class="savoir-sujet"><img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="Image à nommer en anglais" width="96" height="96"></p>';
     if (c.motAnglais) return '<p class="savoir-sujet mot-anglais"><span lang="en">' + esc(c.motAnglais) + '</span>' + boutonEcoute() + '</p>';
     return '';
+  }
+  // Orthographe d'anglais (v11.33) : pictogramme (s'il y en a un), mot à trou, lettres mélangées, bouton de la dictée ou phrase à
+  // trou, puis l'indice (la traduction). Le texte anglais porte lang="en" (lecteurs d'écran).
+  function sujetOrtho(c) {
+    var h = '';
+    if (c.picto) h += '<img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="" width="96" height="96">';
+    if (c.trou) h += '<p class="mot-trou" lang="en">' + esc(c.trou[0]) + '<span class="trou"><span class="visually-hidden">lettre manquante</span></span>' + esc(c.trou[1]) + '</p>';
+    if (c.lettres) h += '<p class="lettres-melangees" lang="en" aria-label="Lettres mélangées : ' + esc(c.lettres.join(', ')) + '">' +
+      c.lettres.map(function (l) { return '<span class="lettre-melee" aria-hidden="true">' + esc(l) + '</span>'; }).join('') + '</p>';
+    if (c.dictee) h += '<p class="dictee-ecoute"><button type="button" class="btn btn-secondaire btn-dictee-anglais" data-dire="1">' +
+      '<span aria-hidden="true">🔊</span> Écouter le mot</button></p>';
+    if (c.phraseAnglaise) {
+      var t = c.phraseAnglaise.split('___');
+      h += '<p class="phrase-anglaise" lang="en">' + esc(t[0]) + '<span class="trou trou-mot"><span class="visually-hidden">mot manquant</span></span>' + esc(t[1] || '') + '</p>';
+    }
+    if (c.indice) h += '<p class="indice-anglais">Indice : <span>' + esc(c.indice) + '</span></p>';
+    return '<div class="savoir-sujet sujet-ortho">' + h + '</div>';
   }
   // Bouton « Écouter en anglais » (voix anglaise britannique, js/voix.js → direAnglais).
   function boutonEcoute() {
@@ -347,9 +365,9 @@
       if (racine.Voix && racine.Voix.direAnglais) racine.Voix.direAnglais(c.motAnglais || c.dire);
       return true;
     };
-    if (fait) { box.onclick = c.motAnglais || c.ecouteAnglais ? ecoute : null; return; }
-    // Écoute (v11.31) : le mot est dit tout seul quand la carte apparaît (une seule fois) ; « Écouter » le redit.
-    if (c.ecouteAnglais && !c.entendu && racine.Voix && racine.Voix.direAnglais) { c.entendu = true; racine.Voix.direAnglais(c.dire); if (rappels.change) rappels.change(); }
+    if (fait) { box.onclick = c.motAnglais || c.ecouteAnglais || c.dictee ? ecoute : null; return; }
+    // Écoute (v11.31) et Dictée d'anglais (v11.33) : le mot est dit tout seul quand la carte apparaît (une seule fois) ; « Écouter » le redit.
+    if ((c.ecouteAnglais || c.dictee) && !c.entendu && racine.Voix && racine.Voix.direAnglais) { c.entendu = true; racine.Voix.direAnglais(c.dire); if (rappels.change) rappels.change(); }
     if (c.format === 'C') {
       var choisir = function (e) {
         var z = e.target.closest && e.target.closest('[data-zone]');
