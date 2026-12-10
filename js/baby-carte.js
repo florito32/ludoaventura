@@ -154,7 +154,7 @@
       // v10.18 (demande du 18/11/2026) : une bulle est d'autant plus grosse que son chiffre est grand, et chaque chiffre a sa couleur.
       if (bulles) { var n = Number(j.t); st += ';--d:' + diametre(n) + 'px;--teinte:' + TEINTES[(n - 1) % TEINTES.length]; }
       if (bulles && j.pris) return; // bulle éclatée
-      h += '<button type="button" class="' + cl + '" data-j="' + i + '" style="' + st + '"' + (fait || j.pris ? ' disabled' : '') + '>' + echapper(j.t) + '</button>';
+      h += '<button type="button" class="' + cl + '" data-j="' + i + '" data-css="' + st + '"' + (fait || j.pris ? ' disabled' : '') + '>' + echapper(j.t) + '</button>';
     });
     h += '</div><p class="baby-compte" aria-live="polite">' + compteTexte(c) + '</p>';
     return h;

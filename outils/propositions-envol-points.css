@@ -1,0 +1,84 @@
+/* Styles de outils/propositions-envol-points.html, sortis de la page pour la CSP (audit M3, 10/12/2026). */
+/* Page de test A / B : à la fin d'un tour, les points gagnés prennent la forme de l'aventure (flamme, pierre…),
+   apparaissent au centre du plateau, puis volent vers l'image des points. Chaque côté est un plateau miniature
+   avec la vraie image de construction du jeu ; les réglages se changent en direct ; « Copier mes choix » en bas.
+   Couleurs reprises du jeu (css/site.css de ludoaventura). */
+:root{--vert:#3f7a46;--vert-fonce:#2c5a33;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--rouge-texte:#a8161b;--jaune:#ffe600;--vert-ok:#1f7a3a}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+.visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 10px;cursor:pointer;flex:none}
+.intro{max-width:1200px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.commun{max-width:1200px;margin:10px auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end}
+.commun label,.reglages label{display:flex;flex-direction:column;gap:3px;font-size:.82rem;font-weight:700;min-width:0}
+select{font:inherit;font-weight:400;padding:5px 6px;border:2px solid var(--parchemin-bord);border-radius:8px;background:#fff;color:var(--encre);min-height:38px;max-width:100%}
+button.action{font:800 .95rem system-ui;background:var(--parchemin);color:var(--encre);border:2px solid var(--encre);border-radius:10px;padding:7px 14px;box-shadow:0 3px 0 var(--encre);cursor:pointer;min-height:40px}
+button.action:active{transform:translateY(2px);box-shadow:0 1px 0 var(--encre)}
+button.principal{background:var(--vert);color:#fff}
+main{max-width:1200px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.cote{background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:12px;min-width:0}
+.cote h2{font-size:1.2rem;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.cote h2 .pastille{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--encre);color:#fff;font-family:system-ui;flex:none}
+.cote .devise{margin:0 0 8px;font-size:.88rem;color:var(--encre-douce)}
+.reglages{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px 10px;margin-bottom:12px}
+.titre-reglages{font-size:1rem;margin:14px 0 8px}
+.barre{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px}
+.info{font-size:.82rem;color:var(--encre-douce);margin:0}
+
+/* ---------- Plateau miniature (mêmes proportions que le jeu : tailles en cqw) ---------- */
+.cadre{width:min(100%,var(--lp,9999px));margin-inline:auto;background:#fff}
+/* Sur grand écran, le plateau reste collé en haut pendant qu'on change les réglages dessous. */
+@media (min-width:861px) and (min-height:720px){.cadre{position:sticky;top:8px;z-index:10;padding:4px 0 6px}}
+.plateau{position:relative;container-type:inline-size;aspect-ratio:1600/1071;border:3px solid var(--encre);border-radius:10px;overflow:hidden;background:#7bb369 url("../img/plateau-jour.webp") center/cover no-repeat}
+.points-plateau{position:absolute;left:1.4%;top:2.2%;width:clamp(196px,40%,400px);z-index:3;display:grid;grid-template-columns:42% 1fr;gap:clamp(5px,1.2cqw,14px);align-items:center;padding:clamp(4px,.8cqw,10px) clamp(6px,1.1cqw,14px);text-align:center;background:rgb(246 238 219 / .95);border:3px solid var(--encre);border-radius:12px;box-shadow:0 3px 0 rgb(0 0 0 / .25)}
+@container (max-width:420px){.points-plateau{width:min(62%,250px)}}
+.points-titre{margin:0;font:700 clamp(.62rem,1.45cqw,1rem)/1.15 "Rockwell","Roboto Slab",Georgia,serif}
+.points-valeur{margin:1px 0 0;font:800 clamp(1.2rem,3.6cqw,2.4rem)/1 "Rockwell","Roboto Slab",Georgia,serif}
+.points-sur{font-size:clamp(.75rem,1.9cqw,1.3rem);font-weight:600}
+.jauge{height:clamp(6px,1cqw,12px);margin-top:clamp(3px,.5cqw,8px);background:#e7dcc2;border:2px solid var(--encre);border-radius:999px;overflow:hidden}
+.jauge span{display:block;height:100%;background:var(--vert);transition:width .25s}
+.points-valeur.gagne{animation:gonfle .45s ease-out}
+@keyframes gonfle{40%{transform:scale(1.3)}}
+/* Construction de l'aventure (copie de css/site.css) */
+.construction{border-radius:8px;overflow:hidden;background:#dcefd8;border:2px solid var(--encre)}
+.construction svg{display:block;width:100%;height:auto}
+.construction .etape{opacity:.14;filter:grayscale(1);transition:opacity .4s,filter .4s}
+.construction .etape.vue{opacity:1;filter:none}
+.construction .etape.nouvelle{animation:pose-etape .7s ease-out;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pose-etape{from{transform:translateY(-18px) scale(.8);opacity:0}}
+.construction.recoit{animation:recoit .34s ease-out}
+@keyframes recoit{40%{transform:scale(1.08);box-shadow:0 0 0 5px #ffd23f}}
+/* Couche des formes qui volent */
+.couche{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.forme{position:absolute;transform-origin:50% 50%;will-change:transform;filter:drop-shadow(0 3px 3px rgb(0 0 0 / .35))}
+.eclat{position:absolute;border:4px solid #ffd23f;border-radius:50%;transform-origin:50% 50%}
+@media (prefers-reduced-motion:reduce){.points-valeur.gagne,.construction.recoit,.construction .etape.nouvelle{animation:none}}
+
+/* Les 10 formes */
+.formes{max-width:1200px;margin:0 auto;padding:6px 16px 10px}
+.formes h2{font-size:1.15rem;margin:8px 0 4px}
+.formes p{margin:0 0 8px;color:var(--encre-douce);font-size:.9rem}
+.grille-formes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.carte-forme{background:#fff;border:2px solid var(--parchemin-bord);border-radius:12px;padding:8px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:.82rem}
+.carte-forme svg{width:64px;height:64px}
+.carte-forme label{display:flex;align-items:center;gap:6px;font-weight:700}
+.carte-forme input{width:20px;height:20px}
+
+/* Bas de page */
+.choix{max-width:1200px;margin:0 auto;padding:0 16px 30px}
+.choix fieldset{border:2px solid var(--parchemin-bord);border-radius:12px;background:#fff;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0}
+.choix legend{font-weight:800;padding:0 6px}
+.choix textarea{width:100%;min-height:70px;font:inherit;border:2px solid var(--parchemin-bord);border-radius:10px;padding:8px;margin-top:10px}
+.btn-copier{display:block;margin:12px auto 0;font:800 1.1rem system-ui;background:var(--rouge);color:#fff;border:2px solid var(--encre);border-radius:12px;padding:12px 26px;box-shadow:0 3px 0 var(--encre);cursor:pointer;max-width:100%}
+#copie-etat{text-align:center;min-height:1.4em;font-weight:700;color:var(--vert-ok)}
+dialog{border:2px solid var(--encre);border-radius:14px;max-width:min(560px,92vw);padding:16px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog h2{margin-bottom:8px}
+dialog button{font:700 1rem system-ui;padding:8px 16px;border-radius:10px;border:2px solid var(--encre);background:var(--parchemin);cursor:pointer}

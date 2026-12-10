@@ -83,6 +83,7 @@
       h += relier(c, fait);
     }
     boite.innerHTML = h;
+    if (window.StylesEnLigne) window.StylesEnLigne(boite); // audit M3 : data-css appliqués avant de mesurer (traits)
     traits();
     // Baby jeux : la consigne est lue une fois toute seule à l'arrivée de la carte (les petits ne lisent pas encore).
     if (c.module === 'baby' && !fait && !c.consigneLue && racine.Voix && racine.Voix.disponible()) {
@@ -189,13 +190,13 @@
     var choisi = c.choisi || null;
     // Le lien est dit aux lecteurs d'écran par un texte caché après le mot (le nom du bouton commence par le texte visible, WCAG 2.5.3).
     function cache(t) { return t ? '<span class="visually-hidden">' + echapper(t) + '</span>' : ''; }
-    function numero(g) { return '<span class="gram-num" style="--lien:' + COULEURS[g] + '" aria-hidden="true">' + (g + 1) + '</span>'; }
+    function numero(g) { return '<span class="gram-num" data-css="--lien:' + COULEURS[g] + '" aria-hidden="true">' + (g + 1) + '</span>'; }
     var gauche = c.gauche.map(function (m, g) {
       var d = c.liens[g], cl = 'gram-mot-relier', lie = d !== null;
       if (lie) cl += ' lie';
       if (fait && lie) cl += d === c.bonnes[g] ? ' juste' : ' fausse';
       if (choisi && choisi.cote === 'g' && choisi.i === g) cl += ' choisi';
-      return '<button type="button" class="' + cl + '" data-cote="g" data-i="' + g + '" style="--lien:' + (lie ? COULEURS[g] : 'transparent') + '"' +
+      return '<button type="button" class="' + cl + '" data-cote="g" data-i="' + g + '" data-css="--lien:' + (lie ? COULEURS[g] : 'transparent') + '"' +
         (fait ? ' disabled' : '') + ' aria-pressed="' + String(!!(choisi && choisi.cote === 'g' && choisi.i === g)) + '">' +
         '<span class="gram-texte">' + etiquette(m) + '</span>' + cache(lie ? ', relié à ' + c.droite[d] : '') + (lie ? numero(g) : '') + '</button>';
     }).join('');
@@ -204,11 +205,11 @@
       if (lie) cl += ' lie';
       if (fait && lie) cl += d === c.bonnes[g] ? ' juste' : ' fausse';
       if (choisi && choisi.cote === 'd' && choisi.i === d) cl += ' choisi';
-      return '<button type="button" class="' + cl + '" data-cote="d" data-i="' + d + '" style="--lien:' + (lie ? COULEURS[g] : 'transparent') + '"' +
+      return '<button type="button" class="' + cl + '" data-cote="d" data-i="' + d + '" data-css="--lien:' + (lie ? COULEURS[g] : 'transparent') + '"' +
         (fait ? ' disabled' : '') + ' aria-pressed="' + String(!!(choisi && choisi.cote === 'd' && choisi.i === d)) + '">' +
         (lie ? numero(g) : '') + '<span class="gram-texte">' + echapper(m) + '</span>' + cache(lie ? ', relié à ' + texte(c.gauche[g]) : '') + '</button>';
     }).join('');
-    return '<div class="gram-relier' + (fait ? ' corrige' : '') + '" style="--n:' + n + '">' +
+    return '<div class="gram-relier' + (fait ? ' corrige' : '') + '" data-css="--n:' + n + '">' +
       '<div class="gram-col" role="group" aria-label="Colonne de gauche">' + gauche + '</div>' +
       '<svg class="gram-traits" aria-hidden="true" focusable="false"></svg>' +
       '<div class="gram-col" role="group" aria-label="Colonne de droite">' + droite + '</div></div>';

@@ -1,0 +1,109 @@
+/* Styles de outils/propositions-boutons.html, sortis de la page pour la CSP (audit M3, 10/12/2026). */
+/* Page de test — apparence des boutons (demande du 30/11/2026).
+   8 styles (textures, ombres, volumes) montrés sur les vraies familles de boutons du jeu.
+   Réglages en direct communs ; puis on choisit un style par famille. « Copier mes choix » en bas. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--jaune:#ffe600}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:3px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:1px solid var(--encre);border-radius:999px;padding:4px 12px;cursor:pointer;flex:none;min-height:32px}
+.intro{max-width:1240px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.panneau{max-width:1240px;margin:10px auto;padding:12px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px}
+.panneau h2{font-size:1.05rem;margin-bottom:8px}
+.curseurs{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px}
+label.ch{display:flex;flex-direction:column;gap:3px;font-size:.84rem;font-weight:700;min-width:0}
+label.ch output{font-weight:400;color:var(--encre-douce)}
+input[type=range]{width:100%;accent-color:var(--vert);min-height:30px}
+select{font:inherit;padding:5px 6px;border:1px solid var(--parchemin-bord);border-radius:8px;background:#fff;color:var(--encre);min-height:38px;max-width:100%;width:100%}
+.action{font:800 .9rem system-ui;background:var(--parchemin);color:var(--encre);border:1px solid var(--encre);border-radius:10px;padding:7px 14px;cursor:pointer;min-height:40px}
+.action.principal{background:var(--vert);color:#fff;border-color:var(--vert)}
+
+/* ---------- Grille des 8 styles ---------- */
+.galerie{max-width:1240px;margin:0 auto;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.carte{min-width:0;border:1px solid var(--parchemin-bord);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:12px;background:var(--fond)}
+.carte h3{font-size:1.05rem;color:var(--tc,var(--encre))}
+.carte .devise{margin:-8px 0 0;font-size:.82rem;color:var(--tc2,var(--encre-douce))}
+.carte .ligne{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.carte .ligne.col{flex-direction:column;align-items:stretch}
+
+/* ---------- Le bouton ---------- */
+.bt{--col:#fff;--txt:var(--encre);--stitch:rgb(59 42 30/.55);
+  --col-l:color-mix(in srgb,var(--col) 72%,white);--col-d:color-mix(in srgb,var(--col) 58%,black);
+  --pe:var(--prof);
+  position:relative;isolation:isolate;font:800 1rem "Rockwell",Georgia,serif;letter-spacing:.02em;
+  min-height:52px;padding:10px 22px;color:var(--txt);background:var(--col);border:0;border-radius:var(--rad);cursor:pointer;
+  transition:transform .06s,box-shadow .06s}
+.bt span{position:relative;z-index:2}
+.bt::before,.bt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.bt::before{z-index:0;opacity:var(--grain);mix-blend-mode:multiply}
+.bt::after{z-index:1;opacity:var(--gloss)}
+.bt:active,.bt.enfonce{--pe:calc(var(--prof)*.25);transform:translateY(calc(var(--prof) - var(--pe)))}
+.bt:disabled{opacity:.5;filter:grayscale(.6);cursor:not-allowed;transform:none}
+.bt.rouge{--col:#e3262a;--txt:#fff;--stitch:rgb(255 255 255/.7)}
+.bt.bleu{--col:#1c3473;--txt:#fff;--stitch:rgb(255 255 255/.7)}
+.bt.jaune{--col:#ffe600}
+.bt.vert{--col:#1f7a3a;--txt:#fff;--stitch:rgb(255 255 255/.7)}
+.bt.blanc{--col:#fff}
+.bt.rouge span,.bt.bleu span,.bt.vert span{text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.bt.petit{min-height:40px;padding:6px 14px;font-size:.9rem}
+.bt.rond{width:40px;min-height:40px;height:40px;padding:0;border-radius:50%}
+.bt.tuile{width:92px;height:92px;min-height:0;padding:4px;display:grid;place-items:center;align-content:center;font:800 .72rem system-ui;line-height:1.1}
+.bt.tuile .em{display:block;font-size:1.7rem;line-height:1}
+
+/* Textures (alpha seulement : la couleur du bouton passe au travers) */
+.bt{--tex-fin:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .25  0 0 0 0 .17  0 0 0 0 .1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --tex-bois:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .02  0 0 0 1.3 -.15'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --tex-pierre:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .15  0 0 0 0 .15  0 0 0 0 .15  0 0 0 1.5 -.35'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  --tex-cuir:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='turbulence' baseFrequency='.22' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .2  0 0 0 0 .1  0 0 0 0 .05  0 0 0 1.4 -.3'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+
+/* 1 — Plat net */
+.st1{border:var(--ct) solid var(--encre)}
+/* 2 — Relief doux */
+.st2{background:linear-gradient(var(--col-l),var(--col));border:var(--ct) solid var(--col-d);
+  box-shadow:inset 0 1px 0 rgb(255 255 255/.55),0 var(--pe) calc(var(--pe)*1.6) rgb(0 0 0/.3)}
+.st2::after{background:linear-gradient(rgb(255 255 255/.75),transparent 55%);bottom:45%}
+/* 3 — Bonbon brillant */
+.st3{border-radius:999px;box-shadow:0 var(--pe) 0 var(--col-d),0 calc(var(--pe) + 4px) 10px rgb(0 0 0/.25);border:var(--ct) solid var(--col-d)}
+.st3.rond,.st3.tuile{border-radius:50%}
+.st3.tuile{border-radius:28%}
+.st3::after{inset:5% 9% 54% 9%;border-radius:999px;background:linear-gradient(rgb(255 255 255/.95),rgb(255 255 255/.1))}
+/* 4 — Papier grainé */
+.st4{border:var(--ct) solid var(--encre);box-shadow:inset 0 0 0 2px rgb(255 255 255/.28),0 var(--pe) 0 var(--encre)}
+.st4::before{background-image:var(--tex-fin);background-size:140px}
+/* 5 — Bois */
+.st5{border:var(--ct) solid var(--encre);box-shadow:inset 0 2px 0 rgb(255 255 255/.4),inset 0 -3px 0 rgb(0 0 0/.28),0 var(--pe) 0 var(--encre)}
+.st5::before{background-image:var(--tex-bois);background-size:200px 120px}
+/* 6 — Pierre taillée */
+.st6{border:var(--ct) solid var(--encre);box-shadow:inset 3px 3px 0 rgb(255 255 255/.5),inset -3px -3px 0 rgb(0 0 0/.35),0 var(--pe) 0 var(--encre)}
+.st6::before{background-image:var(--tex-pierre);background-size:160px}
+/* 7 — Autocollant */
+.st7{border:calc(var(--ct)*2 + 2px) solid #fff;box-shadow:0 0 0 1px rgb(0 0 0/.2),0 var(--pe) calc(var(--pe)*1.4) rgb(0 0 0/.5)}
+.st7.blanc{border-color:#fff}
+/* 8 — Cuir cousu */
+.st8{border:var(--ct) solid var(--encre);box-shadow:0 var(--pe) 0 var(--encre)}
+.st8::before{background-image:var(--tex-cuir);background-size:120px}
+.st8::after{inset:5px;border:2px dashed var(--stitch);opacity:1;border-radius:calc(var(--rad) - 4px)}
+.st8.rond::after{inset:4px}
+
+/* ---------- Aperçu mixte ---------- */
+.mixte{max-width:1240px;margin:0 auto;padding:0 16px}
+.ecran{background:var(--vert);border-radius:12px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.ecran{grid-template-columns:minmax(0,1fr)}}
+.ecran .cadre{background:var(--parchemin);border:1px solid var(--parchemin-bord);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.ecran .cadre h3{font-size:1.2rem}
+.ecran .tuiles{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:6px 0}
+.ecran .rangee{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.ecran .rangee>*{flex:1 1 110px}.ecran .rangee>.rond{flex:none}
+.assignation{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px;margin-top:6px}
+
+.choix{max-width:1240px;margin:8px auto 24px;padding:14px 16px;background:#fff;border:1px solid var(--parchemin-bord);border-radius:12px;display:grid;gap:10px}
+.choix textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:1px solid var(--parchemin-bord);border-radius:8px}
+.choix pre{margin:0;white-space:pre-wrap;background:#faf6ea;border:1px dashed var(--parchemin-bord);border-radius:8px;padding:10px;font-size:.85rem;max-height:320px;overflow:auto}
+dialog{border:1px solid var(--encre);border-radius:12px;max-width:min(92vw,520px);padding:16px}
+dialog h2{font-size:1.2rem;margin-bottom:8px}
+dialog ul{margin:4px 0 12px;padding-left:20px}
+@media (prefers-reduced-motion:reduce){.bt{transition:none}}

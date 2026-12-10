@@ -1,0 +1,151 @@
+/* Styles de outils/propositions-reperes-visuels.html, sortis de la page pour la CSP (audit M3, 10/12/2026). */
+/* Page de test A / B — « Jeu des repères visuels » (mini-jeu, demande du 25/11/2026).
+   Chaque côté montre la page de préparation, le jeu (jouable pour de vrai) et l'écran de fin, avec ses réglages en direct.
+   Les règles du jeu (nombre de lettres, durée, délai…) sont communes aux deux côtés. « Copier mes choix » en bas. */
+:root{--vert:#3f7a46;--parchemin:#f6eedb;--parchemin-bord:#d8c7a0;--encre:#3b2a1e;--encre-douce:#5e4a3a;--rouge:#e3262a;--jaune:#ffe600}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#efe7d3;color:var(--encre);font:400 1rem/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Rockwell","Roboto Slab",Georgia,serif;line-height:1.15;margin:0}
+:focus-visible{outline:3px solid var(--jaune);outline-offset:2px;box-shadow:0 0 0 6px var(--encre)}
+header.page{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;background:var(--vert);color:#fff}
+header.page h1{font-size:clamp(1.05rem,3.5vw,1.5rem)}
+#version{font:700 .85rem system-ui;background:#fff;color:var(--encre);border:2px solid var(--encre);border-radius:999px;padding:3px 10px;cursor:pointer;flex:none}
+.intro{max-width:1240px;margin:12px auto 0;padding:0 16px;color:var(--encre-douce)}
+.intro p{margin:0 0 6px}
+.commun{max-width:1240px;margin:10px auto;padding:10px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px 16px;align-items:end}
+.commun h2{grid-column:1/-1;font-size:1.05rem}
+label.ch{display:flex;flex-direction:column;gap:3px;font-size:.82rem;font-weight:700;min-width:0}
+label.ch output{font-weight:400;color:var(--encre-douce)}
+select,input[type=range]{font:inherit;max-width:100%;width:100%}
+select{padding:5px 6px;border:2px solid var(--parchemin-bord);border-radius:8px;background:#fff;color:var(--encre);min-height:38px}
+input[type=range]{accent-color:var(--vert);min-height:30px}
+label.coche{flex-direction:row;align-items:center;gap:8px;min-height:38px}
+main{max-width:1240px;margin:0 auto;padding:0 16px 16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr)}}
+.cote{background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;padding:12px;min-width:0}
+.cote>h2{font-size:1.2rem;display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.pastille{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--encre);color:#fff;font-family:system-ui;flex:none}
+.devise{margin:0 0 8px;font-size:.88rem;color:var(--encre-douce)}
+.onglets{display:flex;gap:6px;margin:6px 0 10px;flex-wrap:wrap}
+.onglets button,button.action{font:800 .9rem system-ui;background:var(--parchemin);color:var(--encre);border:2px solid var(--encre);border-radius:10px;padding:7px 14px;box-shadow:0 3px 0 var(--encre);cursor:pointer;min-height:40px}
+.onglets button[aria-pressed=true]{background:var(--encre);color:#fff}
+button.action:active,.onglets button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--encre)}
+button.principal{background:var(--vert);color:#fff}
+.reglages{margin-top:12px}
+.reglages details{border:2px solid var(--parchemin-bord);border-radius:10px;margin-bottom:8px;background:#fffdf7}
+.reglages summary{cursor:pointer;font:700 .95rem "Rockwell",Georgia,serif;padding:9px 12px;min-height:40px}
+.reglages .grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px 12px;padding:4px 12px 12px}
+
+/* ---------- Écran de test (le « téléphone ») ---------- */
+.zone-ecran{display:flex;justify-content:center}
+.ecran{position:relative;border:3px solid var(--encre);border-radius:14px;overflow:hidden;background:#fff;max-width:100%}
+.f-tel{width:min(100%,360px);aspect-ratio:9/16}
+.f-carre{width:min(100%,480px);aspect-ratio:1/1}
+.f-tab{width:min(100%,560px);aspect-ratio:3/4}
+.f-pc{width:100%;aspect-ratio:4/3}
+.vue{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);overflow:auto;container-type:inline-size}
+.vue[hidden]{display:none}
+.vue.fond-cahier,.aire.fond-cahier{background-color:#fff;background-image:repeating-linear-gradient(to bottom,transparent 0 27px,#b9d0ee 27px 28px),linear-gradient(to right,transparent 0 55px,#e7a0a0 55px 56px,transparent 56px)}
+
+/* ---------- Page de préparation ---------- */
+.prep{--g:clamp(6px,1.8cqw,12px);padding:clamp(8px,2.4cqw,16px);gap:var(--g);align-items:stretch;text-align:center}
+.prep-corps{display:flex;flex-direction:column;gap:var(--g);flex:1}
+.col-lettres,.col-options{display:flex;flex-direction:column;gap:var(--g);min-width:0}
+.col-options{flex:1;justify-content:flex-end}
+/* Écran large : lettres à gauche, options et bouton à droite (rien à faire défiler) */
+@container (min-width:430px){
+  .prep{--g:10px}
+  .prep-corps{display:grid;grid-template-columns:1.2fr 1fr;align-items:stretch;column-gap:16px}
+  .prep .touches{grid-template-columns:repeat(6,1fr)}
+  .prep h3{font-size:1.15rem}
+  .prep .touche{min-height:30px;font-size:.95rem}
+  .prep .touche.hasard{grid-column:span 6;min-height:34px}
+  .prep .seg button{min-height:36px}
+  .prep .btn-jouer{min-height:46px}
+  .prep .carrousel .grand{width:clamp(80px,20cqw,130px);font-size:clamp(3rem,11cqw,4.8rem)}
+  .prep .col-options{justify-content:center}
+  .prep .seg{flex-direction:column;align-items:stretch}
+  .prep .btn-jouer{margin-top:6px}
+}
+.prep h3{font-size:clamp(1.1rem,5.2cqw,1.6rem)}
+.prep-haut{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prep select.profil{width:auto;min-height:36px;font-weight:700}
+.record{display:inline-flex;align-items:center;gap:6px;font-weight:800;color:var(--ink);font-size:clamp(.8rem,3.4cqw,1rem)}
+.record.bandeau{background:var(--surf);border:2px solid var(--ink);border-radius:10px;padding:4px 10px}
+.record.medaille b{display:inline-grid;place-items:center;min-width:2.4em;height:2.4em;border-radius:50%;background:#ffd23f;color:#3b2a1e;border:3px solid #b8860b;box-shadow:0 2px 0 #b8860b}
+.prep p.q{margin:0;font-weight:800;font-size:clamp(.9rem,3.8cqw,1.1rem)}
+.touches{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(3px,1.2cqw,8px)}
+.touche{font-size:clamp(.95rem,4.6cqw,1.4rem);min-height:clamp(34px,10cqw,52px);cursor:pointer;color:var(--ink);background:var(--surf);border:2px solid var(--ink);padding:0;line-height:1;display:grid;place-items:center}
+.touche.tuile{border-radius:10px;box-shadow:0 3px 0 var(--ink)}
+.touche.bulle{border-radius:50%;aspect-ratio:1;min-height:0;box-shadow:0 3px 0 var(--ink)}
+.touche.ardoise{border-radius:6px;background:#2b4a3a;color:#fff;border-color:#c8a86a;border-width:3px}
+.nuit .touche.ardoise{background:#101a35}
+.touche[aria-pressed=true]{background:var(--ink);color:var(--surf);transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.touche.hasard{grid-column:span 7;font-size:clamp(.85rem,3.6cqw,1.1rem);font-weight:800;font-family:system-ui;border-radius:12px;aspect-ratio:auto;min-height:clamp(34px,9cqw,46px)}
+.touche.hasard.bulle{border-radius:999px}
+.carrousel{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3cqw,18px)}
+.carrousel .grand{width:clamp(80px,34cqw,150px);aspect-ratio:1;display:grid;place-items:center;font-size:clamp(3rem,18cqw,6rem);line-height:1;color:var(--ink);background:var(--surf);border:3px solid var(--ink);border-radius:20px;box-shadow:0 4px 0 var(--ink)}
+.carrousel button.fl{width:clamp(44px,12cqw,60px);height:clamp(44px,12cqw,60px);border-radius:50%;border:3px solid var(--ink);background:var(--surf);color:var(--ink);font-size:1.4rem;font-weight:800;cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+.carrousel+.touche.hasard{margin-top:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.seg button{font:800 clamp(.8rem,3.4cqw,1rem) system-ui;min-height:clamp(36px,9cqw,44px);padding:4px 12px;border-radius:10px;border:2px solid var(--ink);background:var(--surf);color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--surf)}
+.seg .cursive{font-size:1.1em}
+.btn-jouer{font:800 clamp(1.05rem,5cqw,1.4rem) "Rockwell",Georgia,serif;letter-spacing:.02em;min-height:clamp(46px,12cqw,60px);border-radius:14px;border:3px solid #3b2a1e;box-shadow:0 4px 0 #3b2a1e;cursor:pointer;margin-top:auto}
+.btn-jouer:active{transform:translateY(3px);box-shadow:0 1px 0 #3b2a1e}
+.b-rouge{background:#e3262a;color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.b-vert{background:#1f7a3a;color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.b-bleu{background:#1c3473;color:#fff;text-shadow:0 1px 0 rgb(0 0 0/.35)}
+.b-jaune{background:#ffe600;color:#3b2a1e}
+
+/* ---------- Page de jeu ---------- */
+.jeu{padding:0;gap:0}
+.hud{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(6px,2.4cqw,14px);padding:clamp(6px,2cqw,12px);background:var(--bandeau);color:var(--bandeau-txt);flex:none}
+.hud .cible{display:flex;align-items:center;gap:8px}
+.hud .cible small{font:800 clamp(.7rem,3cqw,.95rem) system-ui;line-height:1.1;text-align:left}
+.hud .cible .lettre-cible{min-width:clamp(40px,14cqw,76px);height:clamp(40px,14cqw,76px);padding:0 8px;display:grid;place-items:center;background:#fff;color:#3b2a1e;border:3px solid #3b2a1e;border-radius:14px;font-size:clamp(1.6rem,8.5cqw,3rem);line-height:1;box-shadow:0 3px 0 rgb(0 0 0/.35);white-space:nowrap}
+.hud .temps{display:grid;gap:4px;justify-items:center;font:800 clamp(1rem,4.6cqw,1.5rem) "Rockwell",Georgia,serif}
+.hud .barre{width:100%;height:clamp(8px,2.2cqw,12px);background:rgb(255 255 255/.35);border-radius:99px;overflow:hidden;border:2px solid rgb(0 0 0/.35)}
+.hud .barre span{display:block;height:100%;width:100%;background:#fff}
+.hud .compte{text-align:right;font:800 clamp(1.1rem,5cqw,1.7rem) "Rockwell",Georgia,serif;line-height:1.1}
+.hud .compte small{display:block;font-size:.6em;font-family:system-ui;opacity:.95}
+.aire{position:relative;flex:1;min-height:0;background:var(--bg);overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.let{position:absolute;left:calc(var(--x)*100% - var(--L)/2);top:calc(var(--y)*100% - var(--L)/2);width:var(--L);height:var(--L);padding:0;margin:0;display:grid;place-items:center;font-size:calc(var(--L)*.64);line-height:1;color:var(--col);cursor:pointer;transform:rotate(var(--r,0deg));-webkit-tap-highlight-color:transparent;font-family:var(--police)}
+.aire.cursive .let{font-size:calc(var(--L)*.58)}
+.let.vide{visibility:hidden;pointer-events:none}
+.let.f-tuile{background:var(--surf);border:var(--contour) solid var(--ink);border-radius:18%;box-shadow:0 var(--ombre) 0 var(--ink)}
+.let.f-bulle{background:var(--surf);border:var(--contour) solid var(--ink);border-radius:50%;box-shadow:0 var(--ombre) 0 var(--ink)}
+.let.f-carte{background:var(--surf);border:var(--contour) solid var(--line);border-radius:6%;box-shadow:0 var(--ombre) calc(var(--ombre)*1.6) rgb(0 0 0/.35)}
+.let.f-aucune{background:transparent;border:0;text-shadow:0 var(--ombre) 0 rgb(0 0 0/.25);-webkit-text-stroke:calc(var(--contour)*.25) var(--ink)}
+.let.entre{animation:entre .22s ease-out}
+.let.flash-bon{background:#cfeed6!important;border-color:#1f7a3a!important}
+.let.flash-mauvais{background:#f6cfcf!important;border-color:#a8161b!important}
+@keyframes entre{from{opacity:0;transform:rotate(var(--r,0deg)) scale(.4)}to{opacity:1;transform:rotate(var(--r,0deg)) scale(1)}}
+.pastille-fb{position:absolute;z-index:5;pointer-events:none;transform:translate(-50%,-50%);font:800 clamp(1rem,4.6cqw,1.5rem) system-ui;padding:2px 8px;border-radius:99px;color:#fff;animation:monte .65s ease-out forwards;white-space:nowrap}
+.pastille-fb.bon{background:#1f7a3a}.pastille-fb.mauvais{background:#a8161b}
+@keyframes monte{to{opacity:0;transform:translate(-50%,-190%)}}
+.depart{position:absolute;inset:0;display:grid;place-items:center;background:rgb(0 0 0/.35);z-index:6;color:#fff;font:800 clamp(2.5rem,16cqw,5rem) "Rockwell",Georgia,serif}
+
+/* ---------- Écran de fin ---------- */
+.fin{padding:clamp(10px,3cqw,20px);gap:clamp(8px,2.4cqw,14px);align-items:center;justify-content:center;text-align:center}
+.fin h3{font-size:clamp(1.4rem,7cqw,2.2rem)}
+.fin .score{font:800 clamp(2.6rem,18cqw,5.5rem)/1 "Rockwell",Georgia,serif}
+.fin p{margin:0;font-size:clamp(.95rem,4cqw,1.2rem);font-weight:700}
+.fin .nouveau{background:#ffe600;color:#3b2a1e;border:3px solid #3b2a1e;border-radius:12px;padding:4px 14px;transform:rotate(-3deg);font-weight:800}
+.fin .gain{color:var(--ink)}
+.fin .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.fin .actions .btn-jouer{margin-top:0;padding:8px 20px}
+.btn-second{font:800 clamp(.95rem,4cqw,1.15rem) system-ui;min-height:46px;padding:8px 18px;border-radius:12px;border:3px solid var(--ink);background:var(--surf);color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+@media (prefers-reduced-motion:reduce){.let.entre,.pastille-fb{animation:none}}
+
+/* ---------- Bas de page ---------- */
+.choix{max-width:1240px;margin:0 auto 24px;padding:14px 16px;background:#fff;border:2px solid var(--parchemin-bord);border-radius:14px;display:grid;gap:12px}
+.choix .ligne{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.choix .ligne>b{min-width:11em}
+.choix label.rd{display:inline-flex;align-items:center;gap:6px;min-height:38px;font-weight:600}
+.choix textarea{width:100%;min-height:70px;font:inherit;padding:8px;border:2px solid var(--parchemin-bord);border-radius:8px}
+.choix pre{margin:0;white-space:pre-wrap;background:#faf6ea;border:2px dashed var(--parchemin-bord);border-radius:8px;padding:10px;font-size:.82rem;max-height:260px;overflow:auto}
+dialog{border:3px solid var(--encre);border-radius:14px;max-width:min(92vw,520px);padding:16px}
+dialog h2{font-size:1.2rem;margin-bottom:8px}
+dialog ul{margin:4px 0 12px;padding-left:20px}

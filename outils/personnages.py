@@ -163,9 +163,9 @@ def svg_figurine(id_, p):
             f'<clipPath id="fg-{id_}-g"><rect x="{g}" y="{yc - rec}" width="{cx - g:.1f}" height="{h - yc + rec}"/></clipPath>'
             f'<clipPath id="fg-{id_}-d"><rect x="{cx}" y="{yc - rec}" width="{d - cx:.1f}" height="{h - yc + rec}"/></clipPath>'
             f'<clipPath id="fg-{id_}-c"><path clip-rule="evenodd" d="{corps}"/></clipPath></defs>'
-            f'<g class="jambe-g" style="transform-box:view-box;transform-origin:{pivot_g}">{img} clip-path="url(#fg-{id_}-g)"/></g>'
-            f'<g class="jambe-d" style="transform-box:view-box;transform-origin:{pivot_d}">{img} clip-path="url(#fg-{id_}-d)"/></g>'
-            f'<g class="corps" style="transform-box:view-box;transform-origin:{cx}px {yc}px">{img} clip-path="url(#fg-{id_}-c)"/></g></svg>')
+            f'<g class="jambe-g" data-css="transform-box:view-box;transform-origin:{pivot_g}">{img} clip-path="url(#fg-{id_}-g)"/></g>'
+            f'<g class="jambe-d" data-css="transform-box:view-box;transform-origin:{pivot_d}">{img} clip-path="url(#fg-{id_}-d)"/></g>'
+            f'<g class="corps" data-css="transform-box:view-box;transform-origin:{cx}px {yc}px">{img} clip-path="url(#fg-{id_}-c)"/></g></svg>')
 
 
 def main():

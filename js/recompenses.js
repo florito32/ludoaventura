@@ -59,7 +59,7 @@
   function jauge(nv, etiquette) {
     var pc = Math.round(100 * nv.dans / nv.besoin);
     return '<div class="jauge jauge-etoiles" role="progressbar" aria-label="' + esc(etiquette) + '" aria-valuemin="0" aria-valuemax="' + nv.besoin +
-      '" aria-valuenow="' + nv.dans + '" aria-valuetext="' + nv.dans + ' sur ' + nv.besoin + ' étoiles"><span style="width:' + pc + '%"></span></div>';
+      '" aria-valuenow="' + nv.dans + '" aria-valuetext="' + nv.dans + ' sur ' + nv.besoin + ' étoiles"><span data-css="width:' + pc + '%"></span></div>';
   }
 
   // ---------- Accueil ----------
@@ -123,7 +123,7 @@
       // Elles sortent de l'ouverture du coffre en éventail vers le haut (-70° à 70°).
       var nb = Math.min(14, 5 + Math.round(g.n / 12));
       for (var k = 0; k < nb; k++) {
-        vol += '<span style="--a:' + (-70 + k * 140 / (nb - 1)).toFixed(0) + 'deg;--d:' + (k % 4) * 70 + 'ms">' + ico('i-etoile') + '</span>';
+        vol += '<span data-css="--a:' + (-70 + k * 140 / (nb - 1)).toFixed(0) + 'deg;--d:' + (k % 4) * 70 + 'ms">' + ico('i-etoile') + '</span>';
       }
       $('coffre-volees').innerHTML = vol;
       $('coffre-gain').innerHTML = '<strong>+' + etoiles(g.n) + ' !</strong>' +

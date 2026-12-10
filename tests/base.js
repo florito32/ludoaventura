@@ -12,8 +12,23 @@ function drapeauTests() { window.AVENTURA_TESTS_SANS_FENETRE = true; }
 // Pour un contexte créé à la main (browser.newContext) : await sansFenetre(ctx).
 async function sansFenetre(ctx) { await ctx.addInitScript(drapeauTests); return ctx; }
 
+// Audit M3 (10/12/2026) : la Content-Security-Policy du jeu refuse tout script, style ou adresse non prévus. Le navigateur l'écrit
+// dans la console (« Refused to … Content Security Policy … ») : tout test qui en déclenche une échoue, sur tous les écrans testés.
+function surveillerCSP(ctx) {
+  const erreurs = [];
+  ctx.on('console', (m) => { if (/Content Security Policy/i.test(m.text())) erreurs.push(m.text()); });
+  return erreurs;
+}
+
 const test = base.test.extend({
-  context: async ({ context }, use) => { await sansFenetre(context); await use(context); },
+  // Un test qui provoque exprès un refus CSP (tests/securite-m3.spec.js) le déclare : test.use({ cspAttendue: true }).
+  cspAttendue: [false, { option: true }],
+  context: async ({ context, cspAttendue }, use) => {
+    await sansFenetre(context);
+    const csp = surveillerCSP(context);
+    await use(context);
+    if (csp.length && !cspAttendue) throw new Error('Erreur de Content-Security-Policy (audit M3) :\n' + csp.slice(0, 5).join('\n'));
+  },
 });
 
-module.exports = { ...base, test, sansFenetre, drapeauTests };
+module.exports = { ...base, test, sansFenetre, drapeauTests, surveillerCSP };

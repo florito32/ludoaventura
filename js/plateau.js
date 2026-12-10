@@ -2032,7 +2032,7 @@
     if (bonne) {
       for (var i = 0; i < 18; i++) {
         var a = (i / 18) * 2 * Math.PI, d = 40 + Math.random() * 40;
-        html += '<i style="--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d - 20) + 'px;background:' +
+        html += '<i data-css="--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d - 20) + 'px;background:' +
           COULEURS_CONFETTIS[i % COULEURS_CONFETTIS.length] + ';animation-delay:' + Math.round(Math.random() * 120) + 'ms"></i>';
       }
     }
@@ -2541,7 +2541,9 @@
     var b = cible.getBoundingClientRect();
     var v = document.createElement('span');
     v.className = 'lettre-volante'; v.textContent = ch; v.setAttribute('aria-hidden', 'true');
-    v.style.cssText = 'left:' + depuis.left + 'px;top:' + depuis.top + 'px;width:' + depuis.width + 'px;height:' + depuis.height + 'px;font-size:' + getComputedStyle(cible).fontSize;
+    // Audit M3 : propriétés posées une à une (style.cssText est refusé par la CSP stricte du jeu).
+    v.style.left = depuis.left + 'px'; v.style.top = depuis.top + 'px'; v.style.width = depuis.width + 'px'; v.style.height = depuis.height + 'px';
+    v.style.fontSize = getComputedStyle(cible).fontSize;
     document.body.appendChild(v);
     cible.style.visibility = 'hidden';
     requestAnimationFrame(function () { requestAnimationFrame(function () {
@@ -2952,7 +2954,7 @@
   // Points d'une face (grille 3 × 3, cases données par js/des.js).
   function facePoints(valeur) {
     var cases = window.Des.POINTS[valeur], html = '';
-    for (var k = 0; k < 9; k++) if (cases.indexOf(k) >= 0) html += '<i style="grid-area:' + (Math.floor(k / 3) + 1) + '/' + (k % 3 + 1) + '"></i>';
+    for (var k = 0; k < 9; k++) if (cases.indexOf(k) >= 0) html += '<i data-css="grid-area:' + (Math.floor(k / 3) + 1) + '/' + (k % 3 + 1) + '"></i>';
     return html;
   }
 
@@ -2963,6 +2965,7 @@
     cube.innerHTML = window.Des.FACES[type].map(function (v, k) {
       return '<span class="face face-' + CLASSES_FACES[k] + '" data-valeur="' + v + '">' + facePoints(v) + '</span>';
     }).join('');
+    if (window.StylesEnLigne) window.StylesEnLigne(cube); // audit M3 : points des faces (grid-area) posés tout de suite
     return cube;
   }
 
