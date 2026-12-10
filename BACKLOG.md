@@ -1,12 +1,9 @@
 # BACKLOG — ludoaventura
-
 Statuts : à faire / en cours / fait à valider / terminé / question en attente
-
 Ce fichier ne garde que l'actif : tout ce qui est ouvert, et ce qui est « fait à valider » depuis le 16/11/2026.
 Le reste (terminé, et « fait à valider » plus ancien) est dans [BACKLOG-archive.md](BACKLOG-archive.md), sans changement de texte.
 Règle (audit du 17/11/2026) : une ligne active fait 300 caractères au plus ; le détail va dans la pull request.
 Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d'autres sessions ajoutent aussi des lignes).
-
 | # | Instruction | Statut | Tests |
 |---|-------------|--------|-------|
 | 9 | Supprimer les branches fusionnées (`claude/v1-0`…) | question en attente : suppression refusée par le proxy — à supprimer à la main sur GitHub (onglet Branches) | — |
@@ -320,12 +317,12 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 696 | Vocabulaire des lieux (« le marais », « les collines », « le volcan ») propre à l'ancien plateau | question en attente — remplacé par « la croix 3 », « la croix 4 », « l'arrivée » (seul « le lac » reste, vrai sur les 10) ; dis-moi si tu préfères un nom de lieu par aventure | — |
 | 697 | Demande du 03/12/2026 (16 h 33) : encadré silex + flamme sur le parchemin (disposition E choisie : flamme seule sur le parchemin, comptage en pastille dessous) ; pas de contour quand la partie est gagnée | fait à valider (v11.18) — sur les 10 plateaux ; nom de l'aventure retiré du parchemin (gardé pour lecteurs d'écran) ; l'éclat doré bref à chaque arrivée de point est gardé | ✅ local (4 formats) + CI |
 | 698 | Demande du 10/12/2026 (10 h 34) : le bouton « créer un compte avec Google » n'est plus visible (seul « Se connecter » l'a) ; le remettre à la création, avec le logo Google fourni, plus petit | fait à valider (v11.20) — choix de la page de test : carte « Pas encore de compte ? » + haut du formulaire, pas dans la fenêtre du lancement, logo 18 px | ✅ local (4 formats) + CI |
-| 699 | Demande du 10/12/2026 (10 h 42) : mini-jeu « lire l'heure » sur un cadran, 10 niveaux (heures données, puis ajouter/retirer des minutes), quiz à 4 réponses (cadrans, durées ou heures) | en cours — v1.0 autonome publiée (artefact de test) ; sera recréé comme mini-jeu du site (module js/mj-heures.js) | ✅ local (page autonome) |
+| 699 | Demande du 10/12/2026 (10 h 42) : mini-jeu « lire l'heure » sur un cadran, 10 niveaux (heures données, puis ajouter/retirer des minutes), quiz à 4 réponses (cadrans, durées ou heures) | fait à valider (v11.21) — jeu dans les mini-jeux : 10 niveaux, 10 questions à 4 réponses (heures, cadrans ou durées), 10 étoiles ; fichier js/mj-heures.js | ✅ local + CI |
 | 700 | Proposer des cadrans à choisir (réglages en direct, « Copier mes choix ») | terminé — choix du 10/12 : Classique, accent bleu, graduations, aiguille des heures bleue, épaisseur 2 | — |
-| 701 | Demande du 10/12/2026 (10 h 53) : mettre le jeu des heures dans les mini-jeux, dans une catégorie qui n'existe pas encore | en cours — attend les choix de catégorie, de tuile et de place (page de test, « Copier mes choix ») | — |
-| 702 | Proposer des noms de catégories pour ce jeu | fait à valider — page de test publiée le 10/12 | — |
-| 703 | Proposer des visuels de tuiles (même style que les tuiles actuelles) | fait à valider — 6 propositions en dessin dans la page de test ; la tuile finale illustrée se génère dans ton outil (prompt fourni) | — |
-| 704 | Montrer visuellement où l'on trouvera le jeu (accueil → Mini-jeux → rangée) | fait à valider — maquette dans la page de test | — |
+| 701 | Demande du 10/12/2026 (10 h 53) : mettre le jeu des heures dans les mini-jeux, dans une catégorie qui n'existe pas encore | fait à valider (v11.21) — catégorie « Lire l'heure », juste après « Quiz » (choix de l'utilisateur du 10/12) ; le jeu y a sa tuile, sa pastille « i » et la recherche (« horloge », « cadran ») | ✅ local + CI |
+| 702 | Proposer des noms de catégories pour ce jeu | terminé — choix du 10/12 : « Lire l'heure » | — |
+| 703 | Proposer des visuels de tuiles (même style que les tuiles actuelles) | fait à valider (v11.21) — tuile « Cadran dans le ciel » choisie ; version provisoire dessinée en code, à remplacer par l'image illustrée (ligne 713) | ✅ local + CI |
+| 704 | Montrer visuellement où l'on trouvera le jeu (accueil → Mini-jeux → rangée) | terminé — place choisie le 10/12 : après « Quiz » | — |
 | 705 | Tout maîtriser et pouvoir suivre le process de création du jeu des heures | en cours — étapes et statuts dans la page de test, lignes 699 à 705 du backlog, une pull request par étape | — |
 | 706 | Demande du 10/12/2026 (10 h 49) : le joueur lance vraiment le dé : après sa réponse (bonne ou non) un dé apparaît, il appuie dessus et glisse le doigt pour le lancer ; ensuite points gagnés comme avant | fait à valider (v11.19) — seuil de glissement ; clavier Entrée/Espace ; plus de lancer automatique (sauf évaluation). À valider : un appui sans glisser ne lance pas | ✅ local (4 formats, tests/de-geste.spec.js) + CI |
 | 707 | Idem : le son du dé qui tombe est placé à la fin de l'animation du dé, pour finir en même temps | fait à valider (v11.19) — silence du fichier mesuré, début calé ; vibration de 0,1 s gardée au lancer (à valider) | ✅ local (4 formats) + CI |
@@ -334,3 +331,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 710 | Idem : matière très complète : écoute, structure des phrases, conjugaison, bon temps dans la phrase, orthographe et autres si besoin | question en attente — contenu de chaque sous-matière à valider (ligne 708) | — |
 | 711 | Idem : ensuite, pas à pas : types de questions, types de jeux, évaluations | en cours — étape 2 (types de questions) : page de test v1.0 publiée le 10/12 (30 formats, 5 par sous-matière, jouables à 3 niveaux, voix en-GB), attend « Copier mes choix » | ✅ page de test (Playwright, 4 formats) |
 | 712 | Idem : ajouter l'Anglais dans Supabase si besoin | question en attente — analyse : niveaux déjà rangés dans la progression du compte (aucune table à créer) ; une migration ne sera utile que pour d'éventuels scores de mini-jeux d'anglais | — |
+| 713 | Remplacer la tuile provisoire du jeu des heures par l'image illustrée (même style que les autres tuiles) | question en attente — action de l'utilisateur : générer l'image avec le prompt de la page de test, puis me la donner ; je la détoure et je la remplace | — |

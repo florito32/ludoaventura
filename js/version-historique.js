@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.21', date: '2026-12-10', changes: [
+    "Nouveau mini-jeu « Lire l’heure », dans une nouvelle catégorie du même nom, juste après « Quiz ». Un cadran d’horloge (le cadran « Classique » à aiguille des heures bleue) et 10 niveaux : heures pile, demi-heures, quarts d’heure, minutes de 5 en 5, minute exacte, ajouter des minutes, avancer et reculer, durées, heures et minutes, puis expert (heures sur 24 h).",
+    "Chaque partie : 10 questions à 4 réponses (une seule bonne). Selon le niveau, les réponses sont des heures écrites, des cadrans ou des durées. La bonne réponse passe en vert, une mauvaise en rouge, avec une courte explication ; 10 étoiles en fin de partie.",
+    "La tuile (cadran dans le ciel) est provisoire : elle sera remplacée par une image illustrée."
+  ] },
   { v: '11.20', date: '2026-12-10', changes: [
     "Création de compte : le bouton « Continuer avec Google » est de retour, en haut du formulaire « Créer mon compte » et dans la carte « Pas encore de compte ? », avec « ou avec ton adresse e-mail » dessous.",
     "Le vrai logo Google remplace la lettre G, en plus petit (18 px), sur les trois boutons Google."
