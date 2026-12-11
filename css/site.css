@@ -1921,6 +1921,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
   display: inline-grid; place-items: center; width: 2.1rem; height: 2.3rem; border: var(--contour-fin) solid var(--encre); border-radius: 8px;
   background: #fff8e1; box-shadow: 0 2px 0 var(--encre); font-size: 1.25rem; font-weight: 800; color: var(--encre); font-family: inherit;
 }
+.enonce-fr { font-size: 1.15rem; font-weight: 700; color: var(--encre); line-height: 1.35; text-align: center; overflow-wrap: anywhere; }
+.sujet-ortho .btn-ecoute-anglais.grand { margin-bottom: 4px; }
 .indice-anglais { font-size: .95rem; color: var(--encre); opacity: .85; }
 .indice-anglais span { font-weight: 700; }
 .btn-dictee-anglais { min-height: 48px; }

@@ -56,20 +56,26 @@
     if (c.question) return '<p class="savoir-question">' + esc(c.question) + '</p>';
     // Anglais (v11.24) : pictogramme à nommer (Twemoji, CC BY 4.0) ou mot anglais à traduire, avec son bouton 🔊.
     // Écoute (v11.31) : rien d'écrit, seulement le grand bouton pour (ré)entendre le mot anglais.
-    if (c.ecouteAnglais) {
-      var voix = racine.Voix && racine.Voix.disponible && racine.Voix.disponible();
-      return '<p class="savoir-sujet ecoute-anglais"><button type="button" class="btn-ecoute-anglais grand" data-dire="1"' + (voix ? '' : ' disabled') +
-        ' aria-label="Écouter le mot en anglais"><span aria-hidden="true">🔊</span> Écouter</button>' +
-        (voix ? '' : '<span class="ecoute-absente">La lecture à voix haute n’est pas disponible sur cet appareil.</span>') + '</p>';
-    }
+    if (c.ecouteAnglais) return '<p class="savoir-sujet ecoute-anglais">' + boutonEcouteGrand() + '</p>';
     if (c.picto) return '<p class="savoir-sujet"><img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="Image à nommer en anglais" width="96" height="96"></p>';
     if (c.motAnglais) return '<p class="savoir-sujet mot-anglais"><span lang="en">' + esc(c.motAnglais) + '</span>' + boutonEcoute() + '</p>';
     return '';
+  }
+  // Grand bouton « Écouter » (Écoute) ; désactivé, avec une phrase d'explication, si l'appareil n'a pas de voix.
+  function boutonEcouteGrand() {
+    var voix = racine.Voix && racine.Voix.disponible && racine.Voix.disponible();
+    return '<button type="button" class="btn-ecoute-anglais grand" data-dire="1"' + (voix ? '' : ' disabled') +
+      ' aria-label="Écouter en anglais"><span aria-hidden="true">🔊</span> Écouter</button>' +
+      (voix ? '' : '<span class="ecoute-absente">La lecture à voix haute n’est pas disponible sur cet appareil.</span>');
   }
   // Orthographe d'anglais (v11.33) : pictogramme (s'il y en a un), mot à trou, lettres mélangées, bouton de la dictée ou phrase à
   // trou, puis l'indice (la traduction). Le texte anglais porte lang="en" (lecteurs d'écran).
   function sujetOrtho(c) {
     var h = '';
+    // Écoute (v11.41) : le grand bouton « Écouter » au-dessus du reste ; la phrase entendue n'est jamais écrite.
+    if (c.ecouteAnglais) h += boutonEcouteGrand();
+    // Énoncé en français (Vrai ou faux, question du dialogue).
+    if (c.enonce) h += '<p class="enonce-fr">' + esc(c.enonce) + '</p>';
     if (c.picto) h += '<img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="" width="96" height="96">';
     if (c.trou) h += '<p class="mot-trou" lang="en">' + esc(c.trou[0]) + '<span class="trou"><span class="visually-hidden">lettre manquante</span></span>' + esc(c.trou[1]) + '</p>';
     if (c.lettres) h += '<p class="lettres-melangees" lang="en" aria-label="Lettres mélangées : ' + esc(c.lettres.join(', ')) + '">' +
