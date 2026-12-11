@@ -28,7 +28,7 @@
     // Choix du 10/12/2026 : l'Anglais compte tout de suite dans le niveau moyen du joueur.
     // v11.31 : l'Écoute rejoint le Vocabulaire dès son premier format prêt (hypothèse à valider, backlog) ; v11.33 : l'Orthographe.
     { id: 'anglais', nom: 'Anglais', subs: [{ id: 'vocab', nom: 'Vocabulaire' }, { id: 'ecoute', nom: 'Écoute' }, { id: 'ortho', nom: 'Orthographe' }, { id: 'conj', nom: 'Conjugaison' },
-      { id: 'temps', nom: 'Les temps dans la phrase' }] } // temps : v11.37
+      { id: 'temps', nom: 'Les temps dans la phrase' }, { id: 'phrases', nom: 'Structure des phrases' }] } // temps : v11.37 ; phrases : v11.40
   ];
   var NOM_MAX = 20;
   var PERSO_DEFAUT = 'lea';

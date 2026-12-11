@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.40', date: '2026-12-11', changes: [
+    "Anglais : nouvelle sous-matière « Structure des phrases » avec 5 jeux : remettre les mots dans l’ordre, trouver l’erreur, le petit mot qui manque, place des adjectifs et adverbes, relier deux idées.",
+    "Des phrases simples (a red car, Do you like…?) jusqu’aux inversions (Never have I seen…) ; elle compte dans la jauge Anglais du profil."
+  ] },
   { v: '11.39', date: '2026-12-11', changes: [
     "Nouvel écran de lancement : sur le fond vert du jeu, l’arche « Aventura » s’éclaire pendant le chargement, avec une barre de progression ; dès que le jeu est prêt, elle glisse à sa place sur l’accueil (0,4 s).",
     "L’écran ne fait jamais attendre : il part dès que le jeu est prêt, et n’apparaît pas du tout si le jeu est prêt en moins de 0,1 s."

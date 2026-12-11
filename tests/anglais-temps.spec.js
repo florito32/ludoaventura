@@ -136,10 +136,10 @@ test.describe('moteur et cartes', () => {
   });
 
   test('profil et évaluation : la série « Conjugaison et temps » alterne les deux sous-matières', () => {
-    expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps']);
+    expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
     expect(E.SERIES.anglais[2]).toMatchObject({ nom: 'Conjugaison et temps', subs: ['conj', 'temps'] });
     expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(15);
-    expect(A.familles().map((f) => f.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps']);
+    expect(A.familles().map((f) => f.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
   });
 });
 
@@ -168,7 +168,7 @@ test('« Personnaliser » en Anglais : la famille Les temps dans la phrase a ses
   await valider(page);
   await page.locator('#savoir-jeux').waitFor();
   const familles = page.locator('#savoir-liste .famille:not([hidden])');
-  await expect(familles).toHaveCount(5);
+  await expect(familles).toHaveCount(6); // v11.40 : + Structure des phrases
   await expect(familles.nth(4).locator('.famille-nom')).toContainText('Les temps dans la phrase');
   await expect(familles.nth(4).locator('.pack:not([hidden]) input')).toHaveCount(5);
   expect(erreurs).toEqual([]);
@@ -178,7 +178,7 @@ test('« Personnaliser » en Anglais : la famille Les temps dans la phrase a ses
 for (const niveau of [30, 85]) {
   test('Les temps dans la phrase (niveau ' + niveau + ') : chaque format s\'affiche sans déborder et se joue jusqu\'au bout', async ({ page }) => {
     // Le niveau proposé dans « Personnaliser » est celui de la matière dans le profil (moyenne des sous-matières).
-    const erreurs = await ouvrir(page, ETAT(Object.fromEntries(['vocab', 'ecoute', 'ortho', 'conj', 'temps'].map((s) => ['anglais.' + s, niveau]))));
+    const erreurs = await ouvrir(page, ETAT(Object.fromEntries(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases'].map((s) => ['anglais.' + s, niveau]))));
     await versReglages(page, 1);
     await cocher(page, '#matieres', 'anglais');
     await valider(page);
