@@ -43,7 +43,7 @@
     anglais: [
       { id: 'vocab-ortho', nom: 'Vocabulaire et Orthographe', subs: ['vocab', 'ortho'] },
       { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] },
-      // v11.36 : la 3e série reçoit Les temps dans la phrase (les deux sous-matières alternent, comme Vocabulaire et Orthographe).
+      // v11.37 : la 3e série reçoit Les temps dans la phrase (les deux sous-matières alternent, comme Vocabulaire et Orthographe).
       { id: 'conj-temps', nom: 'Conjugaison et temps', subs: ['conj', 'temps'] }]
   };
 

@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.37', date: '2026-12-11', changes: [
+    "Anglais : nouvelle sous-matière « Les temps dans la phrase », avec 5 jeux : L’indice choisit le temps, Toucher le mot indicateur, Le verbe entre parenthèses, Quelle phrase est juste ? et Passé, présent ou futur ?",
+    "Le temps se devine grâce à un indice : every day, right now, yesterday, tomorrow, puis since, already, while, if, by the time, this time tomorrow, le discours rapporté (he said that…), I wish et les conditionnels mixtes, du niveau 1 au niveau 100.",
+    "Les fausses réponses sont toujours des temps impossibles avec l’indice (jamais « was visiting yesterday », qui serait juste aussi).",
+    "Évaluer Anglais : la 3e série devient « Conjugaison et temps » (les deux sous-matières alternent)."
+  ] },
   { v: '11.36', date: '2026-12-11', changes: [
     "Nouvelle animation au début de chaque partie, pour les 10 aventures : l’image de la construction (drakkar, pyramide…) et le comptage grossissent depuis le parchemin, chaque étape tremble puis éclate en tronc, pierre, épée… (la forme de l’aventure), l’image revient sur le parchemin et les formes sont lancées sur le plateau en rebondissant, par 4.",
     "Quand le personnage commence à avancer, les formes disparaissent en fondu. L’animation dure environ 5 secondes (réglages choisis sur la page de test) et laisse au jeu le temps de charger les questions."

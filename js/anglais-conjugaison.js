@@ -237,7 +237,7 @@
         case 'modp': return { aux: [m, 'have'], vf: 'pp' };
         case 'fp': return { aux: ['will', 'have'], vf: 'pp' };
         case 'fpc': return { aux: ['will', 'have', 'been'], vf: 'ing' };
-        case 'fc': return { aux: ['will', 'be'], vf: 'ing' }; // v11.36 : Les temps dans la phrase (this time tomorrow)
+        case 'fc': return { aux: ['will', 'be'], vf: 'ing' }; // v11.37 : Les temps dans la phrase (this time tomorrow)
         case 'hb': return { aux: ['had', 'better'], vf: 'b' };
         case 'wr': return { aux: ['would', 'rather'], vf: 'b' };
       }
@@ -531,7 +531,7 @@
   var api = {
     VERBES: VERBES, IRREGULIERS: IRREGULIERS, MODELES: MODELES, PRONOMS: PRONOMS, GROUPES_NOMINAUX: GROUPES_NOMINAUX,
     NIVEAU_PAR_DEFAUT: NIVEAU_PAR_DEFAUT, formesDe: formesDe, construire: construire, creer: creer, accepte: accepte,
-    // v11.36 : utilisés par « Les temps dans la phrase » (js/anglais-temps.js).
+    // v11.37 : utilisés par « Les temps dans la phrase » (js/anglais-temps.js).
     groupeVerbal: groupeVerbal, NOMS_TEMPS: NOMS_TEMPS, PROGRESSIFS: PROGRESSIFS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;

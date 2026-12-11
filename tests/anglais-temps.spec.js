@@ -1,4 +1,4 @@
-// Matière Anglais, sous-matière « Les temps dans la phrase » (v11.36, demande du 10/12/2026 ; échelle des indices validée le 11/12/2026) :
+// Matière Anglais, sous-matière « Les temps dans la phrase » (v11.37, demande du 10/12/2026 ; échelle des indices validée le 11/12/2026) :
 // groupes verbaux (js/anglais-temps.js, moteur de la Conjugaison), les 5 formats à chaque niveau de leur plage, l'échelle
 // (aucun indice avant son palier), la règle des fausses réponses (jamais un temps qui serait aussi juste), puis le jeu dans la page.
 const { test, expect } = require('./base');

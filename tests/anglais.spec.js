@@ -15,7 +15,7 @@ const FORMATS = ['image', 'traduction', 'relier', 'intrus'];
 const ORTHO = ['lettre', 'melange', 'dictee', 'bienecrit', 'homophones'];
 const PRETS = FORMATS.map((f) => ['vocab', f]).concat([['ecoute', 'son-image']], ORTHO.map((f) => ['ortho', f]));
 const CONJ = ['forme', 'ecrire', 'irreguliers', 'relier-formes', 'transformer']; // Conjugaison (v11.34) : voir tests/anglais-conjugaison.spec.js
-const TEMPS = ['indice', 'indicateur', 'parentheses', 'phrase-juste', 'ppf']; // Les temps dans la phrase (v11.36) : voir tests/anglais-temps.spec.js
+const TEMPS = ['indice', 'indicateur', 'parentheses', 'phrase-juste', 'ppf']; // Les temps dans la phrase (v11.37) : voir tests/anglais-temps.spec.js
 const JEUX = PRETS.map(([s, f]) => 'en-' + s + '-' + f).concat(CONJ.map((f) => 'en-conj-' + f), TEMPS.map((f) => 'en-temps-' + f));
 
 test.describe('générateur', () => {
@@ -217,7 +217,7 @@ async function ouvrir(page, etat) {
 // Écrit une réponse avec le clavier à lettres du jeu (une touche par lettre), puis Valider.
 async function taperClavier(page, mot) {
   await expect(page.locator('#cases-reponse .case-l')).toHaveCount(mot.length);
-  // v11.36 : les réponses des temps ont des espaces (has been waiting) : touche « espace » du clavier.
+  // v11.37 : les réponses des temps ont des espaces (has been waiting) : touche « espace » du clavier.
   for (const ch of mot) await page.locator(ch === ' ' ? '#clavier [data-cl="espace"]' : '#clavier-grille [data-cl="' + ch + '"]').click();
   await page.getByRole('button', { name: 'Valider', exact: true }).click();
 }
@@ -269,7 +269,7 @@ test('« Suivre ma progression » en Anglais : la sous-matière la plus faible s
     for (let i = 0; i < 300; i++) { const c = window.Aventura.piocherCarte(j); if (c.sousAnglais === 'ortho') n++; }
     return n / 300;
   });
-  expect(ortho).toBeGreaterThan(0.24); // v11.36 : poids 2 sur 6 : 1/3 attendu (1/5 sans pondération)
+  expect(ortho).toBeGreaterThan(0.24); // v11.37 : poids 2 sur 6 : 1/3 attendu (1/5 sans pondération)
   expect(ortho).toBeLessThan(0.44);
   expect(erreurs).toEqual([]);
 });
@@ -293,7 +293,7 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
   await expect(familles.nth(2).locator('.pack:not([hidden]) input')).toHaveCount(5);
   await expect(familles.nth(3).locator('.famille-nom')).toContainText('Conjugaison');
   await expect(familles.nth(3).locator('.pack:not([hidden]) input')).toHaveCount(5);
-  await expect(familles.nth(4).locator('.famille-nom')).toContainText('Les temps dans la phrase'); // v11.36
+  await expect(familles.nth(4).locator('.famille-nom')).toContainText('Les temps dans la phrase'); // v11.37
   await expect(familles.nth(4).locator('.pack:not([hidden]) input')).toHaveCount(5);
   // « Tout » de la famille = « Tout mélangé ».
   await familles.nth(0).locator('.btn-tout-famille').click();
@@ -463,7 +463,7 @@ test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alterna
   expect(niv['anglais.ecoute']).toBeGreaterThan(75);
   expect(niv['anglais.ortho']).toBe(niv['anglais.vocab']);
   expect(niv['anglais.conj']).toBeGreaterThan(75);
-  expect(niv['anglais.temps']).toBe(niv['anglais.conj']); // v11.36 : la série Conjugaison et temps donne le même niveau aux deux
+  expect(niv['anglais.temps']).toBe(niv['anglais.conj']); // v11.37 : la série Conjugaison et temps donne le même niveau aux deux
   expect(erreurs).toEqual([]);
 });
 

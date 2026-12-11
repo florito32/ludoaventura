@@ -1,4 +1,4 @@
-// Anglais, sous-matière « Les temps dans la phrase » (v11.36 ; demande de l'utilisateur du 10/12/2026, échelle des niveaux validée
+// Anglais, sous-matière « Les temps dans la phrase » (v11.37 ; demande de l'utilisateur du 10/12/2026, échelle des niveaux validée
 // le 11/12/2026). Le joueur choisit le temps du verbe grâce à un indice de la phrase (yesterday, since, if, he said that…).
 // Module sans interface : dans la page (window.AnglaisTemps) et dans les tests Node. js/anglais.js l'appelle pour les 5 formats :
 //   indice (Q : le verbe au bon temps), indicateur (Q : toucher le mot qui donne le temps), parentheses (O : écrire le verbe),

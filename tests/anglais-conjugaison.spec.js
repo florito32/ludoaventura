@@ -189,7 +189,7 @@ test.describe('moteur et cartes', () => {
     }
   });
 
-  test('profil et évaluation : Anglais = Vocabulaire, Écoute, Orthographe, Conjugaison et Les temps dans la phrase (v11.36)', () => {
+  test('profil et évaluation : Anglais = Vocabulaire, Écoute, Orthographe, Conjugaison et Les temps dans la phrase (v11.37)', () => {
     expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps']);
     expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps']]);
     expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(15);
@@ -210,7 +210,7 @@ async function ouvrir(page, etat) {
 }
 async function taperClavier(page, mot) {
   await expect(page.locator('#cases-reponse .case-l')).toHaveCount(mot.length);
-  // v11.36 : les réponses des temps ont des espaces (has been waiting) : touche « espace » du clavier.
+  // v11.37 : les réponses des temps ont des espaces (has been waiting) : touche « espace » du clavier.
   for (const ch of mot) await page.locator(ch === ' ' ? '#clavier [data-cl="espace"]' : '#clavier-grille [data-cl="' + ch + '"]').click();
   await page.getByRole('button', { name: 'Valider', exact: true }).click();
 }
@@ -222,7 +222,7 @@ test('« Personnaliser » en Anglais : la famille Conjugaison a ses 5 jeux', asy
   await valider(page);
   await page.locator('#savoir-jeux').waitFor();
   const familles = page.locator('#savoir-liste .famille:not([hidden])');
-  await expect(familles).toHaveCount(5); // v11.36 : + Les temps dans la phrase
+  await expect(familles).toHaveCount(5); // v11.37 : + Les temps dans la phrase
   await expect(familles.nth(3).locator('.famille-nom')).toContainText('Conjugaison');
   await expect(familles.nth(3).locator('.pack:not([hidden]) input')).toHaveCount(5);
   expect(erreurs).toEqual([]);

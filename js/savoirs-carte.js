@@ -74,7 +74,7 @@
     if (c.trou) h += '<p class="mot-trou" lang="en">' + esc(c.trou[0]) + '<span class="trou"><span class="visually-hidden">lettre manquante</span></span>' + esc(c.trou[1]) + '</p>';
     if (c.lettres) h += '<p class="lettres-melangees" lang="en" aria-label="Lettres mélangées : ' + esc(c.lettres.join(', ')) + '">' +
       c.lettres.map(function (l) { return '<span class="lettre-melee" aria-hidden="true">' + esc(l) + '</span>'; }).join('') + '</p>';
-    // Les temps dans la phrase (v11.36) : les paroles de départ du discours rapporté, au-dessus de la phrase à compléter.
+    // Les temps dans la phrase (v11.37) : les paroles de départ du discours rapporté, au-dessus de la phrase à compléter.
     if (c.phraseSource) h += '<p class="phrase-source" lang="en">' + esc(c.phraseSource) + '</p>';
     if (c.dictee) h += '<p class="dictee-ecoute"><button type="button" class="btn btn-secondaire btn-dictee-anglais" data-dire="1">' +
       '<span aria-hidden="true">🔊</span> Écouter le mot</button></p>';
@@ -93,7 +93,7 @@
       ? ' <button type="button" class="btn-ecoute-anglais" data-dire="1" aria-label="Écouter le mot en anglais"><span aria-hidden="true">🔊</span></button>' : '';
   }
 
-  // motsPhrase (v11.36, « Toucher le mot indicateur ») : les réponses sont les morceaux d'une phrase, dans l'ordre, côte à côte.
+  // motsPhrase (v11.37, « Toucher le mot indicateur ») : les réponses sont les morceaux d'une phrase, dans l'ordre, côte à côte.
   function options(c, liste, fait, nom, longues, motsPhrase) {
     return '<div class="savoir-options' + (longues ? ' longues' : '') + (motsPhrase ? ' mots-phrase' : '') + (c.optionsImages ? ' options-images' : '') + '" role="group" aria-label="' + (nom || 'Réponses proposées') + '">' + liste.map(function (o) {
       var cl = 'btn-option';

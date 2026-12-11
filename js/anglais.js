@@ -1,6 +1,6 @@
 // Matière Anglais (demande de l'utilisateur du 10/12/2026, BACKLOG lignes 708 à 723 ; plan : doc du projet « anglais-structure »).
 // 6 sous-matières notées de 0 à 100 (js/joueurs.js) ; Vocabulaire (v11.24), Écoute (v11.31), Orthographe (v11.33), Conjugaison (v11.34)
-// et Les temps dans la phrase (v11.36) sont prêts (choix du 10/12 : la matière
+// et Les temps dans la phrase (v11.37) sont prêts (choix du 10/12 : la matière
 // est visible tout de suite avec ce qui est prêt, les autres sous-matières s'ajoutent au fur et à mesure).
 // Les cartes sont des cartes « savoir » (même dessin que la Géographie et l'Histoire, js/savoirs-carte.js) :
 //   Q = 4 choix, R = relier 4 paires. Chaque format a une plage de niveaux (1 à 100) validée par l'utilisateur ; un jeu choisi
@@ -27,7 +27,7 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-conjugaison.js') : null;
   }
   var CONJ = conjugaison();
-  // Les temps dans la phrase (v11.36) : situations, indices et cartes (js/anglais-temps.js, qui s'appuie sur la Conjugaison).
+  // Les temps dans la phrase (v11.37) : situations, indices et cartes (js/anglais-temps.js, qui s'appuie sur la Conjugaison).
   function tempsDansLaPhrase() {
     if (racine && racine.AnglaisTemps) return racine.AnglaisTemps;
     return typeof module !== 'undefined' && module.exports ? require('./anglais-temps.js') : null;
@@ -40,7 +40,7 @@
     { id: 'ecoute', nom: 'Écoute', icone: '👂', pret: true },
     { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: true }, // v11.33 (choix du 10/12/2026 : sous-matière suivante)
     { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: true },
-    { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: true }, // v11.36 (choix du 11/12/2026)
+    { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: true }, // v11.37 (choix du 11/12/2026)
     { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: false }
   ];
   // Formats de chaque sous-matière, avec leur plage de niveaux (étape 2, validée le 10/12/2026).
@@ -80,7 +80,7 @@
       { id: 'relier-formes', nom: 'Relier les formes', icone: '🔗', bas: 1, haut: 100, pret: true },
       { id: 'transformer', nom: 'Transformer la phrase', icone: '🔄', bas: 15, haut: 100, pret: true }
     ],
-    // v11.36 : Les temps dans la phrase (formats et plages validés le 10/12/2026, échelle des indices validée le 11/12/2026).
+    // v11.37 : Les temps dans la phrase (formats et plages validés le 10/12/2026, échelle des indices validée le 11/12/2026).
     // js/anglais-temps.js fabrique les phrases ; « Toucher le mot indicateur » montre la phrase en morceaux à toucher.
     temps: [
       { id: 'indice', nom: 'L’indice choisit le temps', icone: '🔎', bas: 10, haut: 100, pret: true },
