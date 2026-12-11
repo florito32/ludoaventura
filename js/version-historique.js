@@ -4,7 +4,7 @@
 window.SITE_HISTORY = [
   { v: '11.40', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière « Structure des phrases » avec 5 jeux : remettre les mots dans l’ordre, trouver l’erreur, le petit mot qui manque, place des adjectifs et adverbes, relier deux idées.",
-    "Des phrases simples (a red car, Do you like…?) jusqu’aux inversions (Never have I seen…) ; elle compte dans la jauge Anglais du profil."
+    "Des phrases simples (a red car, Do you like…?) jusqu’aux inversions (Never have I seen…) ; elle compte dans la jauge Anglais du profil et dans « Évaluer » (4e série, 20 questions)."
   ] },
   { v: '11.39', date: '2026-12-11', changes: [
     "Nouvel écran de lancement : sur le fond vert du jeu, l’arche « Aventura » s’éclaire pendant le chargement, avec une barre de progression ; dès que le jeu est prêt, elle glisse à sa place sur l’accueil (0,4 s).",

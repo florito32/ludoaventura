@@ -191,8 +191,8 @@ test.describe('moteur et cartes', () => {
 
   test('profil et évaluation : Anglais = Vocabulaire, Écoute, Orthographe, Conjugaison et Les temps dans la phrase (v11.37)', () => {
     expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
-    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps']]);
-    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(15);
+    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps'], ['phrases']]);
+    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(20);
   });
 });
 

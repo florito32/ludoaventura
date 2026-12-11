@@ -124,8 +124,8 @@ test.describe('générateur', () => {
     expect(J.scoreMatiere(j, 'anglais')).toBe(30);
     expect(J.scoreGlobal(j)).toBe(30 / J.MATIERES.length);
     const e = E.nouvelle('anglais');
-    expect(E.nbQuestions(e)).toBe(15);
-    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps']]);
+    expect(E.nbQuestions(e)).toBe(20);
+    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps'], ['phrases']]);
   });
 
   // ---------- Orthographe (v11.33) ----------
@@ -419,7 +419,7 @@ test('Crédits : sources du vocabulaire et des pictogrammes', async ({ page }) =
   expect(credits).toContain('Twemoji');
 });
 
-test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alternance, 5 d\'Écoute, puis 5 de Conjugaison et de temps en alternance, niveaux enregistrés', async ({ page }) => {
+test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alternance, 5 d\'Écoute, puis 5 de Conjugaison et de temps en alternance, 5 de Structure des phrases, niveaux enregistrés', async ({ page }) => {
   const erreurs = [];
   page.on('pageerror', (e) => erreurs.push(e.message));
   await rapide(page, { autoDe: 60, pause: 60 });
@@ -432,19 +432,23 @@ test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alterna
   await page.locator('.joueur-carte').first().getByRole('button', { name: /^Évaluer Anglais/ }).click();
   await expect(page.locator('#eval-titre')).toHaveText('Évaluation · Anglais · Léa');
   let avant = null;
-  for (let k = 1; k <= 15; k++) {
-    await expect(page.locator('#eval-compte')).toContainText('Question ' + k + ' sur 15 · ' + (k <= 5 ? 'Vocabulaire et Orthographe' : k <= 10 ? 'Écoute' : 'Conjugaison et temps'));
+  for (let k = 1; k <= 20; k++) {
+    await expect(page.locator('#eval-compte')).toContainText('Question ' + k + ' sur 20 · ' + (k <= 5 ? 'Vocabulaire et Orthographe' : k <= 10 ? 'Écoute' : k <= 15 ? 'Conjugaison et temps' : 'Structure des phrases'));
     await page.locator('#carte-savoir').waitFor({ state: 'visible' });
     // La carte de la question k (et non celle d'avant, encore à l'écran un court instant).
     await expect.poll(() => page.evaluate(() => window.Aventura.partie.carte && window.Aventura.partie.carte.cle)).not.toBe(avant);
-    await expect(page.locator('#carte-savoir .btn-option:not([disabled]), #carte-savoir .relier-g:not([disabled]), #cases-reponse .case-l').first()).toBeVisible();
+    await expect(page.locator('#carte-savoir .btn-option:not([disabled]), #carte-savoir .relier-g:not([disabled]), #carte-savoir .ordre-el:not([disabled]), #cases-reponse .case-l').first()).toBeVisible();
     const c = await page.evaluate(() => window.Aventura.partie.carte);
     avant = c.cle;
     expect(c.matiere).toBe('anglais');
-    expect(c.sousAnglais).toBe(k <= 5 ? (k % 2 ? 'vocab' : 'ortho') : k <= 10 ? 'ecoute' : (k % 2 ? 'conj' : 'temps')); // hypothèse à valider : alternance dans la série
+    expect(c.sousAnglais).toBe(k <= 5 ? (k % 2 ? 'vocab' : 'ortho') : k <= 10 ? 'ecoute' : k <= 15 ? (k % 2 ? 'conj' : 'temps') : 'phrases'); // hypothèse à valider : alternance dans la série
     // Toujours juste : 25, 50, 75 puis la moitié haute.
     if (c.format === 'O') {
       await taperClavier(page, c.attendu);
+    } else if (c.format === 'F') {
+      // Structure des phrases, « Remettre les mots dans l'ordre » : les mots touchés un par un.
+      for (const mot of c.bonnes) await page.locator('#carte-savoir .ordre-el:not([data-pris])').filter({ hasText: new RegExp('^' + mot.replace(/[.?]/g, '\\$&') + '$') }).first().click();
+      await page.locator('.btn-savoir-ok').click();
     } else if (c.format === 'R') {
       for (let i = 0; i < 4; i++) {
         await page.locator('.relier-g[data-g="' + i + '"]').click();
@@ -455,7 +459,7 @@ test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alterna
       // Un seul clic, sans nouvel essai : la question suivante arrive vite et peut proposer la même image au même endroit.
       await page.evaluate((b) => [...document.querySelectorAll('#carte-savoir .btn-option')].find((x) => x.dataset.option === b).click(), c.bonne);
     }
-    if (k < 15) await expect(page.locator('#eval-compte')).toContainText('Question ' + (k + 1) + ' sur 15');
+    if (k < 20) await expect(page.locator('#eval-compte')).toContainText('Question ' + (k + 1) + ' sur 20');
   }
   await expect(page.locator('#eval-fin')).toBeVisible();
   await page.getByRole('button', { name: 'Enregistrer ma progression' }).click();
@@ -464,6 +468,7 @@ test('Évaluer Anglais : 5 questions de Vocabulaire et d\'Orthographe en alterna
   expect(niv['anglais.ecoute']).toBeGreaterThan(75);
   expect(niv['anglais.ortho']).toBe(niv['anglais.vocab']);
   expect(niv['anglais.conj']).toBeGreaterThan(75);
+  expect(niv['anglais.phrases']).toBeGreaterThan(75);
   expect(niv['anglais.temps']).toBe(niv['anglais.conj']); // v11.37 : la série Conjugaison et temps donne le même niveau aux deux
   expect(erreurs).toEqual([]);
 });

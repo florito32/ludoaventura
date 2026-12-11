@@ -138,7 +138,7 @@ test.describe('moteur et cartes', () => {
   test('profil et évaluation : la série « Conjugaison et temps » alterne les deux sous-matières', () => {
     expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
     expect(E.SERIES.anglais[2]).toMatchObject({ nom: 'Conjugaison et temps', subs: ['conj', 'temps'] });
-    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(15);
+    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(20);
     expect(A.familles().map((f) => f.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
   });
 });
