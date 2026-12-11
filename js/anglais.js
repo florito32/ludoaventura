@@ -18,7 +18,7 @@
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
     { id: 'vocab', nom: 'Vocabulaire', icone: '📚', pret: true },
-    { id: 'ecoute', nom: 'Écoute', icone: '👂', pret: false },
+    { id: 'ecoute', nom: 'Écoute', icone: '👂', pret: true },
     { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: false },
     { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: false },
     { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: false },
@@ -33,6 +33,15 @@
       { id: 'relier', nom: 'Relier les paires', icone: '🔗', bas: 5, haut: 100, pret: true },
       { id: 'intrus', nom: 'L’intrus', icone: '🕵️', bas: 10, haut: 80, pret: true },
       { id: 'expression', nom: 'Expression en situation', icone: '💬', bas: 15, haut: 100, pret: false }
+    ],
+    // Écoute (v11.31) : la voix anglaise parle, le texte n'est pas écrit. Seul « J'entends → je touche l'image » est prêt : il
+    // s'appuie sur les mots qui ont un pictogramme. Les 4 autres formats attendent leur banque de phrases (pret: false).
+    ecoute: [
+      { id: 'son-image', nom: 'J’entends → je touche l’image', icone: '👂', bas: 1, haut: 40, pret: true },
+      { id: 'son-traduction', nom: 'Phrase entendue → traduction', icone: '🗣️', bas: 10, haut: 100, pret: false },
+      { id: 'son-vf', nom: 'Vrai ou faux', icone: '✅', bas: 5, haut: 100, pret: false },
+      { id: 'dialogue', nom: 'Petit dialogue → question', icone: '💬', bas: 20, haut: 100, pret: false },
+      { id: 'mot-manquant', nom: 'Le mot qui manque', icone: '✏️', bas: 15, haut: 100, pret: false }
     ]
   };
   // Thèmes qui forment une vraie « famille » de mots pour L'intrus (les thèmes fourre-tout — petits mots, verbes, adjectifs,
@@ -149,6 +158,26 @@
         bonnes: choix.map(function (x) { return x[FR]; }), image: null, liens: [null, null, null, null], choisi: 0,
         dire: choix.map(function (x) { return x[EN]; }).join(', '), niveauAnglais: niv,
         cle: 'en|relier|' + choix.map(function (x) { return x[EN]; }).sort().join('|')
+      };
+    },
+    // J'entends → je touche l'image (Écoute) : la voix dit un mot anglais (non écrit), 4 pictogrammes ; toucher le bon.
+    // Mêmes mots et mêmes images que « Image → mot », dans l'autre sens. Le nom français de chaque image sert de texte
+    // de remplacement (lecteurs d'écran) : il ne donne pas la réponse à qui ne comprend pas le mot anglais.
+    'son-image': function (bas, haut) {
+      var cibles = piocheDans(AVEC_IMAGE, bas, haut, 1);
+      if (!cibles.length) return null;
+      var m = auHasard(cibles), picto = PICTOS[m[EN]];
+      var autres = AVEC_IMAGE.filter(function (x) { return x[EN] !== m[EN] && PICTOS[x[EN]] !== picto; });
+      var memeTheme = melanger(autres.filter(function (x) { return x[THEME] === m[THEME]; }));
+      var fausses = distincts(memeTheme.concat(voisins(autres, m[NIV], 3)), 3, function (x) { return PICTOS[x[EN]]; }, [picto]);
+      if (fausses.length < 3) return null;
+      var noms = {};
+      [m].concat(fausses).forEach(function (x) { noms[PICTOS[x[EN]]] = x[FR]; });
+      return {
+        format: 'Q', jeuAnglais: 'son-image', consigne: 'Écoute et touche la bonne image.', ecouteAnglais: true,
+        options: melanger([picto].concat(fausses.map(function (x) { return PICTOS[x[EN]]; }))), optionsImages: true, nomsImages: noms,
+        bonne: picto, explication: 'On entendait « ' + m[EN] + ' » = ' + m[FR] + '.', dire: m[EN], niveauAnglais: m[NIV],
+        cle: 'en|son-image|' + m[EN]
       };
     },
     // L'intrus : 3 mots d'une même famille (thème) et 1 mot d'une autre famille, de même nature.
