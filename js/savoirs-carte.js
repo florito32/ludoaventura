@@ -80,6 +80,8 @@
       var t = c.phraseAnglaise.split('___');
       h += '<p class="phrase-anglaise" lang="en">' + esc(t[0]) + '<span class="trou trou-mot"><span class="visually-hidden">mot manquant</span></span>' + esc(t[1] || '') + '</p>';
     }
+    // Conjugaison d'anglais (v11.34) : la phrase de départ à transformer.
+    if (c.phraseBase) h += '<p class="phrase-anglaise" lang="en">' + esc(c.phraseBase) + '</p>';
     if (c.indice) h += '<p class="indice-anglais">Indice : <span>' + esc(c.indice) + '</span></p>';
     return '<div class="savoir-sujet sujet-ortho">' + h + '</div>';
   }
