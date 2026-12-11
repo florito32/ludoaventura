@@ -5,11 +5,11 @@
 // HTML ne s'arrête plus à chaque script, il les demande tous d'un coup (même ordre d'exécution, avant DOMContentLoaded).
 const { test, expect } = require('./base');
 
-test('index.html : chaque script externe porte defer (sinon, avec la CSP en <meta>, ils se téléchargent en série)', async ({ request }) => {
+test('index.html : chaque script externe porte defer (ou async) (sinon, avec la CSP en <meta>, ils se téléchargent en série)', async ({ request }) => {
   const html = await (await request.get('./')).text();
   const scripts = html.match(/<script\b[^>]*>/g) || [];
   expect(scripts.length).toBeGreaterThan(50);
-  const sansDefer = scripts.filter((s) => / src=/.test(s) && !/\bdefer\b/.test(s));
+  const sansDefer = scripts.filter((s) => / src=/.test(s) && !/\b(defer|async)\b/.test(s)); // async : seulement js/lancement.js (v11.39)
   expect(sansDefer, 'scripts sans defer : ' + sansDefer.join(', ')).toEqual([]);
 });
 
@@ -28,4 +28,32 @@ test('lancement : avec un réseau lent, les scripts du jeu partent en parallèle
   expect(departs.length).toBeGreaterThan(50);
   const ecart = Math.max(...departs) - Math.min(...departs);
   expect(ecart, 'écart entre le premier et le dernier script demandé (ms)').toBeLessThan(3000);
+});
+
+// Écran de lancement (v11.39, backlog ligne 751 ; choix de l'utilisateur : « L'arche s'éclaire », pas d'écran si prêt en moins de
+// 0,1 s, passage vers l'accueil en 0,4 s, barre de progression). Il ne fait jamais attendre et laisse passer les touchers.
+test('lancement : l’arche s’affiche pendant le chargement, puis l’écran disparaît dès que le jeu est prêt', async ({ page, context, browserName }, testInfo) => {
+  test.skip(browserName !== 'chromium' || testInfo.project.name !== 'telephone', 'mesure réseau faite une fois, sur téléphone (Chrome)');
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 300, downloadThroughput: -1, uploadThroughput: -1 });
+  await page.goto('./', { waitUntil: 'commit' });
+  const ecran = page.locator('#lancement');
+  // css/lancement.css arrivée (avant, la page n'est pas encore peinte) : l'écran recouvre tout, puis apparaît après 0,1 s.
+  await expect.poll(() => ecran.evaluate((e) => getComputedStyle(e).position), { timeout: 10000 }).toBe('fixed');
+  await expect.poll(() => ecran.evaluate((e) => +getComputedStyle(e).opacity), { timeout: 5000 }).toBeGreaterThan(0.5);
+  await expect(ecran.locator('.lancement-arche')).toBeVisible();
+  await expect(ecran).toHaveAttribute('aria-hidden', 'true');
+  expect(await ecran.evaluate((e) => getComputedStyle(e).pointerEvents)).toBe('none');
+  await expect(ecran).toHaveCount(0, { timeout: 20000 });           // retiré une fois le jeu prêt
+  await expect(page.locator('#btn-commencer')).toBeVisible();
+});
+
+test('lancement : ne bloque pas l’accueil (on peut toucher « Commencer » tout de suite, pas de débordement)', async ({ page }) => {
+  await page.goto('./');
+  await expect(page.locator('#lancement')).toHaveCount(0, { timeout: 5000 });
+  await page.locator('#btn-commencer').click();
+  const largeur = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  expect(largeur).toBeLessThanOrEqual(0);
 });

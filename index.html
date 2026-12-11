@@ -23,11 +23,22 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <!-- Les illustrations de l'accueil sont chargées en priorité. -->
   <link rel="preload" as="image" href="img/fond.webp" type="image/webp">
+  <link rel="preload" as="image" href="img/lancement-arche.webp" type="image/webp" fetchpriority="high"><!-- v11.39 : petite arche de l’écran de lancement (36 Ko) -->
   <link rel="preload" as="image" href="img/arche.webp" type="image/webp">
   <link rel="preload" as="image" href="img/accueil/panneau-commencer.webp" type="image/webp">
+  <link rel="stylesheet" href="css/lancement.css"><!-- v11.39 : écran de lancement, léger, avant la grande feuille -->
   <link rel="stylesheet" href="css/site.css">
+  <script async src="js/lancement.js"></script><!-- v11.39 : async, démarre dès son arrivée (barre de progression) -->
 </head>
 <body>
+<!-- Écran de lancement (v11.39, backlog ligne 751) : l'arche s'éclaire pendant le chargement, puis glisse à sa place sur
+     l'accueil dès que le jeu est prêt. Décoratif (aria-hidden), il laisse passer les touchers. css/lancement.css, js/lancement.js. -->
+<div class="lancement" id="lancement" aria-hidden="true">
+  <div class="lancement-lueur"></div>
+  <img class="lancement-arche" src="img/lancement-arche.webp" alt="" width="480" height="308" fetchpriority="high">
+  <div class="lancement-barre"><i></i></div>
+  <p class="lancement-etape">Le plateau</p>
+</div>
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <!-- Icônes dessinées pour les étoiles, les coffres, le défi du jour et la progression (v6.36).
