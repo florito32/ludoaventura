@@ -44,7 +44,9 @@
       { id: 'vocab-ortho', nom: 'Vocabulaire et Orthographe', subs: ['vocab', 'ortho'] },
       { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] },
       // v11.37 : la 3e série reçoit Les temps dans la phrase (les deux sous-matières alternent, comme Vocabulaire et Orthographe).
-      { id: 'conj-temps', nom: 'Conjugaison et temps', subs: ['conj', 'temps'] }]
+      { id: 'conj-temps', nom: 'Conjugaison et temps', subs: ['conj', 'temps'] },
+      // v11.40 : 4e série, Structure des phrases (20 questions en tout, comme prévu le 10/12/2026).
+      { id: 'phrases', nom: 'Structure des phrases', subs: ['phrases'] }]
   };
 
   function borne(n) { return Math.max(1, Math.min(100, Math.floor(n))); }

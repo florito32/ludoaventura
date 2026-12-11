@@ -190,9 +190,9 @@ test.describe('moteur et cartes', () => {
   });
 
   test('profil et évaluation : Anglais = Vocabulaire, Écoute, Orthographe, Conjugaison et Les temps dans la phrase (v11.37)', () => {
-    expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps']);
-    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps']]);
-    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(15);
+    expect(J.matiere('anglais').subs.map((s) => s.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
+    expect(E.SERIES.anglais.map((x) => x.subs)).toEqual([['vocab', 'ortho'], ['ecoute'], ['conj', 'temps'], ['phrases']]);
+    expect(E.nbQuestions(E.nouvelle('anglais'))).toBe(20);
   });
 });
 
@@ -222,7 +222,7 @@ test('« Personnaliser » en Anglais : la famille Conjugaison a ses 5 jeux', asy
   await valider(page);
   await page.locator('#savoir-jeux').waitFor();
   const familles = page.locator('#savoir-liste .famille:not([hidden])');
-  await expect(familles).toHaveCount(5); // v11.37 : + Les temps dans la phrase
+  await expect(familles).toHaveCount(6); // v11.37 : + Les temps ; v11.40 : + Structure des phrases
   await expect(familles.nth(3).locator('.famille-nom')).toContainText('Conjugaison');
   await expect(familles.nth(3).locator('.pack:not([hidden]) input')).toHaveCount(5);
   expect(erreurs).toEqual([]);

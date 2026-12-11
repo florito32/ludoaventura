@@ -33,6 +33,12 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-temps.js') : null;
   }
   var TEMPS = tempsDansLaPhrase();
+  // Structure des phrases (v11.40) : phrases écrites à la main et cartes (js/anglais-phrases.js).
+  function structureDesPhrases() {
+    if (racine && racine.AnglaisPhrases) return racine.AnglaisPhrases;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-phrases.js') : null;
+  }
+  var PHRASES = structureDesPhrases();
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
@@ -41,7 +47,7 @@
     { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: true }, // v11.33 (choix du 10/12/2026 : sous-matière suivante)
     { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: true },
     { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: true }, // v11.37 (choix du 11/12/2026)
-    { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: false }
+    { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: true } // v11.40 (choix du 11/12/2026)
   ];
   // Formats de chaque sous-matière, avec leur plage de niveaux (étape 2, validée le 10/12/2026).
   // « Expression en situation » attend sa banque d'expressions : masquée d'ici là (pret: false).
@@ -88,6 +94,14 @@
       { id: 'parentheses', nom: 'Le verbe entre parenthèses', icone: '⌨️', bas: 10, haut: 100, pret: true },
       { id: 'phrase-juste', nom: 'Quelle phrase est juste ?', icone: '✅', bas: 20, haut: 100, pret: true },
       { id: 'ppf', nom: 'Passé, présent ou futur ?', icone: '🕒', bas: 5, haut: 60, pret: true }
+    ],
+    // v11.40 : Structure des phrases (formats et plages validés le 10/12/2026 ; échelle des niveaux : hypothèse à valider).
+    phrases: [
+      { id: 'ordre', nom: 'Remettre les mots dans l’ordre', icone: '🔀', bas: 5, haut: 100, pret: true },
+      { id: 'erreur', nom: 'Trouver l’erreur', icone: '🕵️', bas: 15, haut: 100, pret: true },
+      { id: 'manque', nom: 'Le petit mot qui manque', icone: '🧩', bas: 5, haut: 100, pret: true },
+      { id: 'adjectifs', nom: 'Place des adjectifs et adverbes', icone: '🎨', bas: 1, haut: 90, pret: true },
+      { id: 'lien', nom: 'Relier deux idées', icone: '🔗', bas: 10, haut: 100, pret: true }
     ]
   };
   // Thèmes qui forment une vraie « famille » de mots pour L'intrus (les thèmes fourre-tout — petits mots, verbes, adjectifs,
@@ -424,6 +438,11 @@
   if (TEMPS) {
     var generateursTemps = TEMPS.creer({ alea: function () { return hasard(); } });
     Object.keys(generateursTemps).forEach(function (k) { GENERATEURS[k] = generateursTemps[k]; });
+  }
+
+  if (PHRASES) {
+    var generateursPhrases = PHRASES.creer({ alea: function () { return hasard(); } });
+    Object.keys(generateursPhrases).forEach(function (k) { GENERATEURS[k] = generateursPhrases[k]; });
   }
 
   // Une carte du format demandé (sous-matière, format), dans la fenêtre de niveaux [bas, haut] ramenée à la plage du format.
