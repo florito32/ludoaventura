@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.35', date: '2026-12-11', changes: [
+    "Paramètres › RGPD : le bouton « Supprimer définitivement mon compte et mes données » fonctionne enfin : le compte et toutes ses données (joueurs, niveaux, étoiles, pierres, coffres, statistiques, parties, pseudo) sont effacés.",
+    "Si la suppression échoue, un message clair en français le dit et rien n’est effacé : on peut réessayer."
+  ] },
   { v: '11.34', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière Conjugaison, avec 5 jeux : Choisir la bonne forme, Écrire la forme, Verbes irréguliers, Relier les formes et Transformer la phrase (négation, question, passif).",
     "100 niveaux : be et have, présent, he plays, do / does, -ing, can, passé en -ed puis verbes irréguliers (went, saw), will / going to, participe passé, passif, conditionnels, would have done, subjonctif, futur antérieur et pièges (had better, would rather).",
