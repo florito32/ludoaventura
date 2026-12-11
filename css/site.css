@@ -717,6 +717,13 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
 .envol-couche { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; }
 .envol-forme { position: absolute; transform-origin: 50% 50%; will-change: transform; filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)); }
 .envol-eclat { position: absolute; border: var(--contour-gras) solid #ffd23f; border-radius: 50%; transform-origin: 50% 50%; }
+/* Animation de début de partie (js/debut-partie.js) : la carte (image + comptage) grossit, ses étapes éclatent en formes lancées sur le plateau.
+   Pendant ce temps le vrai parchemin et la vraie pastille sont cachés (la carte les remplace) et le panneau de jeu ne reçoit pas de toucher. */
+.intro-carte { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; opacity: 0; }
+.intro-carte > * { position: absolute; box-sizing: border-box; margin: 0; }
+.intro-eclat { position: absolute; left: 0; top: 0; opacity: 0; border-radius: 1px; }
+.intro-actif .plateau > .parchemin-cadre, .intro-actif .plateau > .points-plateau { opacity: 0; }
+.intro-actif .panneau { pointer-events: none; }
 .construction.recoit { animation: construction-recoit .34s ease-out; }
 @keyframes construction-recoit { 40% { transform: scale(1.08); box-shadow: 0 0 0 5px #ffd23f; } }
 @media (prefers-reduced-motion: reduce) { .construction.recoit { animation: none; } }

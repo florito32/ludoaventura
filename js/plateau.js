@@ -1630,7 +1630,7 @@
   var PAUSE = typeof window.AVENTURA_PAUSE === 'number' ? window.AVENTURA_PAUSE : 2200;
   var minuteurs = [];
   function plusTard(fn, ms) { minuteurs.push(setTimeout(fn, ms)); }
-  function annulerMinuteurs() { minuteurs.forEach(clearTimeout); minuteurs = []; annulerEnvol(); }
+  function annulerMinuteurs() { minuteurs.forEach(clearTimeout); minuteurs = []; annulerEnvol(); annulerIntro(); }
 
   function lancerPartie() {
     annulerMinuteurs();
@@ -1663,8 +1663,26 @@
     rendre({ sansDeplacement: true });
     // Seulement le déplacement du pion : reconstruire les boutons à ce moment-là pouvait faire perdre
     // un toucher sur « Question suivante » (ex-« Piocher une carte ») qui tombait pile au même instant (v6.8).
-    plusTard(function () { placerPions(); }, 450);
+    // v11.33 (demande du 11/12/2026) : animation de début de partie (js/debut-partie.js) avant que le premier joueur avance ;
+    // elle laisse aussi le temps de charger. Sans elle (mouvement réduit, tests rapides) : l'ancienne pause de 450 ms.
+    if (introActive()) {
+      intro = window.DebutPartie.lancer({
+        plateau: $('plateau'), couche: $('envol-couche'), ecran: $('ecran-plateau'), cadre: $('parchemin-cadre'), pastille: $('points-plateau'),
+        construction: $('construction'), symbole: window.Envol ? window.Envol.symbole(av.id) : 'f-pierre-maya',
+        auFin: function () { intro = null; placerPions(); }
+      });
+    } else plusTard(function () { placerPions(); }, 450);
   }
+
+  // Animation de début de partie : active comme l'envol des points (pas avec « mouvement réduit », ni dans les tests qui raccourcissent
+  // le dé, sauf window.AVENTURA_INTRO = true ; window.AVENTURA_INTRO = false la coupe).
+  var intro = null;
+  function introActive() {
+    if (window.AVENTURA_INTRO === true) return !!window.DebutPartie;
+    if (window.AVENTURA_INTRO === false || !window.DebutPartie || DUREE_DE < 100 || !document.body.animate) return false;
+    return !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+  function annulerIntro() { if (!intro) return; var i = intro; intro = null; i.annuler(); }
 
   // Habille le plateau pour la partie en cours (aventure, points, pions).
   // depart = vrai : tous les pions sur DÉPART (nouvelle partie) ; faux : chacun sur sa case (reprise).
