@@ -42,7 +42,8 @@
     // au plus près de 40). v11.33 : la première série reçoit l'Orthographe (les deux sous-matières alternent, voir js/plateau.js).
     anglais: [
       { id: 'vocab-ortho', nom: 'Vocabulaire et Orthographe', subs: ['vocab', 'ortho'] },
-      { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] }]
+      { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] },
+      { id: 'conj', nom: 'Conjugaison', subs: ['conj'] }]
   };
 
   function borne(n) { return Math.max(1, Math.min(100, Math.floor(n))); }

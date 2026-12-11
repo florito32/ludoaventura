@@ -35,9 +35,9 @@ test('matière = moyenne de ses sous-matières ; un nouveau joueur est à 0 part
   expect(J.ajouterPoints(etat, joueur.id, 'maths', 'inconnue', 1)).toBe(-1);
 });
 
-test('les sous-matières : Français 3 (v10.44 : plus de phonèmes), Maths 2, Histoire = 7 périodes, Géographie = 4 jeux, Anglais 3 (Vocabulaire, Écoute v11.31, Orthographe v11.33)', () => {
-  expect(J.MATIERES.map((m) => m.subs.length)).toEqual([3, 2, 7, 4, 3]);
-  expect(J.toutesLesCles()).toHaveLength(19);
+test('les sous-matières : Français 3 (v10.44 : plus de phonèmes), Maths 2, Histoire = 7 périodes, Géographie = 4 jeux, Anglais 4 (Vocabulaire, Écoute v11.31, Orthographe v11.33, Conjugaison v11.34)', () => {
+  expect(J.MATIERES.map((m) => m.subs.length)).toEqual([3, 2, 7, 4, 4]);
+  expect(J.toutesLesCles()).toHaveLength(20);
 });
 
 test('noms : vide, trop long, interdit, déjà pris (majuscules et accents ignorés)', () => {

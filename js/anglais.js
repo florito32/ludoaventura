@@ -20,13 +20,19 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-homophones.js') : { GROUPES: [] };
   }
   var HOMO = homophones().GROUPES || [];
+  // Conjugaison (v11.34) : verbes, formes et moteur de phrases (js/anglais-conjugaison.js).
+  function conjugaison() {
+    if (racine && racine.AnglaisConj) return racine.AnglaisConj;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-conjugaison.js') : null;
+  }
+  var CONJ = conjugaison();
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
     { id: 'vocab', nom: 'Vocabulaire', icone: '📚', pret: true },
     { id: 'ecoute', nom: 'Écoute', icone: '👂', pret: true },
     { id: 'ortho', nom: 'Orthographe', icone: '✏️', pret: true }, // v11.33 (choix du 10/12/2026 : sous-matière suivante)
-    { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: false },
+    { id: 'conj', nom: 'Conjugaison', icone: '🔁', pret: true },
     { id: 'temps', nom: 'Les temps dans la phrase', icone: '🕒', pret: false },
     { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: false }
   ];
@@ -57,6 +63,15 @@
       { id: 'dictee', nom: 'Dictée', icone: '🎧', bas: 10, haut: 100, pret: true },
       { id: 'bienecrit', nom: 'Lequel est bien écrit ?', icone: '✅', bas: 10, haut: 100, pret: true },
       { id: 'homophones', nom: 'Mots qui se prononcent pareil', icone: '👯', bas: 20, haut: 100, pret: true }
+    ],
+    // v11.34 : Conjugaison (formats et plages validés le 10/12/2026, échelle des formes de verbes validée le 11/12/2026).
+    // Les 5 formats se jouent avec les cartes de l'Orthographe (phrase à trou) ; js/anglais-conjugaison.js fabrique les phrases.
+    conj: [
+      { id: 'forme', nom: 'Choisir la bonne forme', icone: '☑️', bas: 1, haut: 100, pret: true },
+      { id: 'ecrire', nom: 'Écrire la forme', icone: '⌨️', bas: 10, haut: 100, pret: true },
+      { id: 'irreguliers', nom: 'Verbes irréguliers', icone: '🌀', bas: 25, haut: 100, pret: true },
+      { id: 'relier-formes', nom: 'Relier les formes', icone: '🔗', bas: 1, haut: 100, pret: true },
+      { id: 'transformer', nom: 'Transformer la phrase', icone: '🔄', bas: 15, haut: 100, pret: true }
     ]
   };
   // Thèmes qui forment une vraie « famille » de mots pour L'intrus (les thèmes fourre-tout — petits mots, verbes, adjectifs,
@@ -375,6 +390,21 @@
       };
     }
   };
+
+  // Conjugaison (v11.34) : les générateurs viennent de js/anglais-conjugaison.js ; le niveau d'un verbe est celui du Vocabulaire
+  // (sa ligne « verbe » la plus basse), pour que les verbes courants arrivent en premier.
+  var niveauxVerbes = null;
+  function niveauVerbeVocabulaire(b) {
+    if (!niveauxVerbes) {
+      niveauxVerbes = {};
+      MOTS.forEach(function (m) { if (m[NAT] === 'v' && (niveauxVerbes[m[EN]] == null || m[NIV] < niveauxVerbes[m[EN]])) niveauxVerbes[m[EN]] = m[NIV]; });
+    }
+    return niveauxVerbes[b] != null ? niveauxVerbes[b] : ((CONJ && CONJ.NIVEAU_PAR_DEFAUT[b]) || null);
+  }
+  if (CONJ) {
+    var generateursConj = CONJ.creer({ auHasard: auHasard, melanger: melanger, alea: function () { return hasard(); }, niveauMot: niveauVerbeVocabulaire });
+    Object.keys(generateursConj).forEach(function (k) { GENERATEURS[k] = generateursConj[k]; });
+  }
 
   // Une carte du format demandé (sous-matière, format), dans la fenêtre de niveaux [bas, haut] ramenée à la plage du format.
   // Renvoie null si le format n'est pas prêt ou si rien ne convient.
