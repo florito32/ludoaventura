@@ -393,6 +393,28 @@ test('RGPD : supprimer le compte = confirmation, puis suppression côté service
   await page.unrouteAll({ behavior: 'ignoreErrors' });
 });
 
+// Bug du 23/11 au 11/12/2026 : la fonction supprimer_mon_compte manquait dans la base (migration jamais appliquée) ;
+// le service répondait 404 et le joueur voyait un message technique en anglais. Désormais : message clair, rien d'effacé.
+test('RGPD : si le service refuse la suppression (fonction absente), message en français et compte gardé', async ({ page }) => {
+  const appels = await service(page);
+  await page.route(SERVICE + '/rest/v1/rpc/supprimer_mon_compte', (route) => { appels.rpc.push('404'); return route.fulfill({ status: 404, contentType: 'application/json',
+    body: JSON.stringify({ code: 'PGRST202', message: 'Could not find the function public.supprimer_mon_compte without parameters in the schema cache' }) }); });
+  await semer(page, { etat: ETAT_2, session: SESSION });
+  await page.locator('#btn-parametres').click();
+  await page.locator('#onglet-rgpd').click();
+  await page.getByRole('button', { name: 'Supprimer définitivement mon compte et mes données' }).click();
+  await page.getByRole('button', { name: 'Oui, tout supprimer' }).click();
+  await expect.poll(() => appels.rpc).toEqual(['404']);
+  const message = page.locator('#compte-message');
+  await expect(message).toBeVisible();
+  await expect(message).toContainText('La suppression n’a pas pu être faite : ton compte et tes données sont intacts');
+  await expect(message).not.toContainText('Could not find');
+  expect(await page.evaluate(() => localStorage.getItem('ludoaventura-session'))).not.toBeNull(); // toujours connecté
+  expect((await joueursStockes(page)).map((j) => j.nom)).toEqual(['Léa', 'Tom']); // rien d'effacé
+  await expect(page.getByRole('button', { name: 'Supprimer définitivement mon compte et mes données' })).toBeEnabled(); // on peut réessayer
+  expect(await sansDebordement(page)).toBe(true);
+});
+
 test('RGPD : sans compte, le bouton efface les données de l’appareil après confirmation', async ({ page }) => {
   await semer(page, { etat: ETAT_2 });
   await page.locator('#btn-parametres').click();

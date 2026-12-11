@@ -389,6 +389,7 @@
 
   function traduire(e) {
     var m = String(e && e.message || ''), c = e && e.code;
+    if (c === 'message_fr') return m; // message déjà écrit pour le joueur
     if (c === 'captcha_local') return 'La vérification « Je suis humain » n’est pas prête : attends qu’elle soit cochée (sous le formulaire), puis réessaie.';
     if (c === 'captcha_failed' || /captcha/i.test(m)) return 'La vérification « Je suis humain » a échoué : réessaie dans un instant.';
     if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'Adresse e-mail ou mot de passe incorrect.';
@@ -736,11 +737,17 @@
     }).then(function (oui) {
       if (!oui) return;
       if (!avecCompte) { effacerAppareil(); return; }
+      // v11.32 : tout échec (fonction absente du service, réponse inattendue…) donne un message clair en français et ne
+      // touche à rien : l'appareil n'est remis à zéro que si le service confirme la suppression (réponse true).
+      var refus = function (texte) { var e = new Error(texte); e.code = 'message_fr'; return e; };
       action(jeton().then(function (j) {
-        if (!j) throw new Error('Ta connexion a expiré : reconnecte-toi, puis recommence.');
-        return appel('/rest/v1/rpc/supprimer_mon_compte', { methode: 'POST', jeton: j, corps: {} });
+        if (!j) throw refus('Ta connexion a expiré : reconnecte-toi, puis recommence.');
+        return appel('/rest/v1/rpc/supprimer_mon_compte', { methode: 'POST', jeton: j, corps: {} }).catch(function (e) {
+          if (/failed to fetch|networkerror|load failed/i.test(String(e && e.message))) throw e; // pas d'Internet : message habituel
+          throw refus('La suppression n’a pas pu être faite : ton compte et tes données sont intacts. Réessaie dans un instant ; si ça continue, écris-nous (Paramètres › Contact).');
+        });
       }).then(function (ok) {
-        if (ok !== true) throw new Error('La suppression n’a pas pu être faite. Réessaie dans un instant.');
+        if (ok !== true) throw refus('La suppression n’a pas pu être faite : ton compte et tes données sont intacts. Réessaie dans un instant.');
         effacerAppareil();
       }));
     });
