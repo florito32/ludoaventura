@@ -198,7 +198,7 @@
     ps: 'présent simple', pc: 'présent continu', pas: 'passé simple (past simple)', pac: 'passé continu', pp: 'present perfect',
     ppc: 'present perfect continu', pap: 'past perfect', fu: 'futur avec will', gt: 'futur avec going to', cond: 'conditionnel (would)',
     ccond: 'conditionnel passé (would have)', mod: 'verbe modal', modp: 'modal au passé (should have, must have)', fp: 'future perfect',
-    fpc: 'future perfect continu', hb: 'had better', wr: 'would rather'
+    fpc: 'future perfect continu', hb: 'had better', wr: 'would rather', fc: 'futur continu (will be + -ing)'
   };
   // Mots placés avant le verbe principal (auxiliaires), pour un sujet (ou un sujet de passif) P, à l'affirmatif.
   // Renvoie { aux: [...], vf: 'b' | 's' | 'p' | 'pp' | 'ing' } : vf est la forme du verbe principal.
@@ -237,6 +237,7 @@
         case 'modp': return { aux: [m, 'have'], vf: 'pp' };
         case 'fp': return { aux: ['will', 'have'], vf: 'pp' };
         case 'fpc': return { aux: ['will', 'have', 'been'], vf: 'ing' };
+        case 'fc': return { aux: ['will', 'be'], vf: 'ing' }; // v11.36 : Les temps dans la phrase (this time tomorrow)
         case 'hb': return { aux: ['had', 'better'], vf: 'b' };
         case 'wr': return { aux: ['would', 'rather'], vf: 'b' };
       }
@@ -296,7 +297,7 @@
     { id: 'modp-passif', lo: 93, hi: 100, t: 'modp', m: 'must', passif: true }
   ];
   // Temps progressifs (be + -ing) : un verbe d'état (know, want, like…) ne les accepte pas.
-  var PROGRESSIFS = { pc: 1, pac: 1, ppc: 1, fpc: 1 };
+  var PROGRESSIFS = { pc: 1, pac: 1, ppc: 1, fpc: 1, fc: 1 };
   // Temps qui ont un passif dans le moteur de phrases.
   var PASSIF_OK = { ps: 1, pas: 1, pc: 1, pac: 1, pp: 1, pap: 1, fu: 1, gt: 1, cond: 1, ccond: 1, mod: 1, modp: 1, fp: 1 };
   // Un modèle accepte-t-il ce verbe ? (passif : verbe à objet ; progressif : pas de verbe d'état)
@@ -529,7 +530,9 @@
 
   var api = {
     VERBES: VERBES, IRREGULIERS: IRREGULIERS, MODELES: MODELES, PRONOMS: PRONOMS, GROUPES_NOMINAUX: GROUPES_NOMINAUX,
-    NIVEAU_PAR_DEFAUT: NIVEAU_PAR_DEFAUT, formesDe: formesDe, construire: construire, creer: creer, accepte: accepte
+    NIVEAU_PAR_DEFAUT: NIVEAU_PAR_DEFAUT, formesDe: formesDe, construire: construire, creer: creer, accepte: accepte,
+    // v11.36 : utilisés par « Les temps dans la phrase » (js/anglais-temps.js).
+    groupeVerbal: groupeVerbal, NOMS_TEMPS: NOMS_TEMPS, PROGRESSIFS: PROGRESSIFS
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.AnglaisConj = api;

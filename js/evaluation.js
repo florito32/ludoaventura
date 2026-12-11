@@ -43,7 +43,8 @@
     anglais: [
       { id: 'vocab-ortho', nom: 'Vocabulaire et Orthographe', subs: ['vocab', 'ortho'] },
       { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] },
-      { id: 'conj', nom: 'Conjugaison', subs: ['conj'] }]
+      // v11.36 : la 3e série reçoit Les temps dans la phrase (les deux sous-matières alternent, comme Vocabulaire et Orthographe).
+      { id: 'conj-temps', nom: 'Conjugaison et temps', subs: ['conj', 'temps'] }]
   };
 
   function borne(n) { return Math.max(1, Math.min(100, Math.floor(n))); }

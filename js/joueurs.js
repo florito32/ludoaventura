@@ -27,7 +27,8 @@
     // s'ajouteront au fur et à mesure (identifiants prévus dans js/anglais.js : ecoute, ortho, conj, temps, phrases).
     // Choix du 10/12/2026 : l'Anglais compte tout de suite dans le niveau moyen du joueur.
     // v11.31 : l'Écoute rejoint le Vocabulaire dès son premier format prêt (hypothèse à valider, backlog) ; v11.33 : l'Orthographe.
-    { id: 'anglais', nom: 'Anglais', subs: [{ id: 'vocab', nom: 'Vocabulaire' }, { id: 'ecoute', nom: 'Écoute' }, { id: 'ortho', nom: 'Orthographe' }, { id: 'conj', nom: 'Conjugaison' }] }
+    { id: 'anglais', nom: 'Anglais', subs: [{ id: 'vocab', nom: 'Vocabulaire' }, { id: 'ecoute', nom: 'Écoute' }, { id: 'ortho', nom: 'Orthographe' }, { id: 'conj', nom: 'Conjugaison' },
+      { id: 'temps', nom: 'Les temps dans la phrase' }] } // temps : v11.36
   ];
   var NOM_MAX = 20;
   var PERSO_DEFAUT = 'lea';
