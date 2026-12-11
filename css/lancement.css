@@ -1,0 +1,41 @@
+/* Écran de lancement (v11.39, demande du 11/12/2026, backlog ligne 751 ; choix de l'utilisateur sur la page de test :
+   variante « L'arche s'éclaire », vitesse ×1, pas d'écran si le jeu est prêt en moins de 0,1 s, passage vers l'accueil 0,4 s,
+   barre de progression). Fichier séparé et léger : la CSP (style-src 'self') interdit les styles en ligne.
+   L'écran ne fait jamais attendre : il disparaît dès que le jeu est prêt (js/lancement.js). Il laisse passer les touchers. */
+.lancement {
+  position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center;
+  background: #3f7a46; pointer-events: none; overflow: hidden;
+  /* Opaque dès le premier affichage : on ne voit jamais un accueil à moitié chargé. Prêt en moins de 0,1 s : js/lancement.js
+     le retire sans animation. */
+}
+.lancement-lueur {
+  position: absolute; width: min(130vw, 130vh); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 236, 170, .55), transparent 60%);
+  animation: lancement-lueur 2.4s ease-in-out infinite;
+}
+.lancement-arche {
+  position: relative; width: min(80vw, 62vh, 560px); height: auto;
+  opacity: 0; transform: scale(.82);
+  animation: lancement-arche 1s ease-out .1s forwards, lancement-respire 2.4s ease-in-out 1.1s infinite;
+}
+.lancement-barre {
+  position: absolute; left: 50%; bottom: max(18vh, 90px); translate: -50% 0;
+  width: min(56vw, 320px); height: 8px; border-radius: 8px; background: rgba(255, 255, 255, .25); overflow: hidden;
+}
+.lancement-barre i { display: block; height: 100%; width: 0; border-radius: 8px; background: #f6d77a; transition: width .25s ease-out; }
+.lancement-etape {
+  position: absolute; left: 0; right: 0; bottom: calc(max(18vh, 90px) - 34px); margin: 0;
+  text-align: center; color: #fff; font: 700 15px/1.3 system-ui, sans-serif;
+}
+/* Jeu prêt : l'arche glisse vers celle de l'accueil (transform posé par js/lancement.js), le fond s'efface. */
+.lancement.fin { animation: none; opacity: 0; transition: opacity .4s ease; }
+.lancement.fin .lancement-arche { animation: none; opacity: 1; transition: transform .4s cubic-bezier(.5, 0, .2, 1); }
+.lancement.fin .lancement-lueur, .lancement.fin .lancement-barre, .lancement.fin .lancement-etape { opacity: 0; transition: opacity .2s; }
+@keyframes lancement-arche { to { opacity: 1; transform: scale(1); } }
+@keyframes lancement-respire { 50% { transform: scale(1.03); } }
+@keyframes lancement-lueur { 50% { transform: scale(1.15); opacity: .6; } }
+@media (prefers-reduced-motion: reduce) {
+  .lancement-arche { animation: none; opacity: 1; transform: none; }
+  .lancement-lueur { animation: none; }
+  .lancement.fin .lancement-arche { transition: none; }
+}

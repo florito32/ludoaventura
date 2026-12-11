@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.39', date: '2026-12-11', changes: [
+    "Nouvel écran de lancement : sur le fond vert du jeu, l’arche « Aventura » s’éclaire pendant le chargement, avec une barre de progression ; dès que le jeu est prêt, elle glisse à sa place sur l’accueil (0,4 s).",
+    "L’écran ne fait jamais attendre : il part dès que le jeu est prêt, et n’apparaît pas du tout si le jeu est prêt en moins de 0,1 s."
+  ] },
   { v: '11.38', date: '2026-12-11', changes: [
     "Le jeu s’ouvre de nouveau vite sur téléphone : depuis la v11.30, les fichiers du jeu se téléchargeaient un par un (effet de la protection de sécurité ajoutée à la page) ; ils partent maintenant tous en même temps.",
     "Sur un téléphone en 4G simulée, l’accueil est prêt en 2,3 s environ au lieu de 6,8 s."
