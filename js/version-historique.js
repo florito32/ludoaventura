@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.36', date: '2026-12-11', changes: [
+    "Nouvelle animation au début de chaque partie, pour les 10 aventures : l’image de la construction (drakkar, pyramide…) et le comptage grossissent depuis le parchemin, chaque étape tremble puis éclate en tronc, pierre, épée… (la forme de l’aventure), l’image revient sur le parchemin et les formes sont lancées sur le plateau en rebondissant, par 4.",
+    "Quand le personnage commence à avancer, les formes disparaissent en fondu. L’animation dure environ 5 secondes (réglages choisis sur la page de test) et laisse au jeu le temps de charger les questions."
+  ] },
   { v: '11.35', date: '2026-12-11', changes: [
     "Paramètres › RGPD : le bouton « Supprimer définitivement mon compte et mes données » fonctionne enfin : le compte et toutes ses données (joueurs, niveaux, étoiles, pierres, coffres, statistiques, parties, pseudo) sont effacés.",
     "Si la suppression échoue, un message clair en français le dit et rien n’est effacé : on peut réessayer."
