@@ -9,7 +9,7 @@
 //    ✓ → 43-50 → niveau trouvé 46 (la « question 6 » qu'on ne pose pas) ;
 //  - niveau trouvé de la série = le milieu de l'intervalle après la 5e réponse.
 // Séries par matière : Français 3 (orthographe, conjugaison, grammaire), Maths 2 (calcul, problèmes), Histoire 3 (préhistoire +
-// Antiquité ; Moyen Âge + Renaissance + Temps modernes ; XIXe + XXe), Géographie 4 (cartes, France, monde, nature), Anglais 2 (vocabulaire ; écoute).
+// Antiquité ; Moyen Âge + Renaissance + Temps modernes ; XIXe + XXe), Géographie 4 (cartes, France, monde, nature), Anglais 2 (vocabulaire et orthographe ; écoute).
 // Le niveau d'une série est donné à toutes les sous-matières de la série ; celles qui sont plus basses montent toutes seules,
 // celles qui sont plus hautes demandent au joueur s'il garde son niveau ou prend le nouveau.
 // Module sans interface : dans la page (window.Evaluation) et dans les tests Node.
@@ -37,11 +37,11 @@
       { id: 'france', nom: 'France', subs: ['france'] },
       { id: 'monde', nom: 'Monde', subs: ['monde'] },
       { id: 'nature', nom: 'Nature', subs: ['nature'] }],
-    // v11.24 : Anglais, série Vocabulaire seule en attendant l'Orthographe (choix du 10/12/2026 : 4 séries à terme,
-    // Vocabulaire + Orthographe ; Écoute ; Conjugaison + Temps dans la phrase ; Structure des phrases).
-    // v11.31 : série Écoute ajoutée (son seul format prêt va jusqu'au niveau 40 : au-delà, la question reste au plus près de 40).
+    // Anglais (choix du 10/12/2026 : 4 séries à terme, Vocabulaire + Orthographe ; Écoute ; Conjugaison + Temps dans la phrase ;
+    // Structure des phrases). v11.31 : série Écoute (son seul format prêt va jusqu'au niveau 40 : au-delà, la question reste
+    // au plus près de 40). v11.33 : la première série reçoit l'Orthographe (les deux sous-matières alternent, voir js/plateau.js).
     anglais: [
-      { id: 'vocab', nom: 'Vocabulaire', subs: ['vocab'] },
+      { id: 'vocab-ortho', nom: 'Vocabulaire et Orthographe', subs: ['vocab', 'ortho'] },
       { id: 'ecoute', nom: 'Écoute', subs: ['ecoute'] }]
   };
 

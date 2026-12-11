@@ -1275,7 +1275,8 @@
     var subs = W.matiere(m).subs.map(function (x) { return x.id; });
     if (estSavoir(m)) subs = subs.filter(function (f) { return jeuxProposes(m, 'quiz').some(function (x) { return x.famille === f; }); });
     if (permis) { var gardees = subs.filter(function (f) { return permis.indexOf(f) >= 0; }); subs = gardees.length ? gardees : permis.slice(); }
-    var s = subs[Math.floor(Math.random() * subs.length)], niv = force != null ? niveauId(W.niveauDe(force)) : niveauSousMatiere(i, m, s), sous = { m: m, s: s };
+    // v11.33 (choix du 10/12/2026, BACKLOG ligne 714) : en Anglais, la sous-matière la plus faible sort un peu plus souvent.
+    var s = m === 'anglais' && force == null && !permis ? sousAnglaisPonderee(i, subs) : subs[Math.floor(Math.random() * subs.length)], niv = force != null ? niveauId(W.niveauDe(force)) : niveauSousMatiere(i, m, s), sous = { m: m, s: s };
     if (m === 'maths') {
       // v10.39 : un calcul dont le niveau de progression (1 à 100) est dans la fenêtre de 5 niveaux du profil (js/progression-calcul.js).
       var fm = window.ProgressionFenetre.fenetre(np(m, s)), calcul = window.ProgressionCalcul.genererDans(fm.bas, fm.haut, Math.random);
@@ -1298,6 +1299,16 @@
     });
     if (!carte) carte = SV.generer({ jeux: jeux, niveau: niv, mode: 'quiz' }, m) || SV.generer({ jeux: tous, niveau: niv, mode: 'quiz' }, m);
     return { matiere: m, carte: carte, sous: sous };
+  }
+  // Anglais : chaque sous-matière prête a une chance, la (ou les) plus faible(s) du profil deux fois plus (hypothèse à valider :
+  // « un peu plus souvent » = poids 2 contre 1). Sans profil, ou si toutes ont le même niveau : au hasard.
+  function sousAnglaisPonderee(i, subs) {
+    var j = partie.profils[i] && profil(partie.profils[i]), W = window.Joueurs;
+    var notes = subs.map(function (x) { return j ? W.score(j, 'anglais', x) : 0; }), bas = Math.min.apply(null, notes);
+    var poids = notes.map(function (n) { return n === bas && notes.some(function (o) { return o !== bas; }) ? 2 : 1; });
+    var r = Math.random() * poids.reduce(function (a, b) { return a + b; }, 0);
+    for (var k = 0; k < subs.length; k++) { r -= poids[k]; if (r < 0) return subs[k]; }
+    return subs[subs.length - 1];
   }
   // Sous-matière la plus jouée par un joueur « Suivre » pendant la partie : c'est elle qui reçoit le point de niveau (ligne 446).
   function sousSuivie(j) {
@@ -3144,7 +3155,10 @@
     var niv = window.Evaluation.poser(partie.eval.etat), serie = window.Evaluation.serieDe(partie.eval.etat);
     partie.eval.niveau = niv;
     for (var essai = 0; essai < 40; essai++) {
-      var cs = carteSuivie(0, niv, serie.subs), c = null; // v11.15 : seulement les sous-matières de la série en cours
+      // v11.33 : en Anglais, les sous-matières d'une série alternent (Vocabulaire, Orthographe, Vocabulaire… ; hypothèse à valider).
+      var permis = serie.subs;
+      if (partie.eval.etat.matiere === 'anglais' && permis.length > 1) permis = [permis[(window.Evaluation.rangDansSerie(partie.eval.etat) - 1) % permis.length]];
+      var cs = carteSuivie(0, niv, permis), c = null; // v11.15 : seulement les sous-matières de la série en cours
       if (cs.carte) c = cs.carte;
       else if (cs.calcul) c = carteCalculProgression(cs.calcul, cs.probleme);
       else if (cs.progression) c = carteFrancaisProgression(j, cs.sous.s, cs.progression);

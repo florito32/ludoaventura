@@ -1902,6 +1902,21 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .options-images .btn-option { display: flex; align-items: center; justify-content: center; padding: 4px; }
 .picto-option { display: block; width: 100%; max-width: 64px; height: auto; aspect-ratio: 1; }
 .options-images .btn-option.fausse .picto-option { opacity: .6; }
+/* Orthographe d'anglais (v11.33) : mot à trou, lettres mélangées en tuiles, phrase à trou, indice (la traduction). */
+.sujet-ortho { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.sujet-ortho p { margin: 0; }
+.mot-trou, .phrase-anglaise { font-size: 1.6rem; font-weight: 800; color: var(--encre); overflow-wrap: anywhere; letter-spacing: .04em; }
+.phrase-anglaise { font-size: 1.25rem; font-weight: 700; letter-spacing: 0; line-height: 1.35; }
+.sujet-ortho .trou { display: inline-block; width: .8em; height: 1.05em; margin: 0 .08em; vertical-align: -.15em; border-bottom: 3px solid var(--rouge-texte); }
+.sujet-ortho .trou-mot { width: 3em; }
+.lettres-melangees { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.lettre-melee {
+  display: inline-grid; place-items: center; width: 2.1rem; height: 2.3rem; border: var(--contour-fin) solid var(--encre); border-radius: 8px;
+  background: #fff8e1; box-shadow: 0 2px 0 var(--encre); font-size: 1.25rem; font-weight: 800; color: var(--encre); font-family: inherit;
+}
+.indice-anglais { font-size: .95rem; color: var(--encre); opacity: .85; }
+.indice-anglais span { font-weight: 700; }
+.btn-dictee-anglais { min-height: 48px; }
 /* Relier : deux colonnes ; une pastille numérotée de couleur montre les paires reliées. */
 .relier { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .relier-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
@@ -2430,6 +2445,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
   .table .picto-anglais { height: clamp(36px, 11cqh, 96px); width: auto; aspect-ratio: 1; }
   .table .picto-option { max-width: clamp(32px, 9cqh, 64px); }
   .table .mot-anglais span[lang] { font-size: clamp(1.1rem, 4.5cqh, 1.6rem); }
+  .table .mot-trou { font-size: clamp(1.1rem, 4.5cqh, 1.6rem); }
+  .table .phrase-anglaise { font-size: clamp(1rem, 3.8cqh, 1.25rem); }
+  .table .lettre-melee { width: clamp(1.6rem, 6cqh, 2.1rem); height: clamp(1.7rem, 6.5cqh, 2.3rem); font-size: clamp(1rem, 4cqh, 1.25rem); }
 }
 
 /* ---------- Mon compte › Mes joueurs (v10.26, demande du 23/11/2026, backlog lignes 438 à 449) ----------
