@@ -742,6 +742,16 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
   backface-visibility: hidden; -webkit-backface-visibility: hidden;
 }
 .de3d-fort .face { background: #fff3c4; }
+/* v11.28 : dé mieux fini — noyau opaque (plus de transparence aux sommets), coins moins ronds, léger relief et points en creux. */
+.de3d .face { border-radius: 14%; background-image: radial-gradient(circle at 32% 28%, rgb(255 255 255 / .55), rgb(255 255 255 0) 60%); }
+.de3d .noyau { position: absolute; inset: 6%; background: color-mix(in srgb, var(--encre) 22%, #fffdf6); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.de3d .face i { box-shadow: inset 0 1.5px 2px rgb(255 255 255 / .35), 0 1px 0 rgb(255 255 255 / .6); }
+.noyau-avant { transform: translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
+.noyau-arriere { transform: rotateY(180deg) translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
+.noyau-droite { transform: rotateY(90deg) translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
+.noyau-gauche { transform: rotateY(-90deg) translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
+.noyau-haut { transform: rotateX(90deg) translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
+.noyau-bas { transform: rotateX(-90deg) translateZ(calc(clamp(48px, 9cqw, 96px) * .42)); }
 .de3d .face i { width: 70%; aspect-ratio: 1; border-radius: 50%; place-self: center; background: #000; } /* points noirs (v5.1) */
 .face-avant { transform: translateZ(calc(clamp(48px, 9cqw, 96px) / 2)); }
 .face-arriere { transform: rotateY(180deg) translateZ(calc(clamp(48px, 9cqw, 96px) / 2)); }

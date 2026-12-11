@@ -2964,7 +2964,9 @@
     cube.className = 'de3d de3d-' + type;
     cube.innerHTML = window.Des.FACES[type].map(function (v, k) {
       return '<span class="face face-' + CLASSES_FACES[k] + '" data-valeur="' + v + '">' + facePoints(v) + '</span>';
-    }).join('');
+    }).join('') +
+    // v11.28 : noyau opaque caché sous les faces — les coins arrondis ne laissent plus voir à travers aux sommets.
+    CLASSES_FACES.map(function (c) { return '<span class="noyau noyau-' + c + '"></span>'; }).join('');
     if (window.StylesEnLigne) window.StylesEnLigne(cube); // audit M3 : points des faces (grid-area) posés tout de suite
     return cube;
   }
