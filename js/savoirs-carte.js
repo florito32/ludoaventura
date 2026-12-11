@@ -54,6 +54,13 @@
     if (c.indicesQuiz) return '<ol class="indices">' + c.indicesQuiz.map(function (t, k) { return '<li><span class="indice-num">Indice ' + (k + 1) + '</span> ' + esc(t) + '</li>'; }).join('') + '</ol>';
     if (c.question) return '<p class="savoir-question">' + esc(c.question) + '</p>';
     // Anglais (v11.24) : pictogramme à nommer (Twemoji, CC BY 4.0) ou mot anglais à traduire, avec son bouton 🔊.
+    // Écoute (v11.31) : rien d'écrit, seulement le grand bouton pour (ré)entendre le mot anglais.
+    if (c.ecouteAnglais) {
+      var voix = racine.Voix && racine.Voix.disponible && racine.Voix.disponible();
+      return '<p class="savoir-sujet ecoute-anglais"><button type="button" class="btn-ecoute-anglais grand" data-dire="1"' + (voix ? '' : ' disabled') +
+        ' aria-label="Écouter le mot en anglais"><span aria-hidden="true">🔊</span> Écouter</button>' +
+        (voix ? '' : '<span class="ecoute-absente">La lecture à voix haute n’est pas disponible sur cet appareil.</span>') + '</p>';
+    }
     if (c.picto) return '<p class="savoir-sujet"><img class="picto-anglais" src="img/twemoji/' + esc(c.picto) + '.svg" alt="Image à nommer en anglais" width="96" height="96"></p>';
     if (c.motAnglais) return '<p class="savoir-sujet mot-anglais"><span lang="en">' + esc(c.motAnglais) + '</span>' + boutonEcoute() + '</p>';
     return '';
@@ -65,11 +72,15 @@
   }
 
   function options(c, liste, fait, nom, longues) {
-    return '<div class="savoir-options' + (longues ? ' longues' : '') + '" role="group" aria-label="' + (nom || 'Réponses proposées') + '">' + liste.map(function (o) {
+    return '<div class="savoir-options' + (longues ? ' longues' : '') + (c.optionsImages ? ' options-images' : '') + '" role="group" aria-label="' + (nom || 'Réponses proposées') + '">' + liste.map(function (o) {
       var cl = 'btn-option';
       if (fait && o === c.bonne) cl += ' bonne';
       else if (fait && o === c.reponseDonnee) cl += ' fausse';
-      return '<button type="button" class="' + cl + '" data-option="' + esc(o) + '"' + (c.langOptions ? ' lang="' + c.langOptions + '"' : '') + (fait ? ' disabled' : '') + '>' + esc(o) + '</button>';
+      // Écoute (v11.31) : les réponses sont des pictogrammes (Twemoji), nommés en français pour les lecteurs d'écran.
+      var contenu = c.optionsImages
+        ? '<img class="picto-option" src="img/twemoji/' + esc(o) + '.svg" alt="' + esc((c.nomsImages && c.nomsImages[o]) || 'image') + '" width="64" height="64">'
+        : esc(o);
+      return '<button type="button" class="' + cl + '" data-option="' + esc(o) + '"' + (c.langOptions ? ' lang="' + c.langOptions + '"' : '') + (fait ? ' disabled' : '') + '>' + contenu + '</button>';
     }).join('') + '</div>';
   }
 
@@ -336,7 +347,9 @@
       if (racine.Voix && racine.Voix.direAnglais) racine.Voix.direAnglais(c.motAnglais || c.dire);
       return true;
     };
-    if (fait) { box.onclick = c.motAnglais ? ecoute : null; return; }
+    if (fait) { box.onclick = c.motAnglais || c.ecouteAnglais ? ecoute : null; return; }
+    // Écoute (v11.31) : le mot est dit tout seul quand la carte apparaît (une seule fois) ; « Écouter » le redit.
+    if (c.ecouteAnglais && !c.entendu && racine.Voix && racine.Voix.direAnglais) { c.entendu = true; racine.Voix.direAnglais(c.dire); if (rappels.change) rappels.change(); }
     if (c.format === 'C') {
       var choisir = function (e) {
         var z = e.target.closest && e.target.closest('[data-zone]');
@@ -427,7 +440,7 @@
   function texteOral(c) {
     var t = c.consigne || '';
     if (c.format === 'V') t = c.question ? c.question + ' Réponse proposée : ' + c.affirmation + '. Vrai ou faux ?' : c.affirmation + ' Vrai ou faux ?';
-    if (c.format === 'Q' && c.image !== 'drapeau') t += ' ' + c.options.join(', ') + '.';
+    if (c.format === 'Q' && c.image !== 'drapeau' && !c.optionsImages) t += ' ' + c.options.join(', ') + '.';
     if (c.format === 'I') t = 'Qui suis-je ? ' + c.indices.slice(0, c.vus).join(' ');
     if (c.format === 'Q' && c.indicesQuiz) t = 'Qui suis-je ? ' + c.indicesQuiz.join(' ') + ' ' + c.options.join(', ') + '.';
     return t;

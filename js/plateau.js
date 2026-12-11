@@ -3135,6 +3135,10 @@
   // (js/evaluation.js). Ni étoiles, ni statistiques, ni point de niveau : seulement la progression trouvée, donnée au profil.
   // Tirée à chaque question parmi les sous-matières de la matière, au niveau demandé (même tirage que « Suivre ma progression »).
   function carteEval(j) {
+    // v11.31 : piocherUnique (questions déjà posées) peut redemander une carte pour la même question : on ne compte pas une
+    // question de plus (sinon l'évaluation sautait un numéro, et la question sautée restait sans réponse).
+    var et = partie.eval.etat;
+    if (et.niveaux.length > et.resultats.length) et.niveaux.pop();
     var niv = window.Evaluation.poser(partie.eval.etat), serie = window.Evaluation.serieDe(partie.eval.etat);
     partie.eval.niveau = niv;
     for (var essai = 0; essai < 40; essai++) {

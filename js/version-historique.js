@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.31', date: '2026-12-11', changes: [
+    "Anglais : nouvelle sous-matière Écoute, avec son premier jeu « J’entends → je touche l’image » : la voix anglaise dit un mot (jamais écrit), on touche la bonne image parmi 4 (niveaux 1 à 40). « 🔊 Écouter » le redit.",
+    "Mon compte : l’Écoute a sa jauge et sa série de 5 questions dans « Évaluer Anglais » (10 questions en tout).",
+    "Correction : l’évaluation ne saute plus une question quand la carte tirée avait déjà été posée."
+  ] },
   { v: '11.30', date: '2026-12-10', changes: [
     "Sécurité : une règle de sécurité du contenu (CSP) protège toutes les pages : seuls les scripts du site et du CAPTCHA s’exécutent, et le jeu ne parle qu’à Supabase (audit M3)."
   ] },
