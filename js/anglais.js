@@ -39,6 +39,12 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-phrases.js') : null;
   }
   var PHRASES = structureDesPhrases();
+  // Écoute (v11.41) : phrases, dialogues et mots manquants écrits à la main (js/anglais-ecoute.js).
+  function ecouteAnglaise() {
+    if (racine && racine.AnglaisEcoute) return racine.AnglaisEcoute;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-ecoute.js') : null;
+  }
+  var ECOUTE = ecouteAnglaise();
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
@@ -59,14 +65,14 @@
       { id: 'intrus', nom: 'L’intrus', icone: '🕵️', bas: 10, haut: 80, pret: true },
       { id: 'expression', nom: 'Expression en situation', icone: '💬', bas: 15, haut: 100, pret: false }
     ],
-    // Écoute (v11.31) : la voix anglaise parle, le texte n'est pas écrit. Seul « J'entends → je touche l'image » est prêt : il
-    // s'appuie sur les mots qui ont un pictogramme. Les 4 autres formats attendent leur banque de phrases (pret: false).
+    // Écoute (v11.31) : la voix anglaise parle, le texte n'est pas écrit. « J'entends → je touche l'image » s'appuie sur les mots
+    // qui ont un pictogramme ; les 4 autres formats (v11.41) viennent de js/anglais-ecoute.js.
     ecoute: [
       { id: 'son-image', nom: 'J’entends → je touche l’image', icone: '👂', bas: 1, haut: 40, pret: true },
-      { id: 'son-traduction', nom: 'Phrase entendue → traduction', icone: '🗣️', bas: 10, haut: 100, pret: false },
-      { id: 'son-vf', nom: 'Vrai ou faux', icone: '✅', bas: 5, haut: 100, pret: false },
-      { id: 'dialogue', nom: 'Petit dialogue → question', icone: '💬', bas: 20, haut: 100, pret: false },
-      { id: 'mot-manquant', nom: 'Le mot qui manque', icone: '✏️', bas: 15, haut: 100, pret: false }
+      { id: 'son-traduction', nom: 'Phrase entendue → traduction', icone: '🗣️', bas: 10, haut: 100, pret: true },
+      { id: 'son-vf', nom: 'Vrai ou faux', icone: '✅', bas: 5, haut: 100, pret: true },
+      { id: 'dialogue', nom: 'Petit dialogue → question', icone: '💬', bas: 20, haut: 100, pret: true },
+      { id: 'mot-manquant', nom: 'Le mot qui manque', icone: '✏️', bas: 15, haut: 100, pret: true }
     ],
     // v11.33 : Orthographe (formats et plages validés le 10/12/2026). Lettre manquante, Mot mélangé et Dictée se répondent avec
     // le clavier à lettres du jeu (format O) ; Lequel est bien écrit ? et Mots qui se prononcent pareil sont des choix (format Q).
@@ -443,6 +449,11 @@
   if (PHRASES) {
     var generateursPhrases = PHRASES.creer({ alea: function () { return hasard(); } });
     Object.keys(generateursPhrases).forEach(function (k) { GENERATEURS[k] = generateursPhrases[k]; });
+  }
+
+  if (ECOUTE) {
+    var generateursEcoute = ECOUTE.creer({ alea: function () { return hasard(); } });
+    Object.keys(generateursEcoute).forEach(function (k) { GENERATEURS[k] = generateursEcoute[k]; });
   }
 
   // Une carte du format demandé (sous-matière, format), dans la fenêtre de niveaux [bas, haut] ramenée à la plage du format.

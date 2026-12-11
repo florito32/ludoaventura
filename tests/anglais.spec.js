@@ -16,8 +16,11 @@ const ORTHO = ['lettre', 'melange', 'dictee', 'bienecrit', 'homophones'];
 const PRETS = FORMATS.map((f) => ['vocab', f]).concat([['ecoute', 'son-image']], ORTHO.map((f) => ['ortho', f]));
 const CONJ = ['forme', 'ecrire', 'irreguliers', 'relier-formes', 'transformer']; // Conjugaison (v11.34) : voir tests/anglais-conjugaison.spec.js
 const TEMPS = ['indice', 'indicateur', 'parentheses', 'phrase-juste', 'ppf']; // Les temps dans la phrase (v11.37) : voir tests/anglais-temps.spec.js
+const ECOUTE = ['son-traduction', 'son-vf', 'dialogue', 'mot-manquant']; // Écoute (v11.41) : voir tests/anglais-ecoute.spec.js
 const PHRASES = ['ordre', 'erreur', 'manque', 'adjectifs', 'lien']; // Structure des phrases (v11.40) : voir tests/anglais-phrases.spec.js
-const JEUX = PRETS.map(([s, f]) => 'en-' + s + '-' + f).concat(CONJ.map((f) => 'en-conj-' + f), TEMPS.map((f) => 'en-temps-' + f), PHRASES.map((f) => 'en-phrases-' + f));
+const JEUX = PRETS.map(([s, f]) => 'en-' + s + '-' + f); // ordre du moteur : par sous-matière, l'Écoute (v11.41) juste après son premier format
+JEUX.splice(JEUX.indexOf('en-ecoute-son-image') + 1, 0, ...ECOUTE.map((f) => 'en-ecoute-' + f));
+JEUX.push(...CONJ.map((f) => 'en-conj-' + f), ...TEMPS.map((f) => 'en-temps-' + f), ...PHRASES.map((f) => 'en-phrases-' + f));
 
 test.describe('générateur', () => {
   test.beforeEach(() => test.skip(test.info().project.name !== 'ordinateur', 'test de logique : un seul format suffit'));
@@ -60,11 +63,10 @@ test.describe('générateur', () => {
     // « Expression en situation » attend sa banque d'expressions : pas encore de carte.
     expect(A.generer('vocab', 'expression', 20, 20)).toBeNull();
     expect(A.formatsPrets('vocab').map((f) => f.id)).toEqual(FORMATS);
-    // Écoute : plages validées le 10/12/2026 ; seul « J'entends → je touche l'image » est prêt (les autres attendent leurs phrases).
+    // Écoute : plages validées le 10/12/2026 ; les 4 autres formats (v11.41) sont testés dans tests/anglais-ecoute.spec.js.
     expect(Object.fromEntries(A.FORMATS.ecoute.map((f) => [f.id, [f.bas, f.haut]]))).toEqual({
       'son-image': [1, 40], 'son-traduction': [10, 100], 'son-vf': [5, 100], dialogue: [20, 100], 'mot-manquant': [15, 100] });
-    expect(A.formatsPrets('ecoute').map((f) => f.id)).toEqual(['son-image']);
-    expect(A.generer('ecoute', 'son-vf', 20, 20)).toBeNull();
+    expect(A.formatsPrets('ecoute').map((f) => f.id)).toEqual(['son-image', 'son-traduction', 'son-vf', 'dialogue', 'mot-manquant']);
     expect(A.sousMatieresPretes().map((x) => x.id)).toEqual(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases']);
   });
 
@@ -275,7 +277,7 @@ test('« Suivre ma progression » en Anglais : la sous-matière la plus faible s
   expect(erreurs).toEqual([]);
 });
 
-test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 jeux), Écoute (1 jeu), Orthographe (5 jeux), Conjugaison (5 jeux) et Temps (5 jeux), puis une carte jouée jusqu\'au bout', async ({ page }) => {
+test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 jeux), Écoute (5 jeux), Orthographe (5 jeux), Conjugaison (5 jeux) et Temps (5 jeux), puis une carte jouée jusqu\'au bout', async ({ page }) => {
   const erreurs = await ouvrir(page, ETAT({}));
   await versReglages(page, 1);
   await cocher(page, '#matieres', 'anglais');
@@ -289,7 +291,7 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
   await expect(familles.nth(0).locator('.famille-nom')).toContainText('Vocabulaire');
   await expect(familles.nth(0).locator('.pack:not([hidden]) input')).toHaveCount(4);
   await expect(familles.nth(1).locator('.famille-nom')).toContainText('Écoute');
-  await expect(familles.nth(1).locator('.pack:not([hidden]) input')).toHaveCount(1);
+  await expect(familles.nth(1).locator('.pack:not([hidden]) input')).toHaveCount(5);
   await expect(familles.nth(2).locator('.famille-nom')).toContainText('Orthographe');
   await expect(familles.nth(2).locator('.pack:not([hidden]) input')).toHaveCount(5);
   await expect(familles.nth(3).locator('.famille-nom')).toContainText('Conjugaison');

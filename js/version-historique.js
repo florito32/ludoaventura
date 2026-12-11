@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.41', date: '2026-12-11', changes: [
+    "Anglais, Écoute : 4 nouveaux jeux où la voix anglaise parle et le texte reste caché : phrase entendue → traduction, vrai ou faux, petit dialogue → question, le mot qui manque.",
+    "Des phrases très courtes (I like apples.) jusqu’aux expressions et aux inversions ; l’Écoute compte déjà dans la jauge Anglais et dans « Évaluer »."
+  ] },
   { v: '11.40', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière « Structure des phrases » avec 5 jeux : remettre les mots dans l’ordre, trouver l’erreur, le petit mot qui manque, place des adjectifs et adverbes, relier deux idées.",
     "Des phrases simples (a red car, Do you like…?) jusqu’aux inversions (Never have I seen…) ; elle compte dans la jauge Anglais du profil et dans « Évaluer » (4e série, 20 questions)."
