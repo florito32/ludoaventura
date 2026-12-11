@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.34', date: '2026-12-11', changes: [
+    "Anglais : nouvelle sous-matière Conjugaison, avec 5 jeux : Choisir la bonne forme, Écrire la forme, Verbes irréguliers, Relier les formes et Transformer la phrase (négation, question, passif).",
+    "100 niveaux : be et have, présent, he plays, do / does, -ing, can, passé en -ed puis verbes irréguliers (went, saw), will / going to, participe passé, passif, conditionnels, would have done, subjonctif, futur antérieur et pièges (had better, would rather).",
+    "82 verbes irréguliers vérifiés avec Purdue OWL et Grammar Monster ; orthographe britannique (travelled, got). Les verbes d’état (know, want…) ne sont jamais au -ing.",
+    "L’évaluation d’Anglais passe à 15 questions : 5 de Conjugaison s’ajoutent à celles de Vocabulaire et Orthographe, puis d’Écoute."
+  ] },
   { v: '11.33', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière Orthographe, avec 5 jeux : Lettre manquante, Mot mélangé, Dictée (la voix anglaise dit le mot), Lequel est bien écrit ? et Mots qui se prononcent pareil (see / sea, their / there / they’re…).",
     "Chaque question d’orthographe donne un indice : la traduction du mot, et son image quand il en a une. Les réponses écrites se donnent avec le clavier à lettres du jeu.",
