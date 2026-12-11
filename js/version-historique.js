@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.38', date: '2026-12-11', changes: [
+    "Le jeu s’ouvre de nouveau vite sur téléphone : depuis la v11.30, les fichiers du jeu se téléchargeaient un par un (effet de la protection de sécurité ajoutée à la page) ; ils partent maintenant tous en même temps.",
+    "Sur un téléphone en 4G simulée, l’accueil est prêt en 2,3 s environ au lieu de 6,8 s."
+  ] },
   { v: '11.37', date: '2026-12-11', changes: [
     "Anglais : nouvelle sous-matière « Les temps dans la phrase », avec 5 jeux : L’indice choisit le temps, Toucher le mot indicateur, Le verbe entre parenthèses, Quelle phrase est juste ? et Passé, présent ou futur ?",
     "Le temps se devine grâce à un indice : every day, right now, yesterday, tomorrow, puis since, already, while, if, by the time, this time tomorrow, le discours rapporté (he said that…), I wish et les conditionnels mixtes, du niveau 1 au niveau 100.",
