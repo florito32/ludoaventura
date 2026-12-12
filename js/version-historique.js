@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.46', date: '2026-12-12', changes: [
+    "Mini-jeux : nouvelle ligne « Anglais », avec un premier jeu, « Memory anglais » : retrouve les 6 paires mot français ↔ mot anglais (la voix dit le mot anglais). 10 niveaux, des premiers mots jusqu’au niveau expert.",
+    "Les tuiles des jeux en anglais portent un petit drapeau britannique en bas à droite."
+  ] },
   { v: '11.45', date: '2026-12-12', changes: [
     "Le jeu s’ouvre plus vite : les questions des périodes d’Histoire, le vocabulaire anglais et les cartes de géographie (environ 1,4 Mo) se chargent juste après l’affichage de l’accueil, au lieu de le retarder.",
     "Si tu touches un bouton pendant ces quelques instants, ton geste est gardé : le message « Chargement des questions… » s’affiche, puis le jeu continue tout seul.",

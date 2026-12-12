@@ -18,10 +18,10 @@ const ligne = (page, cat) => page.locator('.mj-ligne[data-cat="' + cat + '"]');
 const noms = (page, cat) => ligne(page, cat).locator('.minijeu-nom').allTextContents();
 const estTelephone = (page) => page.evaluate(() => matchMedia('(max-width: 600px), (max-height: 520px) and (orientation: landscape)').matches);
 
-test('Liste : 12 lignes dans l’ordre validé (« Lire l’heure » juste après « Quiz », v11.19), un jeu peut figurer dans plusieurs lignes @smoke', async ({ page }) => {
+test('Liste : 13 lignes dans l’ordre validé (« Lire l’heure » juste après « Quiz », v11.19 ; « Anglais » juste après, v11.46), un jeu peut figurer dans plusieurs lignes @smoke', async ({ page }) => {
   await liste(page);
   const titres = await page.locator('.mj-ligne-titre').allTextContents();
-  expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Lire l’heure', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
+  expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Lire l’heure', 'Anglais', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
   await expect(page.locator('.mj-ligne[data-cat="favoris"]')).toHaveCount(0); // pas de favori : pas de ligne
   expect(await noms(page, 'lettres')).toEqual(['La fabrique à mots', 'Chasse aux lettres', 'Alphabet dans l’ordre', 'La lettre qui manque', 'J’entends la lettre', 'La première lettre', 'Grandes et petites', 'Voyelle ou consonne', 'Les syllabes', 'Un son, des écritures']);
   expect(await ligne(page, 'chiffres').locator('.minijeu-carte').count()).toBe(10);

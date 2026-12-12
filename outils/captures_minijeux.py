@@ -137,7 +137,16 @@ def heures(page):
     page.locator('#mjh-lancer').click()
     page.wait_for_timeout(600)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures}
+def memory_anglais(page):
+    page.locator('input[name="mjm-niveau"][value="1"]').check(force=True)
+    page.locator('#mjm-lancer').click()
+    ps = page.evaluate('window.MJMemoryAnglais.courant().cartes.map(c => c.p)')
+    i = [k for k, x in enumerate(ps) if x == ps[0]]  # une paire trouvée, puis une carte retournée
+    page.locator('.mjm-carte').nth(i[0]).click(); page.locator('.mjm-carte').nth(i[1]).click()
+    page.locator('.mjm-carte').nth(next(k for k in range(12) if k not in i)).click()
+    page.wait_for_timeout(400)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais}
 
 def main(ids):
     with sync_playwright() as p:
@@ -145,7 +154,7 @@ def main(ids):
         for jeu in ids:
             ctx = nav.new_context(viewport={'width': 390, 'height': 640}, device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
             page = ctx.new_page()
-            page.add_init_script("window.AVENTURA_PAUSE=80;window.AVENTURA_DUREE_DE=0;window.AVENTURA_AUTO_DE=600000;window.AVENTURA_SANS_BANDE=true;try{localStorage.setItem('ludo-vu','1')}catch(e){}")
+            page.add_init_script("window.AVENTURA_TESTS_SANS_FENETRE=true;window.AVENTURA_PAUSE=80;window.AVENTURA_DUREE_DE=0;window.AVENTURA_AUTO_DE=600000;window.AVENTURA_SANS_BANDE=true;try{localStorage.setItem('ludo-vu','1')}catch(e){}")
             page.goto(URL)
             page.evaluate("""() => { const J = window.Joueurs, c = window.Recompenses.compte, A = window.Aventuriers.LISTE;
               const l = J.duCompte(); if (l.length === 1 && l[0].nom === 'Joueur 1') J.renommer(c.etat, l[0].id, A[0].nom);
