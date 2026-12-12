@@ -154,7 +154,17 @@ def pendu_anglais(page):
     for l in [mot[0]] + faux: page.locator('.mjp-touche[data-l="%s"]' % l).click()
     page.wait_for_timeout(300)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais}
+def abeille_anglais(page):
+    page.locator('input[name="mjs-niveau"][value="1"]').check(force=True)
+    page.locator('#mjs-lancer').click()
+    p = page.evaluate('(() => { const p = window.MJAbeilleAnglais.courant(); return { en: p.mots[0].en, l: p.lettres }; })()')
+    pris = []
+    for c in p['en'][:2]:
+        k = next(i for i, x in enumerate(p['l']) if x == c and i not in pris); pris.append(k)
+        page.locator('.mjs-tuile[data-t="%d"]' % k).click()
+    page.wait_for_timeout(300)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais}
 
 def main(ids):
     with sync_playwright() as p:
