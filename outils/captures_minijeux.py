@@ -172,7 +172,16 @@ def vraifaux_anglais(page):
         page.locator('.mjv-rep.%s' % ('vrai' if v else 'faux')).click()
         page.wait_for_timeout(1000)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais}
+def meles_anglais(page):
+    page.locator('input[name="mjx-niveau"][value="1"]').check(force=True)
+    page.locator('#mjx-lancer').click()
+    cases = page.evaluate('window.MJMelesAnglais.courant().g.mots[0].cases')
+    for k in cases: page.locator('.mjx-case[data-k="%d"]' % k).press('Enter')  # un mot trouvé
+    autre = page.evaluate('window.MJMelesAnglais.courant().g.mots[1].cases')
+    for k in autre[:3]: page.locator('.mjx-case[data-k="%d"]' % k).press('Enter')  # un mot en cours de tracé
+    page.wait_for_timeout(400)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais}
 
 def main(ids):
     with sync_playwright() as p:

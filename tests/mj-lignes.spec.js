@@ -23,7 +23,7 @@ test('Liste : 13 lignes dans l’ordre validé (« Lire l’heure » juste aprè
   const titres = await page.locator('.mj-ligne-titre').allTextContents();
   expect(titres.map((t) => t.trim().replace(/^\S+\s+/, ''))).toEqual(['Lettres', 'Chiffres', 'Quiz', 'Lire l’heure', 'Anglais', 'Calcul', 'Multiplication', 'Écouter', 'Sons et phonèmes', '60 secondes', 'Attraper', 'Action', 'Relier']);
   await expect(page.locator('.mj-ligne[data-cat="favoris"]')).toHaveCount(0); // pas de favori : pas de ligne
-  expect(await noms(page, 'lettres')).toEqual(['La fabrique à mots', 'Chasse aux lettres', 'Alphabet dans l’ordre', 'La lettre qui manque', 'J’entends la lettre', 'La première lettre', 'Grandes et petites', 'Voyelle ou consonne', 'Les syllabes', 'Un son, des écritures']);
+  expect(await noms(page, 'lettres')).toEqual(['La fabrique à mots', 'Chasse aux lettres', 'Alphabet dans l’ordre', 'La lettre qui manque', 'J’entends la lettre', 'La première lettre', 'Grandes et petites', 'Voyelle ou consonne', 'Les syllabes', 'Un son, des écritures', 'Mots mêlés']); // v11.51 : + « Mots mêlés » (anglais)
   expect(await ligne(page, 'chiffres').locator('.minijeu-carte').count()).toBe(10);
   expect(await noms(page, 'multiplication')).toEqual(['Course aux étoiles', 'Aventure des multiplications']);
   expect(await noms(page, 'calcul')).toContain('Course aux étoiles'); // « Course aux étoiles » : Calcul ET Multiplication
