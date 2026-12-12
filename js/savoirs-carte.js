@@ -438,10 +438,10 @@
   function correction(c) {
     var ok = c.juste;
     if (c.format === 'R') {
-      if (ok) return 'Bravo, tout est bien relié !';
+      if (ok) return 'Bravo, tout est bien relié !' + (c.fauxAmis && c.explication ? ' ' + c.explication : ''); // faux amis (v11.43) : rappel du piège
       return 'Pas tout à fait. La bonne réponse : ' + c.gauche.map(function (g, i) {
         return (c.image === 'drapeau' ? (i + 1) : g) + ' → ' + c.bonnes[i];
-      }).join(' ; ') + '.';
+      }).join(' ; ') + '.' + (c.fauxAmis && c.explication ? ' Attention aux pièges : ' + c.explication : '');
     }
     if (c.format === 'F') return (ok ? 'Bravo, c’est le bon ordre ! ' : 'Ce n’est pas le bon ordre. ') +
       'Le bon ordre : ' + c.bonnes.map(function (b, i) { return b + (c.valeurs[i] ? ' (' + c.valeurs[i] + ')' : ''); }).join(', ') + '.';

@@ -51,6 +51,12 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-expressions.js') : null;
   }
   var EXPRESSIONS = expressionsAnglaises();
+  // Vocabulaire, « Relier les paires », faux amis aux niveaux experts (v11.43) : liste écrite à la main (js/anglais-faux-amis.js).
+  function fauxAmisAnglais() {
+    if (racine && racine.AnglaisFauxAmis) return racine.AnglaisFauxAmis;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-faux-amis.js') : null;
+  }
+  var FAUX_AMIS = fauxAmisAnglais();
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
@@ -298,8 +304,24 @@
       };
     },
     // Relier les paires : 4 mots anglais à gauche, leurs traductions mélangées à droite.
-    // (Faux amis aux niveaux experts : quand une liste de faux amis existera, choix du 10/12/2026.)
+    // Faux amis aux niveaux experts (v11.43, choix du 10/12/2026) : à partir du niveau 66, une carte sur trois relie 4 faux amis
+    // (actually, eventually…) à leur vraie traduction ; la correction rappelle le mot français qui piège.
     relier: function (bas, haut) {
+      if (FAUX_AMIS && haut >= FAUX_AMIS.NIVEAU_MIN && hasard() < 0.34) {
+        var fa = FAUX_AMIS.quatre(Math.max(bas, FAUX_AMIS.NIVEAU_MIN), haut, melanger);
+        if (fa) {
+          return {
+            format: 'R', jeuAnglais: 'relier', fauxAmis: true,
+            consigne: 'Faux amis ! Relie chaque mot anglais à sa vraie traduction.',
+            gauche: fa.map(function (x) { return x[0]; }), droite: melanger(fa.map(function (x) { return x[1]; })),
+            bonnes: fa.map(function (x) { return x[1]; }), image: null, liens: [null, null, null, null], choisi: 0,
+            dire: fa.map(function (x) { return x[0]; }).join(', '),
+            niveauAnglais: Math.round(fa.reduce(function (a, x) { return a + x[2]; }, 0) / 4),
+            explication: fa.map(function (x) { return x[0] + ' = ' + x[1] + ' (pas « ' + x[3] + ' »)'; }).join(' ; ') + '.',
+            cle: 'en|relier-faux-amis|' + fa.map(function (x) { return x[0]; }).sort().join('|')
+          };
+        }
+      }
       var t = melanger(piocheDans(MOTS, bas, haut, 4));
       var vuFr = {};
       var choix = distincts(t, 4, function (x) { return x[EN].toLowerCase(); }).filter(function (x) {
