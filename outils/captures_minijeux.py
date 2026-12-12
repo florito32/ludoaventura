@@ -146,7 +146,15 @@ def memory_anglais(page):
     page.locator('.mjm-carte').nth(next(k for k in range(12) if k not in i)).click()
     page.wait_for_timeout(400)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais}
+def pendu_anglais(page):
+    page.locator('input[name="mjp-niveau"][value="1"]').check(force=True)
+    page.locator('#mjp-lancer').click()
+    mot = page.evaluate('window.MJPenduAnglais.courant().mots[0].en')
+    faux = [l for l in 'zqxjk' if l not in mot][:2]
+    for l in [mot[0]] + faux: page.locator('.mjp-touche[data-l="%s"]' % l).click()
+    page.wait_for_timeout(300)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais}
 
 def main(ids):
     with sync_playwright() as p:

@@ -1,0 +1,70 @@
+// Mini-jeu « Le pendu » en anglais (v11.47, demande du 12/12/2026, backlog ligne 763) : js/mj-pendu-anglais.js.
+// Indice image (sinon mot français), 6 ballons (un s'envole par mauvaise lettre), clavier ABC (et clavier de l'ordinateur),
+// 10 niveaux, 5 mots par partie, fin = mots trouvés et 10 étoiles. Tuile dans la ligne « Anglais » avec le drapeau britannique.
+const { test, expect } = require('./base');
+const { rapide, creerJoueurs, quiJoue } = require('./aide');
+
+async function lancer(page, niveau) {
+  await rapide(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
+  await page.goto('./');
+  await creerJoueurs(page, 1);
+  await page.locator('#btn-minijeux').click();
+  const tuile = page.locator('.mj-ligne[data-cat="anglais"] .minijeu-carte[data-jeu="pendu-anglais"]');
+  await expect(tuile).toHaveAccessibleName('Le pendu');
+  await expect(page.locator('.mj-ligne[data-cat="anglais"] .minijeu-case:has([data-jeu="pendu-anglais"]) .minijeu-langue')).toHaveCount(1);
+  await tuile.click();
+  await quiJoue(page);
+  await expect(page.locator('#titre-minijeu')).toHaveText('Le pendu');
+  await expect(page.locator('input[name="mjp-niveau"]')).toHaveCount(10);
+  await page.locator('input[name="mjp-niveau"][value="' + niveau + '"]').check({ force: true });
+  await page.locator('#mjp-lancer').click();
+  await expect(page.locator('.mjp-touche')).toHaveCount(26);
+}
+const mot = (page) => page.evaluate(() => { const p = window.MJPenduAnglais.courant(); return p ? p.mots[p.k].en : null; });
+const debord = (page) => page.evaluate(() => {
+  const w = innerWidth, out = [];
+  if (document.documentElement.scrollWidth > w + 1) out.push('la page déborde en largeur');
+  document.querySelectorAll('.mjp-touche, .mjp-case, .mjp-ballons, .mjp-indice').forEach((e) => { const r = e.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1) out.push('hors écran : ' + e.className); });
+  return out;
+});
+
+test('Le pendu : 5 mots, bonnes lettres affichées, ballons perdus, partie finie avec score et 10 étoiles @smoke', async ({ page }) => {
+  await lancer(page, 1);
+  expect(await debord(page)).toEqual([]);
+  // Mot 1 : deux fausses lettres (2 ballons partis), puis toutes les bonnes.
+  let m = await mot(page);
+  const fausses = [...'zqxjkvwy'].filter((l) => !m.includes(l)).slice(0, 2);
+  for (const l of fausses) await page.locator('.mjp-touche[data-l="' + l + '"]').click();
+  await expect(page.locator('.mjp-ballons')).toHaveAttribute('aria-label', '4 ballons sur 6');
+  for (const l of new Set(m)) await page.locator('.mjp-touche[data-l="' + l + '"]').click();
+  await expect(page.locator('.mja-retour')).toContainText('Bravo');
+  expect((await page.locator('.mjp-case').allTextContents()).join('')).toBe(m);
+  await page.locator('.mjp-suite').click();
+  // Mot 2 : six fausses lettres, le mot est montré.
+  m = await mot(page);
+  for (const l of [...'zqxjkvwyfbhgpmucdtrlsonaie'].filter((l) => !m.includes(l)).slice(0, 6)) await page.locator('.mjp-touche[data-l="' + l + '"]').click();
+  await expect(page.locator('.mja-retour')).toContainText('Tous les ballons sont partis');
+  await expect(page.locator('.mjp-case.manquee').first()).toBeVisible();
+  expect(await debord(page)).toEqual([]);
+  await page.locator('.mjp-suite').click();
+  // Mots 3 à 5 : trouvés avec le clavier de l'ordinateur.
+  for (let k = 3; k <= 5; k++) {
+    await expect(page.locator('.mjp-num')).toHaveText('Mot ' + k + ' / 5');
+    m = await mot(page);
+    for (const l of new Set(m)) await page.keyboard.press(l);
+    await expect(page.locator('.mja-retour')).toContainText('Bravo');
+    await page.locator('.mjp-suite').click();
+  }
+  await expect(page.locator('.quiz-score')).toHaveText('4 / 5');
+  await expect(page.locator('.fin-gain')).toContainText('+10');
+});
+
+test('Le pendu : niveau 10 (mots longs, indice en français) sans débordement', async ({ page }) => {
+  await lancer(page, 10);
+  expect(await debord(page)).toEqual([]);
+  const m = await mot(page);
+  expect(m).toMatch(/^[a-z]{3,10}$/);
+  await expect(page.locator('.mjp-case')).toHaveCount(m.length);
+});
