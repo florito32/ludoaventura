@@ -14,7 +14,7 @@ Plan complet de la matière : document du projet « anglais-structure » et `BAC
 
 - The CEFR-J Wordlist Version 1.5. Compiled by Yukio Tono, Tokyo University of Foreign Studies. Données reprises du dépôt https://github.com/openlanguageprofiles/olp-en-cefrj : « can be used for research and commercial purposes with no charge, provided that you cite the dataset properly » ; droits : Tono Laboratory, TUFS.
 - Niveaux C1 et C2 (lot 3) : Octanove Vocabulary Profile C1/C2 (ver 1.0), Octanove Labs, licence Creative Commons Attribution-ShareAlike 4.0 (même dépôt).
-- Traductions françaises, thèmes et notes : écrits par Claude, relus par l'utilisateur (page de relecture).
+- Traductions françaises, thèmes et notes : écrits par Claude, relus et validés par l'utilisateur (page de relecture ; les 3 lots validés le 12/12/2026).
 
 ### Classement en niveaux 1 à 100 (hypothèses, à valider)
 
