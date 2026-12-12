@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.43', date: '2026-12-12', changes: [
+    "Anglais, Vocabulaire, « Relier les paires » : aux niveaux experts (à partir de 66), une carte sur trois porte sur les faux amis (actually, eventually, library…) à relier à leur vraie traduction.",
+    "La correction rappelle le piège : actually = en fait (pas « actuellement »)."
+  ] },
   { v: '11.42', date: '2026-12-12', changes: [
     "Anglais, Vocabulaire : le 5e jeu « Expression en situation » est jouable : une situation décrite en français, 4 expressions anglaises, une seule convient.",
     "96 situations, de la politesse (Bless you!, Nice to meet you.) aux expressions imagées (a piece of cake, break a leg) et aux proverbes (The early bird catches the worm.)."
