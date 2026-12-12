@@ -52,6 +52,7 @@
     // v11.19 (demande du 10/12/2026) : « Lire l'heure », dans sa propre catégorie ; 10 niveaux, 10 questions à 4 réponses (js/mj-heures.js).
     // v11.46 (demande du 12/12/2026) : mini-jeux d'anglais, ligne « Anglais » ; 10 niveaux de la banque de mots (js/mj-anglais.js).
     { id: 'memory-anglais', nom: 'Memory anglais', icone: '🃏', cats: ['anglais'], mots: 'anglais english memory mémoire paires cartes mots vocabulaire traduction', module: 'MJMemoryAnglais', aide: 'Retourne deux cartes à la fois et retrouve les paires : un mot français et le même mot en anglais (la voix dit le mot anglais). 6 paires, en le moins de coups possible. 10 niveaux.' },
+    { id: 'pendu-anglais', nom: 'Pendu anglais', icone: '🎈', cats: ['anglais'], mots: 'anglais english pendu hangman mot lettres ballons orthographe vocabulaire', module: 'MJPenduAnglais', aide: 'Devine le mot anglais lettre par lettre, grâce à l’image (ou au mot français). Chaque erreur fait s’envoler un ballon : 6 ballons par mot. 5 mots par partie, 10 niveaux.' },
     { id: 'heures', nom: 'Lire l’heure', icone: '🕒', cats: ['heure'], mots: 'heure heures horloge cadran minutes montre temps durée lire', module: 'MJHeures', aide: 'Lis l’heure sur le cadran et touche la bonne réponse parmi quatre : une heure, un cadran ou une durée. 10 niveaux, des heures pile jusqu’aux calculs de minutes. 10 questions par partie.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }

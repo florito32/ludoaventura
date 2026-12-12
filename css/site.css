@@ -3350,3 +3350,24 @@ main { min-height: 0; overflow: hidden; }
 /* v11.46 (demande du 12/12/2026) : pastille drapeau britannique en bas à droite des tuiles des jeux en anglais (même taille que « i » et l'étoile). */
 .minijeu-langue { position: absolute; bottom: calc(var(--t) * -.085); left: calc(var(--t) * .845); width: calc(var(--t) * .22); height: calc(var(--t) * .22); border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #012169 url("../img/drapeau-uk.svg") center / cover no-repeat; pointer-events: none; }
+
+/* ---------- Pendu anglais (v11.47, js/mj-pendu-anglais.js) : ballons qui s'envolent, clavier A à Z ---------- */
+.mjpa-ballons { display: flex; gap: 10px; justify-content: center; height: 44px; align-items: flex-end; }
+.mjpa-ballon { width: 28px; height: 36px; border-radius: 50% 50% 48% 48%; background: #e53935; border: var(--contour-fin, 1.5px) solid var(--encre); position: relative; transition: transform 1.2s ease-in, opacity 1.2s; }
+.mjpa-ballon::after { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 8px; background: var(--encre); }
+.mjpa-ballon:nth-child(2) { background: #fb8c00; } .mjpa-ballon:nth-child(3) { background: #fdd835; } .mjpa-ballon:nth-child(4) { background: #43a047; }
+.mjpa-ballon:nth-child(5) { background: #1e88e5; } .mjpa-ballon:nth-child(6) { background: #8e24aa; }
+.mjpa-ballon.envole { transform: translateY(-70px); opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .mjpa-ballon { transition: none; } }
+.mjpa-indice { min-height: 72px; display: grid; place-items: center; }
+.mjpa-mot { margin: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.mjpa-case { width: 2rem; height: 2.4rem; display: grid; place-items: center; border-bottom: 3px solid var(--encre); font-weight: 800; font-size: 1.5rem; color: var(--bleu); }
+.mjpa-case.rate { color: #b3261e; }
+.mja-retour.faux { color: #b3261e; }
+.mjpa-clavier { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 420px; }
+.mjpa-touche { min-width: 0; min-height: 40px; padding: 0; border: var(--contour, 1.5px) solid var(--encre); border-radius: 10px; background: #fffaf0; color: var(--encre); font: inherit; font-weight: 800; cursor: pointer; }
+.mjpa-touche.juste { background: #e3f3e6; border-color: #1f7a3a; }
+.mjpa-touche.faux { background: #eee; color: #888; }
+.mjpa-touche:disabled { cursor: default; }
+.mjpa-touche:focus-visible { outline: 3px solid var(--jaune, #ffe600); outline-offset: 2px; }
+@media (max-height: 640px) { .mjpa-touche { min-height: 32px; } .mjpa-ballons { height: 34px; } .mjpa-ballon { width: 22px; height: 28px; } .mjpa-indice { min-height: 56px; } .mja-picto { width: 56px; height: 56px; } }
