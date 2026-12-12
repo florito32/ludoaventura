@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.51', date: '2026-12-12', changes: [
+    "Mini-jeux, ligne « Anglais » : nouveau jeu « Mots mêlés ». Retrouve les 5 mots anglais cachés dans une grille de 6 × 8 lettres ; les images (ou les mots français) disent lesquels. Les mots ne vont pas forcément tout droit : ils serpentent de lettre voisine en lettre voisine, dans tous les sens.",
+    "Pour tracer un mot : garde le doigt (ou le bouton de la souris) appuyé et glisse de lettre en lettre ; chaque lettre s’allume au passage. Revenir en arrière efface la dernière lettre. 10 niveaux."
+  ] },
   { v: '11.50', date: '2026-12-12', changes: [
     "Mini-jeux, ligne « Anglais » : nouveau jeu « Vrai ou faux express ». Regarde l’image, écoute le mot anglais : est-ce le bon ? Touche Vrai ou Faux le plus vite possible et enchaîne les séries. 60 secondes, 10 niveaux. Aussi dans les lignes « Écouter » et « 60 secondes »."
   ] },

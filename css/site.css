@@ -3395,3 +3395,33 @@ main { min-height: 0; overflow: hidden; }
 .mjv-rep:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
 .mjv-temps { font-variant-numeric: tabular-nums; }
 @media (max-height: 560px) { .mjv-carte { min-height: 120px; } .mjv-carte .mjv-picto { width: 72px; height: 72px; } .mjv-rep { min-height: 48px; } }
+/* Mots mêlés (v11.51, js/mj-meles-anglais.js) : liste en images, grille 6 × 8 qu'on trace au doigt ; traits arrondis sous les lettres. */
+.mjx-liste { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 0; padding: 0; list-style: none; width: 100%; }
+.mjx-mot { display: flex; align-items: center; gap: 4px; min-height: 40px; padding: 3px 10px; border: var(--contour-fin, 1px) solid var(--parchemin-bord, #d8c7a0); border-radius: 30px; background: #fffaf0; font-weight: 800; }
+.mjx-mot .mjx-picto { width: 32px; height: 32px; }
+.mjx-mot .mja-fr { font-size: .95rem; }
+.mjx-mot.trouve { border-color: var(--mjx-c); box-shadow: inset 0 0 0 2px var(--mjx-c); }
+.mjx-mot.trouve .mja-fr, .mjx-mot.trouve .mjx-picto { opacity: .55; }
+.mjx-en { color: var(--mjx-c); }
+.mjx-c0 { --mjx-c: #2f9e5b; } .mjx-c1 { --mjx-c: #3b6cf6; } .mjx-c2 { --mjx-c: #e8562a; } .mjx-c3 { --mjx-c: #a347c8; } .mjx-c4 { --mjx-c: #d6336c; } /* pas de style en ligne (CSP) */
+.mjx-en:empty { display: none; }
+.mjx-grille { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3px; width: min(100%, 360px, calc((100dvh - 290px) * .75)); min-width: 216px;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.mjx-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; } /* au-dessus des lettres, transparent */
+.mjx-trait { fill: none; stroke-width: .62; stroke-linecap: round; stroke-linejoin: round; opacity: .38; }
+.mjx-encours { opacity: .55; }
+.mjx-case { position: relative; z-index: 1; aspect-ratio: 1; min-width: 0; padding: 0; border: 0; border-radius: 8px; background: rgb(255 250 240 / .72); color: var(--encre); font: inherit; font-weight: 800; font-size: clamp(1.05rem, 5.2vw, 1.55rem); text-transform: uppercase; cursor: pointer; touch-action: none; }
+.mjx-case.choisie { color: #000; }
+.mjx-case:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 1px; }
+.mjx-grille.secoue { animation: mjb-secoue .25s 2; }
+@media (prefers-reduced-motion: reduce) { .mjx-grille.secoue { animation: none; } }
+/* Écrans bas (téléphone carré, paysage) : la liste à gauche de la grille, pour garder une grille assez grande. */
+@media (max-height: 560px) {
+  .mja-meles { grid-template-columns: auto auto; justify-content: center; grid-template-areas: "haut haut" "liste grille" "retour retour"; align-items: start; column-gap: 12px; }
+  .mja-meles > .mjh-haut { grid-area: haut; }
+  .mja-meles > .mjx-liste { grid-area: liste; flex-direction: column; align-items: stretch; }
+  .mja-meles > .mjx-grille { grid-area: grille; width: min(calc((100dvh - 140px) * .75), 64vw); min-width: 0; }
+  .mja-meles > .mja-retour { grid-area: retour; }
+  .mjx-mot { min-height: 34px; padding: 2px 8px; }
+  .mjx-mot .mjx-picto { width: 26px; height: 26px; }
+}

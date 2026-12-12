@@ -1,0 +1,123 @@
+// Mini-jeu « Mots mêlés » en anglais (v11.51, demandes du 12/12/2026, backlog ligne 765) : js/mj-meles-anglais.js.
+// Grille 6 colonnes × 8 lignes, 5 mots ; chaque mot suit un chemin libre de cases voisines (ligne, colonne, diagonale, changements de
+// sens), jamais deux fois la même case ; liste en images (sinon mot français). Tracé : appuyer, glisser de lettre en lettre, lâcher
+// (souris et doigt) ; revenir en arrière efface la dernière lettre ; clavier : Entrée lettre après lettre. Fin : temps et 10 étoiles.
+const { test, expect } = require('./base');
+const { rapide, creerJoueurs, quiJoue } = require('./aide');
+
+async function lancer(page, niveau) {
+  await rapide(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
+  await page.goto('./');
+  await creerJoueurs(page, 1);
+  await page.locator('#btn-minijeux').click();
+  const tuile = page.locator('.mj-ligne[data-cat="anglais"] .minijeu-carte[data-jeu="meles-anglais"]');
+  await expect(tuile).toHaveAccessibleName('Mots mêlés');
+  await expect(page.locator('.mj-ligne[data-cat="anglais"] .minijeu-case:has([data-jeu="meles-anglais"]) .minijeu-langue')).toHaveCount(1);
+  await tuile.click();
+  await quiJoue(page);
+  await expect(page.locator('#titre-minijeu')).toHaveText('Mots mêlés');
+  await page.locator('input[name="mjx-niveau"][value="' + niveau + '"]').check({ force: true });
+  await page.locator('#mjx-lancer').click();
+  await expect(page.locator('.mjx-case')).toHaveCount(48);
+}
+const mots = (page) => page.evaluate(() => window.MJMelesAnglais.courant().g.mots.map((w) => ({ en: w.mot.en, cases: w.cases })));
+const centre = async (page, k) => { const b = await page.locator('.mjx-case[data-k="' + k + '"]').boundingBox(); return { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+// Trace un chemin à la souris : appuyer sur la première case, glisser par le centre de chaque case (avec des points intermédiaires), lâcher.
+async function tracer(page, cases) {
+  const p0 = await centre(page, cases[0]);
+  await page.mouse.move(p0.x, p0.y); await page.mouse.down();
+  for (const k of cases.slice(1)) { const p = await centre(page, k); await page.mouse.move(p.x, p.y, { steps: 6 }); }
+  await page.mouse.up();
+}
+const debord = (page) => page.evaluate(() => {
+  const w = innerWidth, h = innerHeight, out = [];
+  if (document.documentElement.scrollWidth > w + 1) out.push('la page déborde en largeur');
+  document.querySelectorAll('.mjx-case, .mjx-mot').forEach((e) => { const r = e.getBoundingClientRect(); if (r.right > w + 1 || r.left < -1) out.push('hors écran : ' + e.className); });
+  const g = document.querySelector('.mjx-grille').getBoundingClientRect(); if (g.width < 200) out.push('grille trop petite : ' + g.width);
+  return out;
+});
+
+test('Mots mêlés : grilles valides (chemins de cases voisines, sans case répétée ni partagée, lettres du mot), dont des chemins qui tournent', async ({ page }) => {
+  await rapide(page);
+  await page.goto('./');
+  await page.waitForFunction(() => window.AnglaisVocabulaire && window.MJMelesAnglais);
+  const r = await page.evaluate(() => {
+    const M = window.MJMelesAnglais, out = []; let tournants = 0, total = 0;
+    for (const n of [1, 3, 5, 8, 10]) for (let i = 0; i < 20; i++) {
+      const g = M.grille(n); if (!g) { out.push('pas de grille au niveau ' + n); continue; }
+      if (g.mots.length !== M.NB) out.push('nombre de mots ' + g.mots.length);
+      const vues = new Set();
+      g.mots.forEach((w) => {
+        total++;
+        if (w.cases.length !== w.mot.en.length) out.push('longueur ' + w.mot.en);
+        if (new Set(w.cases).size !== w.cases.length) out.push('case répétée ' + w.mot.en);
+        w.cases.forEach((k, j) => { if (vues.has(k)) out.push('case partagée'); vues.add(k); if (g.lettres[k] !== w.mot.en[j]) out.push('lettre ' + w.mot.en); if (j && !M.voisin(w.cases[j - 1], k)) out.push('pas voisines ' + w.mot.en); });
+        const d = w.cases.slice(1).map((k, j) => k - w.cases[j]); if (new Set(d).size > 1) tournants++;
+      });
+      if (g.lettres.length !== 48 || g.lettres.some((l) => !/^[a-z]$/.test(l))) out.push('lettres de la grille');
+    }
+    return { out, part: tournants / total };
+  });
+  expect(r.out).toEqual([]);
+  expect(r.part).toBeGreaterThan(0.5); // la plupart des mots changent de direction en chemin
+  // Liste en images : niveaux 1 à 4, tous les mots ont une image.
+  const img = await page.evaluate(() => [1, 4].map((n) => Array.from({ length: 10 }, () => window.MJMelesAnglais.grille(n).mots.every((w) => w.mot.picto)).every(Boolean)));
+  expect(img).toEqual([true, true]);
+});
+
+test('Mots mêlés : tracé à la souris (glisser), retour en arrière, mauvais tracé effacé, tous les mots trouvés, temps et 10 étoiles @smoke', async ({ page }) => {
+  await lancer(page, 1);
+  expect(await debord(page)).toEqual([]);
+  await expect(page.locator('.mjx-mot')).toHaveCount(5);
+  const l = await mots(page);
+  // Un aller-retour : on glisse une case de trop puis on revient, le mot reste juste.
+  const w = l[0], k0 = w.cases[0];
+  const p0 = await centre(page, k0); await page.mouse.move(p0.x, p0.y); await page.mouse.down();
+  for (const k of w.cases.slice(1)) { const p = await centre(page, k); await page.mouse.move(p.x, p.y, { steps: 6 }); }
+  await expect(page.locator('.mjx-case.choisie')).toHaveCount(w.cases.length); // les lettres s'allument au passage
+  const extra = await page.evaluate((c) => { const M = window.MJMelesAnglais; for (let k = 0; k < 48; k++) if (!c.includes(k) && M.voisin(c[c.length - 1], k)) return k; return -1; }, w.cases);
+  if (extra >= 0) {
+    const pe = await centre(page, extra); await page.mouse.move(pe.x, pe.y, { steps: 6 });
+    await expect(page.locator('.mjx-case.choisie')).toHaveCount(w.cases.length + 1);
+    const pl = await centre(page, w.cases[w.cases.length - 1]); await page.mouse.move(pl.x, pl.y, { steps: 6 });
+    await expect(page.locator('.mjx-case.choisie')).toHaveCount(w.cases.length);
+  }
+  await page.mouse.up();
+  await expect(page.locator('.mjx-mot.trouve')).toHaveCount(1);
+  await expect(page.locator('.mjx-mot.trouve .mjx-en')).toHaveText(w.en);
+  // Un mauvais tracé (le mot suivant à moitié) : rien n'est trouvé et le tracé s'efface.
+  await tracer(page, l[1].cases.slice(0, 2));
+  await expect(page.locator('.mjx-mot.trouve')).toHaveCount(1);
+  await expect(page.locator('.mjx-case.choisie')).toHaveCount(0);
+  for (const x of l.slice(1)) await tracer(page, x.cases);
+  await expect(page.locator('.mjx-trouves')).toHaveText('5');
+  await expect(page.locator('.quiz-score')).toContainText(' s', { timeout: 5000 });
+  await expect(page.locator('.fin-gain')).toContainText('+10');
+});
+
+test('Mots mêlés : tracé au doigt (écran tactile) d’une case à l’autre sans lever le doigt', async ({ page, browserName }, info) => {
+  test.skip(!info.project.use.hasTouch && !info.project.use.isMobile, 'écran tactile seulement');
+  await lancer(page, 1);
+  const w = (await mots(page))[0];
+  const cdp = await page.context().newCDPSession(page);
+  const pts = []; for (const k of w.cases) pts.push(await centre(page, k));
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pts[0]] });
+  for (let i = 1; i < pts.length; i++) for (let s = 1; s <= 5; s++) {
+    const x = pts[i - 1].x + (pts[i].x - pts[i - 1].x) * s / 5, y = pts[i - 1].y + (pts[i].y - pts[i - 1].y) * s / 5;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y }] });
+  }
+  await expect(page.locator('.mjx-case.choisie')).toHaveCount(w.cases.length);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await expect(page.locator('.mjx-mot.trouve')).toHaveCount(1);
+  expect(await page.evaluate(() => document.documentElement.scrollTop || document.scrollingElement.scrollTop)).toBe(0); // le geste ne fait pas défiler la page
+});
+
+test('Mots mêlés : au clavier (Entrée lettre après lettre) et niveau 10 sans débordement', async ({ page }) => {
+  await lancer(page, 10);
+  expect(await debord(page)).toEqual([]);
+  const w = (await mots(page))[0];
+  for (const k of w.cases) await page.locator('.mjx-case[data-k="' + k + '"]').press('Enter');
+  await expect(page.locator('.mjx-mot.trouve')).toHaveCount(1);
+});
