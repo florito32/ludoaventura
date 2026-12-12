@@ -3317,3 +3317,13 @@ main { min-height: 0; overflow: hidden; }
 .mjh-retour.faux { color: var(--rouge-texte, #b3261e); }
 .mjh-suite { width: 100%; max-width: 460px; }
 @media (max-height: 700px) { .mjh-cadran { width: min(40vw, 150px); } .mjh-vus.deux .mjh-cadran { width: min(30vw, 120px); } }
+
+/* v11.45 (backlog 752) : données lourdes chargées après l'accueil (js/donnees-differees.js). Un bouton touché avant la fin
+   est gardé puis rejoué ; ce petit message l'indique, en bas de l'écran, sans masquer le jeu. */
+.donnees-en-cours body { cursor: progress; }
+.donnees-attente {
+  position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 9999;
+  margin: 0; padding: 10px 18px; max-width: calc(100vw - 32px);
+  background: var(--parchemin); color: #2b1d0e; border: 2px solid var(--parchemin-bord); border-radius: 14px;
+  font-size: 1rem; box-shadow: 0 4px 12px rgba(0, 0, 0, .25); pointer-events: none; text-align: center;
+}

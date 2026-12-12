@@ -589,6 +589,10 @@
       majAventuriers();
     });
     var liste = $('savoir-liste');
+    // v11.45 (backlog 752) : la liste est construite au lancement, puis reconstruite quand les données lourdes arrivent
+    // (js/donnees-differees.js : cartes de géographie, vocabulaire anglais, questions des périodes d'Histoire).
+    function remplirListeSavoir() {
+    liste.textContent = '';
     // Histoire : les familles sont les périodes ; « Tout » d'une période = choisir la période.
     // Anglais (v11.24) : une famille par sous-matière prête, un jeu par format ; « Tout » de la famille = « Tout mélangé ».
     [['geographie', window.Geographie.FAMILLES], ['histoire', window.Histoire.FAMILLES], ['anglais', window.Anglais ? window.Anglais.familles() : []]].forEach(function (m) {
@@ -603,6 +607,9 @@
         liste.appendChild(b);
       });
     });
+    }
+    remplirListeSavoir();
+    if (window.DonneesDifferees && !window.DonneesDifferees.pret()) window.DonneesDifferees.quandPret(remplirListeSavoir);
     liste.addEventListener('change', function () {
       var r = reglageSavoir(partie.actif);
       if (!r) return;
