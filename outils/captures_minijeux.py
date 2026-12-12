@@ -164,7 +164,15 @@ def abeille_anglais(page):
         page.locator('.mjs-tuile[data-t="%d"]' % k).click()
     page.wait_for_timeout(300)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais}
+def vraifaux_anglais(page):
+    page.locator('input[name="mjv-niveau"][value="1"]').check(force=True)
+    page.locator('#mjv-lancer').click()
+    for _ in range(2):  # deux bonnes réponses : série × 2, puis la carte suivante
+        v = page.evaluate('window.MJVraiFauxAnglais.courant().c.vrai')
+        page.locator('.mjv-rep.%s' % ('vrai' if v else 'faux')).click()
+        page.wait_for_timeout(1000)
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais}
 
 def main(ids):
     with sync_playwright() as p:

@@ -28,7 +28,7 @@ test('Liste : 13 lignes dans l’ordre validé (« Lire l’heure » juste aprè
   expect(await noms(page, 'multiplication')).toEqual(['Course aux étoiles', 'Aventure des multiplications']);
   expect(await noms(page, 'calcul')).toContain('Course aux étoiles'); // « Course aux étoiles » : Calcul ET Multiplication
   expect(await noms(page, 'action')).toEqual(['Aventure des multiplications']);
-  expect(await ligne(page, 'minute').locator('.minijeu-carte').count()).toBe(19);
+  expect(await ligne(page, 'minute').locator('.minijeu-carte').count()).toBe(20); // v11.50 : + « Vrai ou faux express »
   expect(await noms(page, 'attraper')).toEqual(['Chasse aux lettres', 'Attrape le chiffre', 'Les bulles', 'Alphabet dans l’ordre']);
   expect(await noms(page, 'relier')).toEqual(['Les sons', 'Relier dés et chiffres', 'Grandes et petites']);
   expect(await noms(page, 'ecouter')).toContain('Les sons');
@@ -127,7 +127,7 @@ test('Recherche : début d’un nom, d’un thème ou d’un mot-clé ; les jeux
   await champ.fill('quiz hist');
   expect((await trouves()).length).toBe(8); // Culture générale + 7 périodes d'Histoire
   await champ.fill('60');
-  expect((await trouves()).length).toBe(19);
+  expect((await trouves()).length).toBe(20); // v11.50 : + « Vrai ou faux express » (60 secondes)
   // Aucun résultat : un message, pas de jeu.
   await champ.fill('zzzz');
   await expect(page.locator('.mj-aucun')).toContainText('Aucun jeu');

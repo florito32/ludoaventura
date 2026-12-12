@@ -3380,3 +3380,18 @@ main { min-height: 0; overflow: hidden; }
 .mjs-case:focus-visible, .mjs-tuile:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
 @media (max-width: 380px) { .mjs-case { width: 30px; height: 40px; font-size: 1.25rem; } .mjs-tuile { width: 40px; height: 44px; } }
 @media (prefers-reduced-motion: reduce) { .mjs-cases.secoue { animation: none; } }
+/* Vrai ou faux express (v11.50, js/mj-vraifaux-anglais.js) : une grande carte (image ou mot français), la voix dit un mot anglais. */
+.mjv-carte { display: grid; place-items: center; align-content: center; gap: 8px; width: 100%; max-width: 420px; min-height: 190px; padding: 12px; border: var(--contour, 1.5px) solid var(--parchemin-bord, #d8c7a0); border-radius: 16px; background: #fffaf0; transition: background-color .15s; }
+.mjv-carte .mjv-picto { width: 120px; height: 120px; }
+.mjv-carte .mja-fr { font-size: 1.6rem; }
+.mjv-dit { min-height: 1.5em; font-weight: 800; font-size: 1.35rem; color: var(--bleu); }
+.mjv-carte.juste { background: #dcefd2; }
+.mjv-carte.faux { background: #f6d5d5; }
+.mjv-boutons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 420px; }
+.mjv-rep { min-height: 60px; border: var(--contour, 1.5px) solid var(--encre); border-radius: 30px; color: #fff; font: inherit; font-weight: 800; font-size: 1.4rem; cursor: pointer; }
+.mjv-rep.vrai { background: #1f7a3a; }
+.mjv-rep.faux { background: #c62828; }
+.mjv-rep:disabled { opacity: .6; cursor: default; }
+.mjv-rep:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
+.mjv-temps { font-variant-numeric: tabular-nums; }
+@media (max-height: 560px) { .mjv-carte { min-height: 120px; } .mjv-carte .mjv-picto { width: 72px; height: 72px; } .mjv-rep { min-height: 48px; } }

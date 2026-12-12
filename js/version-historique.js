@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.50', date: '2026-12-12', changes: [
+    "Mini-jeux, ligne « Anglais » : nouveau jeu « Vrai ou faux express ». Regarde l’image, écoute le mot anglais : est-ce le bon ? Touche Vrai ou Faux le plus vite possible et enchaîne les séries. 60 secondes, 10 niveaux. Aussi dans les lignes « Écouter » et « 60 secondes »."
+  ] },
   { v: '11.49', date: '2026-12-12', changes: [
     "Coulisses : les tests automatiques sur la page en ligne ne sont plus perturbés par la mise à jour automatique du jeu (rien ne change pour les joueurs)."
   ] },
