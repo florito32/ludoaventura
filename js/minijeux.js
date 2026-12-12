@@ -50,6 +50,8 @@
     { id: 'syllabes', nom: 'Les syllabes', icone: '🗣️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'syllabe écouter voix sons lire', module: 'MJSyllabes', aide: 'Écoute la syllabe dite par la voix (🔊 pour la réécouter) : ba, di, mo… Touche-la parmi quatre. 1 minute, 3 cœurs.' },
     { id: 'ecritures', nom: 'Un son, des écritures', icone: '✏️', cats: ['lettres', 'ecouter', 'phonemes', 'minute'], mots: 'son écritures orthographe écouter voix lire', module: 'MJEcritures', aide: 'Écoute le son dit par la voix (🔊 pour le réécouter) : in, an, o… Touche une façon de l’écrire parmi quatre : IN, AIN, UN… 1 minute, 3 cœurs.' },
     // v11.19 (demande du 10/12/2026) : « Lire l'heure », dans sa propre catégorie ; 10 niveaux, 10 questions à 4 réponses (js/mj-heures.js).
+    // v11.46 (demande du 12/12/2026) : mini-jeux d'anglais, ligne « Anglais » ; 10 niveaux de la banque de mots (js/mj-anglais.js).
+    { id: 'memory-anglais', nom: 'Memory anglais', icone: '🃏', cats: ['anglais'], mots: 'anglais english memory mémoire paires cartes mots vocabulaire traduction', module: 'MJMemoryAnglais', aide: 'Retourne deux cartes à la fois et retrouve les paires : un mot français et le même mot en anglais (la voix dit le mot anglais). 6 paires, en le moins de coups possible. 10 niveaux.' },
     { id: 'heures', nom: 'Lire l’heure', icone: '🕒', cats: ['heure'], mots: 'heure heures horloge cadran minutes montre temps durée lire', module: 'MJHeures', aide: 'Lis l’heure sur le cadran et touche la bonne réponse parmi quatre : une heure, un cadran ou une durée. 10 niveaux, des heures pile jusqu’aux calculs de minutes. 10 questions par partie.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
@@ -65,6 +67,7 @@
     { id: 'chiffres', nom: 'Chiffres', icone: '🔢' },
     { id: 'quiz', nom: 'Quiz', icone: '❓' },
     { id: 'heure', nom: 'Lire l’heure', icone: '🕒' }, // v11.19 : juste après Quiz (choix de l'utilisateur du 10/12/2026)
+    { id: 'anglais', nom: 'Anglais', icone: '🇬🇧' }, // v11.46 : mini-jeux d'anglais (hypothèse à valider : juste après « Lire l'heure »)
     { id: 'calcul', nom: 'Calcul', icone: '➕' },
     { id: 'multiplication', nom: 'Multiplication', icone: '✖️' },
     { id: 'ecouter', nom: 'Écouter', icone: '👂' },
@@ -129,13 +132,16 @@
   var ETOILE = '<svg class="minijeu-etoile" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-3.5 -43.9Q0.0 -50.0 3.5 -43.9L13.8 -26.0Q16.1 -22.1 20.5 -21.2L40.6 -16.9Q47.6 -15.5 42.8 -10.2L29.0 5.1Q26.0 8.5 26.5 12.9L28.6 33.4Q29.4 40.5 22.9 37.6L4.1 29.2Q0.0 27.4 -4.1 29.2L-22.9 37.6Q-29.4 40.5 -28.6 33.4L-26.5 12.9Q-26.0 8.5 -29.0 5.1L-42.8 -10.2Q-47.6 -15.5 -40.6 -16.9L-20.5 -21.2Q-16.1 -22.1 -13.8 -26.0Z"/></svg>';
   // v10.92 : la tuile est une image (nom du jeu compris, tuile « A » validée pour les 24 jeux le 02/12/2026) ; le nom reste dans le bouton pour les
   // lecteurs d'écran. v10.99 : chaque quiz a sa tuile illustrée (img/minijeux/tuiles/quiz-<matière>-<thème>.webp, planche du 02/12/2026). Aucune image n'a d'étoile ni de « i » dessinés : seuls les vrais boutons s'affichent.
+  function enAnglais(j) { return (j.cats || []).indexOf('anglais') >= 0; }
   function tuile(j, fav) {
     return '<div class="minijeu-case"><button type="button" class="minijeu-carte" data-jeu="' + j.id + '">' +
       '<img class="minijeu-img" src="' + TUILES + (j.tuile || j.id) + '.webp" alt="" width="400" height="308" decoding="async">' +
       '<span class="visually-hidden minijeu-nom">' + esc(j.nom) + '</span></button>' +
       '<button type="button" class="minijeu-fav" data-fav="' + j.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + (fav ? 'Retirer ' : 'Mettre ') + esc(j.titre || j.nom) + (fav ? ' des favoris' : ' en favori') + '">' +
       ETOILE + '</button>' +
-      '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button></div>';
+      '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button>' +
+      // v11.46 (demande du 12/12/2026) : drapeau britannique en bas à droite des tuiles des jeux en anglais, même taille que « i » et l'étoile.
+      (enAnglais(j) ? '<span class="minijeu-langue" role="img" aria-label="Jeu en anglais"></span>' : '') + '</div>';
   }
   function ligne(cat, jeux, fav) {
     return '<section class="mj-ligne" data-cat="' + cat.id + '" aria-labelledby="mj-t-' + cat.id + '"><h3 class="mj-ligne-titre" id="mj-t-' + cat.id + '"><span aria-hidden="true">' + cat.icone + '</span> ' + esc(cat.nom) + '</h3>' +
