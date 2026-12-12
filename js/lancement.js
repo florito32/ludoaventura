@@ -5,8 +5,16 @@
 // est prêt (0,4 s de fondu, touchers déjà possibles). Prêt en moins de 0,1 s : l'écran est retiré sans animation.
 (function () {
   'use strict';
+  // v11.44 (blocage signalé le 12/12/2026 au retour à l'accueil) : au rechargement, ce script (déjà en cache) peut s'exécuter
+  // AVANT que le navigateur ait lu l'écran #lancement dans le body. Il ne le trouvait pas, abandonnait, et l'écran vert restait
+  // à jamais, jauge vide. Maintenant : si l'écran n'est pas encore là, on attend DOMContentLoaded (il y est forcément).
+  if (document.getElementById('lancement')) demarrer(false);
+  else document.addEventListener('DOMContentLoaded', function () { demarrer(true); }, { once: true });
+
+  function demarrer(dansDCL) {
   var ecran = document.getElementById('lancement');
   if (!ecran) return;
+  if (document.documentElement.classList.contains('sans-lancement')) { ecran.remove(); return; } // retour à l'accueil (v11.44)
   var barre = ecran.querySelector('.lancement-barre i');
   var etape = ecran.querySelector('.lancement-etape');
   var ETAPES = ['Le plateau', 'Les questions', 'Les mini-jeux', 'Ton compte', 'C’est parti !'];
@@ -62,10 +70,11 @@
   // qu'à DOMContentLoaded (après le dernier script defer) : on regarde si cet événement est déjà passé.
   var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
   var dejaPret = document.readyState === 'complete' || (nav && nav.domContentLoadedEventEnd > 0);
-  if (dejaPret) quandPret();
+  if (dejaPret || dansDCL) quandPret(); // dansDCL : DOMContentLoaded est justement en train de se produire
   else {
     document.addEventListener('DOMContentLoaded', quandPret, { once: true });
     window.addEventListener('load', quandPret, { once: true }); // filet, si le navigateur ne donne pas le temps de navigation
   }
   setTimeout(terminer, 20000); // sécurité : jamais bloqué plus de 20 s, même si un script échoue
+  }
 })();

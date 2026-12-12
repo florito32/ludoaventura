@@ -39,3 +39,6 @@
   .lancement-lueur { animation: none; }
   .lancement.fin .lancement-arche { transition: none; }
 }
+
+/* v11.44 : retour à l'accueil après une partie (js/lancement-garde.js) : pas d'écran de lancement, on voit directement l'accueil. */
+.sans-lancement .lancement { display: none; }

@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.44', date: '2026-12-12', changes: [
+    "Corrigé : l’écran vert avec l’arche pouvait rester bloqué (jauge vide) quand la page se rechargeait. Le jeu s’ouvre maintenant toujours, même avec un réseau lent.",
+    "Au retour à l’accueil après une partie, il n’y a plus d’écran de lancement : on voit directement l’accueil. L’écran n’apparaît qu’à l’ouverture du jeu."
+  ] },
   { v: '11.43', date: '2026-12-12', changes: [
     "Anglais, Vocabulaire, « Relier les paires » : aux niveaux experts (à partir de 66), une carte sur trois porte sur les faux amis (actually, eventually, library…) à relier à leur vraie traduction.",
     "La correction rappelle le piège : actually = en fait (pas « actuellement »)."
