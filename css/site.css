@@ -3350,3 +3350,19 @@ main { min-height: 0; overflow: hidden; }
 /* v11.46 (demande du 12/12/2026) : pastille drapeau britannique en bas à droite des tuiles des jeux en anglais (même taille que « i » et l'étoile). */
 .minijeu-langue { position: absolute; bottom: calc(var(--t) * -.085); left: calc(var(--t) * .845); width: calc(var(--t) * .22); height: calc(var(--t) * .22); border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #012169 url("../img/drapeau-uk.svg") center / cover no-repeat; pointer-events: none; }
+/* Le pendu (v11.47, js/mj-pendu-anglais.js) : indice et montgolfière côte à côte, cases du mot, clavier ABC en 7 colonnes. */
+.mjp-scene { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; }
+.mjp-indice { display: grid; place-items: center; min-height: 80px; min-width: 0; max-width: 55%; }
+.mjp-indice .mja-picto { width: 80px; height: 80px; }
+.mjp-ballons { display: block; width: 130px; height: auto; }
+.mjp-mot { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
+.mjp-case { width: 30px; min-height: 40px; border-bottom: 3px solid var(--encre); font-weight: 800; font-size: 1.7rem; line-height: 40px; text-transform: uppercase; }
+.mjp-case.manquee { color: var(--rouge-texte, #a8161b); }
+.mjp-clavier { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; width: 100%; max-width: 460px; }
+.mjp-touche { min-width: 0; min-height: 44px; padding: 0; border: var(--contour-fin, 1px) solid var(--encre); border-radius: 10px; background: #fffaf0; color: var(--encre); font: inherit; font-weight: 800; font-size: 1.2rem; text-transform: uppercase; cursor: pointer; }
+.mjp-touche:disabled { cursor: default; opacity: .35; }
+.mjp-touche.bonne { background: #1f7a3a; border-color: #14501f; color: #fff; opacity: 1; }
+.mjp-touche.fausse { background: #e9dcc2; }
+.mjp-touche:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
+.mja-retour.faux { color: var(--rouge-texte, #a8161b); }
+@media (max-height: 560px) { .mjp-touche { min-height: 36px; } .mjp-ballons { width: 96px; } .mjp-indice .mja-picto { width: 56px; height: 56px; } }
