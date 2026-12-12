@@ -29,3 +29,7 @@ Plan complet de la matière : document du projet « anglais-structure » et `BAC
 - `pictogrammes.tsv` : mot anglais → pictogramme (Twemoji, graphismes CC BY 4.0, cités dans les Crédits du jeu), choisi à la main pour les mots concrets des niveaux 1 à 40 (format « Image → mot »). Écartés : les images ambiguës (deux mots possibles pour la même image, ex. livre / dictionnaire, ballon / basket).
 - `js/anglais.js` : sous-matières, formats et plages de niveaux validés, générateur des cartes (Image → mot, Mot anglais → français, Relier les paires, L'intrus). « Relier les paires » : faux amis aux niveaux experts dans `js/anglais-faux-amis.js` (v11.43). « Expression en situation » : banque dans `js/anglais-expressions.js` (v11.42).
 - L'intrus (hypothèse à valider) : 3 mots d'un même thème + 1 mot d'un autre thème, de même nature ; seuls les thèmes qui forment une vraie famille (couleurs, animaux, nourriture, corps, métiers…) sont utilisés.
+
+## Relecture des autres contenus (12/12/2026)
+
+- `exporter_relecture.js` lit les modules du jeu (homophones, phrases, écoute, expressions, faux amis, verbes) et écrit `contenus.json` pour la page de relecture « Anglais : relecture des contenus » : `node outils/anglais/exporter_relecture.js contenus.json`. À relancer après chaque correction, puis republier la page.
