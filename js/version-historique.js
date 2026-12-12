@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.48', date: '2026-12-12', changes: [
+    "Mini-jeux, ligne « Anglais » : nouveau jeu « Spelling Bee ». Écoute le mot anglais, puis touche ses lettres dans l’ordre ; 3 lettres pièges se cachent parmi elles. 5 mots par partie, 3 essais par mot, 10 niveaux. Le jeu est aussi dans la ligne « Écouter »."
+  ] },
   { v: '11.47', date: '2026-12-12', changes: [
     "Mini-jeux, ligne « Anglais » : nouveau jeu « Le pendu ». Devine le mot anglais lettre par lettre, avec l’image (ou le mot français) comme indice ; chaque mauvaise lettre fait s’envoler un des 6 ballons. 5 mots par partie, 10 niveaux. Sur ordinateur, tu peux taper les lettres au clavier."
   ] },

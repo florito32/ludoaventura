@@ -3366,3 +3366,17 @@ main { min-height: 0; overflow: hidden; }
 .mjp-touche:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
 .mja-retour.faux { color: var(--rouge-texte, #a8161b); }
 @media (max-height: 560px) { .mjp-touche { min-height: 36px; } .mjp-ballons { width: 96px; } .mjp-indice .mja-picto { width: 56px; height: 56px; } }
+/* Spelling Bee (v11.48, js/mj-abeille-anglais.js) : cases de la réponse, tuiles jaunes à toucher dans l'ordre. */
+.mjs-indice { display: grid; place-items: center; min-height: 72px; }
+.mjs-cases, .mjs-tuiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; max-width: 480px; }
+.mjs-case { width: 38px; height: 46px; padding: 0; border: 2px dashed var(--encre-douce, #5e4a3a); border-radius: 9px; background: #fffdf6; color: var(--encre); font: inherit; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; cursor: pointer; }
+.mjs-case.pleine { border-style: solid; }
+.mjs-cases.juste .mjs-case { background: #1f7a3a; border-color: #14501f; color: #fff; }
+.mjs-cases.montre .mjs-case { color: var(--rouge-texte, #a8161b); }
+.mjs-cases.secoue { animation: mjb-secoue .25s 2; }
+.mjs-tuile { width: 46px; height: 50px; padding: 0; border: var(--contour-fin, 1px) solid var(--encre); border-radius: 10px; background: var(--jaune, #ffe600); color: var(--encre); font: inherit; font-weight: 800; font-size: 1.5rem; text-transform: uppercase; box-shadow: 0 2px 0 var(--encre); cursor: pointer; }
+.mjs-tuile:disabled { visibility: hidden; }
+.mjs-case:disabled { cursor: default; }
+.mjs-case:focus-visible, .mjs-tuile:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
+@media (max-width: 380px) { .mjs-case { width: 30px; height: 40px; font-size: 1.25rem; } .mjs-tuile { width: 40px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .mjs-cases.secoue { animation: none; } }
