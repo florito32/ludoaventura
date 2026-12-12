@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.45', date: '2026-12-12', changes: [
+    "Le jeu s’ouvre plus vite : les questions des périodes d’Histoire, le vocabulaire anglais et les cartes de géographie (environ 1,4 Mo) se chargent juste après l’affichage de l’accueil, au lieu de le retarder.",
+    "Si tu touches un bouton pendant ces quelques instants, ton geste est gardé : le message « Chargement des questions… » s’affiche, puis le jeu continue tout seul.",
+    "Quiz Culture générale : tes scores sont maintenant enregistrés et comparés à ceux des autres joueurs."
+  ] },
   { v: '11.44', date: '2026-12-12', changes: [
     "Corrigé : l’écran vert avec l’arche pouvait rester bloqué (jauge vide) quand la page se rechargeait. Le jeu s’ouvre maintenant toujours, même avec un réseau lent.",
     "Au retour à l’accueil après une partie, il n’y a plus d’écran de lancement : on voit directement l’accueil. L’écran n’apparaît qu’à l’ouverture du jeu."

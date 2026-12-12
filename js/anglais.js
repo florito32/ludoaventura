@@ -134,24 +134,35 @@
   // ---------- Mots ----------
   // MOTS : [rang, anglais, nature, niveau, français, thème].
   var EN = 1, NAT = 2, NIV = 3, FR = 4, THEME = 5;
-  var MOTS = VOC.MOTS || [], PICTOS = VOC.PICTOS || {};
+  // v11.45 (backlog 752) : le vocabulaire (js/anglais-vocabulaire.js, 475 Ko) arrive APRÈS l'accueil (js/donnees-differees.js).
+  // Les tableaux ci-dessous sont donc remplis sur place par chargerMots(), au lancement s'il est déjà là, sinon à son arrivée :
+  // les fonctions du module et l'objet exporté (api) gardent les mêmes tableaux.
+  var MOTS = [], PICTOS = {};
   // Un mot anglais peut apparaître deux fois (nom et verbe) : pour les pictogrammes, on garde sa ligne la plus basse.
-  var AVEC_IMAGE = [], vusImage = {};
-  MOTS.forEach(function (m) { if (PICTOS[m[EN]] && !vusImage[m[EN]]) { vusImage[m[EN]] = true; AVEC_IMAGE.push(m); } });
-
+  var AVEC_IMAGE = [];
   // Orthographe (v11.33) : mots d'un seul tenant (3 à 14 lettres, sans sigle comme TV), une fois chacun (sa ligne la plus basse) ;
   // on écarte ceux dont la traduction contient le mot anglais (« (futur) will : … I will come ») : l'indice donnerait la réponse.
-  var MOTS_ORTHO = [], vusOrtho = {};
-  MOTS.forEach(function (m) {
-    var w = m[EN], k = w.toLowerCase();
-    if (!/^[A-Za-z]{3,14}$/.test(w) || w === w.toUpperCase() || vusOrtho[k]) return;
-    if (m[FR].toLowerCase().indexOf(k) >= 0) return;
-    vusOrtho[k] = true;
-    MOTS_ORTHO.push(m);
-  });
+  var MOTS_ORTHO = [];
   // Tous les mots anglais connus (pour qu'une « faute » ne soit jamais un vrai mot de la liste).
   var DICO = {};
-  MOTS.forEach(function (m) { m[EN].toLowerCase().split(/[\s\-]+/).forEach(function (x) { DICO[x] = true; }); });
+  function chargerMots(voc) {
+    if (MOTS.length || !voc || !voc.MOTS || !voc.MOTS.length) return false;
+    voc.MOTS.forEach(function (m) { MOTS.push(m); });
+    Object.keys(voc.PICTOS || {}).forEach(function (k) { PICTOS[k] = voc.PICTOS[k]; });
+    var vusImage = {}, vusOrtho = {};
+    MOTS.forEach(function (m) { if (PICTOS[m[EN]] && !vusImage[m[EN]]) { vusImage[m[EN]] = true; AVEC_IMAGE.push(m); } });
+    MOTS.forEach(function (m) {
+      var w = m[EN], k = w.toLowerCase();
+      if (!/^[A-Za-z]{3,14}$/.test(w) || w === w.toUpperCase() || vusOrtho[k]) return;
+      if (m[FR].toLowerCase().indexOf(k) >= 0) return;
+      vusOrtho[k] = true;
+      MOTS_ORTHO.push(m);
+    });
+    MOTS.forEach(function (m) { m[EN].toLowerCase().split(/[\s\-]+/).forEach(function (x) { DICO[x] = true; }); });
+    niveauxVerbes = null; // niveaux des verbes recalculés avec le vocabulaire complet
+    return true;
+  }
+  chargerMots(VOC);
   // Phrases des homophones : [rang, phrase, mot attendu, niveau, groupe] (niveau à la même place que dans MOTS).
   var PHRASES_HOMO = [];
   HOMO.forEach(function (g, k) { g[2].forEach(function (p, i) { PHRASES_HOMO.push([k * 10 + i, p[0], p[1], g[0], k]); }); });
@@ -538,4 +549,11 @@
   else racine.Anglais = api;
   // Dans la page : les jeux d'anglais rejoignent ceux de la Géographie et de l'Histoire (js/savoirs.js doit être chargé avant).
   if (racine && racine.Savoirs && !(typeof module !== 'undefined' && module.exports)) racine.Savoirs.ajouter(jeuxSavoirs());
+  // v11.45 : vocabulaire arrivé après l'accueil → listes remplies, puis les jeux qui en dépendent rejoignent les autres.
+  if (racine && racine.Savoirs && racine.DonneesDifferees && !MOTS.length) {
+    racine.DonneesDifferees.quandPret(function () {
+      if (!chargerMots(racine.AnglaisVocabulaire)) return;
+      racine.Savoirs.ajouter(jeuxSavoirs().filter(function (j) { return !racine.Savoirs.trouver(j.id); }));
+    });
+  }
 })(this);
