@@ -9,7 +9,7 @@ test('index.html : chaque script externe porte defer (ou async) (sinon, avec la 
   const html = await (await request.get('./')).text();
   const scripts = html.match(/<script\b[^>]*>/g) || [];
   expect(scripts.length).toBeGreaterThan(50);
-  const sansDefer = scripts.filter((s) => / src=/.test(s) && !/\b(defer|async)\b/.test(s)); // async : seulement js/lancement.js (v11.39)
+  const sansDefer = scripts.filter((s) => / src=/.test(s) && !/\b(defer|async)\b/.test(s) && !/lancement-garde\.js/.test(s)); // async : js/lancement.js (v11.39) ; bloquant exprès : js/lancement-garde.js (v11.44, minuscule)
   expect(sansDefer, 'scripts sans defer : ' + sansDefer.join(', ')).toEqual([]);
 });
 
@@ -56,4 +56,57 @@ test('lancement : ne bloque pas l’accueil (on peut toucher « Commencer » tou
   await page.locator('#btn-commencer').click();
   const largeur = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
   expect(largeur).toBeLessThanOrEqual(0);
+});
+
+// Blocage signalé le 12/12/2026 (retour à l'accueil → rechargement) : le script du lancement s'exécutait avant que l'écran
+// #lancement soit lu par le navigateur, ne le trouvait pas et le laissait à l'écran pour toujours, jauge vide.
+// Ici on recrée exactement ce cas : le script est placé AVANT l'écran dans la page.
+test('lancement : même si le script s’exécute avant que l’écran existe, l’écran finit par disparaître', async ({ page }) => {
+  const js = await (await page.request.get('./js/lancement.js')).text();
+  await page.route('**/test-lancement-tot', (r) => r.fulfill({ contentType: 'text/html', body:
+    '<!DOCTYPE html><html><head><meta charset="utf-8"><script>' + js + '</script></head><body>' +
+    '<div class="lancement" id="lancement"><img class="lancement-arche" alt=""><div class="lancement-barre"><i></i></div><p class="lancement-etape"></p></div>' +
+    '<p id="contenu">prêt</p></body></html>' }));
+  await page.goto('./test-lancement-tot');
+  await expect(page.locator('#lancement')).toHaveCount(0, { timeout: 5000 });
+  await expect(page.locator('#contenu')).toBeVisible();
+});
+
+// Retour à l'accueil après une partie (recharge la page) : plusieurs rechargements de suite, réseau lent, l'écran ne reste jamais.
+test('lancement : rechargements répétés sur réseau lent, l’écran disparaît à chaque fois', async ({ page, context, browserName }, testInfo) => {
+  test.skip(browserName !== 'chromium' || testInfo.project.name !== 'ordinateur', 'mesure réseau faite une fois, sur ordinateur (Chrome)');
+  await page.goto('./');
+  await expect(page.locator('#lancement')).toHaveCount(0, { timeout: 15000 });
+  const cdp = await context.newCDPSession(page);
+  await cdp.send('Network.enable');
+  await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 0.75e6 / 8 });
+  for (let i = 0; i < 3; i++) {
+    await page.reload();
+    await expect(page.locator('#lancement')).toHaveCount(0, { timeout: 15000 });
+    await expect(page.locator('#btn-commencer')).toBeVisible();
+  }
+});
+
+// Choix de l'utilisateur (12/12/2026) : l'écran vert n'apparaît qu'à l'ouverture du jeu, jamais au retour à l'accueil après une partie.
+const { repondre, lancerPartie, lancerLeDe } = require('./aide');
+test('retour à l’accueil après une partie : pas d’écran de lancement, et il revient à l’ouverture suivante', async ({ page }) => {
+  await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
+  await lancerPartie(page, { joueurs: 1 });
+  for (let t = 0; t < 5; t++) {
+    await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
+    await repondre(page, true);
+    await lancerLeDe(page);
+  }
+  await expect(page.locator('#fin-titre')).toHaveText('Aventure réussie !');
+  // On surveille l'écran dès le premier instant de la page rechargée.
+  await page.addInitScript(() => {
+    window.__lancementVu = false;
+    new MutationObserver(() => { const l = document.getElementById('lancement'); if (l && getComputedStyle(l).display !== 'none') window.__lancementVu = true; })
+      .observe(document, { childList: true, subtree: true });
+  });
+  await page.getByRole('button', { name: 'Retour à l’accueil' }).click();
+  await expect(page.locator('#btn-commencer')).toBeVisible();
+  expect(await page.evaluate(() => window.__lancementVu)).toBe(false);
+  expect(await page.evaluate(() => sessionStorage.getItem('ludoaventura-sans-lancement'))).toBeNull(); // consommé : une seule fois
+  expect(await page.evaluate(() => document.documentElement.classList.contains('sans-lancement'))).toBe(true);
 });

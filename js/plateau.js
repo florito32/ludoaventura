@@ -3586,6 +3586,8 @@
     // Tout repart de zéro : on efface la partie gardée dans l'onglet et on recharge la page sur l'accueil.
     pretASauver = false;
     try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
+    // v11.44 : pas d'écran de lancement au retour à l'accueil (il n'est là qu'à l'ouverture du jeu) : js/lancement-garde.js.
+    try { sessionStorage.setItem('ludoaventura-sans-lancement', '1'); } catch (e) { /* rien */ }
     window.location.reload();
   }
 
