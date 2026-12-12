@@ -14,8 +14,14 @@
       .then(function (t) { var m = /VERSION\s*=\s*'([^']+)'/.exec(t); if (!m) throw new Error('format'); return m[1]; });
   }
 
+  // Tests Playwright (backlog 768, 12/12/2026) : le cache de GitHub Pages sert parfois, pendant quelques minutes, deux copies
+  // différentes de js/version.js ; la page se rechargeait alors sous les pieds des tests en ligne (« Recompenses » introuvable,
+  // 201 à 271 échecs en v11.46 et v11.47). Les tests posent AVENTURA_TESTS_SANS_MAJ (tests/base.js) ; le test de cette
+  // mise à jour (tests/maj-auto.spec.js) pose en plus AVENTURA_MAJ_AUTO = true, prioritaire.
+  function horsTests() { return window.AVENTURA_TESTS_SANS_MAJ !== true || window.AVENTURA_MAJ_AUTO === true; }
+
   function verifier() {
-    if (fait || !window.fetch) return;
+    if (fait || !window.fetch || !horsTests()) return;
     fait = true;
     versionEnLigne().then(function (enLigne) {
       if (enLigne === window.SITE_VERSION) return;

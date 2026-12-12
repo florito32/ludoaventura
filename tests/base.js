@@ -7,7 +7,9 @@
 const base = require('@playwright/test');
 
 // Script injecté dans chaque page d'un contexte de test.
-function drapeauTests() { window.AVENTURA_TESTS_SANS_FENETRE = true; }
+// Backlog 768 (12/12/2026) : AVENTURA_TESTS_SANS_MAJ coupe la mise à jour automatique (js/maj-auto.js), qui rechargeait la page
+// pendant les tests en ligne quand le cache de GitHub Pages servait deux versions différentes de js/version.js.
+function drapeauTests() { window.AVENTURA_TESTS_SANS_FENETRE = true; window.AVENTURA_TESTS_SANS_MAJ = true; }
 
 // Pour un contexte créé à la main (browser.newContext) : await sansFenetre(ctx).
 async function sansFenetre(ctx) { await ctx.addInitScript(drapeauTests); return ctx; }

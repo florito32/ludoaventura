@@ -4,6 +4,19 @@
 //  - vérification impossible au lancement : elle est refaite à la première interaction.
 const { test, expect } = require('./base');
 
+// Backlog 768 : les tests coupent la mise à jour automatique (tests/base.js) ; ce fichier la remet, puisque c'est elle qu'il teste.
+test.beforeEach(async ({ page }) => { await page.addInitScript(() => { window.AVENTURA_MAJ_AUTO = true; }); });
+// Et sans ce drapeau, les autres tests ne voient jamais de rechargement, même si la version en ligne diffère.
+test('tests : sans AVENTURA_MAJ_AUTO, la mise à jour automatique ne recharge pas la page', async ({ browser }) => {
+  const ctx = await browser.newContext(); await ctx.addInitScript(() => { window.AVENTURA_TESTS_SANS_MAJ = true; window.AVENTURA_TESTS_SANS_FENETRE = true; });
+  const page = await ctx.newPage(); let pages = 0, verifs = 0;
+  await page.route('**/js/version.js?verif=*', (r) => { verifs++; return r.fulfill({ contentType: 'application/javascript', body: "var VERSION = '99.0';" }); });
+  page.on('request', (q) => { if (q.isNavigationRequest() && q.frame() === page.mainFrame()) pages++; });
+  await page.goto('./'); await page.waitForTimeout(1500);
+  expect(pages).toBe(1); expect(verifs).toBe(0);
+  await ctx.close();
+});
+
 const enLigne = (v) => (route) => route.fulfill({ contentType: 'application/javascript', body: "var VERSION = '" + v + "';" });
 
 test('version identique : la page ne se recharge pas', async ({ page }) => {
