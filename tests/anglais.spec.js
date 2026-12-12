@@ -19,6 +19,7 @@ const TEMPS = ['indice', 'indicateur', 'parentheses', 'phrase-juste', 'ppf']; //
 const ECOUTE = ['son-traduction', 'son-vf', 'dialogue', 'mot-manquant']; // Écoute (v11.41) : voir tests/anglais-ecoute.spec.js
 const PHRASES = ['ordre', 'erreur', 'manque', 'adjectifs', 'lien']; // Structure des phrases (v11.40) : voir tests/anglais-phrases.spec.js
 const JEUX = PRETS.map(([s, f]) => 'en-' + s + '-' + f); // ordre du moteur : par sous-matière, l'Écoute (v11.41) juste après son premier format
+JEUX.splice(JEUX.indexOf('en-vocab-intrus') + 1, 0, 'en-vocab-expression'); // v11.42 : Expression en situation (tests/anglais-expressions.spec.js)
 JEUX.splice(JEUX.indexOf('en-ecoute-son-image') + 1, 0, ...ECOUTE.map((f) => 'en-ecoute-' + f));
 JEUX.push(...CONJ.map((f) => 'en-conj-' + f), ...TEMPS.map((f) => 'en-temps-' + f), ...PHRASES.map((f) => 'en-phrases-' + f));
 
@@ -60,9 +61,9 @@ test.describe('générateur', () => {
       const t = A.generer('vocab', 'traduction', 30, 34).niveauAnglais;
       expect(t >= 30 && t <= 34).toBe(true);
     }
-    // « Expression en situation » attend sa banque d'expressions : pas encore de carte.
-    expect(A.generer('vocab', 'expression', 20, 20)).toBeNull();
-    expect(A.formatsPrets('vocab').map((f) => f.id)).toEqual(FORMATS);
+    // « Expression en situation » (v11.42) : jouable ; au-dessous de 15, la question reste au plus près de 15.
+    for (let k = 0; k < 20; k++) expect(A.generer('vocab', 'expression', 1, 5).niveauAnglais).toBeGreaterThanOrEqual(15);
+    expect(A.formatsPrets('vocab').map((f) => f.id)).toEqual(FORMATS.concat(['expression']));
     // Écoute : plages validées le 10/12/2026 ; les 4 autres formats (v11.41) sont testés dans tests/anglais-ecoute.spec.js.
     expect(Object.fromEntries(A.FORMATS.ecoute.map((f) => [f.id, [f.bas, f.haut]]))).toEqual({
       'son-image': [1, 40], 'son-traduction': [10, 100], 'son-vf': [5, 100], dialogue: [20, 100], 'mot-manquant': [15, 100] });
@@ -269,10 +270,10 @@ test('« Suivre ma progression » en Anglais : la sous-matière la plus faible s
   const ortho = await page.evaluate(() => {
     const j = window.Aventura.partie.joueurs[0];
     let n = 0;
-    for (let i = 0; i < 300; i++) { const c = window.Aventura.piocherCarte(j); if (c.sousAnglais === 'ortho') n++; }
-    return n / 300;
+    for (let i = 0; i < 1000; i++) { const c = window.Aventura.piocherCarte(j); if (c.sousAnglais === 'ortho') n++; }
+    return n / 1000; // v11.42 : 1000 tirages (300 laissaient le test échouer par hasard ~1 fois sur 25)
   });
-  expect(ortho).toBeGreaterThan(0.24); // v11.37 : poids 2 sur 6 : 1/3 attendu (1/5 sans pondération)
+  expect(ortho).toBeGreaterThan(0.24); // v11.40 : 6 sous-matières, poids 2 sur 7 : 0,29 attendu (1/6 sans pondération)
   expect(ortho).toBeLessThan(0.44);
   expect(erreurs).toEqual([]);
 });
@@ -289,7 +290,7 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
   const familles = page.locator('#savoir-liste .famille:not([hidden])');
   await expect(familles).toHaveCount(6); // v11.40 : + Structure des phrases
   await expect(familles.nth(0).locator('.famille-nom')).toContainText('Vocabulaire');
-  await expect(familles.nth(0).locator('.pack:not([hidden]) input')).toHaveCount(4);
+  await expect(familles.nth(0).locator('.pack:not([hidden]) input')).toHaveCount(5); // v11.42 : + Expression en situation
   await expect(familles.nth(1).locator('.famille-nom')).toContainText('Écoute');
   await expect(familles.nth(1).locator('.pack:not([hidden]) input')).toHaveCount(5);
   await expect(familles.nth(2).locator('.famille-nom')).toContainText('Orthographe');
@@ -300,7 +301,7 @@ test('« Personnaliser » en Anglais : pas de mode, les familles Vocabulaire (4 
   await expect(familles.nth(4).locator('.pack:not([hidden]) input')).toHaveCount(5);
   // « Tout » de la famille = « Tout mélangé ».
   await familles.nth(0).locator('.btn-tout-famille').click();
-  expect((await page.evaluate(() => window.Aventura.partie.savoirs[0].anglais.jeux)).sort()).toEqual(FORMATS.map((f) => 'en-vocab-' + f).sort());
+  expect((await page.evaluate(() => window.Aventura.partie.savoirs[0].anglais.jeux)).sort()).toEqual(FORMATS.concat(['expression']).map((f) => 'en-vocab-' + f).sort());
   await pasDeDebordement(page);
   await lancer(page);
   await page.getByRole('heading', { name: 'Le plateau' }).waitFor();

@@ -45,6 +45,12 @@
     return typeof module !== 'undefined' && module.exports ? require('./anglais-ecoute.js') : null;
   }
   var ECOUTE = ecouteAnglaise();
+  // Vocabulaire, « Expression en situation » (v11.42) : situations et expressions écrites à la main (js/anglais-expressions.js).
+  function expressionsAnglaises() {
+    if (racine && racine.AnglaisExpressions) return racine.AnglaisExpressions;
+    return typeof module !== 'undefined' && module.exports ? require('./anglais-expressions.js') : null;
+  }
+  var EXPRESSIONS = expressionsAnglaises();
 
   // Sous-matières (ordre et noms validés le 10/12/2026). pret = jouable dans le jeu (les autres arrivent plus tard).
   var SOUS_MATIERES = [
@@ -56,14 +62,14 @@
     { id: 'phrases', nom: 'Structure des phrases', icone: '🧱', pret: true } // v11.40 (choix du 11/12/2026)
   ];
   // Formats de chaque sous-matière, avec leur plage de niveaux (étape 2, validée le 10/12/2026).
-  // « Expression en situation » attend sa banque d'expressions : masquée d'ici là (pret: false).
+  // « Expression en situation » (v11.42) : banque d'expressions dans js/anglais-expressions.js.
   var FORMATS = {
     vocab: [
       { id: 'image', nom: 'Image → mot', icone: '🖼️', bas: 1, haut: 40, pret: true },
       { id: 'traduction', nom: 'Mot anglais → français', icone: '🔤', bas: 1, haut: 70, pret: true },
       { id: 'relier', nom: 'Relier les paires', icone: '🔗', bas: 5, haut: 100, pret: true },
       { id: 'intrus', nom: 'L’intrus', icone: '🕵️', bas: 10, haut: 80, pret: true },
-      { id: 'expression', nom: 'Expression en situation', icone: '💬', bas: 15, haut: 100, pret: false }
+      { id: 'expression', nom: 'Expression en situation', icone: '💬', bas: 15, haut: 100, pret: true }
     ],
     // Écoute (v11.31) : la voix anglaise parle, le texte n'est pas écrit. « J'entends → je touche l'image » s'appuie sur les mots
     // qui ont un pictogramme ; les 4 autres formats (v11.41) viennent de js/anglais-ecoute.js.
@@ -454,6 +460,11 @@
   if (ECOUTE) {
     var generateursEcoute = ECOUTE.creer({ alea: function () { return hasard(); } });
     Object.keys(generateursEcoute).forEach(function (k) { GENERATEURS[k] = generateursEcoute[k]; });
+  }
+
+  if (EXPRESSIONS) {
+    var generateursExpressions = EXPRESSIONS.creer({ alea: function () { return hasard(); } });
+    Object.keys(generateursExpressions).forEach(function (k) { GENERATEURS[k] = generateursExpressions[k]; });
   }
 
   // Une carte du format demandé (sous-matière, format), dans la fenêtre de niveaux [bas, haut] ramenée à la plage du format.
