@@ -12,7 +12,11 @@
   // (sa hauteur suit sa largeur) ; elles se règlent par leur propre CSS (hauteur maximale en dvh).
   // v10.85 : la liste des mini-jeux aussi (19 tuiles : sur petit écran, les dernières rangées étaient coupées sous le cadre).
   // v10.91 : la liste des mini-jeux (12 lignes) n'est plus rétrécie : elle défile dans son cadre (#minijeux-corps).
+  // 13/12/2026 (paysage imposé) : les réglages des matières (Mathématiques niveau Expert, thèmes d'orthographe…) ne tiennent pas
+  // dans un téléphone en paysage de 360 px de haut : ils rétrécissent aussi.
   var SELECTEURS = ['#reglages-baby', '.avec-rail .packs', '#sons-phon', '#minijeu-corps'];
+  var SELECTEURS_PAYSAGE = ['#reglages-maths', '#ortho-packs', '#reglages-ortho', '#savoir-jeux', '#reglages-gram', '#reglages-phon'];
+  var paysageTactile = window.matchMedia('(pointer: coarse) and (min-aspect-ratio: 5/4)');
   var ZOOM_MIN = 0.4; // en dessous, le texte serait illisible : le cadre reste coupé plutôt que plus petit
   // Ligne 592 (30/11/2026) : en paysage (844×390, 667×375) et en carré (480×480), un relevé de ~2 000 cartes a trouvé des questions
   // qui dépassaient de l'encadré du tour (Relier les paires, Classer, Remettre dans l'ordre, Relier les drapeaux, bulles…) : il fallait
@@ -52,7 +56,7 @@
   var tourRegle = null; // encadré du tour rétréci : il reprend sa taille quand il ne montre plus de carte (ou une carte géographique)
   function tout() {
     plan = 0;
-    var vus = document.querySelectorAll(SELECTEURS.join(','));
+    var vus = document.querySelectorAll(SELECTEURS.concat(paysageTactile.matches ? SELECTEURS_PAYSAGE : []).join(','));
     for (var i = 0; i < vus.length; i++) {
       var c = vus[i];
       if (c.closest('[hidden]') || !c.getClientRects().length) continue;

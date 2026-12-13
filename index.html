@@ -945,6 +945,28 @@
      Caché si le navigateur ne sait pas (ex. iPhone). js/plein-ecran.js -->
 <button type="button" class="btn-retour btn-outil btn-plein-ecran" id="btn-plein-ecran" aria-pressed="false" hidden><span class="menu-icone" id="plein-icone" aria-hidden="true">⛶</span><span class="visually-hidden" id="plein-texte">Plein écran</span></button>
 
+<!-- Paysage imposé sur téléphone et tablette (demande du 13/12/2026, js/paysage.js) :
+     tenu à la verticale, un écran tactile ne montre que ce message (css/site.css, « Paysage imposé ») ; l'ordinateur n'est pas concerné. -->
+<div class="tourne-ecran" id="tourne-ecran" role="alert" aria-labelledby="tourne-titre">
+  <div class="tourne-carte">
+    <svg class="tourne-tel" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="20" y="6" width="24" height="52" rx="5" fill="#fffaf0" stroke="#3b2a1e" stroke-width="3"/><circle cx="32" cy="51" r="2.5" fill="#3b2a1e"/></svg>
+    <h2 id="tourne-titre">Tourne ton téléphone</h2>
+    <p>Aventura se joue à l’horizontale.</p>
+  </div>
+</div>
+
+<!-- Invitation au plein écran à l'ouverture (demande du 13/12/2026, choix « Fenêtre au lancement ») : téléphones et tablettes
+     dont le navigateur sait passer en plein écran (Android, iPad). Sur Android, le paysage est alors verrouillé. js/paysage.js -->
+<dialog class="fin plein-invite" id="dlg-plein" aria-labelledby="plein-titre" aria-describedby="plein-desc">
+  <p class="fin-icone" aria-hidden="true">⛶</p>
+  <h2 id="plein-titre">Joue en grand !</h2>
+  <p id="plein-desc">Le plateau prend tout l’écran.</p>
+  <div class="fin-actions">
+    <button type="button" class="btn btn-principal" id="btn-plein-oui">Plein écran</button>
+    <button type="button" class="btn btn-secondaire" id="btn-plein-non">Plus tard</button>
+  </div>
+</dialog>
+
 <!-- Fin de partie : l'équipe a-t-elle atteint l'objectif de l'aventure ? -->
 <dialog class="fin" id="fin" aria-labelledby="fin-titre">
   <p class="fin-icone" id="fin-icone" aria-hidden="true"></p>
@@ -1243,6 +1265,7 @@
 <script defer src="js/questions-uniques.js"></script>
 <script defer src="js/plateau.js"></script>
 <script defer src="js/plein-ecran.js"></script>
+<script defer src="js/paysage.js"></script>
 <script defer src="js/rapide.js"></script>
 <script defer src="js/defi-jour.js"></script>
 <script defer src="js/mj-etoiles.js"></script>
