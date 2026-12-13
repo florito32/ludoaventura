@@ -13,6 +13,9 @@ const REGLAGES = [
   { niveau: 'expert', signes: ['plus', 'moins', 'fois', 'divise'], nombres: [1, 4, 8], dizaines: [10], centaines: [200], milliers: [1000], nbSignes: [2, 3, 4] }
 ];
 
+// Énoncé en texte simple : sans balises, espaces insécables en espaces, sans l'espace des milliers (4 059 → 4059).
+const simple = (h) => h.replace(/<[^>]+>/g, '').replace(/(\d)\u00a0(?=\d{3}\b)/g, '$1').replace(/\u00a0/g, ' ');
+
 test.describe('logique des problèmes', () => {
   test.beforeEach(() => test.skip(test.info().project.name !== 'ordinateur', 'test de logique : un seul format suffit'));
 
@@ -26,12 +29,24 @@ test.describe('logique des problèmes', () => {
     }
   });
 
+  test('v11.52 : 2 variantes (titre + introduction) par thème, sans question ni nombre', () => {
+    expect(P.VARIANTES.length).toBe(58);
+    for (const vs of P.VARIANTES) {
+      expect(vs.length).toBeGreaterThanOrEqual(2);
+      for (const [titre, intro] of vs) {
+        expect(titre.length).toBeGreaterThan(3);
+        expect(intro.length).toBeGreaterThan(15);
+        expect(intro, titre).not.toMatch(/\?|\d|<|>/);
+      }
+    }
+  });
+
   test('chaque énoncé reprend tous les nombres du calcul, sans trou ni faute de liaison', () => {
     for (const r of REGLAGES) {
       for (let i = 0; i < 400; i++) {
         const c = K.generer(r);
         P.habiller(c);
-        const t = c.probleme.replace(/ /g, ' ');
+        const t = simple(c.probleme);
         expect(t, c.formule).not.toMatch(/undefined|NaN|null|\bde une\b|\bde [aeiouéèœ]|\s\s|une des 1 parts/);
         expect(t, c.formule).toMatch(/\?$/);
         // Chaque nombre du calcul est écrit dans l'énoncé.
@@ -43,16 +58,50 @@ test.describe('logique des problèmes', () => {
   });
 
   test('exemples : un produit, un partage, une suite d\'ajouts et de retraits', () => {
-    const fois = P.habiller({ nombres: [6, 4], operations: ['fois'] }, Math.random, 9);
-    expect(fois.probleme).toContain('Il y a 6 caisses. Dans chaque caisse, il y a 4 pots de miel.');
-    expect(fois.probleme).toMatch(/Combien de pots de miel cela fait-il en tout \?$/);
-    const part = P.habiller({ nombres: [18, 3], operations: ['divise'] }, Math.random, 9);
-    expect(part.probleme).toContain('On partage équitablement 18 pots de miel entre 3 clients.');
-    const virgule = P.habiller({ nombres: [7, 2], operations: ['divise'] }, Math.random, 9);
-    expect(virgule.probleme).toContain('7 kilos de miel');
+    // Avec un « hasard » toujours à 0 : première variante, premier gabarit.
+    const fois = P.habiller({ nombres: [6, 4], operations: ['fois'] }, () => 0, 9);
+    expect(simple(fois.probleme)).toContain('Devant toi, il y a 6 caisses. Dans chaque caisse, il y a 4 pots de miel.');
+    expect(fois.probleme).toContain('<strong>6\u00a0caisses</strong>');
+    expect(simple(fois.probleme)).toMatch(/Combien de pots de miel y a-t-il en tout \?$/);
+    const part = P.habiller({ nombres: [18, 3], operations: ['divise'] }, () => 0, 9);
+    expect(simple(part.probleme)).toContain('Tu dois partager 18 pots de miel à parts égales entre 3 clients.');
+    expect(simple(part.probleme)).toMatch(/Combien de pots de miel reçoit chaque client \?$/);
+    const virgule = P.habiller({ nombres: [7, 2], operations: ['divise'] }, () => 0, 9);
+    expect(simple(virgule.probleme)).toContain('7 kilos de miel');
     const suite = P.habiller({ nombres: [12, 3, 6, 5], operations: ['plus', 'fois', 'moins'] }, () => 0, 0);
-    expect(suite.probleme).toContain('Au départ, il y a 12 pains. Ensuite, le boulanger cuit 3 paniers de 6 pains. Puis les soldats mangent 5 pains.');
-    expect(suite.probleme).toMatch(/à la fin \?$/);
+    expect(simple(suite.probleme)).toContain('Au départ, il y a 12 pains. Ensuite, le boulanger cuit 3 paniers de 6 pains. Puis les soldats mangent 5 pains.');
+    expect(simple(suite.probleme)).toMatch(/à la fin \?$/);
+    // Un partage dans une suite : une part claire, avec le nombre de parts entre parenthèses.
+    const parts = P.habiller({ nombres: [12, 18, 3, 5], operations: ['plus', 'divise', 'moins'] }, () => 0, 0);
+    expect(simple(parts.probleme)).toContain('le boulanger cuit une part de 18 pains (partage en 3 parts égales)');
+  });
+
+  test('mosaïques romaines : les deux variantes de l\'utilisateur, grands nombres avec espace des milliers', () => {
+    const c = P.habiller({ nombres: [4059, 10], operations: ['fois'] }, () => 0, 25);
+    expect(c.theme).toBe('Le trésor des mosaïstes');
+    expect(c.probleme).toContain('<strong>4\u00a0059\u00a0paniers</strong>');
+    expect(simple(c.probleme)).toContain('4059 paniers');
+    const c2 = P.habiller({ nombres: [4059, 10], operations: ['fois'] }, () => 0.99, 25);
+    expect(c2.theme).toBe('Alerte au chantier !');
+  });
+
+  test('lecture à voix haute : pas de balises, nombres sans espace des milliers', () => {
+    const c = P.habiller({ nombres: [4059, 10], operations: ['fois'] }, () => 0, 25);
+    expect(c.oral).not.toMatch(/[<>\u00a0]/);
+    expect(c.oral).toContain('4059 paniers');
+    expect(c.oral).toContain('10 tesselles');
+  });
+
+  test('toutes les variantes de tous les thèmes donnent un énoncé propre', () => {
+    for (let ti = 0; ti < P.THEMES.length; ti++) {
+      for (const h of [0, 0.99]) {
+        for (const [nombres, o] of [[[6, 4], ['fois']], [[18, 3], ['divise']], [[12, 3, 6, 5], ['plus', 'fois', 'moins']], [[2000, 3, 100, 7], ['plus', 'fois', 'moins']], [[12, 18, 3, 5], ['plus', 'divise', 'moins']]]) {
+          const t = simple(P.habiller({ nombres, operations: o }, () => h, ti).probleme);
+          expect(t, ti + ' ' + nombres).not.toMatch(/undefined|NaN|null|\bde une\b|\bde [aeiouéèœ]|\s\s/);
+          expect(t).toMatch(/\?$/);
+        }
+      }
+    }
   });
 });
 
