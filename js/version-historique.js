@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.58', date: '2026-12-13', changes: [
+    "Téléphone en paysage (360 px de haut) : la préparation de la partie tient sans défiler pour les jeux d’Histoire, de Géographie et d’Anglais et pour le choix de la matière (Maths). Le bouton « Tout sélectionner » monte sur la ligne du titre et le pied de page se cache. Ordinateur : rien ne change."
+  ] },
   { v: '11.57', date: '2026-12-13', changes: [
     "Téléphones et tablettes : le jeu se joue à l’horizontale. Tenu debout, l’écran affiche seulement « Tourne ton téléphone », dès l’ouverture du jeu.",
     "En paysage, le plateau est à gauche et remplit sa place, la question est à droite dans le parchemin, comme sur l’ordinateur : le plateau ne disparaît plus pendant la question. Le Menu et le plein écran sont en haut du parchemin.",

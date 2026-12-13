@@ -149,3 +149,36 @@ test('Memory anglais en paysage : coups, niveau et paires à gauche, les cartes 
   for (const c of await page.locator('.mjm-carte').all()) await expect(c).toBeInViewport({ ratio: 1 });
   await ctx.close();
 });
+
+// Backlog 781 : préparation de la partie en paysage court — le choix de la matière (Maths) et les jeux d'Histoire, de Géographie et
+// d'Anglais tiennent dans la zone sans la faire défiler (avant : +54, +82, +15 et +65 px à 863×360).
+for (const [w, h] of [[863, 360], [667, 375]]) {
+  for (const [matiere, zone] of [['maths', '#matieres'], ['histoire', '#savoir-jeux'], ['geographie', '#savoir-jeux'], ['anglais', '#savoir-jeux']]) {
+    test(`réglages ${matiere} en paysage ${w}×${h} : rien à faire défiler`, async ({ browser }) => {
+      const { creerJoueurs, rapide, cocher, valider } = require('./aide');
+      const ctx = await ecran(browser, { width: w, height: h });
+      const page = await ctx.newPage();
+      await rapide(page);
+      await page.goto('./');
+      await creerJoueurs(page, 1);
+      await page.getByRole('button', { name: 'Commencer l\'aventure' }).click();
+      await page.locator('#btn-multi').click();
+      await page.locator('.cj-parcours-btn[data-parcours="perso"][data-place="0"]').click();
+      const depasse = () => page.evaluate(() => new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok(
+        Math.max(...[...document.querySelectorAll('.etape:not([hidden]) .etape-corps')].map((c) => c.scrollHeight - c.clientHeight)))))));
+      await cocher(page, '#matieres', matiere);
+      expect(await depasse(), 'choix de la matière').toBeLessThanOrEqual(1);
+      await valider(page);
+      await page.locator(zone === '#matieres' ? '#reglages-maths' : zone).waitFor();
+      expect(await depasse(), 'réglages').toBeLessThanOrEqual(1);
+      // « Tout sélectionner » reste à l'écran et se touche (Histoire, Géographie, Anglais).
+      if (zone === '#savoir-jeux') {
+        const tout = await page.locator('#btn-tout-savoir').boundingBox();
+        expect(tout.y).toBeGreaterThanOrEqual(0); expect(tout.y + tout.height).toBeLessThanOrEqual(h);
+        expect(tout.x + tout.width).toBeLessThanOrEqual(w);
+      }
+      expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(h);
+      await ctx.close();
+    });
+  }
+}
