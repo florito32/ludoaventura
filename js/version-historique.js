@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.54', date: '2026-12-13', changes: [
+    "Mini-jeux, « Le pendu » en anglais : une petite icône 🔊 près de l’image. Touche-la pour entendre le mot en anglais, autant de fois que tu veux (sans perdre de ballon)."
+  ] },
   { v: '11.53', date: '2026-12-13', changes: [
     "Maths › Problèmes : énoncés réécrits pour mieux se comprendre. Chaque thème a maintenant 2 titres et 2 petites histoires d’introduction (par exemple « Le trésor des mosaïstes » ou « Alerte au chantier ! »), et les phrases changent d’une question à l’autre.",
     "Les nombres et leurs objets sont en gras (« 4 059 paniers »), avec une espace entre les milliers. Les parts d’un partage sont dites clairement : « une part de 18 pains (partage en 3 parts égales) »."

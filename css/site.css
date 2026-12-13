@@ -3352,8 +3352,10 @@ main { min-height: 0; overflow: hidden; }
   border: var(--contour-fin) solid var(--encre); background: #012169 url("../img/drapeau-uk.svg") center / cover no-repeat; pointer-events: none; }
 /* Le pendu (v11.47, js/mj-pendu-anglais.js) : indice et montgolfière côte à côte, cases du mot, clavier ABC en 7 colonnes. */
 .mjp-scene { display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%; }
-.mjp-indice { display: grid; place-items: center; min-height: 80px; min-width: 0; max-width: 55%; }
+.mjp-indice { display: grid; place-items: center; gap: 6px; min-height: 80px; min-width: 0; max-width: 55%; }
 .mjp-indice .mja-picto { width: 80px; height: 80px; }
+.mjp-son { width: 36px; height: 36px; font-size: 1rem; }
+.mjp-son:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
 .mjp-ballons { display: block; width: 130px; height: auto; }
 .mjp-mot { display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; }
 .mjp-case { width: 30px; min-height: 40px; border-bottom: 3px solid var(--encre); font-weight: 800; font-size: 1.7rem; line-height: 40px; text-transform: uppercase; }
