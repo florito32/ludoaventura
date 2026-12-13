@@ -3546,3 +3546,18 @@ main { min-height: 0; overflow: hidden; }
   .mja-memory .mjm-carte { min-height: 0; }
   .mja-memory .mja-retour { grid-column: 2; grid-row: 2; text-align: center; }
 }
+
+/* ---------- v11.58 (backlog 781) : préparation de la partie en paysage court (téléphone de 360 à 400 px de haut) ----------
+   Histoire, Géographie et Anglais débordaient de 15 à 82 px, le choix Maths « Expert » de 54 px. On gagne la place sans rien enlever :
+   pied de page masqué, marges réduites, et « Tout sélectionner » monté sur la ligne du titre d’étape (le mot « Jeux » est retiré à l’œil
+   seulement : il reste lu par les lecteurs d’écran). Ordinateur et tablettes plus hautes : inchangés. */
+@media (orientation: landscape) and (max-height: 400px) {
+  body:has(#ecran-preparation:not([hidden])) .pied { display: none; }
+  .preparation { padding-block: 4px; }
+  .preparation .barre { margin-bottom: 2px; }
+  .etape { gap: 3px; padding: 6px 12px; position: relative; }
+  .etape legend { font-size: 1rem; }
+  .etape-actions .btn { min-height: 38px; padding-block: 3px; }
+  #savoir-jeux .reglage-tete { position: absolute; right: 22px; top: 10px; z-index: 2; gap: 8px; }
+  #savoir-jeux .reglage-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
