@@ -69,11 +69,33 @@ test.describe('logique des problèmes', () => {
     const virgule = P.habiller({ nombres: [7, 2], operations: ['divise'] }, () => 0, 9);
     expect(simple(virgule.probleme)).toContain('7 kilos de miel');
     const suite = P.habiller({ nombres: [12, 3, 6, 5], operations: ['plus', 'fois', 'moins'] }, () => 0, 0);
-    expect(simple(suite.probleme)).toContain('Au départ, il y a 12 pains. Ensuite, le boulanger cuit 3 paniers de 6 pains. Puis les soldats mangent 5 pains.');
+    expect(simple(suite.probleme)).toContain('Pour commencer, il y a 12 pains. Un peu plus tard, le boulanger cuit 3 paniers de 6 pains. Enfin, les soldats mangent 5 pains.');
     expect(simple(suite.probleme)).toMatch(/à la fin \?$/);
     // Un partage dans une suite : une part claire, avec le nombre de parts entre parenthèses.
     const parts = P.habiller({ nombres: [12, 18, 3, 5], operations: ['plus', 'divise', 'moins'] }, () => 0, 0);
     expect(simple(parts.probleme)).toContain('le boulanger cuit une part de 18 pains (partage en 3 parts égales)');
+  });
+
+  test('v11.55 : plus de « Au début… Ensuite… Puis… » ; les ouvertures et les liaisons varient', () => {
+    const LIENS = ['Un peu plus tard,', 'Soudain,', 'Ça bouge !', 'Pendant ce temps,', 'Tout à coup,', 'Regarde !', 'Du nouveau !', 'Quelques instants après,'];
+    const OUVERTURES = ['Pour commencer, il y a 612', 'Tout commence avec 612', 'Premier coup d’œil : tu vois 612', 'Tu arrives sur place et tu découvres 612', 'Au point de départ, il y a 612'];
+    const vus = new Set(), liensVus = new Set();
+    for (let i = 0; i < 300; i++) {
+      const t = simple(P.habiller({ nombres: [612, 12, 9], operations: ['plus', 'moins'] }).probleme);
+      expect(t).not.toMatch(/\bEnsuite\b|\bPuis\b|Au début|Au départ/);
+      expect(t).toMatch(/\?$/);
+      const o = OUVERTURES.filter((x) => t.includes(x));
+      expect(o.length, t).toBe(1);
+      vus.add(o[0]);
+      LIENS.filter((x) => t.includes(x)).forEach((x) => liensVus.add(x));
+    }
+    expect(vus.size).toBe(OUVERTURES.length);
+    expect(liensVus.size).toBeGreaterThanOrEqual(5);
+    // Jamais deux fois la même liaison dans un même énoncé.
+    for (let i = 0; i < 300; i++) {
+      const t = simple(P.habiller({ nombres: [5, 8, 2, 9, 4], operations: ['plus', 'moins', 'plus', 'moins'] }).probleme);
+      for (const x of LIENS) expect(t.split(x).length - 1, t).toBeLessThanOrEqual(1);
+    }
   });
 
   test('mosaïques romaines : les deux variantes de l\'utilisateur, grands nombres avec espace des milliers', () => {
