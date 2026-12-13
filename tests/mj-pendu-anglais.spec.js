@@ -68,3 +68,17 @@ test('Le pendu : niveau 10 (mots longs, indice en français) sans débordement',
   expect(m).toMatch(/^[a-z]{3,10}$/);
   await expect(page.locator('.mjp-case')).toHaveCount(m.length);
 });
+
+test('Le pendu : l\'icône 🔊 dit le mot sans jouer de lettre', async ({ page }) => {
+  await lancer(page, 1);
+  await page.evaluate(() => { window.__dit = []; window.Voix = window.Voix || {}; window.Voix.direAnglais = (t) => { window.__dit.push(t); return true; }; });
+  const m = await mot(page);
+  const son = page.locator('.mjp-son');
+  await expect(son).toBeVisible();
+  await expect(son).toHaveAccessibleName('Écouter le mot en anglais');
+  await son.click();
+  expect(await page.evaluate(() => window.__dit)).toEqual([m]);
+  await expect(page.locator('.mjp-touche:disabled')).toHaveCount(0);
+  await expect(page.locator('.mjp-ballons')).toHaveAttribute('aria-label', '6 ballons sur 6');
+  expect(await debord(page)).toEqual([]);
+});

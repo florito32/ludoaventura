@@ -2,6 +2,7 @@
 // Réglages choisis par l'utilisateur sur la page de test (12/12/2026) : indice = image (le mot français quand le mot n'a pas de
 // pictogramme), erreurs = une montgolfière tenue par 6 ballons (un ballon s'envole à chaque mauvaise lettre), clavier ABC.
 // 10 niveaux (mots de la banque, js/mj-anglais.js) ; une partie = 5 mots de 3 à 10 lettres (hypothèse à valider).
+// v11.52 : petite icône 🔊 près de l'indice, un clic dit le mot (demande du 13/12/2026).
 // Le clavier de l'ordinateur marche aussi (touches A à Z). Fin : nombre de mots trouvés ; le mode Mini-jeux donne ses 10 étoiles.
 // Le mode Mini-jeux lance ce module : window.MJPenduAnglais.monter(hote, { profil, fini(gagne, ligneHtml) }) → { detruire() }.
 (function (racine) {
@@ -42,7 +43,8 @@
       var m = p.mots[p.k];
       p.vues = {}; p.erreurs = 0; p.lettres = 0; p.verrou = false;
       var h = '<section class="mja mja-pendu"><div class="mjh-haut"><span class="mjp-num">Mot ' + (p.k + 1) + ' / ' + p.mots.length + '</span><span class="mjh-niv">Niveau ' + p.niveau + '</span></div>' +
-        '<div class="mjp-scene"><div class="mjp-indice">' + A().indice(m) + '</div><div class="mjp-air">' + montgolfiere(BALLONS) + '</div></div>' +
+        '<div class="mjp-scene"><div class="mjp-indice">' + A().indice(m) +
+        '<button type="button" class="btn-ecoute-anglais mjp-son" aria-label="Écouter le mot en anglais"><span aria-hidden="true">🔊</span></button></div><div class="mjp-air">' + montgolfiere(BALLONS) + '</div></div>' +
         '<div class="mjp-mot" aria-label="Mot de ' + m.en.length + ' lettres" lang="en">';
       for (var i = 0; i < m.en.length; i++) h += '<span class="mjp-case"></span>';
       h += '</div><p class="mja-retour" role="status"></p><div class="mjp-clavier" role="group" aria-label="Lettres">';
@@ -89,6 +91,7 @@
     }
     function clic(e) {
       var t = e.target.closest('.mjp-touche'); if (t && hote.contains(t)) { jouer(t.dataset.l); return; }
+      if (e.target.closest('.mjp-son')) { if (p && vivant) A().dire(p.mots[p.k].en); return; } // 🔊 : la voix anglaise dit le mot
       if (e.target.closest('.mjp-suite')) suite();
     }
     function touche(e) {
