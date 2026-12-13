@@ -3,9 +3,10 @@
 // formule, puis ce module la raconte comme un petit problème, sur un thème tiré au hasard parmi ceux du
 // fichier de l'utilisateur « questions/problèmes de math.docx » (58 thèmes).
 // La réponse attendue est exactement le résultat de la formule (mêmes priorités : × et ÷ avant + et −).
-//  - un terme seul (ex. 6 × 4, 18 ÷ 3) : « Il y a 6 boîtes. Dans chaque boîte… », « On partage équitablement… » ;
+//  - un terme seul (ex. 6 × 4, 18 ÷ 3) : « Devant toi, il y a 6 boîtes. Dans chaque boîte… », « Tu dois partager… » ;
 //  - plusieurs termes (ex. 12 + 3 × 6 − 5) : « Au départ, il y a 12… Ensuite, on achète 3 boîtes de 6… Puis on vend 5… » ;
 //  - s'il y a un nombre à virgule (division), le problème parle d'une quantité qui se mesure (litres, kilos, mètres…).
+// v11.52 : 2 variantes de titre + introduction par thème, plusieurs gabarits de phrases, nombres en gras (HTML).
 // Module sans interface : utilisable dans la page (window.Problemes) et dans les tests Node.
 (function (racine) {
   'use strict';
@@ -196,15 +197,87 @@
       ['mètre', 'mètres', 'de guirlande'], ['rouleau', 'rouleaux'], ['on accroche', 'on achète'], ['on retire', 'on décroche'])
   ];
 
+  // ---------- Variantes d'introduction (v11.52, demande de l'utilisateur du 13/12/2026) ----------
+  // Pour chaque thème (même ordre que THEMES) : 2 variantes [titre, phrase d'ambiance]. Le titre s'affiche en
+  // majuscules au-dessus de l'énoncé ; la phrase met en scène, sans poser la question (elle vient à la fin).
+  var VARIANTES = [
+    [['Les réserves du château', 'Le siège approche : l’intendant doit savoir ce qu’il reste dans les cuisines !'], ['Le grand repas des gardes', 'Ce soir, le château fort offre un festin à toute la garnison.']],
+    [['La potion du grand soir', 'L’alchimiste prépare ses fioles avant la visite du roi !'], ['Les étagères de l’atelier', 'Chaudrons qui fument, fioles qui brillent : l’apprenti fait l’inventaire.']],
+    [['Cap sur l’inconnu', 'L’expédition s’enfonce dans une terre que personne n’a jamais cartographiée.'], ['Les vivres du camp', 'Avant de repartir à l’aventure, le chef d’expédition vérifie les provisions.']],
+    [['Le grand marché', 'Les navires viennent d’accoster et la guilde des marchands ouvre ses entrepôts.'], ['L’inventaire de la guilde', 'Avant l’ouverture de la foire, les marchands veulent tout compter.']],
+    [['La récolte lumineuse', 'Dans la forêt mystique, des fruits qui brillent dans la nuit mûrissent tout en haut des arbres.'], ['Les oiseaux de la canopée', 'La nuit tombe sur la forêt mystique et les fruits se mettent à scintiller.']],
+    [['L’atelier de l’horloger', 'Tic, tac… Dans l’atelier, des automates anciens attendent d’être remis en marche.'], ['La réparation délicate', 'L’horloger remonte ses mécanismes avec une minutie d’orfèvre.']],
+    [['Les colons du nouveau monde', 'Les colons viennent d’atterrir sur une planète lointaine et bâtissent leur premier village.'], ['Alerte sur la planète', 'Sur la planète lointaine, tout doit être prêt avant la prochaine tempête.']],
+    [['Ce soir, c’est le grand soir !', 'Sous le chapiteau, le cirque répète son grand spectacle.'], ['Les coulisses du chapiteau', 'À quelques heures du spectacle, la troupe vérifie tout son matériel.']],
+    [['Le grand voyage', 'Les oies sauvages quittent le nord et filent vers le sud, portées par le vent.'], ['Escale sur l’étang', 'Après des heures de vol, les oies se posent enfin pour se reposer.']],
+    [['La récolte de miel', 'Les abeilles ont travaillé tout l’été : c’est le jour de la récolte !'], ['Au rucher', 'Bzzz ! Dans le rucher, l’apicultrice prépare ses pots de miel.']],
+    [['Le réseau secret', 'Sous la terre, les champignons relient les arbres comme un immense réseau.'], ['Sous la forêt', 'On ne le voit pas, mais sous le sol de la forêt, tout un monde est bien vivant.']],
+    [['La nuit des tortues', 'Les tortues marines viennent pondre sur la plage, mais la marée monte vite !'], ['Sauvons les nids', 'Sur la plage, les bénévoles veillent sur les nids des tortues.']],
+    [['Les castors bâtisseurs', 'Les castors travaillent sans relâche pour construire leur barrage.'], ['Le chantier de la rivière', 'Sur la rivière, le barrage des castors prend forme, branche après branche.']],
+    [['Le temps des sucres', 'C’est le printemps : dans l’érablière, la sève commence à couler !'], ['À la cabane à sucre', 'On récolte la sève des érables pour la transformer en sirop.']],
+    [['Les butineurs du verger', 'Dans le verger, les bourdons volent de fleur en fleur.'], ['Bzzz au printemps', 'Les arbres sont en fleurs et les bourdons ont beaucoup de travail.']],
+    [['Le vent sème les graines', 'Dans la prairie, le vent emporte les graines des fleurs sauvages.'], ['La prairie en fête', 'Fleurs et papillons : la prairie se prépare pour l’été.']],
+    [['La nuit des lucioles', 'Le soir tombe sur la clairière et les premières lucioles s’allument.'], ['Les petites lumières', 'Dans le noir de la clairière, les lucioles dessinent des étoiles vivantes.']],
+    [['La meute en hiver', 'Le gibier se fait rare et la meute de loups doit tenir jusqu’au printemps.'], ['Les loups de la forêt', 'Dans la neige, la meute avance en silence sur son territoire.']],
+    [['Le parchemin mystérieux', 'Un savant découvre un parchemin couvert de symboles qui se répètent.'], ['Le code secret', 'Pour percer le secret du parchemin, le savant doit tout compter avec soin.']],
+    [['Le chantier de la cathédrale', 'Des tailleurs de pierre bâtissent une immense cathédrale gothique.'], ['Pierre après pierre', 'Les charrettes arrivent sur le chantier, chargées de blocs de pierre.']],
+    [['Sous le ciel étoilé', 'Un navire traverse l’océan : la nuit, l’équipage se guide grâce aux étoiles.'], ['Le carnet du navigateur', 'Le capitaine note chaque étoile repérée pour ne jamais perdre sa route.']],
+    [['La caravane des épices', 'Une longue caravane suit la route de la soie, chargée d’épices.'], ['Le marché de l’oasis', 'Les marchands arrivent à l’oasis avec leurs chameaux lourdement chargés.']],
+    [['Les fouilles', 'Des archéologues fouillent le sol avec précaution : chaque poterie compte !'], ['Les trésors du passé', 'Au fond de la tranchée, les poteries sont rangées une par une.']],
+    [['Le scriptorium', 'Dans le silence du monastère, les moines copient des manuscrits à la plume.'], ['Les enlumineurs', 'Les moines décorent chaque page de couleurs et de lettres dorées.']],
+    [['Le comptoir des navigateurs', 'Les marchands phéniciens ont installé un comptoir sur une île lointaine.'], ['Les navires de Tyr', 'Les navires viennent d’accoster, pleins de marchandises à échanger.']],
+    [['Le trésor des mosaïstes', 'L’atelier romain tourne à plein régime pour décorer les thermes !'], ['Alerte au chantier !', 'Pour finir la grande mosaïque du forum, il faut compter toutes les pièces.']],
+    [['L’eau de la cité', 'Un grand aqueduc amène l’eau jusqu’aux habitants de la cité antique.'], ['Les fontaines de la ville', 'Chaque jour, des charrettes distribuent l’eau dans les quartiers.']],
+    [['Plongée vers l’épave', 'Des plongeurs explorent une épave échouée sur un récif.'], ['Le trésor englouti', 'Au fond de l’eau, les plongeurs remontent des coffres pleins de pièces d’or.']],
+    [['Au fournil', 'Le boulanger se lève avant le jour pour préparer le pain.'], ['Le pain du matin', 'L’odeur du pain chaud envahit la boulangerie.']],
+    [['La cave d’affinage', 'Dans une cave fraîche, les fromages vieillissent tranquillement.'], ['Le fromager au travail', 'Le fromager retourne et compte ses fromages un par un.']],
+    [['Les joyaux du roi', 'Le joaillier taille des pierres précieuses pour la couronne du roi.'], ['L’écrin royal', 'Dans l’atelier du joaillier, les pierres précieuses scintillent.']],
+    [['L’échoppe du potier', 'Le potier façonne ses pots et les met à cuire dans son grand four.'], ['Un tour de potier', 'Sur son tour, le potier transforme l’argile en jolis bols.']],
+    [['Les costumes du théâtre', 'On coud des costumes sur mesure pour les marionnettes du théâtre.'], ['Avant le lever de rideau', 'Dans les coulisses, la couturière termine les costumes des marionnettes.']],
+    [['Les herbes de l’apothicaire', 'L’apothicaire récolte et fait sécher des plantes médicinales.'], ['Le remède du village', 'Dans l’échoppe, les plantes séchées attendent les malades.']],
+    [['Les bougies de l’artisan', 'Un artisan fabrique des bougies avec de la cire d’abeille.'], ['La lumière du soir', 'L’atelier sent bon la cire chaude : les bougies sont presque prêtes.']],
+    [['Le grand tapis', 'Une tisserande tisse un tapis aux motifs géométriques.'], ['Fil après fil', 'Sur le métier à tisser, les motifs apparaissent peu à peu.']],
+    [['Le relieur', 'Un relieur répare de vieux livres à la couverture de cuir.'], ['La bibliothèque oubliée', 'Dans une vieille bibliothèque, les livres abîmés attendent le relieur.']],
+    [['La fabrique de sirops', 'Une petite fabrique prépare des sirops artisanaux.'], ['Les bouteilles du jour', 'Les bouteilles de sirop sont prêtes à partir pour les épiceries.']],
+    [['Le labyrinthe magique', 'Des aventuriers traversent un labyrinthe de haies aux portes magiques.'], ['Les couloirs enchantés', 'Dans le labyrinthe, chaque couloir cache des portes magiques.']],
+    [['Boucliers en alerte', 'Le vaisseau en orbite recharge ses boucliers d’énergie.'], ['Alerte à bord', 'Une alarme retentit : l’équipage vérifie les réserves d’énergie.']],
+    [['Le golem de pierre', 'Un magicien assemble un golem géant à partir de morceaux de pierre.'], ['L’atelier du magicien', 'Dans l’atelier, les pièces de pierre attendent d’être assemblées.']],
+    [['Les potions de mana', 'La guilde d’aventuriers prépare des potions pour le prochain voyage.'], ['Avant la quête', 'Les aventuriers se rassemblent : chacun attend ses potions de mana.']],
+    [['Les grottes lumineuses', 'Des explorateurs descendent dans des grottes habitées par des créatures lumineuses.'], ['Des lumières dans le noir', 'Dans les galeries sombres, des créatures lumineuses éclairent le chemin.']],
+    [['Le voilier des étoiles', 'Un voilier intergalactique déploie ses voiles solaires.'], ['À la voile dans l’espace', 'L’équipage règle chaque voile pour attraper la lumière des étoiles.']],
+    [['Le tri des cristaux', 'Un mage trie des cristaux magiques selon leur éclat et leur pureté.'], ['La réserve du mage', 'Dans sa tour, le mage range ses cristaux avec soin.']],
+    [['Le phare des comètes', 'Au bout de l’espace, un phare guide les comètes dans le noir.'], ['Le gardien du phare', 'Chaque nuit, le gardien surveille les comètes qui passent.']],
+    [['L’atelier de l’inventrice', 'Une inventrice fabrique de petits automates à ressorts.'], ['Tic, tac, boing !', 'Dans l’atelier, les ressorts attendent d’être montés dans les automates.']],
+    [['La récolte d’étoile', 'Un vaisseau traverse la queue d’une comète pour récolter de la poussière d’étoile.'], ['Mission scientifique', 'Des flacons de poussière d’étoile partent vers les laboratoires.']],
+    [['Le tournoi du village', 'Tout le village se retrouve pour un grand tournoi de jeux de plateau.'], ['Que la partie commence !', 'Les tables sont installées : le tournoi va bientôt commencer.']],
+    [['À l’assaut du sommet', 'Des alpinistes préparent leur matériel avant l’ascension.'], ['Le matériel de cordée', 'Au pied de la montagne, chaque alpiniste vérifie son équipement.']],
+    [['La course d’orientation', 'Dans une forêt dense, on prépare une course d’orientation.'], ['Les balises cachées', 'Les organisateurs cachent les balises entre les arbres.']],
+    [['L’atelier de surf', 'Un artisan sculpte des planches de surf dans le bois.'], ['Prêts pour les vagues', 'Les planches sont presque prêtes : les surfeurs vont bientôt s’élancer !']],
+    [['Là-haut dans les arbres', 'On construit un parcours d’accrobranche entre les cimes.'], ['Le parcours suspendu', 'Plateformes et câbles : le parcours prend forme dans les arbres.']],
+    [['Le ravitaillement', 'Des bénévoles préparent le ravitaillement des coureurs d’un marathon.'], ['Courage, les coureurs !', 'Le marathon traverse les villages et les coureurs ont soif.']],
+    [['La troupe ambulante', 'Une troupe de théâtre ambulant prépare ses costumes.'], ['Un spectacle sur la place', 'La troupe arrive au village et se répartit les rôles et les costumes.']],
+    [['Le grand spectacle', 'On prépare l’éclairage d’un grand spectacle son et lumière.'], ['Avant que la nuit tombe', 'Dans les coulisses, les techniciens installent le matériel.']],
+    [['L’atelier des cerfs-volants', 'Dans l’atelier, on fabrique des cerfs-volants acrobatiques.'], ['Un ciel plein de couleurs', 'Dès qu’il y aura du vent, de nombreux cerfs-volants s’envoleront.']],
+    [['Le marché de créateurs', 'On organise un marché de créateurs et on place les stands.'], ['Jour de marché', 'Les créateurs arrivent et installent leurs stands.']]
+  ];
+
   // ---------- Petits outils de français ----------
-  // Écriture française des nombres (virgule décimale).
-  function ecrire(x) { return String(Math.round(x * 10) / 10).replace('.', ','); }
+  // Écriture française des nombres : virgule décimale et espace insécable entre les milliers (4 059).
+  function ecrire(x) {
+    var p = String(Math.round(x * 10) / 10).replace('.', ',').split(',');
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    return p.join(',');
+  }
   // Singulier en dessous de 2 (« 1 oie », « 1,5 litre »), pluriel à partir de 2.
   function nom(n, paire) { return n < 2 ? paire[0] : paire[1]; }
-  function qte(n, paire) { return ecrire(n) + ' ' + nom(n, paire); }
-  // « de » devant une voyelle ou un h muet devient « d’ » (« combien d’oies »).
-  function de(mot) { return (/^[aeiouyéèêàâîïôûœh]/i.test(mot) ? 'd’' : 'de ') + mot; }
-  function maj(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+  // Un nombre et son nom en gras, collés par une espace insécable : « <strong>4 059 paniers</strong> ».
+  function gras(t) { return '<strong>' + t + '</strong>'; }
+  function qte(n, paire) { return gras(ecrire(n) + ' ' + nom(n, paire)); }
+  // « de » devant une voyelle ou un h muet devient « d’ » (« combien d’oies ») ; les balises ne comptent pas.
+  function de(mot) { return (/^(<[^>]+>)*[aeiouyéèêàâîïôûœh]/i.test(mot) ? 'd’' : 'de ') + mot; }
+  function maj(t) { return t.replace(/^((?:<[^>]+>)*)(.)/, function (m, b, c) { return b + c.toUpperCase(); }); }
+  // Choisit un élément d'une liste avec le générateur de hasard donné.
+  function tirer(liste, hasard) { return liste[Math.floor(hasard() * liste.length)]; }
 
   // ---------- Découpage de la formule ----------
   // 12 + 3 × 6 − 5 → termes [12], [3 × 6], [5] reliés par + et −, comme les priorités de calcul.
@@ -243,57 +316,77 @@
   }
 
   // Quantité décrite par un terme : « 12 pains », « 3 paniers de 6 pains »,
-  // « une des 3 parts égales de 18 pains », « 2 lots de 3 paniers de 6 pains ».
+  // « une part de 18 pains (partage en 3 parts égales) », « 2 lots de 3 paniers de 6 pains ».
   var LOTS = [['lot', 'lots'], ['série', 'séries'], ['groupe', 'groupes']];
+  // Une part d'un partage : la parenthèse dit combien de parts égales on fait (clair, sans accord à faire).
+  function part(k, quoi) {
+    return k === 1 ? gras('tout le lot') + ' ' + de(quoi) + ' (partage en ' + gras('1 seule part') + ')'
+      : gras('une part') + ' ' + de(quoi) + ' (partage en ' + gras(ecrire(k) + ' parts égales') + ')';
+  }
   function quantite(term, v) {
     var nb = term.nb, ops = term.ops;
     if (!ops.length) return qte(nb[0], v.o);
-    var cur, niveau = 0;
+    var cur, niveau = 0, estPart = false;
     if (ops[0] === 'fois') cur = qte(nb[0], v.c) + ' ' + de(qte(nb[1], v.o));
-    else cur = part(nb[1], qte(nb[0], v.o));
+    else { cur = part(nb[1], qte(nb[0], v.o)); estPart = true; }
     for (var i = 1; i < ops.length; i++) {
       var k = nb[i + 1];
-      if (ops[i] === 'divise') cur = part(k, cur);
-      else if (/^(une des|1\u00a0seule part) /.test(cur)) cur = ecrire(k) + ' fois ' + cur;
+      if (ops[i] === 'divise') { cur = part(k, cur); estPart = true; }
+      else if (estPart) { cur = gras(ecrire(k) + ' fois') + ' ' + cur; estPart = false; }
       else { cur = qte(k, LOTS[Math.min(niveau, LOTS.length - 1)]) + ' ' + de(cur); niveau++; }
     }
     return cur;
   }
-  function part(k, quoi) { return k === 1 ? '1\u00a0seule part ' + de(quoi) : 'une des ' + ecrire(k) + '\u00a0parts égales ' + de(quoi); }
   // « en 3 parts égales et on en garde une » ; partager en 1 : « en 1 seule part et on la garde ».
-  function enParts(k) { return k === 1 ? 'en 1\u00a0seule part et on la garde' : 'en ' + ecrire(k) + '\u00a0parts égales et on en garde une'; }
+  function enParts(k) { return k === 1 ? 'en ' + gras('1 seule part') + ' et on la garde' : 'en ' + gras(ecrire(k) + ' parts égales') + ' et on en garde une'; }
 
   // ---------- Énoncé ----------
-  // carte = une carte de js/calcul.js ({ nombres, operations, resultat… }). Renvoie l'énoncé et le thème.
+  // Phrases à trous : plusieurs façons de dire la même chose, tirées au hasard (tutoiement du joueur).
+  var G_PRODUIT = [
+    function (v, a, b) { return 'Devant toi, il y a ' + qte(a, v.c) + '. Dans chaque ' + v.c[0] + ', il y a ' + qte(b, v.o) + '.'; },
+    function (v, a, b) { return 'Tu comptes ' + qte(a, v.c) + ', avec ' + qte(b, v.o) + ' par ' + v.c[0] + '.'; },
+    function (v, a, b) { return 'On a rangé ' + qte(a, v.c) + ', à raison de ' + qte(b, v.o) + ' dans chaque ' + v.c[0] + '.'; }
+  ];
+  var G_PARTAGE = [
+    function (v, a, b) { return 'Tu dois partager ' + qte(a, v.o) + ' à parts égales entre ' + qte(b, v.r) + '.'; },
+    function (v, a, b) { return 'On répartit ' + qte(a, v.o) + ' à parts égales entre ' + qte(b, v.r) + '.'; }
+  ];
+  var DEBUTS = ['Au départ, ', 'Pour commencer, ', 'Au début, '];
+
+  // carte = une carte de js/calcul.js ({ nombres, operations, resultat… }). Renvoie l'énoncé (avec les nombres
+  // en gras, en HTML), son titre, et la même phrase en texte simple.
   function enonce(carte, hasard, themeIndex) {
     hasard = hasard || Math.random;
-    var th = THEMES[themeIndex != null ? themeIndex : Math.floor(hasard() * THEMES.length)];
+    var ti = themeIndex != null ? themeIndex : Math.floor(hasard() * THEMES.length);
+    var th = THEMES[ti];
+    var variante = tirer(VARIANTES[ti], hasard);
     var ts = termes(carte.nombres, carte.operations);
     var v = vocabulaire(th, aVirgule(ts));
-    var phrases = [th.intro], question;
+    var phrases = [variante[1]], question;
     var combien = 'Combien ' + de(v.o[1]);
     if (ts.length === 1) {
       // Un seul terme : produit et/ou quotient.
       var t0 = ts[0], nb = t0.nb, ops = t0.ops;
       // ref : ce qu'on vient d'obtenir (« ce total » après ×, « cette part » après ÷).
       var ref;
-      if (ops[0] === 'fois') { phrases.push('Il y a ' + qte(nb[0], v.c) + '. Dans chaque ' + v.c[0] + ', il y a ' + qte(nb[1], v.o) + '.'); ref = 'ce total'; }
-      else if (ops.length === 1) phrases.push('On partage équitablement ' + qte(nb[0], v.o) + ' entre ' + qte(nb[1], v.r) + '.');
+      if (ops[0] === 'fois') { phrases.push(tirer(G_PRODUIT, hasard)(v, nb[0], nb[1])); ref = 'ce total'; }
+      else if (ops.length === 1) phrases.push(tirer(G_PARTAGE, hasard)(v, nb[0], nb[1]));
       else { phrases.push('On partage ' + qte(nb[0], v.o) + ' ' + enParts(nb[1]) + '.'); ref = 'cette part'; }
       var dernier = ops[0];
       for (var i = 1; i < ops.length; i++) {
         var k = nb[i + 1];
-        if (ops[i] === 'fois') { phrases.push('On multiplie ' + ref + ' par ' + ecrire(k) + '.'); ref = 'ce nouveau total'; }
+        if (ops[i] === 'fois') { phrases.push('On multiplie ' + ref + ' par ' + gras(ecrire(k)) + '.'); ref = 'ce nouveau total'; }
         else if (i === ops.length - 1) phrases.push('On partage ' + ref + ' équitablement entre ' + qte(k, v.r) + '.');
         else { phrases.push('On partage ' + ref + ' ' + enParts(k) + '.'); ref = 'cette nouvelle part'; }
         dernier = ops[i];
       }
-      question = dernier === 'divise' ? combien + ' reçoit chaque ' + v.r[0] + ' ?' : combien + ' cela fait-il en tout ?';
+      question = dernier === 'divise' ? combien + ' reçoit chaque ' + v.r[0] + ' ?'
+        : tirer([combien + ' y a-t-il en tout ?', combien + ' cela fait-il au total ?'], hasard);
     } else {
       // Plusieurs termes : une réserve qui change (ajouts et retraits, dans l'ordre de la formule).
-      var a = ts[0];
-      if (a.ops.length === 1 && a.ops[0] === 'divise') phrases.push('Au départ, on partage ' + qte(a.nb[0], v.o) + ' ' + enParts(a.nb[1]) + '.');
-      else phrases.push('Au départ, il y a ' + quantite(a, v) + '.');
+      var a = ts[0], debut = tirer(DEBUTS, hasard);
+      if (a.ops.length === 1 && a.ops[0] === 'divise') phrases.push(debut + 'on partage ' + qte(a.nb[0], v.o) + ' ' + enParts(a.nb[1]) + '.');
+      else phrases.push(debut + 'il y a ' + quantite(a, v) + '.');
       // Mots de liaison selon le nombre d'événements (1 à 4).
       var liens = [null, ['Ensuite,'], ['Ensuite,', 'Puis'], ['Ensuite,', 'Puis', 'Enfin,'], ['Ensuite,', 'Puis', 'Après cela,', 'Enfin,']][ts.length - 1];
       var ajoute = false, retire = false;
@@ -307,12 +400,17 @@
         var fin = plus && !ts[j].ops.length && ts.length === 2 ? ' de plus' : '';
         phrases.push(liens[j - 1] + ' ' + verbe + ' ' + quantite(ts[j], v) + fin + '.');
       }
-      question = combien + (retire && ts[ts.length - 1].signe === 'moins' && ts.length === 2 ? ' reste-t-il ?'
-        : !retire && ajoute ? ' y a-t-il maintenant ?' : ' y a-t-il à la fin ?');
+      question = combien + (retire && ts[ts.length - 1].signe === 'moins' && ts.length === 2 ? ' reste-t-il ?'
+        : !retire && ajoute ? ' y a-t-il maintenant ?' : ' y a-t-il à la fin ?');
     }
     phrases.push(question);
     var texte = phrases.map(function (p) { return maj(p); }).join(' ');
-    return { texte: texte, theme: th.titre, mesure: v.o !== th.o };
+    return { texte: texte, theme: variante[0], mesure: v.o !== th.o };
+  }
+
+  // Texte lu à voix haute : sans balises, et sans l'espace des milliers (« 4059 » et non « 4 059 »).
+  function pourLaVoix(html) {
+    return html.replace(/<[^>]+>/g, '').replace(/(\d) (?=\d{3}(?!\d))/g, '$1').replace(/ /g, ' ');
   }
 
   // Transforme une carte de calcul en carte de problème (même réponse, même formule pour la correction).
@@ -320,11 +418,11 @@
     var e = enonce(carte, hasard, themeIndex);
     carte.probleme = e.texte;
     carte.theme = e.theme;
-    carte.oral = e.texte.replace(/ /g, ' ');
+    carte.oral = pourLaVoix(e.texte);
     return carte;
   }
 
-  var api = { THEMES: THEMES, enonce: enonce, habiller: habiller, termes: termes };
+  var api = { THEMES: THEMES, VARIANTES: VARIANTES, enonce: enonce, habiller: habiller, termes: termes, pourLaVoix: pourLaVoix };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.Problemes = api;
 })(this);
