@@ -2778,8 +2778,13 @@
     if (deEnCours || $('ecran-plateau').hidden) return; // tous les écrans depuis la v6.8
     if (document.body.classList.contains('saisie-clavier')) return; // la carte occupe déjà tout l'écran visible (v6.13)
     if (document.body.classList.contains('question-plein')) return; // v9.0 : la question occupe déjà tout l'écran
-    if (tour.scrollHeight > tour.clientHeight + 1) table.classList.add('tour-monte');
+    if (tour.scrollHeight <= tour.clientHeight + 1) return;
+    // 13/12/2026 (paysage imposé) : sur écran tactile en paysage, le plateau reste à côté de la question tant que possible :
+    // si le contenu tient en le réduisant jusqu'à 60 % (js/ajuste-ecran.js le fait, sauf carte géographique), l'encadré ne s'élargit pas.
+    if (paysageTactile.matches && !tour.querySelector('.carte-geo') && tour.clientHeight / tour.scrollHeight >= 0.6) return;
+    table.classList.add('tour-monte');
   }
+  var paysageTactile = window.matchMedia('(pointer: coarse) and (min-aspect-ratio: 5/4)');
   window.addEventListener('resize', ajusterTour);
   window.addEventListener('resize', degagerDe);
 
@@ -2897,7 +2902,9 @@
   // Dès qu'une question apparaît, elle prend tout l'écran (plus de plateau) ; la correction reste en plein écran,
   // le plateau revient quand le dé se lance (choix de l'utilisateur). L'ordinateur garde le plateau à côté.
   // v10.18 (demande du 18/11/2026) : bonne réponse = le plateau revient tout de suite ; mauvaise = la correction et « J'ai compris » restent en plein écran.
-  var ecranPlein = window.matchMedia('(pointer: coarse), (max-width: 899px)');
+  // 13/12/2026 (paysage imposé, proposition A) : un écran tactile en paysage garde le plateau à côté de la question, comme l'ordinateur ;
+  // seuls les écrans tactiles presque carrés (téléphone 480 × 480) et les fenêtres étroites d'ordinateur passent la question en plein écran.
+  var ecranPlein = window.matchMedia('(pointer: coarse) and (max-aspect-ratio: 5/4), (max-width: 899px) and (pointer: fine)');
   function majPlein() {
     var r = partie.regles, c = partie.carte;
     var question = !!(r && c && !$('ecran-plateau').hidden && !$('carte-piochee').hidden &&

@@ -9,7 +9,10 @@ const base = require('@playwright/test');
 // Script injecté dans chaque page d'un contexte de test.
 // Backlog 768 (12/12/2026) : AVENTURA_TESTS_SANS_MAJ coupe la mise à jour automatique (js/maj-auto.js), qui rechargeait la page
 // pendant les tests en ligne quand le cache de GitHub Pages servait deux versions différentes de js/version.js.
-function drapeauTests() { window.AVENTURA_TESTS_SANS_FENETRE = true; window.AVENTURA_TESTS_SANS_MAJ = true; }
+// 13/12/2026 (paysage imposé, js/paysage.js) : AVENTURA_TESTS_SANS_PLEIN écarte la fenêtre « Joue en grand ! » (écran tactile) ;
+// AVENTURA_TESTS_PORTRAIT laisse jouer un écran tactile tenu debout (pas de « Tourne ton téléphone ») : les anciens tests des formats
+// téléphone et tablette (en hauteur) gardent leur sens. tests/paysage.spec.js remet le message avec AVENTURA_TESTS_TOURNE.
+function drapeauTests() { window.AVENTURA_TESTS_SANS_FENETRE = true; window.AVENTURA_TESTS_SANS_MAJ = true; window.AVENTURA_TESTS_SANS_PLEIN = true; window.AVENTURA_TESTS_PORTRAIT = true; }
 
 // Pour un contexte créé à la main (browser.newContext) : await sansFenetre(ctx).
 async function sansFenetre(ctx) { await ctx.addInitScript(drapeauTests); return ctx; }

@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.57', date: '2026-12-13', changes: [
+    "Téléphones et tablettes : le jeu se joue à l’horizontale. Tenu debout, l’écran affiche seulement « Tourne ton téléphone », dès l’ouverture du jeu.",
+    "En paysage, le plateau est à gauche et remplit sa place, la question est à droite dans le parchemin, comme sur l’ordinateur : le plateau ne disparaît plus pendant la question. Le Menu et le plein écran sont en haut du parchemin.",
+    "À l’ouverture, une fenêtre propose de jouer en plein écran (Android, iPad) ; sur Android, l’écran reste alors à l’horizontale.",
+    "Memory anglais en paysage : coups, niveau et paires à gauche, les cartes à droite. Ordinateur : rien ne change."
+  ] },
   { v: '11.56', date: '2026-12-13', changes: [
     "Maths › Problèmes : les histoires sont plus vivantes. Fini le « Au début… Ensuite… Puis… » à chaque fois : chaque problème s’ouvre de plusieurs façons (« Tout commence avec… », « Premier coup d’œil : tu vois… ») et les événements arrivent avec des phrases qui changent (« Soudain, … », « Regarde ! … », « Enfin, … »).",
     "Les partages et les multiplications ont de nouvelles phrases, et la question est parfois lancée par « À toi de compter : … »."
