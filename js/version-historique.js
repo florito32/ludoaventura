@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.52', date: '2026-12-13', changes: [
+    "Mini-jeu « Mots mêlés » en anglais : la grille grandit avec le niveau. Niveaux 1 à 4 : grille de 5 × 5 avec 3 mots ; niveaux 5 à 8 : 6 × 6 avec 4 mots ; niveaux 9 et 10 : 6 × 8 avec 5 mots.",
+    "Touche l’image d’un mot dans la liste (la voiture, le pain…) : la voix anglaise le prononce, pour t’aider à l’entendre avant de le chercher."
+  ] },
   { v: '11.51', date: '2026-12-12', changes: [
     "Mini-jeux, ligne « Anglais » : nouveau jeu « Mots mêlés ». Retrouve les 5 mots anglais cachés dans une grille de 6 × 8 lettres ; les images (ou les mots français) disent lesquels. Les mots ne vont pas forcément tout droit : ils serpentent de lettre voisine en lettre voisine, dans tous les sens.",
     "Pour tracer un mot : garde le doigt (ou le bouton de la souris) appuyé et glisse de lettre en lettre ; chaque lettre s’allume au passage. Revenir en arrière efface la dernière lettre. 10 niveaux."
