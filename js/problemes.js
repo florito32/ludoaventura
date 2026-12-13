@@ -4,7 +4,7 @@
 // fichier de l'utilisateur « questions/problèmes de math.docx » (58 thèmes).
 // La réponse attendue est exactement le résultat de la formule (mêmes priorités : × et ÷ avant + et −).
 //  - un terme seul (ex. 6 × 4, 18 ÷ 3) : « Devant toi, il y a 6 boîtes. Dans chaque boîte… », « Tu dois partager… » ;
-//  - plusieurs termes (ex. 12 + 3 × 6 − 5) : « Au départ, il y a 12… Ensuite, on achète 3 boîtes de 6… Puis on vend 5… » ;
+//  - plusieurs termes (ex. 12 + 3 × 6 − 5) : « Tout commence avec 12… Soudain, on achète 3 boîtes de 6… Enfin, on vend 5… » (v11.55) ;
 //  - s'il y a un nombre à virgule (division), le problème parle d'une quantité qui se mesure (litres, kilos, mètres…).
 // v11.52 : 2 variantes de titre + introduction par thème, plusieurs gabarits de phrases, nombres en gras (HTML).
 // Module sans interface : utilisable dans la page (window.Problemes) et dans les tests Node.
@@ -345,13 +345,39 @@
   var G_PRODUIT = [
     function (v, a, b) { return 'Devant toi, il y a ' + qte(a, v.c) + '. Dans chaque ' + v.c[0] + ', il y a ' + qte(b, v.o) + '.'; },
     function (v, a, b) { return 'Tu comptes ' + qte(a, v.c) + ', avec ' + qte(b, v.o) + ' par ' + v.c[0] + '.'; },
-    function (v, a, b) { return 'On a rangé ' + qte(a, v.c) + ', à raison de ' + qte(b, v.o) + ' dans chaque ' + v.c[0] + '.'; }
+    function (v, a, b) { return 'On a rangé ' + qte(a, v.c) + ', à raison de ' + qte(b, v.o) + ' dans chaque ' + v.c[0] + '.'; },
+    function (v, a, b) { return 'Ouvre l’œil ! Il y a ' + qte(a, v.c) + ', et chaque ' + v.c[0] + ' contient ' + qte(b, v.o) + '.'; },
+    function (v, a, b) { return 'Regarde bien : ' + qte(a, v.c) + ' sont alignés, avec ' + qte(b, v.o) + ' dans chaque ' + v.c[0] + '.'; }
   ];
   var G_PARTAGE = [
     function (v, a, b) { return 'Tu dois partager ' + qte(a, v.o) + ' à parts égales entre ' + qte(b, v.r) + '.'; },
-    function (v, a, b) { return 'On répartit ' + qte(a, v.o) + ' à parts égales entre ' + qte(b, v.r) + '.'; }
+    function (v, a, b) { return 'On répartit ' + qte(a, v.o) + ' à parts égales entre ' + qte(b, v.r) + '.'; },
+    function (v, a, b) { return 'C’est l’heure du partage : ' + qte(a, v.o) + ' pour ' + qte(b, v.r) + ', tout à parts égales !'; },
+    function (v, a, b) { return 'Personne ne doit être oublié : ' + qte(a, v.o) + ' à partager équitablement entre ' + qte(b, v.r) + '.'; }
   ];
-  var DEBUTS = ['Au départ, ', 'Pour commencer, ', 'Au début, '];
+  // v11.55 (demande du 13/12/2026) : plus d'« Au début… Ensuite… Puis… » à chaque fois. On ouvre la scène de
+  // plusieurs façons, puis chaque événement arrive avec une petite phrase vivante (jamais la même deux fois de suite).
+  var OUVERTURES = [
+    function (q) { return 'Pour commencer, il y a ' + q + '.'; },
+    function (q) { return 'Tout commence avec ' + q + '.'; },
+    function (q) { return 'Premier coup d’œil : tu vois ' + q + '.'; },
+    function (q) { return 'Tu arrives sur place et tu découvres ' + q + '.'; },
+    function (q) { return 'Au point de départ, il y a ' + q + '.'; }
+  ];
+  var OUVERTURES_PARTAGE = ['Pour commencer, on partage ', 'Tout commence ainsi : on partage ', 'Premier défi : on partage '];
+  // Liaisons des événements du milieu et de l'événement final (un point d'exclamation les met en scène).
+  var LIENS_MILIEU = ['Un peu plus tard,', 'Soudain,', 'Ça bouge !', 'Pendant ce temps,', 'Tout à coup,', 'Regarde !', 'Du nouveau !', 'Quelques instants après,'];
+  var LIENS_FIN = ['Enfin,', 'Pour finir,', 'Dernière nouvelle :', 'Et pour terminer,'];
+  // Tire dans une liste sans reprendre un élément déjà sorti (la liste se remplit de nouveau quand elle est vide).
+  function pioche(liste, hasard) {
+    var reste = liste.slice();
+    return function () {
+      if (!reste.length) reste = liste.slice();
+      return reste.splice(Math.floor(hasard() * reste.length), 1)[0];
+    };
+  }
+  // Les liaisons qui finissent par « ! » ou « : » ouvrent une nouvelle phrase : le verbe prend une majuscule.
+  function lier(lien, verbe) { return lien + ' ' + (/[!]$/.test(lien) ? maj(verbe) : verbe); }
 
   // carte = une carte de js/calcul.js ({ nombres, operations, resultat… }). Renvoie l'énoncé (avec les nombres
   // en gras, en HTML), son titre, et la même phrase en texte simple.
@@ -384,12 +410,11 @@
         : tirer([combien + ' y a-t-il en tout ?', combien + ' cela fait-il au total ?'], hasard);
     } else {
       // Plusieurs termes : une réserve qui change (ajouts et retraits, dans l'ordre de la formule).
-      var a = ts[0], debut = tirer(DEBUTS, hasard);
-      if (a.ops.length === 1 && a.ops[0] === 'divise') phrases.push(debut + 'on partage ' + qte(a.nb[0], v.o) + ' ' + enParts(a.nb[1]) + '.');
-      else phrases.push(debut + 'il y a ' + quantite(a, v) + '.');
-      // Mots de liaison selon le nombre d'événements (1 à 4).
-      var liens = [null, ['Ensuite,'], ['Ensuite,', 'Puis'], ['Ensuite,', 'Puis', 'Enfin,'], ['Ensuite,', 'Puis', 'Après cela,', 'Enfin,']][ts.length - 1];
+      var a = ts[0];
+      if (a.ops.length === 1 && a.ops[0] === 'divise') phrases.push(tirer(OUVERTURES_PARTAGE, hasard) + qte(a.nb[0], v.o) + ' ' + enParts(a.nb[1]) + '.');
+      else phrases.push(tirer(OUVERTURES, hasard)(quantite(a, v)));
       var ajoute = false, retire = false;
+      var lienMilieu = pioche(LIENS_MILIEU, hasard), lienFin = pioche(LIENS_FIN, hasard);
       // Les verbes alternent (jamais deux fois le même de suite), en partant d'un verbe tiré au hasard.
       var rangs = { p: Math.floor(hasard() * v.p.length), m: Math.floor(hasard() * v.m.length) };
       for (var j = 1; j < ts.length; j++) {
@@ -398,10 +423,15 @@
         var cle = plus ? 'p' : 'm', verbe = v[cle][rangs[cle]++ % v[cle].length];
         // Un seul ajout d'un nombre simple : « … 7 pains de plus ».
         var fin = plus && !ts[j].ops.length && ts.length === 2 ? ' de plus' : '';
-        phrases.push(liens[j - 1] + ' ' + verbe + ' ' + quantite(ts[j], v) + fin + '.');
+        // Dernier événement d'une suite d'au moins 3 : « Enfin, … » ; sinon une liaison vivante.
+        var lien = (j === ts.length - 1 && ts.length > 2) ? lienFin() : lienMilieu();
+        phrases.push(lier(lien, verbe) + ' ' + quantite(ts[j], v) + fin + '.');
       }
       question = combien + (retire && ts[ts.length - 1].signe === 'moins' && ts.length === 2 ? ' reste-t-il ?'
         : !retire && ajoute ? ' y a-t-il maintenant ?' : ' y a-t-il à la fin ?');
+      // Une accroche pour lancer le joueur (une fois sur deux, sans changer la question).
+      var accroche = tirer(['', '', 'À toi de compter : ', 'Fais bien le compte : ', 'Alors, '], hasard);
+      if (accroche) question = accroche + question.charAt(0).toLowerCase() + question.slice(1);
     }
     phrases.push(question);
     var texte = phrases.map(function (p) { return maj(p); }).join(' ');

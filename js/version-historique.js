@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.56', date: '2026-12-13', changes: [
+    "Maths › Problèmes : les histoires sont plus vivantes. Fini le « Au début… Ensuite… Puis… » à chaque fois : chaque problème s’ouvre de plusieurs façons (« Tout commence avec… », « Premier coup d’œil : tu vois… ») et les événements arrivent avec des phrases qui changent (« Soudain, … », « Regarde ! … », « Enfin, … »).",
+    "Les partages et les multiplications ont de nouvelles phrases, et la question est parfois lancée par « À toi de compter : … »."
+  ] },
   { v: '11.55', date: '2026-12-13', changes: [
     "Mini-jeux d’anglais (Le pendu, Spelling Bee, Mots mêlés…) : l’indice ne donne plus jamais la réponse. Par exemple, « astray » affichait « dans le mauvais chemin (go astray = s’égarer) » ; il affiche maintenant seulement « dans le mauvais chemin »."
   ] },
