@@ -49,6 +49,88 @@
   }
   // n mots tirés au hasard dans un niveau (moins si le niveau n'en a pas assez).
   function tirer(niveau, n, filtre) { return melanger(mots(niveau, filtre)).slice(0, n); }
+  // v11.55 (demande du 13/12/2026, backlog ligne 774) : niveaux « traduction » pour le pendu. Le niveau ne suit plus la banque
+  // (ordre d'apprentissage) mais la difficulté à écrire le mot anglais quand on part du français :
+  //   écart = 1 − ressemblance avec le français (distance d'édition, sans accents ni article : « recite » / « réciter » = 0,14) ;
+  //   rareté = place du mot dans la banque (niveau CECRL 1 à 100, ramené entre 0 et 1) ;
+  //   orthographe = longueur et pièges anglais (gh, ough, kn, wr, w, y, k, lettres doublées…).
+  // note = 0,45 × écart + 0,40 × rareté + 0,15 × orthographe ; les mots sont rangés par note puis coupés en 10 parts égales.
+  // Plafonds : un mot presque identique au français (ressemblance ≥ 0,8) ne dépasse pas le niveau 2, un mot proche (≥ 0,6) le niveau 4.
+  // Réglages par défaut (hypothèses à valider sur la page de test « Pendu : niveaux de traduction »).
+  var TRAD = { poids: [0.45, 0.40, 0.15], plafonds: [[0.8, 2], [0.6, 4]] };
+  var PIEGES = /ough|augh|eigh|tch|dge|gh|ph|wh|wr|kn|mb$|^ps|ea|ee|oo|ie|ei|ay|ey|ow|aw|ew|sch|sc|[kwyqxzj]|(.)\1/g;
+  function sansAccent(t) { return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae'); }
+  // Les formes françaises à comparer : chaque sens réduit à ses lettres, chacun de ses mots de 4 lettres ou plus (« avec opulence »
+  // → « opulence »), et la même forme avec les terminaisons anglaises habituelles (-ement → -ly, -eux → -ous, -ique → -ic, -ité → -ity…).
+  var SUFFIXES = [[/e?ment$/, 'ly'], [/eux$/, 'ous'], [/euse$/, 'ous'], [/ique$/, 'ic'], [/ite$/, 'ity'], [/iser$/, 'ise'], [/eur$/, 'or'], [/er$/, 'e'], [/er$/, ''], [/ie$/, 'y'], [/if$/, 'ive'], [/aire$/, 'ary']];
+  function sensFr(fr) {
+    var l = [];
+    String(fr).replace(/\([^)]*\)/g, ' ').split(/\s*[,;\/]\s*/).forEach(function (x) {
+      x = sansAccent(x.toLowerCase().trim()).replace(/^(le|la|les|un|une|des|du|de|se)\s+/, '').replace(/^(l|s|d)'/, '');
+      var formes = [x.replace(/[^a-z]/g, '')];
+      x.split(/[^a-z]+/).forEach(function (w) { if (w.length >= 4) formes.push(w); });
+      formes.forEach(function (f) {
+        if (!f) return;
+        l.push(f);
+        SUFFIXES.forEach(function (s) { if (s[0].test(f)) l.push(f.replace(s[0], s[1])); });
+      });
+    });
+    return l;
+  }
+  function distance(a, b) { // distance d'édition (Levenshtein)
+    var l = [], i, j, c, p;
+    for (j = 0; j <= b.length; j++) l[j] = j;
+    for (i = 1; i <= a.length; i++) {
+      p = l[0]; l[0] = i;
+      for (j = 1; j <= b.length; j++) { c = l[j]; l[j] = Math.min(l[j] + 1, l[j - 1] + 1, p + (a[i - 1] === b[j - 1] ? 0 : 1)); p = c; }
+    }
+    return l[b.length];
+  }
+  // Ressemblance entre le mot anglais et le plus proche de ses sens français (1 = identique, 0 = rien de commun).
+  function ressemblance(en, fr) {
+    var r = 0; en = en.toLowerCase();
+    sensFr(fr).forEach(function (f) { r = Math.max(r, 1 - distance(en, f) / Math.max(en.length, f.length)); });
+    return r;
+  }
+  function orthographe(en) { return Math.min(1, 0.15 * (en.match(PIEGES) || []).length + 0.4 * Math.max(0, en.length - 3) / 7); }
+  // Range une liste de mots { en, fr (sens complets), niv } en 10 niveaux ; reglages facultatifs (page de test). Ajoute ress, note, nivTrad.
+  function repartirTraduction(liste, reglages) {
+    var r = reglages || TRAD, w = r.poids, n = liste.length;
+    liste.forEach(function (m) {
+      m.ress = ressemblance(m.en, m.frTout || m.fr);
+      m.note = w[0] * (1 - m.ress) + w[1] * (m.niv - 1) / 99 + w[2] * orthographe(m.en);
+    });
+    var triee = liste.slice().sort(function (a, b) { return a.note - b.note || a.niv - b.niv; });
+    triee.forEach(function (m, i) {
+      var niv = 1 + Math.floor(i * 10 / n);
+      r.plafonds.forEach(function (pl) { if (m.ress >= pl[0]) niv = Math.min(niv, pl[1]); });
+      m.nivTrad = niv;
+    });
+    return triee;
+  }
+  // Les mots d'un niveau « traduction » (1 à 10) parmi tous ceux de la banque qui passent le filtre ; cle = nom du cache (un par jeu).
+  var cacheTrad = {};
+  function motsTraduction(niveau, filtre, cle) {
+    var V = racine.AnglaisVocabulaire;
+    if (!V) return [];
+    niveau = Math.min(10, Math.max(1, Math.round(niveau) || 1));
+    cle = cle || 'tous';
+    if (!cacheTrad[cle]) {
+      var vusEn = {}, vusFr = {}, l = [];
+      V.MOTS.forEach(function (m) {
+        var en = m[1], fr = premierSens(m[4]), k = en.toLowerCase(), f = fr.toLowerCase();
+        if (vusEn[k] || vusFr[f]) return;
+        var mot = { en: en, fr: fr, frTout: m[4], niv: m[3], picto: V.PICTOS && V.PICTOS[en] ? 'img/twemoji/' + V.PICTOS[en] + '.svg' : '' };
+        if (filtre && !filtre(mot)) return;
+        vusEn[k] = vusFr[f] = true;
+        l.push(mot);
+      });
+      repartirTraduction(l);
+      cacheTrad[cle] = l;
+    }
+    return cacheTrad[cle].filter(function (m) { return m.nivTrad === niveau; });
+  }
+  function tirerTraduction(niveau, n, filtre, cle) { return melanger(motsTraduction(niveau, filtre, cle)).slice(0, n); }
   // Image du mot, ou son mot français s'il n'a pas de pictogramme.
   function indice(m, classe) {
     return m.picto ? '<img class="' + (classe || 'mja-picto') + '" src="' + m.picto + '" alt="' + esc(m.fr) + '" width="72" height="72" decoding="async">'
@@ -71,5 +153,6 @@
     hote.querySelector('#' + opts.id + '-lancer').addEventListener('click', function () { opts.lancer(niveau); });
   }
 
-  racine.MJAnglais = { mots: mots, tirer: tirer, indice: indice, dire: dire, taire: taire, choixNiveau: choixNiveau, melanger: melanger, esc: esc, premierSens: premierSens, sansReponse: sansReponse, NOMS: NOMS };
+  racine.MJAnglais = { mots: mots, tirer: tirer, indice: indice, dire: dire, taire: taire, choixNiveau: choixNiveau, melanger: melanger, esc: esc, premierSens: premierSens, sansReponse: sansReponse, NOMS: NOMS,
+    motsTraduction: motsTraduction, tirerTraduction: tirerTraduction, repartirTraduction: repartirTraduction, ressemblance: ressemblance, TRAD: TRAD };
 })(typeof window !== 'undefined' ? window : globalThis);

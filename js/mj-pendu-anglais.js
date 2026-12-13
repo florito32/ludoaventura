@@ -1,8 +1,10 @@
 // Mini-jeu « Le pendu » en anglais (v11.47, demande du 12/12/2026, backlog ligne 763).
 // Réglages choisis par l'utilisateur sur la page de test (12/12/2026) : indice = image (le mot français quand le mot n'a pas de
 // pictogramme), erreurs = une montgolfière tenue par 6 ballons (un ballon s'envole à chaque mauvaise lettre), clavier ABC.
-// 10 niveaux (mots de la banque, js/mj-anglais.js) ; une partie = 5 mots de 3 à 10 lettres (hypothèse à valider).
+// 10 niveaux (de traduction depuis v11.55, voir plus bas) ; une partie = 5 mots de 3 à 10 lettres (hypothèse à valider).
 // v11.52 : petite icône 🔊 près de l'indice, un clic dit le mot (demande du 13/12/2026).
+// v11.55 (demande du 13/12/2026) : niveaux de traduction (A().tirerTraduction) : un mot proche du français reste aux premiers
+// niveaux ; les niveaux hauts = mots très différents du français, rares et pièges d'orthographe (« recite » n'est plus au niveau 9).
 // Le clavier de l'ordinateur marche aussi (touches A à Z). Fin : nombre de mots trouvés ; le mode Mini-jeux donne ses 10 étoiles.
 // Le mode Mini-jeux lance ce module : window.MJPenduAnglais.monter(hote, { profil, fini(gagne, ligneHtml) }) → { detruire() }.
 (function (racine) {
@@ -34,7 +36,7 @@
     }
     function demarrer(n) {
       dernier = n;
-      var l = A().tirer(n, MOTS, bonMot);
+      var l = A().tirerTraduction(n, MOTS, bonMot, 'pendu');
       p = { niveau: n, mots: l, k: 0, trouves: 0, verrou: false };
       courant = p;
       mot();
