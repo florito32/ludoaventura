@@ -6,7 +6,9 @@ const BASE_URL = process.env.BASE_URL || 'http://127.0.0.1:4173/';
 
 module.exports = defineConfig({
   testDir: './tests',
-  retries: process.env.CI ? 1 : 0,
+  // Test en ligne (BASE_URL) : 1 seul worker et 2 reprises, pour ne pas faire répondre GitHub Pages par sa page d'erreur (backlog 768).
+  workers: process.env.BASE_URL ? 1 : undefined,
+  retries: process.env.BASE_URL ? 2 : (process.env.CI ? 1 : 0),
   reporter: process.env.CI ? 'github' : 'list',
   // v10.91 : au premier lancement, le didacticiel démarre seul et parle pendant la préparation. Pour tous les tests, Ludo s'est
   // déjà présenté (localStorage « ludo-vu ») ; tests/ludo.spec.js choisit l'inverse (storageState vide) pour tester ce premier lancement.
