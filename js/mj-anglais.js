@@ -14,6 +14,17 @@
   function melanger(l) { var a = l.slice(), j, t; for (var i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   // Le premier sens seulement (« la chauve-souris, la batte » → « la chauve-souris »).
   function premierSens(fr) { return String(fr).split(/\s*[,;]\s*/)[0]; }
+  // Indice sans la réponse (v11.55, demande du 13/12/2026) : la traduction contient parfois un exemple en anglais
+  // (« dans le mauvais chemin (go astray = s'égarer) ») qui donnerait le mot à deviner. On retire les parenthèses qui
+  // contiennent le mot ou un « = » ; s'il reste le mot dans l'indice (mots de grammaire : to, will, shall…), on renvoie ''.
+  function sansReponse(fr, en) {
+    var mot = new RegExp('(^|[^a-zà-ÿ])' + String(en).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-zà-ÿ]|$)', 'i');
+    var t = String(fr).replace(/\s*\([^)]*\)/g, function (g) { return (g.indexOf('=') >= 0 || mot.test(g)) ? '' : g; }).trim();
+    if (mot.test(t) && t.indexOf(' : ') > 0) t = t.slice(0, t.indexOf(' : ')).trim();
+    // Mot identique en français (orange, zoo…) : légitime. Mais si la traduction contenait un exemple anglais (« = » ou « : ») et que le mot y reste, on l'écarte.
+    if (!t || (/[=:]/.test(fr) && mot.test(t))) return '';
+    return t;
+  }
 
   // Les mots d'un niveau (1 à 10), sans doublon anglais ni français. filtre(m) facultatif (ex. : lettres seulement, longueur).
   // Mot : { en, fr, niv, picto } ; picto = chemin de l'image Twemoji, ou '' si le mot n'en a pas.
@@ -26,7 +37,8 @@
       var min = 10 * (niveau - 1) + 1, max = 10 * niveau, vusEn = {}, vusFr = {}, l = [];
       V.MOTS.forEach(function (m) {
         if (m[3] < min || m[3] > max) return;
-        var en = m[1], fr = premierSens(m[4]), k = en.toLowerCase();
+        var en = m[1], fr = premierSens(sansReponse(m[4], en)), k = en.toLowerCase();
+        if (!fr) return; // indice impossible sans donner la réponse : mot laissé de côté
         if (vusEn[k] || vusFr[fr.toLowerCase()]) return;
         vusEn[k] = vusFr[fr.toLowerCase()] = true;
         l.push({ en: en, fr: fr, niv: m[3], picto: V.PICTOS && V.PICTOS[en] ? 'img/twemoji/' + V.PICTOS[en] + '.svg' : '' });
@@ -59,5 +71,5 @@
     hote.querySelector('#' + opts.id + '-lancer').addEventListener('click', function () { opts.lancer(niveau); });
   }
 
-  racine.MJAnglais = { mots: mots, tirer: tirer, indice: indice, dire: dire, taire: taire, choixNiveau: choixNiveau, melanger: melanger, esc: esc, premierSens: premierSens, NOMS: NOMS };
+  racine.MJAnglais = { mots: mots, tirer: tirer, indice: indice, dire: dire, taire: taire, choixNiveau: choixNiveau, melanger: melanger, esc: esc, premierSens: premierSens, sansReponse: sansReponse, NOMS: NOMS };
 })(typeof window !== 'undefined' ? window : globalThis);

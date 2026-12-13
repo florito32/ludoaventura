@@ -82,3 +82,32 @@ test('Le pendu : l\'icône 🔊 dit le mot sans jouer de lettre', async ({ page 
   await expect(page.locator('.mjp-ballons')).toHaveAttribute('aria-label', '6 ballons sur 6');
   expect(await debord(page)).toEqual([]);
 });
+
+// v11.55 (demande du 13/12/2026) : l'indice ne doit jamais donner la réponse. « astray » affichait « dans le mauvais chemin (go astray = s'égarer) ».
+test('Le pendu : l\'indice ne contient pas d\'exemple anglais avec la réponse (« go astray = … »)', async ({ page }) => {
+  await lancer(page, 9);
+  const r = await page.evaluate(() => {
+    const A = window.MJAnglais, tous = [];
+    for (let n = 1; n <= 10; n++) A.mots(n).forEach((m) => tous.push(m));
+    const astray = tous.find((m) => m.en === 'astray');
+    return {
+      nb: tous.length,
+      avecEgal: tous.filter((m) => /=/.test(m.fr)).map((m) => m.en + ' | ' + m.fr),
+      astray: astray ? astray.fr : null,
+      cas: [['astray', "dans le mauvais chemin (go astray = s'égarer)"], ['else', "d'autre (else)"], ['orange', "l'orange"], ['will', '(futur) will : je viendrai = I will come']]
+        .map(([en, fr]) => A.sansReponse(fr, en)),
+    };
+  });
+  expect(r.nb).toBeGreaterThan(8000);
+  expect(r.avecEgal).toEqual([]);
+  expect(r.astray).toBe('dans le mauvais chemin');
+  expect(r.cas).toEqual(['dans le mauvais chemin', "d'autre", "l'orange", '']); // mot de grammaire sans indice possible : écarté du jeu
+  // À l'écran, l'indice du mot en cours n'a jamais de « = ».
+  for (let k = 1; k <= 5; k++) {
+    await expect(page.locator('.mjp-num')).toHaveText('Mot ' + k + ' / 5');
+    expect(await page.locator('.mjp-indice').innerText()).not.toContain('=');
+    const m = await mot(page);
+    for (const l of new Set(m)) await page.keyboard.press(l);
+    await page.locator('.mjp-suite').click();
+  }
+});

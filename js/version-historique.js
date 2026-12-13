@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.55', date: '2026-12-13', changes: [
+    "Mini-jeux d’anglais (Le pendu, Spelling Bee, Mots mêlés…) : l’indice ne donne plus jamais la réponse. Par exemple, « astray » affichait « dans le mauvais chemin (go astray = s’égarer) » ; il affiche maintenant seulement « dans le mauvais chemin »."
+  ] },
   { v: '11.54', date: '2026-12-13', changes: [
     "Mini-jeux, « Le pendu » en anglais : une petite icône 🔊 près de l’image. Touche-la pour entendre le mot en anglais, autant de fois que tu veux (sans perdre de ballon)."
   ] },
