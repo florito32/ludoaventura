@@ -21,6 +21,8 @@ test('aucun fichier du jeu ne teste navigator.webdriver', () => {
 
 test('un navigateur automatisé sans le drapeau des tests voit la fenêtre de connexion @smoke', async ({ page }) => {
   await page.route(SERVICE + '/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
+  // 13/12/2026 : formats téléphone et tablette en hauteur : sans ce drapeau, seul « Tourne ton téléphone » se verrait (js/paysage.js).
+  await page.addInitScript(() => { window.AVENTURA_TESTS_PORTRAIT = true; });
   await page.goto('./');
   expect(await page.evaluate(() => navigator.webdriver)).toBe(true); // c'est bien un robot
   await expect(page.locator('#fenetre-compte')).toBeVisible();
@@ -29,7 +31,7 @@ test('un navigateur automatisé sans le drapeau des tests voit la fenêtre de co
 
 test('avec le drapeau injecté par les tests, la fenêtre reste fermée', async ({ page }) => {
   await page.route(SERVICE + '/**', (route) => route.fulfill({ status: 200, contentType: 'application/json', body: '[]' }));
-  await page.addInitScript(() => { window.AVENTURA_TESTS_SANS_FENETRE = true; });
+  await page.addInitScript(() => { window.AVENTURA_TESTS_SANS_FENETRE = true; window.AVENTURA_TESTS_PORTRAIT = true; });
   await page.goto('./');
   await expect(page.locator('#btn-commencer')).toBeVisible();
   await expect(page.locator('#fenetre-compte')).toBeHidden();
