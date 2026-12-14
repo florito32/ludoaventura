@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.71', date: '2026-12-14', changes: [
+    "Réparation : la mise en ligne précédente avait fait disparaître par erreur plusieurs améliorations du jour (pancartes de l’accueil plus grandes, « 100 » et « 1000+ » dans les réglages de maths, cartes de profils plus compactes, « Relier » en glissant, Français en colonne, jeu des multiplications à l’image non déformée). Tout est rétabli ; « Choisis ton aventure » en deux colonnes est conservé."
+  ] },
   { v: '11.70', date: '2026-12-14', changes: [
     "Préparer la partie, étape « Choisis ton aventure » : nouvelle présentation en deux colonnes. À gauche, la liste des aventures (petite image, nom, difficulté) : on la fait défiler pour voir les autres. À droite, l’aventure choisie : grande illustration, histoire en résumé, objectif de l’équipe et le bouton « Lancer la partie ».",
     "Nouveau bouton « Écouter l’histoire » : une voix lit le nom de l’aventure, son histoire et son objectif. Elle s’arrête quand tu choisis une autre aventure ou quand tu quittes l’écran. Le bouton n’apparaît que pour les aventures qui ont déjà leur histoire.",
