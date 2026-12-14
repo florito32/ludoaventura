@@ -194,6 +194,9 @@
   // ---------- Préparation ----------
   var DIFF = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
 
+  // v11.61 (demande du 14/12/2026) : liste verticale à gauche (miniature, nom, difficulté) ; le résumé est à droite (majDetail).
+  var lectureAventure = false; // vrai si « Écouter l'histoire » a lancé la voix (pour la couper au bon moment, sans toucher à celle de Ludo)
+  function arreterLectureAventure() { if (lectureAventure) { lectureAventure = false; window.Voix.taire(); } }
   function construireAventures() {
     var box = $('liste-aventures');
     A.LISTE.forEach(function (av, i) {
@@ -202,11 +205,31 @@
       label.innerHTML =
         '<input type="radio" name="aventure" value="' + av.id + '"' + (i === 0 ? ' checked' : '') + '>' +
         '<img src="' + av.image + '" alt="" width="233" height="274" loading="lazy">' +
-        '<span class="aventure-nom">' + av.nom + '</span>' +
-        '<span class="aventure-diff diff-' + av.difficulte + '">' + DIFF[av.difficulte] + '</span>';
+        '<span class="aventure-texte">' +
+          '<span class="aventure-nom">' + av.nom + '</span>' +
+          '<span class="aventure-diff diff-' + av.difficulte + '">' + DIFF[av.difficulte] + '</span>' +
+        '</span>';
       box.appendChild(label);
     });
-    $('form-preparation').addEventListener('change', function () { majDetail(); majAventuriers(); });
+    $('form-preparation').addEventListener('change', function (e) {
+      if (e.target && e.target.name === 'aventure') arreterLectureAventure(); // une autre aventure : on coupe la voix
+      majDetail(); majAventuriers();
+    });
+    // « Écouter l'histoire » : la voix lit le nom, l'histoire et l'objectif ; un deuxième toucher l'arrête.
+    var ecouter = $('btn-ecouter-aventure');
+    if (!window.Voix.disponible()) {
+      ecouter.disabled = true;
+      ecouter.title = 'La lecture à voix haute n’est pas disponible sur cet appareil';
+    }
+    ecouter.addEventListener('click', function () {
+      if (lectureAventure && window.speechSynthesis && window.speechSynthesis.speaking) { arreterLectureAventure(); return; }
+      var av = partie.aventure, hist = A.histoire(av, partie.nbJoueurs);
+      if (!hist) return;
+      lectureAventure = true;
+      window.Voix.lire(av.nom + '. ' + hist + ' Objectif de l’équipe : ' + libelleObjectif(av, partie.nbJoueurs) + '.');
+    });
+    // Quitter l'étape (retour, lancement de la partie, autre écran) : la voix de l'aventure s'arrête.
+    document.addEventListener('aventura-ecran', arreterLectureAventure);
     majDetail();
   }
 
@@ -529,7 +552,7 @@
       choix($('signes'), 'checkbox', 'signe', sg.id, '<b aria-hidden="true">' + sg.symbole + '</b>', sg.nom);
     });
     K.NOMBRES.forEach(function (n) { choix($('nombres'), 'checkbox', 'nombre', n, String(n), 'Nombre ' + n); });
-    K.DIZAINES.forEach(function (n) { choix($('dizaines'), 'checkbox', 'dizaine', n, String(n), n >= 100 ? 'Le nombre 100 seul' : 'Dizaine ' + n + ' : nombres de ' + n + ' à ' + (n + 9)); });
+    K.DIZAINES.forEach(function (n) { choix($('dizaines'), 'checkbox', 'dizaine', n, String(n), 'Dizaine ' + n + ' : nombres de ' + n + ' à ' + (n + 9)); });
     K.CENTAINES.forEach(function (n) { choix($('centaines'), 'checkbox', 'centaine', n, String(n), 'Centaine ' + n + ' : nombres de ' + n + ' à ' + (n + 99)); });
     // Expert (v6.14) : un seul bouton « 1000+ », les nombres de 1000 à 9999.
     choix($('milliers'), 'checkbox', 'millier', 1000, '1000+', 'Mille et plus : nombres de 1000 à 9999');
@@ -974,6 +997,7 @@
     // « Modifier les choix » (menu, v6.22) : depuis le premier écran on retourne à la partie, et le dernier bouton la reprend.
     $('prepa-retour-texte').textContent = n === 1 && partie.modif ? 'Partie' : 'Retour';
     $('btn-lancer').textContent = partie.modif ? 'Reprendre la partie' : 'Lancer la partie';
+    if (n !== 3) arreterLectureAventure(); // v11.61 : la voix de l'histoire s'arrête quand on quitte l'étape des aventures
     var f = document.querySelector('#form-preparation .etape[data-etape="' + n + '"]');
     if (!$('ecran-preparation').hidden) f.focus({ preventScroll: true });
     sauver();
@@ -1075,7 +1099,7 @@
     var nvm = partie.maths[a].niveau;
     // v6.14 : le niveau décide des groupes de nombres et des nombres de signes proposés.
     var permis = K.groupes(nvm).map(function (g) { return g.id; });
-    ['nombres', 'dizaines', 'centaines', 'milliers'].forEach(function (g) { if (g === 'milliers') $(g).hidden = permis.indexOf(g) < 0; /* v11.64 : « 1000+ » est au bout de la rangée des centaines */ else $(g).closest('.reglage').hidden = permis.indexOf(g) < 0; });
+    ['nombres', 'dizaines', 'centaines', 'milliers'].forEach(function (g) { $(g).closest('.reglage').hidden = permis.indexOf(g) < 0; });
     $('reglages-maths').dataset.niveau = nvm;
     $('nombres-titre').innerHTML = nvm === 'facile' ? 'Tables' : 'Unités';
     var maxS = K.niveau(nvm).signes;
@@ -1602,7 +1626,8 @@
     partie.aventure = A.trouver(document.querySelector('input[name="aventure"]:checked').value);
   }
 
-  // Résumé de l'aventure choisie : histoire et objectif pour le nombre de joueurs choisi.
+  // Résumé de l'aventure choisie : illustration, histoire et objectif pour le nombre de joueurs choisi.
+  // v11.61 : panneau de droite ; « Écouter l'histoire » n'apparaît que si l'aventure a son histoire (5 aventures sont encore « à venir »).
   function majDetail() {
     lireChoix();
     var av = partie.aventure, hist = A.histoire(av, partie.nbJoueurs);
@@ -1610,10 +1635,14 @@
     // v10.5 : tutoiement seul, « vous » de l'équipe à plusieurs (choix de l'utilisateur du 17/11/2026).
     $('titre-choix-aventure').textContent = partie.nbJoueurs === 1 ? 'Choisis ton aventure' : 'Choisissez votre aventure';
     $('aventure-detail').innerHTML =
-      '<h3>' + av.nom + '</h3>' +
-      (hist ? '<p class="aventure-histoire">' + hist + '</p>' : '<p class="a-venir">Histoire à venir.</p>') +
-      '<p class="detail-objectif">Objectif de l’équipe (' + partie.nbJoueurs + ' joueur' + (partie.nbJoueurs > 1 ? 's' : '') + ') : <strong>' +
-      libelleObjectif(av, partie.nbJoueurs) + '</strong></p>';
+      '<img class="detail-image" src="' + av.image + '" alt="" width="233" height="274">' +
+      '<div class="detail-texte">' +
+        '<h3>' + av.nom + ' <span class="aventure-diff diff-' + av.difficulte + '">' + DIFF[av.difficulte] + '</span></h3>' +
+        (hist ? '<p class="aventure-histoire">' + hist + '</p>' : '<p class="a-venir">Histoire à venir.</p>') +
+        '<p class="detail-objectif">Objectif de l’équipe (' + partie.nbJoueurs + ' joueur' + (partie.nbJoueurs > 1 ? 's' : '') + ') : <strong>' +
+        libelleObjectif(av, partie.nbJoueurs) + '</strong></p>' +
+      '</div>';
+    $('btn-ecouter-aventure').hidden = !hist;
     sauver();
   }
 

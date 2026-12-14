@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.70', date: '2026-12-14', changes: [
+    "Préparer la partie, étape « Choisis ton aventure » : nouvelle présentation en deux colonnes. À gauche, la liste des aventures (petite image, nom, difficulté) : on la fait défiler pour voir les autres. À droite, l’aventure choisie : grande illustration, histoire en résumé, objectif de l’équipe et le bouton « Lancer la partie ».",
+    "Nouveau bouton « Écouter l’histoire » : une voix lit le nom de l’aventure, son histoire et son objectif. Elle s’arrête quand tu choisis une autre aventure ou quand tu quittes l’écran. Le bouton n’apparaît que pour les aventures qui ont déjà leur histoire.",
+    "Tout tient à l’écran sur téléphone en paysage, tablette et ordinateur, sans défilement de la page."
+  ] },
   { v: '11.69', date: '2026-12-14', changes: [
     "Tous les « Relier » (Histoire, Géographie, Anglais, Grammaire, Phonèmes, Baby jeux) se jouent en glissant le doigt : on pose le doigt sur le point d’une case, on glisse jusqu’au point de la case en face et on lève. Un trait relie les deux ; toucher l’une puis l’autre marche toujours.",
     "Les réponses sont alignées en face de leur case, sur les mêmes rangées.",
