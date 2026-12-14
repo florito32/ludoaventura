@@ -2476,12 +2476,23 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* ---------- Mon compte › Mes joueurs (v10.26, demande du 23/11/2026, backlog lignes 438 à 449) ----------
    Proposition A : une colonne de cartes, jauges en barre coupée en 10 (un trait tous les 10 points). */
-.joueurs-section { max-width: 560px; width: 100%; margin: 0 auto; display: grid; gap: 10px; }
-.joueurs-entete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.joueurs-section { max-width: 880px; width: 100%; margin: 0 auto; display: grid; gap: 10px; } /* v11.62 : 560 → 880 px, la carte tient sur une ligne */
+.joueurs-entete { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; }
 .joueurs-entete h3 { margin: 0; font-size: 1.15rem; color: #fff; }
 .joueurs-entete .petit { margin: 0; color: #e9f3e6; font-size: .92rem; }
 .joueurs-liste { display: grid; gap: 10px; }
 .joueur-carte { display: grid; gap: 10px; min-width: 0; }
+/* v11.62 (demande du 14/12/2026, backlog 789) : la carte d'un profil prend moins de place.
+   Étroite (téléphone debout, fenêtre étroite) : 2 lignes au lieu de 4 : visage + nom + niveau, puis coffre + Statistiques + poubelle côte à côte.
+   Large (≥ 700 px : ordinateur, tablette et téléphone en paysage) : tout sur une seule ligne. Statistiques déroulées : toujours sous la ligne. */
+.joueur-carte:not(.joueur-edition) { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.joueur-carte:not(.joueur-edition) > .joueur-tete { flex: 1 1 100%; }
+.joueur-carte:not(.joueur-edition) > .joueur-coffres { flex: 1 1 0; min-width: 0; }
+.joueur-carte:not(.joueur-edition) > .joueur-pied { flex: 0 0 auto; gap: 12px; }
+.joueur-carte:not(.joueur-edition) > .joueur-tete + .joueur-pied { flex: 1 1 100%; justify-content: space-between; } /* sans coffre à ouvrir : Statistiques à gauche, poubelle à droite */
+.joueur-carte:not(.joueur-edition) > .joueur-stats { flex: 1 1 100%; }
+.joueur-edition { max-width: 560px; width: 100%; margin-inline: auto; }
+#ecran-compte.page[data-vue="compte"] { max-width: 920px; }
 .joueur-tete { display: flex; align-items: center; gap: 10px; }
 .joueur-avatar { width: 56px; height: 56px; border-radius: 50%; border: var(--contour) solid var(--encre); background: #fff; object-fit: cover; object-position: top; flex: none; }
 .joueur-qui { flex: 1; min-width: 0; }
@@ -2506,7 +2517,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .perso-bouton { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; min-height: 44px; border: var(--contour) solid var(--parchemin-bord); border-radius: 12px; background: #fff; color: var(--encre); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 .perso-bouton img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
 .perso-bouton[aria-pressed="true"] { border-color: var(--encre); background: var(--encre); color: #fff; }
-.joueur-ajout { border: var(--contour) dashed var(--parchemin-bord); border-radius: 16px; background: rgba(246, 238, 219, .9); color: var(--encre-douce); font: inherit; font-weight: 800; min-height: 64px; padding: 12px; cursor: pointer; }
+.joueur-ajout { border: var(--contour) dashed var(--parchemin-bord); border-radius: 16px; background: rgba(246, 238, 219, .9); color: var(--encre-douce); font: inherit; font-weight: 800; min-height: 52px; padding: 8px 12px; cursor: pointer; }
 .joueur-ajout:hover { background: var(--parchemin); }
 @media (max-width: 380px) { .jm { grid-template-columns: 4.6rem minmax(0, 1fr) 5.6rem; } }
 
@@ -2722,6 +2733,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .aide-etoiles:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
 .joueur-coffres { margin: 0; }
 .joueur-coffres .btn { width: 100%; min-height: 48px; padding: 8px 14px; }
+@container (min-width: 700px) {
+  .joueur-carte:not(.joueur-edition) > .joueur-tete { flex: 1 1 0; }
+  .joueur-carte:not(.joueur-edition) > .joueur-coffres { flex: 0 0 15rem; }
+  .joueur-carte:not(.joueur-edition) > .joueur-tete + .joueur-pied { flex: 0 0 auto; justify-content: flex-start; }
+}
 .joueurs-annonce { margin: 0; color: #fff; font-weight: 700; }
 .joueur-retour { justify-self: start; background: none; border: 0; color: var(--encre); font: inherit; font-weight: 800; min-height: 44px; padding: 0; cursor: pointer; text-decoration: underline; }
 

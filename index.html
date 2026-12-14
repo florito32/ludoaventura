@@ -253,7 +253,7 @@
   <section class="ecran page" id="ecran-compte" aria-labelledby="titre-compte" hidden>
     <header class="barre">
       <button type="button" class="btn-retour" data-retour-accueil><span aria-hidden="true">←</span> Accueil</button>
-      <h2 id="titre-compte">Mon compte</h2>
+      <h2 id="titre-compte">Profils Joueurs</h2>
       <span class="barre-vide" aria-hidden="true"></span>
     </header>
     <div class="page-corps" id="compte-corps">
@@ -274,7 +274,8 @@
       <!-- v10.26 (demande du 23/11/2026, backlog lignes 438 à 449) : un compte fait jouer plusieurs joueurs (js/joueurs.js,
            js/joueurs-ecran.js). Visible connecté ou en invité ; les joueurs sont sauvegardés avec la progression du compte. -->
       <section class="joueurs-section" id="compte-joueurs" aria-labelledby="joueurs-titre">
-        <div class="joueurs-entete"><h3 id="joueurs-titre" tabindex="-1">Profil et joueurs</h3><span class="petit" id="joueurs-compte"></span></div>
+        <!-- v11.62 : le titre « Profils Joueurs » est en haut de la page ; ce sous-titre ne sert plus qu'aux lecteurs d'écran (gain d'une ligne). -->
+        <div class="joueurs-entete"><h3 id="joueurs-titre" class="visually-hidden" tabindex="-1">Les joueurs du compte</h3><span class="petit" id="joueurs-compte"></span></div>
         <p class="joueurs-annonce visually-hidden" id="joueurs-annonce" role="status" aria-live="polite"></p>
         <div class="joueurs-liste" id="joueurs-liste"></div>
       </section>
@@ -516,7 +517,7 @@
        défis et méga coffre sur une seule page, ouverte par le bouton coffre de la carte du joueur), Défi du jour. -->
   <section class="ecran page" id="ecran-coffres" aria-labelledby="titre-coffres" hidden>
     <header class="barre">
-      <button type="button" class="btn-retour" data-retour-compte><span aria-hidden="true">←</span> Mon compte</button>
+      <button type="button" class="btn-retour" data-retour-compte><span aria-hidden="true">←</span> Profils Joueurs</button>
       <h2 id="titre-coffres">Mes coffres</h2>
       <span class="barre-vide" aria-hidden="true"></span>
     </header>

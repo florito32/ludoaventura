@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.62', date: '2026-12-14', changes: [
+    "L’écran des profils s’appelle maintenant « Profils Joueurs » (le bouton « Mon compte » de l’accueil ne change pas).",
+    "La carte d’un joueur prend beaucoup moins de place : visage, nom, niveau, coffre, Statistiques et poubelle tiennent sur une seule ligne quand l’écran est large (téléphone en paysage, tablette, ordinateur), sur deux lignes quand il est étroit (avant : quatre). Le titre en double « Profil et joueurs » est retiré et la page est plus large."
+  ] },
   { v: '11.61', date: '2026-12-14', changes: [
     "Accueil : les trois pancartes (Commencer l’aventure, Défi du jour, Mini-jeux) sont décalées sur la droite de l’écran et plus grandes, pour qu’on voie bien Ludo et l’arche."
   ] },
