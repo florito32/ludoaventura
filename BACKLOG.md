@@ -410,5 +410,5 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 790 | Idem : question « relier » = relier en glissant le doigt entre des points (comme l'ancien exercice du même type), réponses alignées | à faire | — |
 | 791 | Idem : lettres proposées sur 2 lignes = autant de lettres par ligne, ou toutes sur une seule ligne ; jamais une lettre isolée sur la 2e ligne | à faire | — |
 | 792 | Idem : choix de Français en colonne plutôt qu'en ligne | fait à valider (v11.63) | ✅ tests passés (tests/francais-colonne.spec.js, 5 formats) |
-| 793 | Idem : proposer « 100 » et « 1000+ » aussi en fin de ligne, pour harmoniser | à faire — à préciser (quelle ligne ?) | — |
+| 793 | Réglages maths : « 100 » en fin de Dizaines, « 1000+ » en fin de Centaines ; ligne Milliers supprimée | fait à valider (v11.64) | ✅ tests passés (tests/maths-100-1000.spec.js) |
 | 794 | Idem : aventure des multiplications : jouer comme sur console, image non déformée (le soleil est ovale) | à faire | — |

@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.64', date: '2026-12-14', changes: [
+    "Réglages de Mathématiques : « 100 » termine la rangée des Dizaines et « 1000+ » (niveau Expert) termine celle des Centaines. La rangée « Milliers » à part disparaît.",
+  ] },
   { v: '11.63', date: '2026-12-14', changes: [
     "Préparer la partie : les trois choix de Français (Orthographe, Conjugaison, Grammaire) sont maintenant l’un sous l’autre, plus en ligne. Les images sont un peu réduites pour que tout tienne sans faire défiler.",
   ] },

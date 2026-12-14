@@ -133,12 +133,12 @@ test('le niveau montre les groupes de nombres et les nombres de signes possibles
   await expect(page.locator('#dizaines')).toBeVisible();
   await expect(page.locator('#dizaines-titre')).toHaveText('Dizaines'); // v8.5 : plus de commentaire entre parenthèses
   await expect(page.locator('#centaines')).toBeHidden();
-  await expect(page.locator('#milliers')).toBeHidden();
+  await expect(page.locator('#milliers input')).toBeHidden(); // v11.64 : « 1000+ » n'existe qu'au niveau Expert
   // Il faut un signe et au moins un nombre (plus de minimum de 4).
   await page.locator('#signes input[value="fois"]').check();
   await valider(page);
   await expect(page.locator('#packs-alerte')).toHaveText('Léa (Joueur 1) doit choisir au moins un nombre.');
-  for (const [g, nb] of [['nombres', 10], ['dizaines', 9]]) {
+  for (const [g, nb] of [['nombres', 10], ['dizaines', 10]]) {
     const nom = { nombres: 'unités', dizaines: 'dizaines' }[g];
     await page.getByRole('button', { name: 'Tout sélectionner : ' + nom }).click();
     await expect(page.locator('#' + g + ' input:checked')).toHaveCount(nb);

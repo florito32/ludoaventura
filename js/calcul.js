@@ -27,12 +27,13 @@
   var NOMBRES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   // Groupes de nombres (v6.12 puis v6.14) : choisir 30 = les nombres de 30 à 39 ; 300 = 300 à 399 ;
   // « 1000+ » = 1000 à 9999 (hypothèse : 4 chiffres au plus). « des » = premier niveau qui propose le groupe.
-  var DIZAINES = [10, 20, 30, 40, 50, 60, 70, 80, 90];
+  // v11.64 (demande du 14/12/2026) : « 100 » seul ferme la rangée des dizaines (tranche [100, 100]), « 1000+ » ferme celle des centaines.
+  var DIZAINES = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100];
   var CENTAINES = [100, 200, 300, 400, 500, 600, 700, 800, 900];
   var MILLIERS = [1000];
   var GROUPES = [
     { id: 'nombres', nom: 'Unités', valeurs: NOMBRES, des: 0, tranche: function (n) { return [n, n]; } },
-    { id: 'dizaines', nom: 'Dizaines', valeurs: DIZAINES, des: 1, tranche: function (n) { return [n, n + 9]; } },
+    { id: 'dizaines', nom: 'Dizaines', valeurs: DIZAINES, des: 1, tranche: function (n) { return n >= 100 ? [n, n] : [n, n + 9]; } },
     { id: 'centaines', nom: 'Centaines', valeurs: CENTAINES, des: 2, tranche: function (n) { return [n, n + 99]; } },
     { id: 'milliers', nom: 'Milliers', valeurs: MILLIERS, des: 3, tranche: function () { return [1000, 9999]; } }
   ];

@@ -379,9 +379,11 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
    Difficile : + centaines ; Expert : + « 1000+ »), d'où un nombre de lignes et de titres différent. */
 #reglages-maths[data-niveau="facile"] { --rangs: 3; --titres: 4.5rem; }
 #reglages-maths[data-niveau="moyen"] { --rangs: 5; --titres: 7rem; }
-#reglages-maths[data-niveau="expert"] { --rangs: 8; --titres: 12.5rem; }
-#reglages-maths #milliers { display: flex; justify-content: center; }
-#reglages-maths #milliers .pack { width: min(40%, 220px); }
+#reglages-maths[data-niveau="expert"] { --rangs: 8; --titres: 11rem; }
+/* v11.64 : « 1000+ » (#milliers) prolonge la rangée des centaines ; les deux conteneurs se fondent dans la même grille. */
+.packs-contenu { display: contents; }
+.packs-contenu[hidden] { display: none; }
+#reglages-maths .packs-fusion .pack span { white-space: nowrap; }
 .pack[hidden] { display: none; }
 #reglages-maths .packs { gap: clamp(4px, 1cqh, 10px) clamp(5px, 1.4cqi, 12px); }
 #signes { grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; }
@@ -409,8 +411,7 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
   #reglages-maths { --rangs: 4; --titres: 6.4rem; --h: clamp(26px, calc((100cqh - var(--titres)) / var(--rangs) - 1cqh), 70px); gap: 3px; }
   #reglages-maths[data-niveau="facile"] { --rangs: 2; --titres: 3.4rem; }
   #reglages-maths[data-niveau="moyen"] { --rangs: 3; --titres: 5rem; }
-  #reglages-maths[data-niveau="expert"] { --rangs: 5; --titres: 8rem; }
-  #milliers-titre { display: none; } /* « 1000+ » se suffit à lui-même : une ligne de gagnée */
+  #reglages-maths[data-niveau="expert"] { --rangs: 5; --titres: 7.5rem; }
   #reglages-maths .nombres { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .reglages-joueur #reglages-maths .nombres .pack span { font-size: clamp(.8rem, min(calc(var(--h) * .42), 3.2cqi), 1.6rem); }
   #reglages-maths .reglage-tete { margin-bottom: 2px; }

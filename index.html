@@ -677,12 +677,11 @@
                 <p class="reglage-titre" id="centaines-titre">Centaines</p>
                 <button type="button" class="btn-tout" data-groupe="centaines"></button>
               </div>
-              <div class="packs nombres" id="centaines" role="group" aria-labelledby="centaines-titre"></div>
-            </div>
-            <!-- Expert seulement (v6.14) : « 1000+ » = les nombres de 1000 à 9999. -->
-            <div class="reglage">
-              <p class="reglage-titre" id="milliers-titre">Milliers</p>
-              <div class="packs nombres" id="milliers" role="group" aria-labelledby="milliers-titre"></div>
+              <!-- v11.64 : « 1000+ » (Expert seulement, les nombres de 1000 à 9999) est le dernier bouton de la rangée des centaines. -->
+              <div class="packs nombres packs-fusion">
+                <div class="packs-contenu" id="centaines" role="group" aria-labelledby="centaines-titre"></div>
+                <div class="packs-contenu" id="milliers" role="group" aria-label="Mille et plus : nombres de 1000 à 9999"></div>
+              </div>
             </div>
           </div>
 
