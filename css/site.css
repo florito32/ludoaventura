@@ -62,6 +62,26 @@ main { flex: 1; display: flex; flex-direction: column; }
 main:focus { outline: none; }
 [hidden] { display: none !important; }
 
+/* ---------- Appui long et toucher (v11.72, demande du 14/12/2026, backlog ligne 801) ----------
+   Sur téléphone, un appui long sur un bouton ou un texte du jeu sélectionnait le mot et ouvrait la barre « Copier / Rechercher sur le Web » ;
+   un toucher faisait aussi clignoter un carré bleu (surbrillance de toucher du navigateur, ex. sur une bulle). Désormais :
+   - boutons et écrans de jeu ne sont plus sélectionnables (user-select ; -webkit-touch-callout pour iOS) : un appui long ne fait qu'activer l'élément ;
+   - la surbrillance de toucher est retirée (le retour visuel reste donné par :active, et :focus-visible reste visible au clavier) ;
+   - touch-action: manipulation : pas de zoom au double toucher, donc réponse immédiate (bulles, touches).
+   Restent sélectionnables : champs de saisie, écran « Mon compte » (pseudo, e-mail, textes légaux) et fenêtre des crédits.
+   :where() = spécificité nulle : les règles plus précises ailleurs (touch-action: none des manettes et du dé…) gardent la priorité. */
+html { -webkit-tap-highlight-color: transparent; }
+:where(button, [role="button"], summary, label, .btn, #ecran-accueil, #ecran-mode, #ecran-minijeux, #ecran-minijeu, #ecran-coffres,
+  #ecran-preparation, #ecran-plateau, dialog.fin) {
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+:where(input, textarea, select, [contenteditable], #ecran-compte, #credits) {
+  -webkit-user-select: text; user-select: text; -webkit-touch-callout: default;
+}
+:where(button, [role="button"], summary, a, .btn) { touch-action: manipulation; }
+/* Image ou icône dans un bouton : c'est le bouton qui reçoit le toucher (pas de menu « enregistrer l'image », pas de glisser-déposer). */
+:where(button, [role="button"]) :where(img, svg) { pointer-events: none; -webkit-user-drag: none; }
+
 /* ---------- Boutons ---------- */
 .btn {
   font: inherit; font-weight: 800; cursor: pointer; letter-spacing: .02em;

@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.72', date: '2026-12-14', changes: [
+    "Un appui long sur un bouton ou un texte du jeu n’ouvre plus la barre « Copier / Rechercher sur le Web » : il active simplement l’élément.",
+    "Plus de carré bleu qui clignote quand on touche une bulle (ni ailleurs).",
+    "Les touches et les bulles répondent tout de suite (plus d’attente liée au double toucher)."
+  ] },
   { v: '11.71', date: '2026-12-14', changes: [
     "Réparation : la mise en ligne précédente avait fait disparaître par erreur plusieurs améliorations du jour (pancartes de l’accueil plus grandes, « 100 » et « 1000+ » dans les réglages de maths, cartes de profils plus compactes, « Relier » en glissant, Français en colonne, jeu des multiplications à l’image non déformée). Tout est rétabli ; « Choisis ton aventure » en deux colonnes est conservé."
   ] },
