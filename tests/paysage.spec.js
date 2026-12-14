@@ -182,3 +182,30 @@ for (const [w, h] of [[863, 360], [667, 375]]) {
     });
   }
 }
+
+// Demande du 14/12/2026 : « Retour à l'accueil » recharge la page, ce qui fait quitter le plein écran ; la fenêtre « Joue en grand ! »
+// revenait alors à chaque fin de partie. Le plein écran est maintenant mémorisé dans l'onglet : seul le bouton rond le désactive.
+test('plein écran gardé : après un rechargement, pas de fenêtre « Joue en grand ! », et le premier toucher remet le plein écran', async ({ browser }) => {
+  const ctx = await ecran(browser, { width: 844, height: 390, plein: true });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  const dlg = page.getByRole('dialog', { name: 'Joue en grand !' });
+  await expect(dlg).toBeVisible(); // première ouverture : la fenêtre est là
+  await dlg.getByRole('button', { name: 'Plein écran' }).click();
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  expect(await page.evaluate(() => window.Paysage.note())).toBe(true);
+  // Fin de partie / retour à l'accueil = rechargement de la page.
+  await page.reload();
+  await page.waitForTimeout(800); // la fenêtre s'ouvrirait 300 ms après le chargement
+  await expect(dlg).toBeHidden();
+  // Premier toucher n'importe où : le plein écran revient.
+  await page.mouse.click(300, 200);
+  await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+  // Le bouton rond le désactive : la note s'efface, et au rechargement suivant la fenêtre revient comme à l'ouverture.
+  await page.locator('#btn-plein-ecran').click();
+  await expect.poll(() => page.evaluate(() => !document.fullscreenElement)).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.Paysage.note())).toBe(false);
+  await page.reload();
+  await expect(dlg).toBeVisible();
+  await ctx.close();
+});

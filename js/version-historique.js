@@ -2,29 +2,31 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '11.67', date: '2026-12-14', changes: [
+  { v: '11.68', date: '2026-12-14', changes: [
     "Tous les « Relier » (Histoire, Géographie, Anglais, Grammaire, Phonèmes, Baby jeux) se jouent en glissant le doigt : on pose le doigt sur le point d’une case, on glisse jusqu’au point de la case en face et on lève. Un trait relie les deux ; toucher l’une puis l’autre marche toujours.",
     "Les réponses sont alignées en face de leur case, sur les mêmes rangées.",
   ] },
-  { v: '11.66', date: '2026-12-14', changes: [
+  { v: '11.67', date: '2026-12-14', changes: [
     "Aventure des multiplications : l’image n’est plus écrasée sur les côtés (le soleil est rond) ; l’écran du jeu garde ses proportions et prend toute la place libre.",
     "Manette façon console : la croix se glisse du pouce de ◀ à ▶ sans le lever, et une vraie manette (croix ou bâton, bouton A) fait courir et sauter.",
   ] },
-  { v: '11.65', date: '2026-12-14', changes: [
+  { v: '11.66', date: '2026-12-14', changes: [
     "Les lettres proposées (mot mélangé, cases du mot, Fabrique de mots, mot du pendu) sont réparties à égalité quand elles passent sur deux lignes, ou toutes sur une seule ligne : plus de lettre isolée seule sur la deuxième ligne.",
   ] },
-  { v: '11.64', date: '2026-12-14', changes: [
+  { v: '11.65', date: '2026-12-14', changes: [
     "Réglages de Mathématiques : « 100 » termine la rangée des Dizaines et « 1000+ » (niveau Expert) termine celle des Centaines. La rangée « Milliers » à part disparaît.",
   ] },
-  { v: '11.63', date: '2026-12-14', changes: [
+  { v: '11.64', date: '2026-12-14', changes: [
     "Préparer la partie : les trois choix de Français (Orthographe, Conjugaison, Grammaire) sont maintenant l’un sous l’autre, plus en ligne. Les images sont un peu réduites pour que tout tienne sans faire défiler.",
   ] },
-  { v: '11.62', date: '2026-12-14', changes: [
+  { v: '11.63', date: '2026-12-14', changes: [
     "L’écran des profils s’appelle maintenant « Profils Joueurs » (le bouton « Mon compte » de l’accueil ne change pas).",
     "La carte d’un joueur prend beaucoup moins de place : visage, nom, niveau, coffre, Statistiques et poubelle tiennent sur une seule ligne quand l’écran est large (téléphone en paysage, tablette, ordinateur), sur deux lignes quand il est étroit (avant : quatre). Le titre en double « Profil et joueurs » est retiré et la page est plus large."
   ] },
-  { v: '11.61', date: '2026-12-14', changes: [
+  { v: '11.62', date: '2026-12-14', changes: [
     "Accueil : les trois pancartes (Commencer l’aventure, Défi du jour, Mini-jeux) sont décalées sur la droite de l’écran et plus grandes, pour qu’on voie bien Ludo et l’arche."
+  { v: '11.61', date: '2026-12-14', changes: [
+    "Plein écran : quand tu es déjà en plein écran et que tu reviens à l’accueil (fin de partie, « Retour à l’accueil »), le jeu reste en plein écran et la fenêtre « Joue en grand ! » ne revient plus. Le plein écran ne s’arrête que si tu touches le bouton rond en bas à droite. Après le retour à l’accueil, le plein écran revient dès ton premier toucher (le navigateur l’exige)."
   ] },
   { v: '11.60', date: '2026-12-14', changes: [
     "Mini-jeux, « Le pendu » en anglais : les 10 niveaux suivent maintenant la difficulté de traduction. Les premiers niveaux ont les mots qui ressemblent au français (orange, table, recite) ; plus le niveau monte, plus le mot anglais est différent du français, rare et piégeux à écrire (squint, hindsight, haughtily…).",
