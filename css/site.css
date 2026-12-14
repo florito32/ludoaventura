@@ -958,7 +958,7 @@ span.gram-bulle.posee { display: inline-flex; align-items: center; cursor: defau
 .gram-relier { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(28px, 12%, 72px) minmax(0, 1fr); align-items: stretch; }
 .gram-col { display: flex; flex-direction: column; gap: 6px; }
 .gram-col:first-child { grid-column: 1; }
-.gram-col:last-child { grid-column: 3; }
+.gram-col:nth-of-type(2) { grid-column: 3; } /* v11.67 : plus « :last-child » : le fil de js/relier-glisser.js s'ajoute après les colonnes */
 .gram-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .gram-mot-relier {
   position: relative; min-height: 40px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -1938,13 +1938,31 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .indice-anglais span { font-weight: 700; }
 .btn-dictee-anglais { min-height: 48px; }
 /* Relier : deux colonnes ; une pastille numérotée de couleur montre les paires reliées. */
-.relier { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.relier-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* v11.67 : une seule grille pour les deux colonnes (chaque réponse est alignée avec son élément, sur la même rangée) ; au milieu, la place des traits. */
+.relier { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(28px, 12%, 72px) minmax(0, 1fr); grid-auto-flow: row dense; grid-auto-rows: minmax(44px, auto); gap: 6px 0; }
+.relier-col { display: contents; }
+.relier-col:nth-of-type(1) > * { grid-column: 1; }
+.relier-col:nth-of-type(2) > * { grid-column: 3; }
 .relier-g, .relier-d {
   display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 8px; text-align: left; line-height: 1.15;
   border: var(--contour-fin) solid var(--encre); border-radius: 10px; background: #fff; font-weight: 600 !important; overflow-wrap: anywhere;
 }
 .relier-texte { min-width: 0; flex: 1; }
+/* v11.67 : « Relier » en glissant (js/relier-glisser.js). Un point au bord de chaque case (côté de l'autre colonne) : on le saisit et on glisse jusqu'à un point de l'autre colonne. */
+.relier-g, .relier-d, .gram-mot-relier:not(:disabled) { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.relier-g::after, .gram-mot-relier[data-cote="g"]::after { content: ""; right: -9px; }
+.relier-d::before, .gram-mot-relier[data-cote="d"]::before { content: ""; left: -9px; }
+.relier-g::after, .relier-d::before, .gram-mot-relier[data-cote="g"]::after, .gram-mot-relier[data-cote="d"]::before {
+  position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; box-sizing: border-box; pointer-events: none;
+  background: var(--lien, var(--l, #fff)); border: 3px solid var(--encre); z-index: 2;
+}
+.relier-g:not(.relie)::after, .relier-d:not(.relie)::before, .gram-mot-relier:not(.lie)[data-cote="g"]::after, .gram-mot-relier:not(.lie)[data-cote="d"]::before { background: #fff; }
+.relier-g.saisi, .relier-d.saisi, .gram-mot-relier.saisi { cursor: grabbing; background: var(--jaune); box-shadow: 0 0 0 3px var(--bleu); }
+.relier-g.vise, .relier-d.vise, .gram-mot-relier.vise { background: #eef2ff; box-shadow: 0 0 0 3px var(--bleu); }
+.relier-fil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+.relier-fil .paire { stroke-width: 4; stroke-linecap: round; }
+.relier-fil .paire.fausse { stroke-dasharray: 7 6; }
+.relier-fil .fil-temp { stroke: var(--encre); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 7; }
 .relier-g.choisi { border-color: var(--bleu); box-shadow: 0 0 0 3px rgba(28, 52, 115, .3); background: #eef2ff; }
 .puce-lien {
   flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -2065,7 +2083,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 /* Écrans peu hauts (téléphone carré, paysage) : cartes de géographie plus serrées, pour tout voir sans défiler. */
 @media (max-height: 600px) {
   .carte-savoir { gap: 5px; margin: 4px 0; }
-  .relier-col, .relier { gap: 4px; }
+  .relier { gap: 4px 0; }
   .relier-g, .relier-d { min-height: 34px; padding: 2px 6px; font-size: .9rem; }
   .relier.avec-images .drapeau { width: 40px; height: 30px; }
   .puce-lien { width: 22px; height: 22px; font-size: .8rem; }

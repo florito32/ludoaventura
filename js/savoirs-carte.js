@@ -137,7 +137,8 @@
         '<span class="relier-texte">' + esc(x) + '</span></button>';
     }).join('');
     var complet = c.liens.every(function (l) { return l != null; });
-    return '<div class="relier' + (c.image ? ' avec-images' : '') + '"><div class="relier-col" role="group" aria-label="À relier">' + g +
+    // v11.67 : les deux colonnes ont autant de rangées de même hauteur (--n) : chaque réponse est alignée avec un élément ; entre elles, la place des traits.
+    return '<div class="relier' + (c.image ? ' avec-images' : '') + '" data-css="--n:' + c.gauche.length + '"><div class="relier-col" role="group" aria-label="À relier">' + g +
       '</div><div class="relier-col" role="group" aria-label="Réponses">' + d + '</div></div>' +
       (fait ? '' : '<button type="button" class="btn btn-principal btn-savoir-ok" data-ok="1"' + (complet ? '' : ' disabled') + '>OK</button>');
   }

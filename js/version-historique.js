@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.67', date: '2026-12-14', changes: [
+    "Tous les « Relier » (Histoire, Géographie, Anglais, Grammaire, Phonèmes, Baby jeux) se jouent en glissant le doigt : on pose le doigt sur le point d’une case, on glisse jusqu’au point de la case en face et on lève. Un trait relie les deux ; toucher l’une puis l’autre marche toujours.",
+    "Les réponses sont alignées en face de leur case, sur les mêmes rangées.",
+  ] },
   { v: '11.66', date: '2026-12-14', changes: [
     "Aventure des multiplications : l’image n’est plus écrasée sur les côtés (le soleil est rond) ; l’écran du jeu garde ses proportions et prend toute la place libre.",
     "Manette façon console : la croix se glisse du pouce de ◀ à ▶ sans le lever, et une vraie manette (croix ou bâton, bouton A) fait courir et sauter.",
