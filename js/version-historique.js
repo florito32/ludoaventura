@@ -25,6 +25,7 @@ window.SITE_HISTORY = [
   ] },
   { v: '11.62', date: '2026-12-14', changes: [
     "Accueil : les trois pancartes (Commencer l’aventure, Défi du jour, Mini-jeux) sont décalées sur la droite de l’écran et plus grandes, pour qu’on voie bien Ludo et l’arche."
+  ] },
   { v: '11.61', date: '2026-12-14', changes: [
     "Plein écran : quand tu es déjà en plein écran et que tu reviens à l’accueil (fin de partie, « Retour à l’accueil »), le jeu reste en plein écran et la fenêtre « Joue en grand ! » ne revient plus. Le plein écran ne s’arrête que si tu touches le bouton rond en bas à droite. Après le retour à l’accueil, le plein écran revient dès ton premier toucher (le navigateur l’exige)."
   ] },
