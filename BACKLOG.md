@@ -411,4 +411,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 791 | Idem : lettres proposées sur 2 lignes = autant de lettres par ligne, ou toutes sur une seule ligne ; jamais une lettre isolée sur la 2e ligne | fait à valider (v11.65) | ✅ tests passés (tests/lettres-equilibrees.spec.js) |
 | 792 | Idem : choix de Français en colonne plutôt qu'en ligne | fait à valider (v11.63) | ✅ tests passés (tests/francais-colonne.spec.js, 5 formats) |
 | 793 | Réglages maths : « 100 » en fin de Dizaines, « 1000+ » en fin de Centaines ; ligne Milliers supprimée | fait à valider (v11.64) | ✅ tests passés (tests/maths-100-1000.spec.js) |
-| 794 | Idem : aventure des multiplications : jouer comme sur console, image non déformée (le soleil est ovale) | à faire | — |
+| 794 | Idem : aventure des multiplications : jouer comme sur console, image non déformée (le soleil est ovale) | fait à valider (v11.66) — « console » compris : écran plein cadre, croix glissante, manette | ✅ tests passés (tests/aventure-console.spec.js) |

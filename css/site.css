@@ -2830,7 +2830,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .mj-reponse.mauvaise { color: var(--rouge-texte); text-decoration: line-through; }
 .mj-retour { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; }
 /* Aventure des multiplications */
-.mj-canvas { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; border: var(--contour) solid var(--encre); border-radius: 14px; background: #8fc8ea; touch-action: none; }
+.mj-ecran { display: contents; } /* v11.66 : boîte du jeu, voir la mise en page en paysage */
+.mj-canvas { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; object-fit: contain; border: var(--contour) solid var(--encre); border-radius: 14px; background: #8fc8ea; touch-action: none; }
 .mj-cible { margin: 0; text-align: center; font-weight: 700; }
 .mj-cible strong { display: inline-block; min-width: 2.2em; padding: 0 12px; text-align: center; background: #fff; border: var(--contour) solid var(--encre); border-radius: 12px; font: 800 1.4rem/1.4 "Rockwell", "Roboto Slab", Georgia, serif; }
 .mj-manette { display: flex; justify-content: space-between; gap: 10px; }
@@ -3728,11 +3729,14 @@ main { min-height: 0; overflow: hidden; }
   .mj-aventure .mj-coeurs { font-size: 1.1rem; }
   .mj-aventure .mj-stats { display: grid; gap: 0; font-size: .85rem; }
   .mj-aventure .mj-sep { display: none; }
-  .mj-aventure .mj-canvas { grid-area: canvas; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 5 / 3; justify-self: center; align-self: center; }
+  /* v11.66 (demande du 14/12/2026, backlog 794) : l'écran du jeu garde ses proportions 5:3 (avant : hauteur 100 % + largeur limitée = image écrasée, soleil ovale).
+     La boîte .mj-ecran prend toute la place libre au centre ; le jeu y est le plus grand possible SANS être déformé. */
+  .mj-aventure .mj-ecran { grid-area: canvas; display: grid; place-items: center; container-type: size; min-width: 0; min-height: 0; height: 100%; }
+  .mj-aventure .mj-canvas { width: min(100cqw, calc(100cqh * 5 / 3)); height: auto; max-width: none; max-height: none; aspect-ratio: 5 / 3; }
   .mj-aventure .mj-cible { grid-area: cible; text-align: left; font-size: .85rem; }
   .mj-aventure .mj-cible strong { display: block; width: fit-content; font-size: 1.3rem; padding: 0 10px; margin-top: 2px; }
   .mj-aventure .mj-manette { display: contents; }
-  .mj-aventure .mj-manette-dir { grid-area: dir; align-self: end; }
+  .mj-aventure .mj-manette-dir { grid-area: dir; align-self: end; touch-action: none; user-select: none; -webkit-user-select: none; }
   .mj-aventure .mj-manette-dir .btn, .mj-aventure [data-pad="jump"] { min-height: 52px; min-width: 52px; }
   .mj-aventure [data-pad="jump"] { grid-area: saut; align-self: end; justify-self: stretch; }
   .mj-aventure [data-arreter] { grid-area: arret; justify-self: end; min-height: 28px; padding: 0; font-size: .8rem; }
