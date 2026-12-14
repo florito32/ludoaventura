@@ -213,7 +213,10 @@
       <img class="calque arche" src="img/arche.webp" alt="Arche de pierre sculptée portant le mot « Aventura »" width="1368" height="879">
       <img class="calque perso" src="img/perso.webp" alt="Ludo, ton guide, un aventurier au sac à dos" width="495" height="1065">
       <img class="calque herbe" src="img/herbe.webp" alt="" width="531" height="779">
-      <div class="accueil-actions">
+    </div>
+    <!-- v11.61 (demande du 14/12/2026) : les pancartes ne sont plus dans la scène carrée : elles se calent sur le bord droit de l'écran,
+         plus grandes, pour laisser Ludo et l'arche bien visibles. -->
+    <div class="accueil-actions">
         <!-- v10.94 (demande du 02/12/2026) : les trois boutons de l'accueil sont des panneaux en bois illustrés (img/accueil/) ; le texte reste lisible par les lecteurs d'écran. -->
         <button type="button" class="btn-panneau" id="btn-commencer"><img src="img/accueil/panneau-commencer.webp" alt="" width="640" height="144"><span class="visually-hidden">Commencer l'aventure</span></button>
         <!-- Défi du jour (v10.36, demande du 24/11/2026) : sous « Commencer l'aventure », dans un rectangle ; on y choisit seulement ses profils (js/defi-jour.js). -->
@@ -222,7 +225,6 @@
         <button type="button" class="btn-panneau" id="btn-minijeux"><img src="img/accueil/panneau-minijeux.webp" alt="" width="640" height="145"><span class="visually-hidden">Mini-jeux</span></button>
         <!-- v10.91 : plus de bouton « Didacticiel avec Ludo » sur l'accueil. v10.99 : le didacticiel démarre à la première connexion
              avec un compte (js/didacticiel.js) ; la pastille de Ludo, en bas à gauche de chaque page, donne l'aide (js/ludo.js). -->
-      </div>
     </div>
   </section>
 

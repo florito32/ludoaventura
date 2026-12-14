@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.61', date: '2026-12-14', changes: [
+    "Accueil : les trois pancartes (Commencer l’aventure, Défi du jour, Mini-jeux) sont décalées sur la droite de l’écran et plus grandes, pour qu’on voie bien Ludo et l’arche."
+  ] },
   { v: '11.60', date: '2026-12-14', changes: [
     "Mini-jeux, « Le pendu » en anglais : les 10 niveaux suivent maintenant la difficulté de traduction. Les premiers niveaux ont les mots qui ressemblent au français (orange, table, recite) ; plus le niveau monte, plus le mot anglais est différent du français, rare et piégeux à écrire (squint, hindsight, haughtily…).",
     "Le « Spelling Bee » en anglais suit les mêmes niveaux que le pendu."

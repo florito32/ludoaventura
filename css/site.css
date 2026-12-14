@@ -96,19 +96,28 @@ main:focus { outline: none; }
   /* Décor peint : ciel, montagnes, prairie. Couleur de prairie en secours sous l'image. */
   background: #b4ca58 url("../img/fond.webp") center 58% / cover no-repeat;
   overflow: hidden;
+  /* v11.61 : côté de la scène carrée ; sert aussi à caler les pancartes (.accueil-actions) à droite de l'arche. */
+  --S: min(100vw, calc(100dvh - 40px), 820px);
+  position: relative;
 }
 .scene {
   position: relative;
-  width: min(100vw, calc(100dvh - 40px), 820px);
+  width: var(--S);
   aspect-ratio: 1;
 }
 .calque { position: absolute; height: auto; pointer-events: none; user-select: none; }
 .arche { left: 15%; top: 14%; width: 72%; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .18)); }
 .perso { left: 25%; top: 39%; width: 30%; }
 .herbe { left: -2%; bottom: 0; width: 24%; }
+/* v11.61 (demande du 14/12/2026) : les pancartes sont calées sur le bord droit de l'écran (hors de la scène carrée) et plus grandes, pour qu'on voie
+   bien Ludo et l'arche. Largeur = la plus grande place libre, soit à droite de l'arche (écran peu haut), soit sous l'arche (écran haut),
+   plafonnée à 40 % de l'écran et 540 px. Arche : bord droit visible à ~87 % de la scène, pied des piliers à ~55 % de sa hauteur. */
 .accueil-actions {
-  position: absolute; right: 4%; bottom: 7%; width: 44%;
-  display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center;
+  /* bas relevé de 54 px : au-dessus du bouton plein écran, fixe en bas à droite (8 px + 38 px). */
+  position: absolute; right: 2.5%; bottom: max(3dvh, calc(54px + env(safe-area-inset-bottom)));
+  width: min(40vw, 540px, max(calc(97.5vw - (100vw - var(--S)) / 2 - .87 * var(--S) - 8px),
+    calc((100dvh - (100dvh - var(--S)) / 2 - .55 * var(--S) - max(3dvh, 54px) - 24px) * 1.47)));
+  display: flex; flex-direction: column; align-items: stretch; gap: clamp(6px, 1.6dvh, 12px); text-align: center;
 }
 .accueil-actions .btn { font-size: clamp(.95rem, 3vw, 1.2rem); padding-inline: 12px; }
 
@@ -123,7 +132,7 @@ main:focus { outline: none; }
   .perso { left: 2%; width: 56%; top: auto; bottom: -14%; }
   .herbe { left: -6%; width: 34%; }
   /* v10.93 : relevés au-dessus du bouton plein écran (fixe, en bas à droite : 8 px + 38 px) qui passait sur « Mini-jeux ». */
-  .accueil-actions { right: 4%; bottom: max(5%, calc(56px + env(safe-area-inset-bottom))); width: 54%; }
+  .accueil-actions { right: 2%; bottom: max(5%, calc(56px + env(safe-area-inset-bottom))); width: 58%; }
 }
 
 /* ---------- Préparation de la partie ----------
@@ -2757,7 +2766,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* Accueil sur écran large et peu haut (téléphone en paysage) : cinq boutons compacts, plus larges, pour tenir dans l'écran (v10.36). */
 @media (max-height: 480px) and (min-aspect-ratio: 3/2) {
-  .accueil-actions { width: 62%; right: 2%; bottom: max(3%, calc(56px + env(safe-area-inset-bottom))); gap: 5px; }
+  /* v11.61 : la largeur et la place des pancartes viennent de la règle générale (.accueil-actions) ; seul l'espacement se resserre. */
+  .accueil-actions { gap: 5px; }
   .accueil-actions .btn { min-height: 38px; padding: 3px 8px; font-size: .9rem; border-width: var(--contour-fin); box-shadow: 0 var(--ombre) 0 var(--encre); }
   .accueil-actions .btn-defi { flex-direction: row; gap: 8px; }
   .accueil-actions .btn-defi .ico { width: 1.3em; height: 1.3em; }
@@ -3253,10 +3263,6 @@ main { min-height: 0; overflow: hidden; }
 .btn-panneau:hover { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)) brightness(1.07); }
 .btn-panneau:active { transform: translateY(2px) scale(.99); }
 .btn-panneau:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; border-radius: 12px; }
-@media (max-height: 480px) and (min-aspect-ratio: 3/2) {
-  /* téléphone en paysage : trois panneaux plus étroits pour tenir en hauteur */
-  .accueil-actions .btn-panneau { width: min(100%, 23vh * 4.4); align-self: flex-end; }
-}
 
 /* ---------- Didacticiel de Ludo (v10.99, js/didacticiel.js) ----------
    Réglages choisis sur la page de test du 02/12/2026 : voile noir à 62 % (zone à toucher en clair), bulle BD à trait de 2 px

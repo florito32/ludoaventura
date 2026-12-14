@@ -404,3 +404,11 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 784 | Paysage : ergonomie en colonnes (mots, score, touches sur le côté) pour une zone de jeu plus haute, sans perdre la largeur | fait à valider (v11.59) — hypothèse à valider : clavier de réponses en colonne à droite ; tests passés (local + CI) |
 | 785 | Demande du 13/12/2026 (16 h 47) : pendu anglais, niveaux selon la difficulté de traduction (mot très différent du français, rare, dur à écrire), plus selon la banque | fait à valider (v11.60) — note = écart au français 45 % + rareté 40 % + orthographe 15 % ; mot proche du français ≤ niveau 2 à 4. Réglages : hypothèses à valider | ✅ local 4 formats (tests/mj-pendu-anglais.spec.js) |
 | 786 | Choix du 13/12/2026 : Spelling Bee anglais, mêmes niveaux de traduction que le pendu | fait à valider (v11.60) — même classement que le pendu (ligne 785) | ✅ local 4 formats (tests/mj-abeille-anglais.spec.js) |
+| 787 | Demande du 14/12/2026 (8 h 12) : accueil, décaler les pancartes sur la droite et les agrandir, pour bien voir Ludo et l'arche | fait à valider (v11.61) — pancartes collées au bord droit, +20 à +40 % ; écran carré : taille inchangée (Ludo occupe la place) | ✅ local (4 formats) + CI (tests/accueil-pancartes.spec.js) |
+| 788 | Idem : Mon compte, le titre doit être « Profils Joueurs » | à faire | — |
+| 789 | Idem : trouver une solution pour optimiser la place d'un profil de joueur (carte) | à faire — plusieurs pistes à proposer | — |
+| 790 | Idem : question « relier » = relier en glissant le doigt entre des points (comme l'ancien exercice du même type), réponses alignées | à faire | — |
+| 791 | Idem : lettres proposées sur 2 lignes = autant de lettres par ligne, ou toutes sur une seule ligne ; jamais une lettre isolée sur la 2e ligne | à faire | — |
+| 792 | Idem : choix de Français en colonne plutôt qu'en ligne | à faire | — |
+| 793 | Idem : proposer « 100 » et « 1000+ » aussi en fin de ligne, pour harmoniser | à faire — à préciser (quelle ligne ?) | — |
+| 794 | Idem : aventure des multiplications : jouer comme sur console, image non déformée (le soleil est ovale) | à faire | — |
