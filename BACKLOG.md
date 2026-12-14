@@ -408,7 +408,7 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 788 | Idem : Mon compte, le titre doit être « Profils Joueurs » | fait à valider (v11.62) — titre de l'écran et lien de retour ; le bouton « Mon compte » de l'accueil garde son nom (à valider) | ✅ local (4 formats) + CI (tests/profils-joueurs.spec.js) |
 | 789 | Idem : trouver une solution pour optimiser la place d'un profil de joueur (carte) | fait à valider (v11.62) — une seule ligne si la page est large (paysage, ordinateur), 2 lignes sinon (avant : 4) ; page plus large ; titre en double retiré | ✅ local (4 formats) + CI (tests/profils-joueurs.spec.js) |
 | 790 | Idem : question « relier » = relier en glissant le doigt entre des points (comme l'ancien exercice du même type), réponses alignées | à faire | — |
-| 791 | Idem : lettres proposées sur 2 lignes = autant de lettres par ligne, ou toutes sur une seule ligne ; jamais une lettre isolée sur la 2e ligne | à faire | — |
+| 791 | Idem : lettres proposées sur 2 lignes = autant de lettres par ligne, ou toutes sur une seule ligne ; jamais une lettre isolée sur la 2e ligne | fait à valider (v11.65) | ✅ tests passés (tests/lettres-equilibrees.spec.js) |
 | 792 | Idem : choix de Français en colonne plutôt qu'en ligne | fait à valider (v11.63) | ✅ tests passés (tests/francais-colonne.spec.js, 5 formats) |
 | 793 | Réglages maths : « 100 » en fin de Dizaines, « 1000+ » en fin de Centaines ; ligne Milliers supprimée | fait à valider (v11.64) | ✅ tests passés (tests/maths-100-1000.spec.js) |
 | 794 | Idem : aventure des multiplications : jouer comme sur console, image non déformée (le soleil est ovale) | à faire | — |

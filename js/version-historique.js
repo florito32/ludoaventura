@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.65', date: '2026-12-14', changes: [
+    "Les lettres proposées (mot mélangé, cases du mot, Fabrique de mots, mot du pendu) sont réparties à égalité quand elles passent sur deux lignes, ou toutes sur une seule ligne : plus de lettre isolée seule sur la deuxième ligne.",
+  ] },
   { v: '11.64', date: '2026-12-14', changes: [
     "Réglages de Mathématiques : « 100 » termine la rangée des Dizaines et « 1000+ » (niveau Expert) termine celle des Centaines. La rangée « Milliers » à part disparaît.",
   ] },
