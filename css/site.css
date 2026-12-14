@@ -3427,6 +3427,7 @@ main { min-height: 0; overflow: hidden; }
 .mjx-g5x5 { --cols: 5; --rapport: 1; max-width: 320px; }
 .mjx-g6x6 { --cols: 6; --rapport: 1; }
 .mjx-g6x8 { --cols: 6; --rapport: .75; }
+.mjx-g8x6 { --cols: 8; --rapport: 1.3333; } /* v11.59 : paysage, colonnes et lignes inversées */
 .mjx-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; } /* au-dessus des lettres, transparent */
 .mjx-trait { fill: none; stroke-width: .62; stroke-linecap: round; stroke-linejoin: round; opacity: .38; }
 .mjx-encours { opacity: .55; }
@@ -3560,4 +3561,151 @@ main { min-height: 0; overflow: hidden; }
   .etape-actions .btn { min-height: 38px; padding-block: 3px; }
   #savoir-jeux .reglage-tete { position: absolute; right: 22px; top: 10px; z-index: 2; gap: 8px; }
   #savoir-jeux .reglage-titre { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+
+/* ---------- v11.59 (demandes du 14/12/2026) : mini-jeux en paysage court (téléphone), ergonomie « en colonnes » ----------
+   Constat sur 12 captures d'un téléphone en paysage (≈ 930 × 420) : l'en-tête, le pied de page et un parchemin large de 640 px ne laissaient
+   au jeu que la moitié de l'écran ; la plupart des jeux étaient rétrécis par js/ajuste-ecran.js, d'autres coupés (multiplications).
+   Principe : le parchemin prend tout l'écran (moins les deux boutons ronds du bas) ; ce qui s'écrivait en LIGNE au-dessus du jeu
+   (cœurs, score, temps, mot, niveau) passe en COLONNE sur le côté ; la zone de jeu garde ainsi toute la hauteur.
+   Condition : plus large que haut (5/4) ET peu haut (520 px) : téléphone et petite tablette en paysage, fenêtre d'ordinateur très basse. */
+@media (min-aspect-ratio: 5/4) and (max-height: 520px) {
+  /* --- Cadre commun --- */
+  #ecran-minijeu.page { max-width: none; padding: max(2px, env(safe-area-inset-top)) max(54px, env(safe-area-inset-right)) 2px max(54px, env(safe-area-inset-left)); }
+  #ecran-minijeu .barre { margin: 0 -46px 2px; }
+  #ecran-minijeu .barre h2 { font-size: 1rem; }
+  #ecran-minijeu .btn-retour { min-height: 34px; padding: 2px 12px; font-size: .95rem; }
+  /* Pied de page : plus de ligne de texte ; seul le bouton rond de Ludo reste, en bas à gauche, comme sur le plateau. */
+  body:has(#ecran-minijeu:not([hidden])) .pied { position: fixed; left: 0; bottom: 0; z-index: 5; min-height: 0; width: 56px; height: 56px; padding: 0; pointer-events: none; }
+  body:has(#ecran-minijeu:not([hidden])) .pied .pied-marque { display: none; }
+  body:has(#ecran-minijeu:not([hidden])) .pied .ludo-bouton { pointer-events: auto; width: 40px; height: 40px; left: max(6px, env(safe-area-inset-left)); }
+  /* Le parchemin remplit la place restante ; « Léa joue » se glisse en petit, le jeu prend tout le reste. */
+  #minijeu-corps { display: flex; flex-direction: column; }
+  #minijeu-corps > .carte-page.minijeu { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 2px 16px 8px; }
+  .carte-page.minijeu .minijeu-qui { margin: 0; min-height: 0; font-size: .78rem; line-height: 1.1; flex: none; }
+  .carte-page.minijeu .minijeu-consigne { font-size: .95rem; flex: none; }
+  .carte-page.minijeu > #minijeu-jeu { flex: 1; min-height: 0; align-self: stretch; }
+  #minijeu-jeu > .rep, #minijeu-jeu > .mja, #minijeu-jeu > .mjh, #minijeu-jeu > .baby, #minijeu-jeu > .quiz, #minijeu-jeu > .mj-jeu { height: 100%; }
+
+  /* --- Jeux « rep » (Les bulles, Alphabet, Chasse aux lettres, J'entends…) : cœurs, temps et score en colonne à gauche --- */
+  .rep-jeu { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; column-gap: 0; row-gap: 4px; }
+  .rep-hud { grid-column: 1; grid-row: 1 / span 6; width: auto; grid-template-columns: 1fr; grid-auto-rows: auto; align-content: space-evenly; justify-items: center; text-align: center;
+    padding: 8px 6px; gap: 6px; border-width: var(--contour); border-right-width: 0; border-radius: 14px 0 0 14px; }
+  .rep-compte { text-align: center; font-size: 1.5rem; }
+  .rep-temps { font-size: 1.3rem; width: 100%; }
+  .rep-cible { flex-direction: column; gap: 2px; }
+  .rep-cible small { text-align: center; }
+  .rep-aire { grid-column: 2; grid-row: 1; min-width: 0; height: auto !important; border-radius: 0 14px 14px 0; }
+  .rep-jeu > :not(.rep-hud):not(.rep-aire) { grid-column: 2; }
+  /* Jeux à réponses (Compte les objets, Le chiffre qui manque, J'entends…) : l'image au milieu, les touches de réponse en colonne à droite. */
+  .mjc-corps { flex-direction: row; align-items: stretch; gap: 8px; height: 100%; min-height: 0; padding-left: 6px; }
+  .mjc-corps > .rep-aire { flex: 1; min-width: 0; border-radius: 14px; }
+  .mjc-corps > .rep-touches.mjc-pave, .mjc-corps > .mjc-pave { flex: none; width: 150px; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); align-content: stretch; gap: 6px; }
+  .mj-voyelle .mjc-corps > .mjc-pave { grid-template-columns: 1fr; width: 150px; }
+  .mjc-corps > .mjc-pave .rep-touche, .mj-compte .mjc-pave .rep-touche { min-height: 0; height: 100%; font-size: 1.5rem; }
+  /* Préparation : explication à gauche, choix à droite en colonne, « Jouer » en bas sur toute la largeur. */
+  .rep-prep.mj-alphabet, .rep-prep.mj-bulles { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr auto; column-gap: 18px; row-gap: 6px; align-content: stretch; align-items: center; }
+  .rep-prep.mj-alphabet > .rep-record, .rep-prep.mj-bulles > .rep-record { grid-column: 1; grid-row: 1; align-self: end; }
+  .rep-prep.mj-alphabet > .mjb-regle, .rep-prep.mj-bulles > .mjb-regle { grid-column: 1; grid-row: 2; align-self: start; font-size: .95rem; }
+  .rep-prep.mj-alphabet > .rep-seg:nth-of-type(1) { grid-column: 2; grid-row: 1; align-self: end; }
+  .rep-prep.mj-alphabet > .rep-seg:nth-of-type(2) { grid-column: 2; grid-row: 2; align-self: start; }
+  .rep-prep.mj-alphabet .rep-seg { gap: 4px; }
+  .rep-prep.mj-alphabet .rep-seg button { min-height: 36px; font-size: .95rem; }
+  .rep-prep.mj-alphabet .rep-seg .rep-cursive { min-height: 44px; }
+  .rep-prep.mj-bulles > .mjb-niveaux { grid-column: 2; grid-row: 1 / span 2; gap: 6px; align-self: center; }
+  .rep-prep.mj-bulles { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .rep-prep.mj-bulles .mjb-niveau { min-height: 52px; min-width: 0; padding-inline: 2px; font-size: .74rem; line-height: 1.15; overflow: hidden; white-space: normal; }
+  .rep-prep.mj-bulles .mjb-niveau * { white-space: normal; overflow-wrap: anywhere; }
+  .rep-prep.mj-bulles > .mjb-niveaux { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .rep-prep.mj-alphabet > .rep-jouer, .rep-prep.mj-bulles > .rep-jouer { grid-column: 1 / -1; grid-row: 3; min-width: 50%; min-height: 44px; }
+
+  /* --- Sélecteurs de niveau (quiz, lire l'heure) : titre et consigne à gauche, grands boutons de niveau à droite --- */
+  .quiz-choix, .mjh-choix { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: 1fr 1fr auto; column-gap: 24px; row-gap: 8px; align-content: stretch; align-items: center; }
+  .quiz-choix .quiz-theme { grid-column: 1; grid-row: 1; align-self: end; font-size: 1.5rem; line-height: 1.15; margin: 0; }
+  .quiz-choix #quiz-info, .mjh-choix #mjh-info { grid-column: 1; grid-row: 2; align-self: start; font-size: .95rem; margin: 0; }
+  .quiz-choix fieldset.defi-choix, .mjh-choix fieldset.defi-choix { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin: 0; padding: 0; border: 0; min-width: 0; }
+  .quiz-choix .defi-choix legend, .mjh-choix .defi-choix legend { font-size: 1.15rem; margin: 0 auto 4px; }
+  .quiz-niveaux { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+  .quiz-niveaux .pack span, .quiz .quiz-niveaux .pack span { min-height: 48px; width: 100%; font-size: 1.15rem; border-radius: 50px; justify-content: center; }
+  .quiz-choix #quiz-lancer, .mjh-choix #mjh-lancer { grid-column: 1 / -1; grid-row: 3; justify-self: center; min-width: 50%; min-height: 46px; }
+
+  /* --- Fenêtre de fin d'aventure (« Aventure manquée… ») : tient dans l'écran, boutons côte à côte --- */
+  #fin.fin { max-width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 12px); overflow-y: auto; padding: 8px 20px 12px; }
+  #fin .fin-icone { font-size: 2.2rem; }
+  #fin h2 { font-size: 1.4rem; margin: 2px 0; }
+  #fin > p { margin: 2px 0; }
+  #fin .fin-etoiles { margin-top: 6px; padding: 6px 10px; }
+  #fin .fin-actions { flex-wrap: nowrap; margin-top: 8px; gap: 8px; }
+  #fin .fin-actions .btn { min-height: 42px; padding: 4px 12px; font-size: .95rem; flex: 1 1 0; min-width: 0; }
+
+  /* --- Le pendu : à gauche le numéro du mot, l'image-indice et les cases ; à droite le clavier, sur toute la hauteur --- */
+  .mja-pendu { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr); grid-template-areas: "haut clavier" "vide1 clavier" "scene clavier" "mot clavier" "retour clavier" "suite clavier"; column-gap: 14px; row-gap: 4px; justify-items: stretch; align-items: center; }
+  .mja-pendu > .mjh-haut { grid-area: haut; flex-direction: row; font-size: .9rem; }
+  .mja-pendu > .mjp-scene { grid-area: scene; flex-direction: row; gap: 14px; min-height: 0; justify-content: center; }
+  .mja-pendu > .mjp-mot { grid-area: mot; }
+  .mja-pendu > .mja-retour { grid-area: retour; min-height: 1.2em; }
+  .mja-pendu > .mjp-suite { grid-area: suite; justify-self: center; }
+  .mja-pendu > .mjp-clavier { grid-area: clavier; max-width: none; height: 100%; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; align-self: stretch; }
+  .mja-pendu .mjp-touche { min-height: 0; height: 100%; font-size: 1.4rem; }
+  .mjp-indice { min-height: 0; max-width: none; }
+  .mjp-indice .mja-picto { width: 76px; height: 76px; }
+  .mjp-ballons { width: 100px; }
+  .mjp-case { width: 32px; min-height: 42px; line-height: 42px; font-size: 1.8rem; }
+
+  /* --- La fabrique à mots : le mot et les 3 boutons en colonne à gauche ; voyelles, consonnes et sons à droite --- */
+  .baby-fabrique { display: grid; grid-template-columns: 172px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: 12px; row-gap: 6px; align-items: start; }
+  .baby-fabrique > .baby-mot { grid-column: 1; grid-row: 1; margin: 0; width: 100%; min-height: 64px; background: #fff; border: var(--contour-fin) solid var(--encre); border-radius: 12px; font-size: 1.8rem; }
+  .baby-fabrique > .baby-fab-actions { grid-column: 1; grid-row: 2; flex-direction: column; align-self: end; align-items: stretch; gap: 8px; width: 100%; }
+  .baby-fabrique > .baby-fab-actions .btn { width: 100%; min-height: 44px; }
+  .baby-fabrique > .baby-fabrique-cols { grid-column: 2; grid-row: 1; display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .baby-fabrique > .baby-fab-col.sons { grid-column: 2; grid-row: 2; align-self: start; }
+  .baby-fabrique .baby-touche { min-width: 38px; height: 40px; font-size: 1.1rem; padding: 0 3px; }
+  .baby-fabrique .baby-touches { gap: 4px; justify-content: center; }
+  .baby-fabrique .baby-fab-titre { margin: 0 0 1px; font-size: .78rem; }
+
+  /* --- Lire l'heure (partie) : le numéro et le niveau en colonne, les cadrans au milieu, les réponses à droite --- */
+  .mjh-jeu { display: grid; grid-template-columns: 112px minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto auto minmax(0, 1fr); grid-template-areas: "haut vide rep" "haut consigne rep" "haut vus rep" "haut retour rep" "haut vide2 rep"; column-gap: 12px; row-gap: 6px; justify-items: stretch; align-items: center; }
+  .mjh-jeu > .mjh-haut { grid-area: haut; flex-direction: column; align-self: center; align-items: flex-start; justify-content: center; gap: 8px; font-size: .85rem; white-space: nowrap; text-align: left; }
+  .mjh-jeu > .mjh-consigne { grid-area: consigne; text-align: center; font-size: 1.25rem; }
+  .mjh-jeu > .mjh-vus { grid-area: vus; min-height: 0; align-items: center; flex-wrap: nowrap; }
+  .mjh-jeu > .mjh-rep { grid-area: rep; max-width: none; align-self: stretch; grid-auto-rows: minmax(0, 1fr); }
+  .mjh-jeu > .mjh-retour { grid-area: retour; min-height: 1.4em; text-align: center; }
+  .mjh-jeu > .mjh-suite { grid-area: retour; justify-self: center; max-width: 280px; min-height: 40px; }
+  .mjh-jeu .mjh-cadran, .mjh-jeu .mjh-vus.deux .mjh-cadran { width: min(34dvh, 150px); }
+  .mjh-jeu .mjh-vus.deux .mjh-cadran { width: min(28dvh, 120px); }
+  .mjh-jeu .mjh-rep.cadrans .mjh-bouton svg { width: auto; height: 100%; max-width: 100%; }
+  .mjh-jeu .mjh-bouton { min-height: 0; padding: 4px; font-size: 1.5rem; }
+
+  /* --- Mots mêlés : numéro, niveau et chrono en colonne à gauche avec la liste des mots ; la grille remplit toute la hauteur --- */
+  .mja-meles { grid-template-columns: 132px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "haut grille" "liste grille" "retour grille"; column-gap: 14px; row-gap: 6px; justify-items: stretch; align-items: start; }
+  .mja-meles > .mjh-haut { grid-area: haut; flex-direction: column; align-items: flex-start; gap: 2px; font-size: .9rem; text-align: left; }
+  .mja-meles > .mjx-liste { grid-area: liste; flex-direction: column; flex-wrap: nowrap; align-items: stretch; align-self: start; gap: 6px; }
+  .mja-meles > .mja-retour { grid-area: retour; }
+  .mja-meles > .mjx-grille { grid-area: grille; height: 100%; width: auto; max-width: 100%; min-width: 0; max-height: 100%; aspect-ratio: var(--rapport); justify-self: center; align-self: center; gap: 4px; }
+  .mjx-g8x6 { --cols: 8; --rapport: 1.3333; }
+  .mjx-g5x5, .mjx-g6x6, .mjx-g6x8, .mjx-g8x6 { max-width: 100%; }
+  .mjx-case { font-size: clamp(1.1rem, 7.5dvh, 2rem); }
+  .mjx-mot { min-height: 38px; }
+
+  /* --- Aventure des multiplications : cœurs, niveau et score à gauche, le jeu au centre sur toute la hauteur, « Sauter » à droite --- */
+  .mj-aventure > [data-ecran="choix"]:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: 18px; align-items: center; height: 100%; }
+  .mj-aventure .mj-col-g, .mj-aventure .mj-col-d { display: grid; gap: 4px; align-content: center; min-width: 0; }
+  .mj-aventure .mj-regle { font-size: .88rem; line-height: 1.3; }
+  .mj-aventure .mj-puce { min-height: 40px; }
+  .mj-aventure .mj-puces { gap: 6px; }
+  .mj-aventure .mj-lien { min-height: 28px; padding-block: 0; }
+  .mj-aventure [data-ecran="jeu"]:not([hidden]) { display: grid; grid-template-columns: minmax(88px, auto) minmax(0, 1fr) minmax(88px, auto); grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "hud canvas arret" "cible canvas ." "dir canvas ." "dir canvas saut"; column-gap: 8px; row-gap: 4px; height: 100%; align-items: start; }
+  .mj-aventure .mj-hud { grid-area: hud; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; gap: 2px; }
+  .mj-aventure .mj-coeurs { font-size: 1.1rem; }
+  .mj-aventure .mj-stats { display: grid; gap: 0; font-size: .85rem; }
+  .mj-aventure .mj-sep { display: none; }
+  .mj-aventure .mj-canvas { grid-area: canvas; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 5 / 3; justify-self: center; align-self: center; }
+  .mj-aventure .mj-cible { grid-area: cible; text-align: left; font-size: .85rem; }
+  .mj-aventure .mj-cible strong { display: block; width: fit-content; font-size: 1.3rem; padding: 0 10px; margin-top: 2px; }
+  .mj-aventure .mj-manette { display: contents; }
+  .mj-aventure .mj-manette-dir { grid-area: dir; align-self: end; }
+  .mj-aventure .mj-manette-dir .btn, .mj-aventure [data-pad="jump"] { min-height: 52px; min-width: 52px; }
+  .mj-aventure [data-pad="jump"] { grid-area: saut; align-self: end; justify-self: stretch; }
+  .mj-aventure [data-arreter] { grid-area: arret; justify-self: end; min-height: 28px; padding: 0; font-size: .8rem; }
+  .mj-aventure .mj-clavier { display: none; }
 }

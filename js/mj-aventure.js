@@ -81,17 +81,17 @@
   function monter(hote, opts) {
     var h = '<section class="mj-jeu mj-aventure">' +
       '<div data-ecran="choix">' +
-        '<h3>Choisis tes tables</h3>' +
+        '<div class="mj-col-g"><h3>Choisis tes tables</h3>' +
         '<p class="mj-regle">Cours et saute, puis casse par en dessous la caisse dont la multiplication donne le nombre à trouver : une barrière te bloque tant que tu ne l’as pas trouvée. Ensuite le nombre change et l’aventure continue, niveau après niveau, de plus en plus dure. Tu as 3 cœurs : une mauvaise caisse ou une chute en coûte un, et tu en regagnes un à chaque niveau. Ramasse aussi les étoiles !</p>' +
-        '<div class="mj-puces" role="group" aria-label="Tables de multiplication">';
+        '<p class="petit" data-record></p>' +
+        '</div><div class="mj-col-d"><div class="mj-puces" role="group" aria-label="Tables de multiplication">';
     for (var n = 1; n <= 10; n++) h += '<button type="button" class="mj-puce" data-table="' + n + '" aria-pressed="false">' + n + '</button>';
     h += '</div><button type="button" class="mj-lien" data-toutes>Toutes</button>' +
         '<p class="petit" data-aide role="status"></p>' +
-        '<p class="petit" data-record></p>' +
         '<button type="button" class="btn btn-principal" data-jouer disabled>Jouer</button>' +
-      '</div>' +
+      '</div></div>' +
       '<div data-ecran="jeu" hidden>' +
-        '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p>Niveau <strong data-mj-niveau>1</strong> · Score <strong data-score>0</strong> · ★ <strong data-etoiles>0</strong></p></div>' +
+        '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p class="mj-stats"><span class="mj-stat">Niveau <strong data-mj-niveau>1</strong></span><span class="mj-sep"> · </span><span class="mj-stat">Score <strong data-score>0</strong></span><span class="mj-sep"> · </span><span class="mj-stat">★ <strong data-etoiles>0</strong></span></p></div>' +
         '<canvas class="mj-canvas" data-canvas width="400" height="240" tabindex="0" role="img" ' +
           'aria-label="Le niveau : un petit personnage court et saute sous des caisses marquées d’une multiplication.">Ce jeu a besoin d’un navigateur récent.</canvas>' +
         '<p class="mj-cible">Nombre à trouver : <strong data-cible>?</strong></p>' +

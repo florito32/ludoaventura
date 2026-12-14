@@ -67,7 +67,10 @@ test('Mots mêlés : grilles valides (chemins de cases voisines, sans case rép�
   });
   expect(r.out).toEqual([]);
   const tailles = await page.evaluate(() => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => { const r = window.MJMelesAnglais.reglages(n); return r.cols + 'x' + r.lignes; }));
-  expect(tailles).toEqual(['5x5', '5x5', '5x5', '5x5', '6x6', '6x6', '6x6', '6x6', '6x8', '6x8']); // demande du 13/12/2026
+  // demande du 13/12/2026 ; v11.59 (14/12/2026) : colonnes et lignes inversées (8 × 6) quand l'écran est plus large que haut
+  const large = await page.evaluate(() => window.matchMedia('(min-aspect-ratio: 5/4)').matches);
+  const grande = large ? '8x6' : '6x8';
+  expect(tailles).toEqual(['5x5', '5x5', '5x5', '5x5', '6x6', '6x6', '6x6', '6x6', grande, grande]);
   expect(r.part).toBeGreaterThan(0.5); // la plupart des mots changent de direction en chemin
   // Liste en images : niveaux 1 à 4, tous les mots ont une image.
   const img = await page.evaluate(() => [1, 4].map((n) => Array.from({ length: 10 }, () => window.MJMelesAnglais.grille(n).mots.every((w) => w.mot.picto)).every(Boolean)));
@@ -130,9 +133,11 @@ test('Mots mêlés : au clavier (Entrée lettre après lettre) et niveau 10 sans
 });
 
 // Demande du 13/12/2026 : la taille de la grille suit le niveau (1-4 : 5 × 5, 5-8 : 6 × 6, 9-10 : 6 × 8), sans débordement sur les 4 formats.
-for (const [niveau, cols, lignes, nb] of [[4, 5, 5, 3], [5, 6, 6, 4], [8, 6, 6, 4], [9, 6, 8, 5]]) {
-  test('Mots mêlés : niveau ' + niveau + ' → grille ' + cols + ' × ' + lignes + ', ' + nb + ' mots, sans débordement', async ({ page }) => {
+for (const [niveau, cols0, lignes0, nb] of [[4, 5, 5, 3], [5, 6, 6, 4], [8, 6, 6, 4], [9, 6, 8, 5]]) {
+  test('Mots mêlés : niveau ' + niveau + ' → grille ' + cols0 + ' × ' + lignes0 + ' (8 × 6 en paysage), ' + nb + ' mots, sans débordement', async ({ page }) => {
     await lancer(page, niveau);
+    const large = await page.evaluate(() => window.matchMedia('(min-aspect-ratio: 5/4)').matches);
+    const [cols, lignes] = niveau === 9 && large ? [lignes0, cols0] : [cols0, lignes0];
     await expect(page.locator('.mjx-case')).toHaveCount(cols * lignes);
     await expect(page.locator('.mjx-mot')).toHaveCount(nb);
     await expect(page.locator('.mjx-grille')).toHaveClass(new RegExp('mjx-g' + cols + 'x' + lignes));
