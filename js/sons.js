@@ -1,5 +1,6 @@
 // Sons et vibrations du jeu (v10.61, demande du 26/11/2026, backlog lignes 565 à 571).
-//  - dé : son + vibration de 0,1 s au lancer ; réussite / raté : pendant l'animation du pion après la réponse ;
+//  - dé : son + vibration de 0,1 s au lancer ; raté : son pendant l'animation du pion après la réponse ;
+//  - bonne réponse (v11.61, demande du 14/12/2026) : plus d'applaudissements ; 2 vibrations (0,3 s en tout) + 2 sons d'étoile ;
 //    étoile : un son toutes les 0,1 s (avec une petite vibration) pendant l'envol des étoiles gagnées.
 //  - Réglages dans Paramètres › Sons : volume des sons de l'animation, volume de la voix, vibration (désactivée, légère,
 //    normale, forte). Gardés sur l'appareil (localStorage).
@@ -10,7 +11,7 @@
   'use strict';
 
   var CLE = 'ludoaventura-sons';
-  var FICHIERS = { de: 'sons/de.mp3', reussite: 'sons/reussite.mp3', rate: 'sons/rate.mp3', etoile: 'sons/etoile.mp3' };
+  var FICHIERS = { de: 'sons/de.mp3', rate: 'sons/rate.mp3', etoile: 'sons/etoile.mp3' };
   // Vibration : multiplicateur de la durée (« normale » = la durée demandée, 0,1 s pour le dé).
   var NIVEAUX = { aucune: 0, legere: 0.5, normale: 1, forte: 2 };
   var DEFAUT = { anim: 1, voix: 1, vib: 'normale' };
@@ -88,7 +89,7 @@
   }
   function pret(nom) { return !!tampons[nom]; }
 
-  // Joue un son (de, reussite, rate, etoile) au volume réglé ; sans effet si le volume est à 0 ou si le son n'est pas prêt.
+  // Joue un son (de, rate, etoile) au volume réglé ; sans effet si le volume est à 0 ou si le son n'est pas prêt.
   // options.finDans (ms) : le son se termine avec l'animation qui finit dans ce délai (le dé tombe à la fin du roulé).
   function jouer(nom, options) {
     var trace = { son: nom, t: Date.now() };
@@ -120,11 +121,29 @@
     try { racine.navigator.vibrate(Math.max(1, Math.round(ms * k))); } catch (e) { /* appareil sans vibreur */ }
   }
 
+  // Vibre selon un motif [vibre, pause, vibre…] en ms ; seules les vibrations sont multipliées par le niveau choisi.
+  function vibrerMotif(motif) {
+    var k = NIVEAUX[prefs.vib];
+    historique.push({ vibration: motif.slice(), t: Date.now() }); if (historique.length > 200) historique.shift();
+    if (!k || !racine.navigator || !racine.navigator.vibrate) return;
+    try { racine.navigator.vibrate(motif.map(function (ms, i) { return i % 2 === 0 ? Math.max(1, Math.round(ms * k)) : ms; })); } catch (e) { /* appareil sans vibreur */ }
+  }
+
+  // Bonne réponse (v11.61) : 2 vibrations de 125 ms séparées de 50 ms (0,3 s en tout), chacune avec le son d'un gain d'étoile.
+  var MOTIF_BONNE = [125, 50, 125], minuteurBonne = null;
+  function bonneReponse() {
+    clearTimeout(minuteurBonne);
+    jouer('etoile');
+    vibrerMotif(MOTIF_BONNE);
+    minuteurBonne = setTimeout(function () { minuteurBonne = null; jouer('etoile'); }, MOTIF_BONNE[0] + MOTIF_BONNE[1]);
+  }
+
   // ---------- Arrêt ----------
   // Coupe les sons en cours, les vibrations et la voix.
   function arreter() {
     actifs.slice().forEach(function (s) { try { s.stop(0); } catch (e) { /* déjà fini */ } });
     actifs = [];
+    clearTimeout(minuteurBonne); minuteurBonne = null;
     coupeVibration();
     if (racine.Voix && racine.Voix.taire) racine.Voix.taire();
   }
@@ -136,6 +155,6 @@
   document.addEventListener('visibilitychange', function () { if (document.hidden) arreter(); });
   ['pointerdown', 'keydown', 'touchstart'].forEach(function (t) { document.addEventListener(t, reveiller, { once: true, passive: true }); });
 
-  racine.Sons = { jouer: jouer, vibrer: vibrer, arreter: arreter, pret: pret, caler: caler, contenu: function (n) { return contenu[n]; }, reglages: reglages, regler: regler, volumeVoix: volumeVoix,
+  racine.Sons = { jouer: jouer, vibrer: vibrer, vibrerMotif: vibrerMotif, bonneReponse: bonneReponse, MOTIF_BONNE: MOTIF_BONNE, arreter: arreter, pret: pret, caler: caler, contenu: function (n) { return contenu[n]; }, reglages: reglages, regler: regler, volumeVoix: volumeVoix,
     NIVEAUX: NIVEAUX, historique: historique };
 })(this);

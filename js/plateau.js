@@ -2076,7 +2076,8 @@
     pion.classList.remove('saute', 'secoue', 'arrive'); // l'arrivée ne doit pas rejouer après la réaction
     void pion.offsetWidth;
     pion.classList.add(bonne ? 'saute' : 'secoue');
-    if (window.Sons) window.Sons.jouer(bonne ? 'reussite' : 'rate'); // v10.61 : le son accompagne l'animation du pion
+    // v11.61 : bonne réponse = double vibration + sons d'étoile (plus d'applaudissements) ; raté = son « raté ».
+    if (window.Sons) { if (bonne) window.Sons.bonneReponse(); else window.Sons.jouer('rate'); }
     plusTard(function () { zone.hidden = true; pion.classList.remove('saute', 'secoue'); }, DUREE_REACTION);
   }
 
