@@ -1,5 +1,5 @@
 // Sons et vibrations (v10.61, demande du 26/11/2026, backlog lignes 565 à 571) :
-//  - dé : son + vibration de 0,1 s ; bonne réponse : son « réussite » ; mauvaise : son « raté » ;
+//  - dé : son + vibration de 0,1 s ; bonne réponse (v11.61) : 2 vibrations (0,3 s) + 2 sons d'étoile ; mauvaise : son « raté » ;
 //  - étoiles gagnées : un son toutes les 0,1 s avec de petites vibrations ;
 //  - Paramètres › Sons : volume de l'animation, volume de la voix, vibration à 4 niveaux (gardés sur l'appareil) ;
 //  - tout s'arrête quand le joueur quitte l'écran en cours.
@@ -18,8 +18,8 @@ async function vibreurImite(page) {
 }
 const sons = (page, nom) => page.evaluate((n) => window.Sons.historique.filter((h) => h.son === n).length, nom);
 
-test('les 4 fichiers de sons existent et sont lus par le navigateur', async ({ page, request }) => {
-  for (const f of ['de', 'reussite', 'rate', 'etoile']) {
+test('les 3 fichiers de sons existent et sont lus par le navigateur', async ({ page, request }) => {
+  for (const f of ['de', 'rate', 'etoile']) {
     const r = await request.get('sons/' + f + '.mp3');
     expect(r.ok(), f).toBe(true);
     expect((await r.body()).length).toBeGreaterThan(10000);
@@ -64,17 +64,30 @@ test('la vibration suit le niveau choisi (désactivée, légère, normale, forte
   expect(await duree('forte')).toEqual([200]);
 });
 
-test('bonne réponse : son « réussite » ; dé : son « dé » et vibration de 0,1 s', async ({ page }) => {
+test('bonne réponse : 2 vibrations (0,3 s en tout) et 2 sons d’étoile, sans applaudissements ; dé : son et vibration de 0,1 s', async ({ page }) => {
   await vibreurImite(page);
   await lancerPartie(page, { joueurs: 1 });
   await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
+  await page.evaluate(() => { window.__vib.length = 0; });
   await repondre(page, true);
-  await expect.poll(() => sons(page, 'reussite')).toBe(1);
+  await expect.poll(() => sons(page, 'etoile')).toBe(2);
+  expect(await page.evaluate(() => window.__vib.filter((v) => Array.isArray(v)))).toEqual([[125, 50, 125]]);
+  expect(await page.evaluate(() => window.Sons.MOTIF_BONNE.reduce((a, b) => a + b, 0))).toBe(300);
+  expect(await sons(page, 'reussite')).toBe(0);
   expect(await sons(page, 'rate')).toBe(0);
   await page.evaluate(() => { window.__vib.length = 0; });
   await lancerLeDe(page);
   expect(await sons(page, 'de')).toBe(1);
   expect(await page.evaluate(() => window.__vib)).toContain(100);
+});
+
+test('bonne réponse : la vibration suit le niveau choisi (désactivée, légère, forte)', async ({ page }) => {
+  await vibreurImite(page);
+  await page.goto('./');
+  const motif = (niveau) => page.evaluate((n) => { window.Sons.regler('vib', n); window.__vib.length = 0; window.Sons.vibrerMotif(window.Sons.MOTIF_BONNE); return window.__vib; }, niveau);
+  expect(await motif('aucune')).toEqual([]);
+  expect(await motif('legere')).toEqual([[63, 50, 63]]);
+  expect(await motif('forte')).toEqual([[250, 50, 250]]);
 });
 
 test('mauvaise réponse : son « raté »', async ({ page }) => {
@@ -83,7 +96,7 @@ test('mauvaise réponse : son « raté »', async ({ page }) => {
   await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
   await repondre(page, false);
   await expect.poll(() => sons(page, 'rate')).toBe(1);
-  expect(await sons(page, 'reussite')).toBe(0);
+  expect(await sons(page, 'etoile')).toBe(0);
 });
 
 test('étoiles gagnées : un son toutes les 0,1 s avec une petite vibration, et tout s’arrête en quittant l’accueil', async ({ page }) => {

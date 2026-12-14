@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.62', date: '2026-12-14', changes: [
+    "Bonne réponse : les applaudissements sont remplacés par une double vibration du téléphone (2 secousses de 0,125 s, 0,3 s en tout) accompagnée du bruit des gains d'étoiles. Le réglage de vibration (Paramètres › Sons) s'applique."
+  ] },
   { v: '11.61', date: '2026-12-14', changes: [
     "Plein écran : quand tu es déjà en plein écran et que tu reviens à l’accueil (fin de partie, « Retour à l’accueil »), le jeu reste en plein écran et la fenêtre « Joue en grand ! » ne revient plus. Le plein écran ne s’arrête que si tu touches le bouton rond en bas à droite. Après le retour à l’accueil, le plein écran revient dès ton premier toucher (le navigateur l’exige)."
   ] },
