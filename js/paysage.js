@@ -58,8 +58,22 @@
       if (so && so.lock) { var p = so.lock('landscape'); if (p && p.catch) p.catch(function () {}); }
     } catch (e) { /* refusé */ }
   }
+  // Plein écran gardé d'une page à l'autre (demande du 14/12/2026). « Retour à l'accueil » recharge la page, et un rechargement
+  // fait toujours quitter le plein écran : sans mémoire, la fenêtre « Joue en grand ! » revenait à chaque fin de partie.
+  // On note donc dans l'onglet (sessionStorage) que le joueur est en plein écran ; il n'en sort QUE par le bouton rond
+  // (ou le geste du système) : une sortie qui n'est pas due au déchargement de la page efface la note.
+  var CLE_PLEIN = 'ludoaventura-plein';
+  var dechargement = false; // vrai dès que la page se ferme ou se recharge : la sortie du plein écran n'est alors pas un choix du joueur
+  function noter(oui) { try { if (oui) sessionStorage.setItem(CLE_PLEIN, '1'); else sessionStorage.removeItem(CLE_PLEIN); } catch (e) { /* stockage refusé */ } }
+  function note() { try { return sessionStorage.getItem(CLE_PLEIN) === '1'; } catch (e) { return false; } }
+  window.addEventListener('beforeunload', function () { dechargement = true; });
+  window.addEventListener('pagehide', function () { dechargement = true; });
+
   // Toute entrée en plein écran sur un écran tactile (fenêtre d'ouverture ou bouton ⛶) verrouille le paysage.
-  function surChangement() { if (actif() && tactile.matches) verrouiller(); }
+  function surChangement() {
+    if (actif()) { noter(true); if (tactile.matches) verrouiller(); }
+    else if (!dechargement) noter(false);
+  }
   document.addEventListener('fullscreenchange', surChangement);
   document.addEventListener('webkitfullscreenchange', surChangement);
 
@@ -82,10 +96,27 @@
   function inviter() {
     if (!dlg || !possible || actif() || !tactile.matches) return;
     if (window.AVENTURA_TESTS_SANS_PLEIN === true && window.AVENTURA_PLEIN_ECRAN !== true) return;
+    // Le joueur était déjà en plein écran avant le rechargement : pas de fenêtre, on le remet en plein écran au premier toucher.
+    if (note()) { rearmer(); return; }
     if (!dlg.open && dlg.showModal) dlg.showModal();
+  }
+  // Le navigateur n'accepte le plein écran qu'après un geste du joueur : on attend donc le premier toucher ou la première touche
+  // (le bouton ⛶ lui-même est laissé tranquille : il gère son propre clic, sinon il ressortirait aussitôt du plein écran).
+  var arme = false;
+  function rearmer() {
+    if (arme) return;
+    arme = true;
+    var evts = ['pointerup', 'touchend', 'click', 'keydown'];
+    var declencher = function (e) {
+      if (e && e.target && e.target.closest && e.target.closest('#btn-plein-ecran')) return;
+      evts.forEach(function (n) { window.removeEventListener(n, declencher, true); });
+      arme = false;
+      if (!actif() && note()) passerEnPlein();
+    };
+    evts.forEach(function (n) { window.addEventListener(n, declencher, true); });
   }
   if (document.readyState === 'complete') setTimeout(inviter, 300);
   else window.addEventListener('load', function () { setTimeout(inviter, 300); });
 
-  window.Paysage = { placer: placer, inviter: inviter, verrouiller: verrouiller };
+  window.Paysage = { placer: placer, inviter: inviter, verrouiller: verrouiller, note: note };
 })();
