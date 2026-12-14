@@ -21,7 +21,7 @@ const problemes = async (page) => {
   if (de.scrollWidth > W + 1) out.push('la page est trop large : ' + de.scrollWidth + ' > ' + W);
   if (document.body.scrollHeight > H + 1) out.push('le corps défile : ' + document.body.scrollHeight + ' > ' + H);
   const affiche = (e) => e.getClientRects().length > 0 && !e.closest('[hidden]') && getComputedStyle(e).visibility !== 'hidden';
-  const long = (e) => e.closest('#ecran-compte, #ecran-coffres, #ecran-minijeux'); // v10.91 : la liste des mini-jeux (12 lignes) défile dans son cadre
+  const long = (e) => e.closest('#ecran-compte, #ecran-coffres, #ecran-minijeux, #liste-aventures'); // v10.91 : la liste des mini-jeux (12 lignes) défile dans son cadre ; v11.61 : la liste des aventures (10 lignes, colonne de gauche) aussi
   document.querySelectorAll('*').forEach((e) => {
     if (!affiche(e) || long(e)) return;
     const cs = getComputedStyle(e);

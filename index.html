@@ -213,10 +213,7 @@
       <img class="calque arche" src="img/arche.webp" alt="Arche de pierre sculptée portant le mot « Aventura »" width="1368" height="879">
       <img class="calque perso" src="img/perso.webp" alt="Ludo, ton guide, un aventurier au sac à dos" width="495" height="1065">
       <img class="calque herbe" src="img/herbe.webp" alt="" width="531" height="779">
-    </div>
-    <!-- v11.61 (demande du 14/12/2026) : les pancartes ne sont plus dans la scène carrée : elles se calent sur le bord droit de l'écran,
-         plus grandes, pour laisser Ludo et l'arche bien visibles. -->
-    <div class="accueil-actions">
+      <div class="accueil-actions">
         <!-- v10.94 (demande du 02/12/2026) : les trois boutons de l'accueil sont des panneaux en bois illustrés (img/accueil/) ; le texte reste lisible par les lecteurs d'écran. -->
         <button type="button" class="btn-panneau" id="btn-commencer"><img src="img/accueil/panneau-commencer.webp" alt="" width="640" height="144"><span class="visually-hidden">Commencer l'aventure</span></button>
         <!-- Défi du jour (v10.36, demande du 24/11/2026) : sous « Commencer l'aventure », dans un rectangle ; on y choisit seulement ses profils (js/defi-jour.js). -->
@@ -225,6 +222,7 @@
         <button type="button" class="btn-panneau" id="btn-minijeux"><img src="img/accueil/panneau-minijeux.webp" alt="" width="640" height="145"><span class="visually-hidden">Mini-jeux</span></button>
         <!-- v10.91 : plus de bouton « Didacticiel avec Ludo » sur l'accueil. v10.99 : le didacticiel démarre à la première connexion
              avec un compte (js/didacticiel.js) ; la pastille de Ludo, en bas à gauche de chaque page, donne l'aide (js/ludo.js). -->
+      </div>
     </div>
   </section>
 
@@ -253,7 +251,7 @@
   <section class="ecran page" id="ecran-compte" aria-labelledby="titre-compte" hidden>
     <header class="barre">
       <button type="button" class="btn-retour" data-retour-accueil><span aria-hidden="true">←</span> Accueil</button>
-      <h2 id="titre-compte">Profils Joueurs</h2>
+      <h2 id="titre-compte">Mon compte</h2>
       <span class="barre-vide" aria-hidden="true"></span>
     </header>
     <div class="page-corps" id="compte-corps">
@@ -274,8 +272,7 @@
       <!-- v10.26 (demande du 23/11/2026, backlog lignes 438 à 449) : un compte fait jouer plusieurs joueurs (js/joueurs.js,
            js/joueurs-ecran.js). Visible connecté ou en invité ; les joueurs sont sauvegardés avec la progression du compte. -->
       <section class="joueurs-section" id="compte-joueurs" aria-labelledby="joueurs-titre">
-        <!-- v11.62 : le titre « Profils Joueurs » est en haut de la page ; ce sous-titre ne sert plus qu'aux lecteurs d'écran (gain d'une ligne). -->
-        <div class="joueurs-entete"><h3 id="joueurs-titre" class="visually-hidden" tabindex="-1">Les joueurs du compte</h3><span class="petit" id="joueurs-compte"></span></div>
+        <div class="joueurs-entete"><h3 id="joueurs-titre" tabindex="-1">Profil et joueurs</h3><span class="petit" id="joueurs-compte"></span></div>
         <p class="joueurs-annonce visually-hidden" id="joueurs-annonce" role="status" aria-live="polite"></p>
         <div class="joueurs-liste" id="joueurs-liste"></div>
       </section>
@@ -517,7 +514,7 @@
        défis et méga coffre sur une seule page, ouverte par le bouton coffre de la carte du joueur), Défi du jour. -->
   <section class="ecran page" id="ecran-coffres" aria-labelledby="titre-coffres" hidden>
     <header class="barre">
-      <button type="button" class="btn-retour" data-retour-compte><span aria-hidden="true">←</span> Profils Joueurs</button>
+      <button type="button" class="btn-retour" data-retour-compte><span aria-hidden="true">←</span> Mon compte</button>
       <h2 id="titre-coffres">Mes coffres</h2>
       <span class="barre-vide" aria-hidden="true"></span>
     </header>
@@ -677,11 +674,12 @@
                 <p class="reglage-titre" id="centaines-titre">Centaines</p>
                 <button type="button" class="btn-tout" data-groupe="centaines"></button>
               </div>
-              <!-- v11.64 : « 1000+ » (Expert seulement, les nombres de 1000 à 9999) est le dernier bouton de la rangée des centaines. -->
-              <div class="packs nombres packs-fusion">
-                <div class="packs-contenu" id="centaines" role="group" aria-labelledby="centaines-titre"></div>
-                <div class="packs-contenu" id="milliers" role="group" aria-label="Mille et plus : nombres de 1000 à 9999"></div>
-              </div>
+              <div class="packs nombres" id="centaines" role="group" aria-labelledby="centaines-titre"></div>
+            </div>
+            <!-- Expert seulement (v6.14) : « 1000+ » = les nombres de 1000 à 9999. -->
+            <div class="reglage">
+              <p class="reglage-titre" id="milliers-titre">Milliers</p>
+              <div class="packs nombres" id="milliers" role="group" aria-labelledby="milliers-titre"></div>
             </div>
           </div>
 
@@ -785,12 +783,17 @@
 
       <fieldset class="bloc etape" data-etape="3" tabindex="-1" hidden>
         <legend><span class="etape-num">3</span> <span id="titre-choix-aventure">Choisis ton aventure</span></legend>
+        <!-- v11.61 (demande du 14/12/2026) : deux colonnes. À gauche la liste des aventures (elle défile), à droite l'aventure choisie :
+             illustration, histoire courte, objectif, « Écouter » (voix) et « Lancer la partie ». -->
         <div class="etape-corps etape-aventure">
-          <div class="aventures" id="liste-aventures"><!-- cartes générées par js/plateau.js --></div>
-          <div class="aventure-detail" id="aventure-detail" aria-live="polite"></div>
-        </div>
-        <div class="etape-actions">
-          <button type="submit" class="btn btn-principal" id="btn-lancer">Lancer la partie</button>
+          <div class="aventures" id="liste-aventures" role="radiogroup" aria-label="Les aventures"><!-- cartes générées par js/plateau.js --></div>
+          <div class="aventure-panneau">
+            <div class="aventure-detail" id="aventure-detail" aria-live="polite"></div>
+            <div class="aventure-actions">
+              <button type="button" class="btn btn-ecouter" id="btn-ecouter-aventure"><span aria-hidden="true">🔊</span> <span class="btn-libelle">Écouter l’histoire</span></button>
+              <button type="submit" class="btn btn-principal" id="btn-lancer">Lancer la partie</button>
+            </div>
+          </div>
         </div>
       </fieldset>
     </form>
@@ -1227,7 +1230,6 @@
 <script defer src="js/problemes.js"></script>
 <script defer src="js/conjugaison.js"></script>
 <script defer src="js/clavier-lettres.js"></script>
-<script defer src="js/equilibre-lignes.js"></script>
 <script defer src="js/grammaire.js"></script>
 <script defer src="js/phonemes.js"></script>
 <script defer src="js/progression-francais.js"></script>
@@ -1256,7 +1258,6 @@
 <script defer src="js/anglais-faux-amis.js"></script>
 <script defer src="js/anglais.js"></script>
 <script defer src="js/savoirs-carte.js"></script>
-<script defer src="js/relier-glisser.js"></script>
 <script defer src="js/envol.js"></script>
 <script defer src="js/debut-partie.js"></script>
 <script defer src="js/etoiles.js"></script>
