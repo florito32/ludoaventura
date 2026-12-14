@@ -84,3 +84,14 @@ test('Spelling Bee : niveau 10 (mots longs) sans débordement', async ({ page })
   expect(await debord(page)).toEqual([]);
   expect((await etat(page)).en).toMatch(/^[a-z]{3,10}$/);
 });
+
+// v11.55 (choix du 13/12/2026, backlog ligne 775) : mêmes niveaux de traduction que le pendu.
+test('Spelling Bee : niveaux de traduction (mêmes mots que le pendu pour un niveau)', async ({ page }) => {
+  await lancer(page, 9);
+  const r = await page.evaluate(() => {
+    const A = window.MJAnglais, bon = (m) => /^[a-z]{3,10}$/.test(m.en);
+    const niv9 = A.motsTraduction(9, bon, 'pendu').map((m) => m.en);
+    return { niv9, partie: window.MJAbeilleAnglais.courant().mots.map((m) => m.en) };
+  });
+  for (const en of r.partie) expect(r.niv9).toContain(en);
+});

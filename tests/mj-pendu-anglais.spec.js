@@ -111,3 +111,26 @@ test('Le pendu : l\'indice ne contient pas d\'exemple anglais avec la réponse (
     await page.locator('.mjp-suite').click();
   }
 });
+
+// v11.55 (demande du 13/12/2026, backlog ligne 774) : niveaux de traduction. Un mot presque identique au français
+// (« recite » = réciter) ne dépasse pas le niveau 2 ; les niveaux hauts ont des mots bien plus éloignés du français.
+test('Le pendu : niveaux de traduction (mots proches du français en bas, mots éloignés et rares en haut)', async ({ page }) => {
+  await lancer(page, 9);
+  const r = await page.evaluate(() => {
+    const A = window.MJAnglais, bon = (m) => /^[a-z]{3,10}$/.test(m.en), niv = {}, moy = [];
+    for (let n = 1; n <= 10; n++) {
+      const l = A.motsTraduction(n, bon, 'pendu');
+      l.forEach((m) => { niv[m.en] = n; });
+      moy.push({ n, nb: l.length, ress: l.reduce((s, m) => s + m.ress, 0) / l.length });
+    }
+    const p = window.MJPenduAnglais.courant();
+    return { niv, moy, partie: p.mots.map((m) => m.en) };
+  });
+  expect(r.niv.recite).toBeLessThanOrEqual(2);
+  expect(r.niv.orange).toBe(1);
+  expect(r.niv.table).toBeLessThanOrEqual(2);
+  for (const x of r.moy) expect(x.nb).toBeGreaterThanOrEqual(50);
+  expect(r.moy[0].ress).toBeGreaterThan(0.6);
+  expect(r.moy[9].ress).toBeLessThan(0.3);
+  for (const en of r.partie) expect(r.niv[en]).toBe(9); // la partie lancée au niveau 9 ne prend que des mots du niveau 9
+});

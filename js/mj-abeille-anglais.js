@@ -2,7 +2,8 @@
 // Réglages choisis par l'utilisateur sur la page de test (12/12/2026) : la voix dit le mot anglais, aide = image (le mot français quand
 // le mot n'a pas de pictogramme), lettres = celles du mot + 3 lettres pièges. On touche les lettres dans l'ordre : chacune va dans la
 // première case libre ; toucher une case remplie rend sa lettre. Mot complet : juste → vert ; faux → les cases tremblent et se vident.
-// 10 niveaux (js/mj-anglais.js) ; une partie = 5 mots de 3 à 10 lettres ; 3 essais par mot, puis le mot est montré (hypothèses à valider).
+// 10 niveaux de traduction depuis v11.55 (mêmes que le pendu, js/mj-anglais.js : mot proche du français en bas, éloigné,
+// rare et dur à écrire en haut ; choix de l'utilisateur du 13/12/2026) ; une partie = 5 mots de 3 à 10 lettres ; 3 essais par mot, puis le mot est montré (hypothèses à valider).
 // Le mode Mini-jeux lance ce module : window.MJAbeilleAnglais.monter(hote, { profil, fini(gagne, ligneHtml) }) → { detruire() }.
 (function (racine) {
   'use strict';
@@ -28,7 +29,7 @@
     }
     function demarrer(n) {
       dernier = n;
-      p = { niveau: n, mots: A().tirer(n, MOTS, bonMot), k: 0, trouves: 0 };
+      p = { niveau: n, mots: A().tirerTraduction(n, MOTS, bonMot, 'pendu'), k: 0, trouves: 0 };
       courant = p;
       mot();
     }
