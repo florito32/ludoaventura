@@ -180,10 +180,8 @@
   }
   var recherche = ''; // texte tapé, gardé quand on revient à la liste
   function liste() {
-    var h = '<section class="carte-page minijeux">' + // v10.93 : la phrase « Choisis un mini-jeu… gagnes 10 étoiles » est retirée
-      '<div class="mj-recherche"><label for="mj-recherche" class="mj-recherche-etiquette">Chercher un jeu</label>' +
-      '<input type="search" id="mj-recherche" class="mj-recherche-champ" placeholder="Un nom, un thème, un mot-clé…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(recherche) + '"></div>' +
-      '<div id="mj-contenu" class="mj-contenu"></div></section>';
+    // v11.73 : la barre de recherche est dans le bandeau vert (index.html, #mj-recherche) ; le parchemin ne contient plus que les tuiles.
+    var h = '<section class="carte-page minijeux"><div id="mj-contenu" class="mj-contenu"></div></section>';
     $('minijeux-corps').innerHTML = h;
     contenu();
   }
@@ -337,8 +335,7 @@
     // « Qui joue ? » : un seul profil, pour recevoir les étoiles.
     window.Aventura.demanderJoueurs(1, function (sl) { lancer(b.dataset.jeu, sl && sl[0]); });
   });
-  $('minijeux-corps').addEventListener('input', function (e) {
-    if (e.target.id !== 'mj-recherche') return;
+  $('mj-recherche').addEventListener('input', function (e) { // le champ vit dans le bandeau : il garde son texte quand on revient à la liste
     recherche = e.target.value;
     contenu();
   });

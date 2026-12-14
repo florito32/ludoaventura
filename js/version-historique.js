@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.73', date: '2026-12-14', changes: [
+    "Mini-jeux : la barre de recherche passe dans le bandeau vert, à droite du titre « Mini-jeux » ; le parchemin est entièrement réservé aux tuiles.",
+    "Téléphone : tuiles et pastilles (« i », étoile des favoris, drapeau anglais) à 75 % de leur taille (93 px au lieu de 124 px), marges internes des lignes réduites : au moins 2 lignes de mini-jeux visibles sans défiler. Tablette et ordinateur inchangés."
+  ] },
   { v: '11.72', date: '2026-12-14', changes: [
     "Un appui long sur un bouton ou un texte du jeu n’ouvre plus la barre « Copier / Rechercher sur le Web » : il active simplement l’élément.",
     "Plus de carré bleu qui clignote quand on touche une bulle (ni ailleurs).",
