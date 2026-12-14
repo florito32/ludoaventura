@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.71', date: '2026-12-14', changes: [
+    "Mini-jeux, pastille « i » : la fenêtre d’explication est en paysage, sur 2 colonnes. À gauche, la capture du jeu, maintenant en paysage (les 30 captures ont été refaites) ; à droite, le nom du jeu et l’explication, avec le bouton « Fermer » juste en dessous, à droite.",
+    "Sur un écran étroit (téléphone debout), la fenêtre garde l’ancienne disposition en pile. Aucun défilement ni débordement."
+  ] },
   { v: '11.70', date: '2026-12-14', changes: [
     "Préparer la partie, étape « Choisis ton aventure » : nouvelle présentation en deux colonnes. À gauche, la liste des aventures (petite image, nom, difficulté) : on la fait défiler pour voir les autres. À droite, l’aventure choisie : grande illustration, histoire en résumé, objectif de l’équipe et le bouton « Lancer la partie ».",
     "Nouveau bouton « Écouter l’histoire » : une voix lit le nom de l’aventure, son histoire et son objectif. Elle s’arrête quand tu choisis une autre aventure ou quand tu quittes l’écran. Le bouton n’apparaît que pour les aventures qui ont déjà leur histoire.",

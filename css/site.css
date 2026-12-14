@@ -2361,10 +2361,25 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 }
 
 .minijeu-info:active { transform: scale(.92); }
-.minijeu-info-fenetre { max-height: calc(100dvh - 24px); overflow-y: auto; }
-.minijeu-info-fenetre h2 { margin-top: 0; }
-.minijeu-info-fenetre p { margin: 0 0 10px; font-size: 1.05rem; }
-.minijeu-info-img { display: block; margin: 0 auto; width: auto; max-width: 100%; height: auto; max-height: min(52dvh, 420px); border: var(--contour) solid var(--encre); border-radius: 12px; background: #fff; }
+/* v11.63 (demande du 14/12/2026) : la fenêtre « i » est en paysage, sur 2 colonnes : la capture du jeu à gauche,
+   le titre et l'explication à droite, et « Fermer » juste en dessous, à droite. Sur un écran étroit (portrait), tout s'empile. */
+.minijeu-info-fenetre { max-height: calc(100dvh - 16px); overflow-y: auto; }
+.minijeu-info-fenetre[open] {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "visuel titre" "visuel texte" "visuel actions"; column-gap: 18px; align-items: start;
+  width: min(920px, calc(100vw - 24px)); max-width: none; text-align: left;
+}
+.minijeu-info-fenetre h2 { grid-area: titre; margin: 0 0 8px; }
+.minijeu-info-fenetre p { grid-area: texte; margin: 0 0 10px; font-size: 1.05rem; }
+.minijeu-info-fenetre .fin-actions { grid-area: actions; justify-content: flex-end; margin-top: 6px; align-self: end; }
+.minijeu-info-img { grid-area: visuel; align-self: center; display: block; margin: 0; width: 100%; height: auto; max-height: calc(100dvh - 60px); object-fit: contain; border: var(--contour) solid var(--encre); border-radius: 12px; background: #fff; }
+@media (max-width: 559px) {
+  .minijeu-info-fenetre[open] { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-template-areas: "titre" "texte" "visuel" "actions"; text-align: center; }
+  .minijeu-info-fenetre .fin-actions { justify-content: center; }
+  .minijeu-info-img { margin: 0 auto; max-height: min(52dvh, 420px); width: auto; max-width: 100%; }
+}
+@media (max-width: 559px) and (max-height: 420px) { .minijeu-info-fenetre[open] { padding: 8px 14px 10px; } .minijeu-info-fenetre h2 { font-size: 1.15rem; margin-bottom: 2px; } .minijeu-info-fenetre p { font-size: .95rem; margin-bottom: 6px; line-height: 1.3; } .minijeu-info-img { max-height: 28dvh; } .minijeu-info-fenetre .fin-actions { margin-top: 4px; } .minijeu-info-fenetre .fin-actions .btn { min-height: 44px; } }
+@media (max-height: 420px) { .minijeu-info-fenetre[open] { padding: 12px 16px; column-gap: 14px; } .minijeu-info-fenetre h2 { font-size: 1.3rem; margin-bottom: 4px; } .minijeu-info-fenetre p { font-size: 1rem; } }
 .minijeu { display: grid; gap: 10px; justify-items: center; text-align: center; }
 .minijeu-qui { margin: 0; min-height: 1.2em; color: var(--encre-douce); font-weight: 700; }
 .minijeu-consigne { margin: 0; font-size: 1.1rem; font-weight: 700; }
