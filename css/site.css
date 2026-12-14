@@ -2411,6 +2411,12 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
   position: static; width: auto; height: auto; overflow: visible; clip-path: none; clip: auto; white-space: normal; margin: 0;
   font-family: "Rockwell", "Roboto Slab", Georgia, serif; font-weight: 800; font-size: clamp(.9rem, 2.6cqh, 1.1rem); text-align: center;
 }
+/* v11.63 (demande du 14/12/2026, backlog 792) : les trois choix de Français (Orthographe, Conjugaison, Grammaire) sont l'un sous l'autre, plus en ligne.
+   Les images sont un peu plus petites (3 rangées de plus à faire tenir) tant que le Français est choisi. */
+.reglages-joueur .reglage.choix-matiere.ecran-unique:has(#reglage-francais:not([hidden])) {
+  --h-img: clamp(22px, min(calc((100cqh - 7rem) / 8.4), 12.5cqi), 56px);
+}
+.reglages-joueur .reglage.choix-matiere.ecran-unique #francais.packs { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(var(--h-img) * .14); }
 /* Les titres des exercices sont remplacés par « Et plus précisément : » ; ils restent lus par les lecteurs d'écran. */
 .ecran-unique #francais-titre, .ecran-unique #type-maths-titre, .ecran-unique #mode-savoir-titre {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
