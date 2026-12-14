@@ -111,7 +111,7 @@
   function pageEdition() {
     var e = edition, creer = e.mode === 'creer', idBase = 'edition';
     return '<article class="carte-page joueur-carte joueur-edition" aria-labelledby="edition-titre">' +
-      '<button type="button" class="joueur-retour" data-act="annuler"><span aria-hidden="true">←</span> Profil et joueurs</button>' +
+      '<button type="button" class="joueur-retour" data-act="annuler"><span aria-hidden="true">←</span> Profils Joueurs</button>' +
       '<h4 class="joueur-nom" id="edition-titre">' + (creer ? 'Créer un joueur' : 'Modifier le joueur') + '</h4>' +
       '<form class="joueur-form" data-form="' + idBase + '" novalidate><label for="champ-' + idBase + '">Nom du joueur <span class="petit-inline">(' + J.NOM_MAX + ' caractères au plus)</span></label>' +
       '<input type="text" id="champ-' + idBase + '" maxlength="' + (J.NOM_MAX + 10) + '" autocomplete="off" spellcheck="false" value="' + esc(e.nom) + '"' + (e.erreur ? ' aria-invalid="true" aria-describedby="err-' + idBase + '"' : '') + '>' +

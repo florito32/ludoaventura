@@ -48,7 +48,7 @@ test('aucune violation WCAG A/AA : accueil, Mes coffres, Défi du jour, coffre',
   await page.locator('.joueur-carte').first().getByRole('button', { name: 'Mes coffres' }).click();
   await expect(page.getByRole('heading', { name: 'Mes coffres' })).toBeVisible();
   expect(await audit(page)).toEqual([]);
-  await page.getByRole('button', { name: 'Mon compte' }).click();
+  await page.getByRole('button', { name: 'Profils Joueurs' }).click();
   await page.locator('#ecran-compte [data-retour-accueil]').click();
   // v10.36 : le défi du jour est une fenêtre où l'on ne choisit que ses profils.
   await page.locator('#btn-defi').click();

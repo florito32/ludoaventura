@@ -121,11 +121,11 @@ test('« Mon compte » : seulement « Profil et joueurs », sans barre d’ongle
   await preparer(page);
   await page.goto('./');
   await page.locator('#btn-compte').click();
-  await expect(page.locator('#titre-compte')).toHaveText('Mon compte');
+  await expect(page.locator('#titre-compte')).toHaveText('Profils Joueurs');
   await expect(page.locator('.compte-onglets')).toBeHidden();
   await expect(page.getByRole('tab')).toHaveCount(0);
   await expect(page.locator('#panneau-profil')).toBeVisible();
-  await expect(page.locator('#panneau-profil').getByRole('heading', { name: 'Profil et joueurs', level: 3 })).toBeVisible();
+  await expect(page.locator('#panneau-profil').getByRole('heading', { name: 'Les joueurs du compte', level: 3 })).toBeVisible();
   for (const autre of ['id', 'rgpd', 'aide', 'contact']) await expect(page.locator('#panneau-' + autre)).toBeHidden();
   expect(await sansDebordement(page)).toBe(true);
   // Retour à l'accueil puis rouage : l'écran change de titre et d'onglets (la vue ne reste pas collée).
@@ -135,7 +135,7 @@ test('« Mon compte » : seulement « Profil et joueurs », sans barre d’ongle
   await expect(page.locator('#panneau-profil')).toBeHidden();
   await page.getByRole('button', { name: /Accueil/ }).first().click();
   await page.locator('#btn-compte').click();
-  await expect(page.locator('#titre-compte')).toHaveText('Mon compte');
+  await expect(page.locator('#titre-compte')).toHaveText('Profils Joueurs');
   await expect(page.locator('#panneau-profil')).toBeVisible();
 });
 

@@ -496,7 +496,8 @@
   var ONGLETS_VUE = { compte: ['profil'], parametres: ['id', 'sons', 'rgpd', 'aide', 'contact'] };
   function appliquerVue() {
     var param = vue === 'parametres';
-    $('titre-compte').textContent = param ? 'Paramètres' : 'Mon compte';
+    $('titre-compte').textContent = param ? 'Paramètres' : 'Profils Joueurs'; // v11.62 : titre de l'écran des profils (le bouton de l'accueil reste « Mon compte »)
+    $('ecran-compte').setAttribute('data-vue', vue); // v11.62 : la page des profils est plus large (cartes sur une ligne)
     var barre = document.querySelector('.compte-onglets'); if (barre) barre.hidden = !param;
     ['profil', 'id', 'sons', 'rgpd', 'aide', 'contact'].forEach(function (n) { $('onglet-' + n).hidden = ONGLETS_VUE[vue].indexOf(n) < 0; });
   }

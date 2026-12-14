@@ -92,8 +92,8 @@
       '</div></div>' +
       '<div data-ecran="jeu" hidden>' +
         '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p class="mj-stats"><span class="mj-stat">Niveau <strong data-mj-niveau>1</strong></span><span class="mj-sep"> · </span><span class="mj-stat">Score <strong data-score>0</strong></span><span class="mj-sep"> · </span><span class="mj-stat">★ <strong data-etoiles>0</strong></span></p></div>' +
-        '<canvas class="mj-canvas" data-canvas width="400" height="240" tabindex="0" role="img" ' +
-          'aria-label="Le niveau : un petit personnage court et saute sous des caisses marquées d’une multiplication.">Ce jeu a besoin d’un navigateur récent.</canvas>' +
+        '<div class="mj-ecran"><canvas class="mj-canvas" data-canvas width="400" height="240" tabindex="0" role="img" ' +
+          'aria-label="Le niveau : un petit personnage court et saute sous des caisses marquées d’une multiplication.">Ce jeu a besoin d’un navigateur récent.</canvas></div>' +
         '<p class="mj-cible">Nombre à trouver : <strong data-cible>?</strong></p>' +
         '<div class="mj-manette">' +
           '<div class="mj-manette-dir"><button type="button" class="btn btn-secondaire" data-pad="left" aria-label="Aller à gauche">◀</button>' +
@@ -193,8 +193,10 @@
 
     function montrer(nom) { Object.keys(ecrans).forEach(function (k) { ecrans[k].hidden = k !== nom; }); }
     function redimensionner() {
-      var r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.round(r.width * dpr)); canvas.height = Math.max(1, Math.round(r.height * dpr));
+      // v11.66 : la grille du dessin garde TOUJOURS les proportions du jeu (W × H) : l'image n'est jamais étirée (le soleil reste rond),
+      // même si la boîte à l'écran est un peu plus large ou plus haute (CSS : object-fit: contain).
+      var dpr = Math.min(window.devicePixelRatio || 1, 2), largeur = canvas.clientWidth || canvas.getBoundingClientRect().width;
+      canvas.width = Math.max(1, Math.round(largeur * dpr)); canvas.height = Math.max(1, Math.round(canvas.width * H / W));
     }
 
     function jouer() {
@@ -394,6 +396,7 @@
       if (!actif) return;
       var dt = Math.min(0.05, (t - dernier) / 1000 || 0); dernier = t;
       if (!reduit()) temps += dt;   // décor figé si l'on préfère moins de mouvement
+      sonderManette();
       if (statut === 'playing') { var k = Math.ceil(dt / (1 / 120)); for (var i = 0; i < k && statut === 'playing'; i++) pas(dt / k); }
       if (statut === 'iris') {
         iris.t += dt;
@@ -411,7 +414,34 @@
     function surHaut(e) { var a = TOUCHES[e.code]; if (a) appuyer(a, false); }
     function surFlou() { entree.left = entree.right = entree.jump = false; }
     window.addEventListener('keydown', surBas); window.addEventListener('keyup', surHaut); window.addEventListener('blur', surFlou);
-    Array.prototype.forEach.call(hote.querySelectorAll('[data-pad]'), function (btn) {
+    // v11.66 (« comme sur console ») : la croix directionnelle se glisse du doigt : on pose le pouce, puis on le fait glisser de ◀ à ▶ sans le lever.
+    var croix = $('.mj-manette-dir'), gauche = $('[data-pad="left"]'), droite = $('[data-pad="right"]'), doigtCroix = null;
+    function viserCroix(e) {
+      var milieu = (gauche.getBoundingClientRect().right + droite.getBoundingClientRect().left) / 2, versG = e.clientX < milieu;
+      appuyer('left', versG); appuyer('right', !versG);
+      gauche.classList.toggle('appuye', versG); droite.classList.toggle('appuye', !versG);
+    }
+    function lacherCroix() {
+      doigtCroix = null; appuyer('left', false); appuyer('right', false); gauche.classList.remove('appuye'); droite.classList.remove('appuye');
+    }
+    croix.addEventListener('pointerdown', function (e) { e.preventDefault(); doigtCroix = e.pointerId; if (croix.setPointerCapture) croix.setPointerCapture(e.pointerId); viserCroix(e); });
+    croix.addEventListener('pointermove', function (e) { if (e.pointerId === doigtCroix) viserCroix(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { croix.addEventListener(n, function (e) { if (e.pointerId === doigtCroix) lacherCroix(); }); });
+    croix.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    // Vraie manette (Gamepad API) : croix ou bâton gauche pour courir, A ou B pour sauter.
+    var etatManette = { left: false, right: false, jump: false };
+    function sonderManette() {
+      var liste = navigator.getGamepads ? navigator.getGamepads() : null, g = null, i;
+      if (liste) for (i = 0; i < liste.length && !g; i++) if (liste[i] && liste[i].connected) g = liste[i];
+      var nouveau = { left: false, right: false, jump: false };
+      if (g) {
+        var x = g.axes && g.axes.length ? g.axes[0] : 0, b = g.buttons || [];
+        nouveau.left = x < -0.5 || !!(b[14] && b[14].pressed); nouveau.right = x > 0.5 || !!(b[15] && b[15].pressed);
+        nouveau.jump = !!((b[0] && b[0].pressed) || (b[1] && b[1].pressed) || (b[12] && b[12].pressed));
+      }
+      ['left', 'right', 'jump'].forEach(function (a) { if (nouveau[a] !== etatManette[a]) { etatManette[a] = nouveau[a]; appuyer(a, nouveau[a]); } });
+    }
+    Array.prototype.forEach.call(hote.querySelectorAll('[data-pad="jump"]'), function (btn) {
       var action = btn.getAttribute('data-pad');
       function bas(e) { e.preventDefault(); if (btn.setPointerCapture) btn.setPointerCapture(e.pointerId); appuyer(action, true); btn.classList.add('appuye'); }
       function haut() { appuyer(action, false); btn.classList.remove('appuye'); }

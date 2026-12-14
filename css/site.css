@@ -96,19 +96,28 @@ main:focus { outline: none; }
   /* Décor peint : ciel, montagnes, prairie. Couleur de prairie en secours sous l'image. */
   background: #b4ca58 url("../img/fond.webp") center 58% / cover no-repeat;
   overflow: hidden;
+  /* v11.61 : côté de la scène carrée ; sert aussi à caler les pancartes (.accueil-actions) à droite de l'arche. */
+  --S: min(100vw, calc(100dvh - 40px), 820px);
+  position: relative;
 }
 .scene {
   position: relative;
-  width: min(100vw, calc(100dvh - 40px), 820px);
+  width: var(--S);
   aspect-ratio: 1;
 }
 .calque { position: absolute; height: auto; pointer-events: none; user-select: none; }
 .arche { left: 15%; top: 14%; width: 72%; filter: drop-shadow(0 6px 8px rgb(0 0 0 / .18)); }
 .perso { left: 25%; top: 39%; width: 30%; }
 .herbe { left: -2%; bottom: 0; width: 24%; }
+/* v11.61 (demande du 14/12/2026) : les pancartes sont calées sur le bord droit de l'écran (hors de la scène carrée) et plus grandes, pour qu'on voie
+   bien Ludo et l'arche. Largeur = la plus grande place libre, soit à droite de l'arche (écran peu haut), soit sous l'arche (écran haut),
+   plafonnée à 40 % de l'écran et 540 px. Arche : bord droit visible à ~87 % de la scène, pied des piliers à ~55 % de sa hauteur. */
 .accueil-actions {
-  position: absolute; right: 4%; bottom: 7%; width: 44%;
-  display: flex; flex-direction: column; align-items: stretch; gap: 10px; text-align: center;
+  /* bas relevé de 54 px : au-dessus du bouton plein écran, fixe en bas à droite (8 px + 38 px). */
+  position: absolute; right: 2.5%; bottom: max(3dvh, calc(54px + env(safe-area-inset-bottom)));
+  width: min(40vw, 540px, max(calc(97.5vw - (100vw - var(--S)) / 2 - .87 * var(--S) - 8px),
+    calc((100dvh - (100dvh - var(--S)) / 2 - .55 * var(--S) - max(3dvh, 54px) - 24px) * 1.47)));
+  display: flex; flex-direction: column; align-items: stretch; gap: clamp(6px, 1.6dvh, 12px); text-align: center;
 }
 .accueil-actions .btn { font-size: clamp(.95rem, 3vw, 1.2rem); padding-inline: 12px; }
 
@@ -123,7 +132,7 @@ main:focus { outline: none; }
   .perso { left: 2%; width: 56%; top: auto; bottom: -14%; }
   .herbe { left: -6%; width: 34%; }
   /* v10.93 : relevés au-dessus du bouton plein écran (fixe, en bas à droite : 8 px + 38 px) qui passait sur « Mini-jeux ». */
-  .accueil-actions { right: 4%; bottom: max(5%, calc(56px + env(safe-area-inset-bottom))); width: 54%; }
+  .accueil-actions { right: 2%; bottom: max(5%, calc(56px + env(safe-area-inset-bottom))); width: 58%; }
 }
 
 /* ---------- Préparation de la partie ----------
@@ -370,9 +379,11 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
    Difficile : + centaines ; Expert : + « 1000+ »), d'où un nombre de lignes et de titres différent. */
 #reglages-maths[data-niveau="facile"] { --rangs: 3; --titres: 4.5rem; }
 #reglages-maths[data-niveau="moyen"] { --rangs: 5; --titres: 7rem; }
-#reglages-maths[data-niveau="expert"] { --rangs: 8; --titres: 12.5rem; }
-#reglages-maths #milliers { display: flex; justify-content: center; }
-#reglages-maths #milliers .pack { width: min(40%, 220px); }
+#reglages-maths[data-niveau="expert"] { --rangs: 8; --titres: 11rem; }
+/* v11.64 : « 1000+ » (#milliers) prolonge la rangée des centaines ; les deux conteneurs se fondent dans la même grille. */
+.packs-contenu { display: contents; }
+.packs-contenu[hidden] { display: none; }
+#reglages-maths .packs-fusion .pack span { white-space: nowrap; }
 .pack[hidden] { display: none; }
 #reglages-maths .packs { gap: clamp(4px, 1cqh, 10px) clamp(5px, 1.4cqi, 12px); }
 #signes { grid-template-columns: repeat(4, minmax(0, 1fr)); justify-items: center; }
@@ -400,8 +411,7 @@ body:has(#ecran-preparation:not([hidden])) .pied { padding-block: 4px calc(4px +
   #reglages-maths { --rangs: 4; --titres: 6.4rem; --h: clamp(26px, calc((100cqh - var(--titres)) / var(--rangs) - 1cqh), 70px); gap: 3px; }
   #reglages-maths[data-niveau="facile"] { --rangs: 2; --titres: 3.4rem; }
   #reglages-maths[data-niveau="moyen"] { --rangs: 3; --titres: 5rem; }
-  #reglages-maths[data-niveau="expert"] { --rangs: 5; --titres: 8rem; }
-  #milliers-titre { display: none; } /* « 1000+ » se suffit à lui-même : une ligne de gagnée */
+  #reglages-maths[data-niveau="expert"] { --rangs: 5; --titres: 7.5rem; }
   #reglages-maths .nombres { grid-template-columns: repeat(10, minmax(0, 1fr)); }
   .reglages-joueur #reglages-maths .nombres .pack span { font-size: clamp(.8rem, min(calc(var(--h) * .42), 3.2cqi), 1.6rem); }
   #reglages-maths .reglage-tete { margin-bottom: 2px; }
@@ -948,7 +958,7 @@ span.gram-bulle.posee { display: inline-flex; align-items: center; cursor: defau
 .gram-relier { position: relative; width: 100%; display: grid; grid-template-columns: minmax(0, 1fr) clamp(28px, 12%, 72px) minmax(0, 1fr); align-items: stretch; }
 .gram-col { display: flex; flex-direction: column; gap: 6px; }
 .gram-col:first-child { grid-column: 1; }
-.gram-col:last-child { grid-column: 3; }
+.gram-col:nth-of-type(2) { grid-column: 3; } /* v11.67 : plus « :last-child » : le fil de js/relier-glisser.js s'ajoute après les colonnes */
 .gram-traits { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
 .gram-mot-relier {
   position: relative; min-height: 40px; padding: 4px 8px; display: flex; align-items: center; justify-content: center; gap: 6px;
@@ -1928,13 +1938,31 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .indice-anglais span { font-weight: 700; }
 .btn-dictee-anglais { min-height: 48px; }
 /* Relier : deux colonnes ; une pastille numérotée de couleur montre les paires reliées. */
-.relier { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.relier-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+/* v11.67 : une seule grille pour les deux colonnes (chaque réponse est alignée avec son élément, sur la même rangée) ; au milieu, la place des traits. */
+.relier { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) clamp(28px, 12%, 72px) minmax(0, 1fr); grid-auto-flow: row dense; grid-auto-rows: minmax(44px, auto); gap: 6px 0; }
+.relier-col { display: contents; }
+.relier-col:nth-of-type(1) > * { grid-column: 1; }
+.relier-col:nth-of-type(2) > * { grid-column: 3; }
 .relier-g, .relier-d {
   display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 8px; text-align: left; line-height: 1.15;
   border: var(--contour-fin) solid var(--encre); border-radius: 10px; background: #fff; font-weight: 600 !important; overflow-wrap: anywhere;
 }
 .relier-texte { min-width: 0; flex: 1; }
+/* v11.67 : « Relier » en glissant (js/relier-glisser.js). Un point au bord de chaque case (côté de l'autre colonne) : on le saisit et on glisse jusqu'à un point de l'autre colonne. */
+.relier-g, .relier-d, .gram-mot-relier:not(:disabled) { position: relative; cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none; }
+.relier-g::after, .gram-mot-relier[data-cote="g"]::after { content: ""; right: -9px; }
+.relier-d::before, .gram-mot-relier[data-cote="d"]::before { content: ""; left: -9px; }
+.relier-g::after, .relier-d::before, .gram-mot-relier[data-cote="g"]::after, .gram-mot-relier[data-cote="d"]::before {
+  position: absolute; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; box-sizing: border-box; pointer-events: none;
+  background: var(--lien, var(--l, #fff)); border: 3px solid var(--encre); z-index: 2;
+}
+.relier-g:not(.relie)::after, .relier-d:not(.relie)::before, .gram-mot-relier:not(.lie)[data-cote="g"]::after, .gram-mot-relier:not(.lie)[data-cote="d"]::before { background: #fff; }
+.relier-g.saisi, .relier-d.saisi, .gram-mot-relier.saisi { cursor: grabbing; background: var(--jaune); box-shadow: 0 0 0 3px var(--bleu); }
+.relier-g.vise, .relier-d.vise, .gram-mot-relier.vise { background: #eef2ff; box-shadow: 0 0 0 3px var(--bleu); }
+.relier-fil { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 1; }
+.relier-fil .paire { stroke-width: 4; stroke-linecap: round; }
+.relier-fil .paire.fausse { stroke-dasharray: 7 6; }
+.relier-fil .fil-temp { stroke: var(--encre); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 7; }
 .relier-g.choisi { border-color: var(--bleu); box-shadow: 0 0 0 3px rgba(28, 52, 115, .3); background: #eef2ff; }
 .puce-lien {
   flex: none; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
@@ -2055,7 +2083,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 /* Écrans peu hauts (téléphone carré, paysage) : cartes de géographie plus serrées, pour tout voir sans défiler. */
 @media (max-height: 600px) {
   .carte-savoir { gap: 5px; margin: 4px 0; }
-  .relier-col, .relier { gap: 4px; }
+  .relier { gap: 4px 0; }
   .relier-g, .relier-d { min-height: 34px; padding: 2px 6px; font-size: .9rem; }
   .relier.avec-images .drapeau { width: 40px; height: 30px; }
   .puce-lien { width: 22px; height: 22px; font-size: .8rem; }
@@ -2402,6 +2430,12 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
   position: static; width: auto; height: auto; overflow: visible; clip-path: none; clip: auto; white-space: normal; margin: 0;
   font-family: "Rockwell", "Roboto Slab", Georgia, serif; font-weight: 800; font-size: clamp(.9rem, 2.6cqh, 1.1rem); text-align: center;
 }
+/* v11.63 (demande du 14/12/2026, backlog 792) : les trois choix de Français (Orthographe, Conjugaison, Grammaire) sont l'un sous l'autre, plus en ligne.
+   Les images sont un peu plus petites (3 rangées de plus à faire tenir) tant que le Français est choisi. */
+.reglages-joueur .reglage.choix-matiere.ecran-unique:has(#reglage-francais:not([hidden])) {
+  --h-img: clamp(22px, min(calc((100cqh - 7rem) / 8.4), 12.5cqi), 56px);
+}
+.reglages-joueur .reglage.choix-matiere.ecran-unique #francais.packs { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: calc(var(--h-img) * .14); }
 /* Les titres des exercices sont remplacés par « Et plus précisément : » ; ils restent lus par les lecteurs d'écran. */
 .ecran-unique #francais-titre, .ecran-unique #type-maths-titre, .ecran-unique #mode-savoir-titre {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
@@ -2467,12 +2501,23 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* ---------- Mon compte › Mes joueurs (v10.26, demande du 23/11/2026, backlog lignes 438 à 449) ----------
    Proposition A : une colonne de cartes, jauges en barre coupée en 10 (un trait tous les 10 points). */
-.joueurs-section { max-width: 560px; width: 100%; margin: 0 auto; display: grid; gap: 10px; }
-.joueurs-entete { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.joueurs-section { max-width: 880px; width: 100%; margin: 0 auto; display: grid; gap: 10px; } /* v11.62 : 560 → 880 px, la carte tient sur une ligne */
+.joueurs-entete { display: flex; justify-content: flex-end; align-items: baseline; gap: 8px; }
 .joueurs-entete h3 { margin: 0; font-size: 1.15rem; color: #fff; }
 .joueurs-entete .petit { margin: 0; color: #e9f3e6; font-size: .92rem; }
 .joueurs-liste { display: grid; gap: 10px; }
 .joueur-carte { display: grid; gap: 10px; min-width: 0; }
+/* v11.62 (demande du 14/12/2026, backlog 789) : la carte d'un profil prend moins de place.
+   Étroite (téléphone debout, fenêtre étroite) : 2 lignes au lieu de 4 : visage + nom + niveau, puis coffre + Statistiques + poubelle côte à côte.
+   Large (≥ 700 px : ordinateur, tablette et téléphone en paysage) : tout sur une seule ligne. Statistiques déroulées : toujours sous la ligne. */
+.joueur-carte:not(.joueur-edition) { container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.joueur-carte:not(.joueur-edition) > .joueur-tete { flex: 1 1 100%; }
+.joueur-carte:not(.joueur-edition) > .joueur-coffres { flex: 1 1 0; min-width: 0; }
+.joueur-carte:not(.joueur-edition) > .joueur-pied { flex: 0 0 auto; gap: 12px; }
+.joueur-carte:not(.joueur-edition) > .joueur-tete + .joueur-pied { flex: 1 1 100%; justify-content: space-between; } /* sans coffre à ouvrir : Statistiques à gauche, poubelle à droite */
+.joueur-carte:not(.joueur-edition) > .joueur-stats { flex: 1 1 100%; }
+.joueur-edition { max-width: 560px; width: 100%; margin-inline: auto; }
+#ecran-compte.page[data-vue="compte"] { max-width: 920px; }
 .joueur-tete { display: flex; align-items: center; gap: 10px; }
 .joueur-avatar { width: 56px; height: 56px; border-radius: 50%; border: var(--contour) solid var(--encre); background: #fff; object-fit: cover; object-position: top; flex: none; }
 .joueur-qui { flex: 1; min-width: 0; }
@@ -2497,7 +2542,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .perso-bouton { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px; min-height: 44px; border: var(--contour) solid var(--parchemin-bord); border-radius: 12px; background: #fff; color: var(--encre); font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 .perso-bouton img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: top; }
 .perso-bouton[aria-pressed="true"] { border-color: var(--encre); background: var(--encre); color: #fff; }
-.joueur-ajout { border: var(--contour) dashed var(--parchemin-bord); border-radius: 16px; background: rgba(246, 238, 219, .9); color: var(--encre-douce); font: inherit; font-weight: 800; min-height: 64px; padding: 12px; cursor: pointer; }
+.joueur-ajout { border: var(--contour) dashed var(--parchemin-bord); border-radius: 16px; background: rgba(246, 238, 219, .9); color: var(--encre-douce); font: inherit; font-weight: 800; min-height: 52px; padding: 8px 12px; cursor: pointer; }
 .joueur-ajout:hover { background: var(--parchemin); }
 @media (max-width: 380px) { .jm { grid-template-columns: 4.6rem minmax(0, 1fr) 5.6rem; } }
 
@@ -2713,6 +2758,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .aide-etoiles:focus-visible { outline: 3px solid var(--encre); outline-offset: 2px; }
 .joueur-coffres { margin: 0; }
 .joueur-coffres .btn { width: 100%; min-height: 48px; padding: 8px 14px; }
+@container (min-width: 700px) {
+  .joueur-carte:not(.joueur-edition) > .joueur-tete { flex: 1 1 0; }
+  .joueur-carte:not(.joueur-edition) > .joueur-coffres { flex: 0 0 15rem; }
+  .joueur-carte:not(.joueur-edition) > .joueur-tete + .joueur-pied { flex: 0 0 auto; justify-content: flex-start; }
+}
 .joueurs-annonce { margin: 0; color: #fff; font-weight: 700; }
 .joueur-retour { justify-self: start; background: none; border: 0; color: var(--encre); font: inherit; font-weight: 800; min-height: 44px; padding: 0; cursor: pointer; text-decoration: underline; }
 
@@ -2757,7 +2807,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* Accueil sur écran large et peu haut (téléphone en paysage) : cinq boutons compacts, plus larges, pour tenir dans l'écran (v10.36). */
 @media (max-height: 480px) and (min-aspect-ratio: 3/2) {
-  .accueil-actions { width: 62%; right: 2%; bottom: max(3%, calc(56px + env(safe-area-inset-bottom))); gap: 5px; }
+  /* v11.61 : la largeur et la place des pancartes viennent de la règle générale (.accueil-actions) ; seul l'espacement se resserre. */
+  .accueil-actions { gap: 5px; }
   .accueil-actions .btn { min-height: 38px; padding: 3px 8px; font-size: .9rem; border-width: var(--contour-fin); box-shadow: 0 var(--ombre) 0 var(--encre); }
   .accueil-actions .btn-defi { flex-direction: row; gap: 8px; }
   .accueil-actions .btn-defi .ico { width: 1.3em; height: 1.3em; }
@@ -2797,7 +2848,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .mj-reponse.mauvaise { color: var(--rouge-texte); text-decoration: line-through; }
 .mj-retour { margin: 0; min-height: 1.5em; text-align: center; font-weight: 700; }
 /* Aventure des multiplications */
-.mj-canvas { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; border: var(--contour) solid var(--encre); border-radius: 14px; background: #8fc8ea; touch-action: none; }
+.mj-ecran { display: contents; } /* v11.66 : boîte du jeu, voir la mise en page en paysage */
+.mj-canvas { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; object-fit: contain; border: var(--contour) solid var(--encre); border-radius: 14px; background: #8fc8ea; touch-action: none; }
 .mj-cible { margin: 0; text-align: center; font-weight: 700; }
 .mj-cible strong { display: inline-block; min-width: 2.2em; padding: 0 12px; text-align: center; background: #fff; border: var(--contour) solid var(--encre); border-radius: 12px; font: 800 1.4rem/1.4 "Rockwell", "Roboto Slab", Georgia, serif; }
 .mj-manette { display: flex; justify-content: space-between; gap: 10px; }
@@ -3253,10 +3305,6 @@ main { min-height: 0; overflow: hidden; }
 .btn-panneau:hover { filter: drop-shadow(0 3px 3px rgb(0 0 0 / .35)) brightness(1.07); }
 .btn-panneau:active { transform: translateY(2px) scale(.99); }
 .btn-panneau:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; border-radius: 12px; }
-@media (max-height: 480px) and (min-aspect-ratio: 3/2) {
-  /* téléphone en paysage : trois panneaux plus étroits pour tenir en hauteur */
-  .accueil-actions .btn-panneau { width: min(100%, 23vh * 4.4); align-self: flex-end; }
-}
 
 /* ---------- Didacticiel de Ludo (v10.99, js/didacticiel.js) ----------
    Réglages choisis sur la page de test du 02/12/2026 : voile noir à 62 % (zone à toucher en clair), bulle BD à trait de 2 px
@@ -3699,11 +3747,14 @@ main { min-height: 0; overflow: hidden; }
   .mj-aventure .mj-coeurs { font-size: 1.1rem; }
   .mj-aventure .mj-stats { display: grid; gap: 0; font-size: .85rem; }
   .mj-aventure .mj-sep { display: none; }
-  .mj-aventure .mj-canvas { grid-area: canvas; height: 100%; width: auto; max-width: 100%; max-height: 100%; aspect-ratio: 5 / 3; justify-self: center; align-self: center; }
+  /* v11.66 (demande du 14/12/2026, backlog 794) : l'écran du jeu garde ses proportions 5:3 (avant : hauteur 100 % + largeur limitée = image écrasée, soleil ovale).
+     La boîte .mj-ecran prend toute la place libre au centre ; le jeu y est le plus grand possible SANS être déformé. */
+  .mj-aventure .mj-ecran { grid-area: canvas; display: grid; place-items: center; container-type: size; min-width: 0; min-height: 0; height: 100%; }
+  .mj-aventure .mj-canvas { width: min(100cqw, calc(100cqh * 5 / 3)); height: auto; max-width: none; max-height: none; aspect-ratio: 5 / 3; }
   .mj-aventure .mj-cible { grid-area: cible; text-align: left; font-size: .85rem; }
   .mj-aventure .mj-cible strong { display: block; width: fit-content; font-size: 1.3rem; padding: 0 10px; margin-top: 2px; }
   .mj-aventure .mj-manette { display: contents; }
-  .mj-aventure .mj-manette-dir { grid-area: dir; align-self: end; }
+  .mj-aventure .mj-manette-dir { grid-area: dir; align-self: end; touch-action: none; user-select: none; -webkit-user-select: none; }
   .mj-aventure .mj-manette-dir .btn, .mj-aventure [data-pad="jump"] { min-height: 52px; min-width: 52px; }
   .mj-aventure [data-pad="jump"] { grid-area: saut; align-self: end; justify-self: stretch; }
   .mj-aventure [data-arreter] { grid-area: arret; justify-self: end; min-height: 28px; padding: 0; font-size: .8rem; }

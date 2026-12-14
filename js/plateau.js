@@ -529,7 +529,7 @@
       choix($('signes'), 'checkbox', 'signe', sg.id, '<b aria-hidden="true">' + sg.symbole + '</b>', sg.nom);
     });
     K.NOMBRES.forEach(function (n) { choix($('nombres'), 'checkbox', 'nombre', n, String(n), 'Nombre ' + n); });
-    K.DIZAINES.forEach(function (n) { choix($('dizaines'), 'checkbox', 'dizaine', n, String(n), 'Dizaine ' + n + ' : nombres de ' + n + ' à ' + (n + 9)); });
+    K.DIZAINES.forEach(function (n) { choix($('dizaines'), 'checkbox', 'dizaine', n, String(n), n >= 100 ? 'Le nombre 100 seul' : 'Dizaine ' + n + ' : nombres de ' + n + ' à ' + (n + 9)); });
     K.CENTAINES.forEach(function (n) { choix($('centaines'), 'checkbox', 'centaine', n, String(n), 'Centaine ' + n + ' : nombres de ' + n + ' à ' + (n + 99)); });
     // Expert (v6.14) : un seul bouton « 1000+ », les nombres de 1000 à 9999.
     choix($('milliers'), 'checkbox', 'millier', 1000, '1000+', 'Mille et plus : nombres de 1000 à 9999');
@@ -1075,7 +1075,7 @@
     var nvm = partie.maths[a].niveau;
     // v6.14 : le niveau décide des groupes de nombres et des nombres de signes proposés.
     var permis = K.groupes(nvm).map(function (g) { return g.id; });
-    ['nombres', 'dizaines', 'centaines', 'milliers'].forEach(function (g) { $(g).closest('.reglage').hidden = permis.indexOf(g) < 0; });
+    ['nombres', 'dizaines', 'centaines', 'milliers'].forEach(function (g) { if (g === 'milliers') $(g).hidden = permis.indexOf(g) < 0; /* v11.64 : « 1000+ » est au bout de la rangée des centaines */ else $(g).closest('.reglage').hidden = permis.indexOf(g) < 0; });
     $('reglages-maths').dataset.niveau = nvm;
     $('nombres-titre').innerHTML = nvm === 'facile' ? 'Tables' : 'Unités';
     var maxS = K.niveau(nvm).signes;

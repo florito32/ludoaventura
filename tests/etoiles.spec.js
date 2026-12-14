@@ -238,9 +238,9 @@ test('écran « Mes coffres » : niveau, coffres de niveau, coffre du jour, sér
   await expect(page.locator('.serie-cases li.fait')).toHaveCount(1);
   await expect(page.locator('.taches-jour').first()).toContainText('Coffre du jour');
   await expect(page.locator('#coffres-corps h3', { hasText: 'Coffres de niveau' })).toHaveCount(1);
-  // « ← Mon compte » revient à la carte du joueur, à jour.
-  await page.getByRole('button', { name: 'Mon compte' }).click();
-  await expect(page.getByRole('heading', { name: 'Mon compte' })).toBeVisible();
+  // « ← Profils Joueurs » revient à la carte du joueur, à jour.
+  await page.getByRole('button', { name: 'Profils Joueurs' }).click();
+  await expect(page.getByRole('heading', { name: 'Profils Joueurs', level: 2 })).toBeVisible();
   await expect(carteJoueur(page).locator('.jt-etoiles strong')).toHaveText(String(265 + n + nj));
   await expect(carteJoueur(page).locator('[data-act="coffres"]')).toHaveCount(0);
 });
