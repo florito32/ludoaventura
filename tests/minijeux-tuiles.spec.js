@@ -39,8 +39,8 @@ test('Mini-jeux (v10.92) : tuiles illustrées (image avec le nom), une pastille 
     await expect.poll(() => img.evaluate((e) => e.complete && e.naturalWidth > 0), { message: 'tuile de ' + j.id }).toBe(true);
     await expect(tuile).not.toContainText('+10');
     const t = await tuile.boundingBox();
-    expect(t.width).toBeLessThanOrEqual(149); // 148 px au plus (taille validée par l'utilisateur le 02/12/2026), 124 px sur téléphone
-    expect(t.width).toBeGreaterThanOrEqual(120);
+    expect(t.width).toBeLessThanOrEqual(149); // 148 px au plus (taille validée par l'utilisateur le 02/12/2026), 93 px sur téléphone (75 % de 124 px, v11.73)
+    expect(t.width).toBeGreaterThanOrEqual(92); // 93 px sur téléphone
     expect(Math.abs(t.width / t.height - 200 / 154)).toBeLessThan(0.03); // proportions de l'image, jamais déformée
     const i = page.locator('.minijeu-info[data-info="' + j.id + '"]').first();
     await expect(i).toHaveText('i');

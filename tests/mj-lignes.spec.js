@@ -108,6 +108,36 @@ test('Favoris : gardés après un rechargement de la page ; un clic sur l’éto
   expect(await page.locator('.mj-ligne[data-cat="favoris"] .minijeu-nom').allTextContents()).toEqual(['Les bulles']);
 });
 
+test('Recherche dans le bandeau vert, à droite du titre ; le parchemin ne contient que les tuiles (v11.73) @smoke', async ({ page }) => {
+  await liste(page);
+  const champ = page.getByRole('searchbox', { name: 'Chercher un jeu' });
+  await expect(champ).toBeVisible();
+  await expect(page.locator('#ecran-minijeux .barre #mj-recherche')).toHaveCount(1); // dans le bandeau
+  await expect(page.locator('#ecran-minijeux .carte-page #mj-recherche')).toHaveCount(0); // pas sur le parchemin
+  await expect(page.locator('#ecran-minijeux .carte-page .mj-recherche, #ecran-minijeux .carte-page input')).toHaveCount(0);
+  const c = await champ.boundingBox();
+  const titre = await page.locator('#titre-minijeux').boundingBox();
+  const bandeau = await page.locator('#ecran-minijeux .barre').boundingBox();
+  expect(c.x).toBeGreaterThanOrEqual(titre.x + titre.width - 1); // à droite du titre « Mini-jeux »
+  expect(c.y + c.height).toBeLessThanOrEqual(bandeau.y + bandeau.height + 1); // dans le bandeau
+  expect(c.x + c.width).toBeLessThanOrEqual(page.viewportSize().width + 1); // jamais hors de l'écran
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await champ.fill('bulles');
+  await expect(page.locator('.mj-trouves .minijeu-carte[data-jeu="bulles"]').first()).toBeVisible();
+});
+
+test('Téléphone : tuiles et pastilles à 75 % (93 px au lieu de 124 px) et au moins 2 lignes de tuiles visibles (v11.73) @smoke', async ({ page }) => {
+  await liste(page);
+  if (!(await estTelephone(page))) return; // la demande ne concerne que le téléphone : tablette et ordinateur gardent 148 px
+  const t = await page.locator('.minijeu-carte').first().boundingBox();
+  expect(Math.round(t.width)).toBe(93);
+  const pastille = await page.locator('.minijeu-info').first().boundingBox();
+  expect(Math.abs(pastille.width / t.width - 0.22)).toBeLessThan(0.02); // les pastilles « i », étoile et drapeau suivent la tuile
+  const zone = await page.locator('#ecran-minijeux .carte-page.minijeux').boundingBox();
+  const bas = await page.locator('.mj-ligne').evaluateAll((l) => l.map((e) => Math.round(e.querySelector('.minijeu-carte').getBoundingClientRect().bottom)));
+  expect(bas.filter((b) => b <= zone.y + zone.height + 1).length).toBeGreaterThanOrEqual(2);
+});
+
 test('Recherche : début d’un nom, d’un thème ou d’un mot-clé ; les jeux correspondants s’affichent @smoke', async ({ page }) => {
   await liste(page);
   const champ = page.getByRole('searchbox', { name: 'Chercher un jeu' });

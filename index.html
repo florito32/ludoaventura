@@ -498,7 +498,9 @@
     <header class="barre">
       <button type="button" class="btn-retour" data-retour-accueil><span aria-hidden="true">←</span> Accueil</button>
       <h2 id="titre-minijeux">Mini-jeux</h2>
-      <span class="barre-vide" aria-hidden="true"></span>
+      <!-- v11.73 (demande du 14/12/2026) : la recherche est dans le bandeau vert, à droite du titre ; le parchemin est réservé aux tuiles. -->
+      <div class="mj-recherche"><label for="mj-recherche" class="visually-hidden">Chercher un jeu</label>
+        <input type="search" id="mj-recherche" class="mj-recherche-champ" placeholder="Chercher…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
     </header>
     <div class="page-corps" id="minijeux-corps"></div>
   </section>

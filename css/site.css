@@ -2376,9 +2376,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .minijeu-info:hover { filter: brightness(1.1); }
 /* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, une étoile « favori » en haut à gauche de chaque tuile (comme le « i » en haut à droite)
    et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
-.mj-recherche { display: grid; justify-items: center; gap: 4px; margin: 0 8px 8px; }
-.mj-recherche-etiquette { font-weight: 800; font-size: .9rem; }
-.mj-recherche-champ { width: 100%; max-width: 420px; min-height: 44px; box-sizing: border-box; padding: 8px 16px; border: var(--contour) solid var(--encre); border-radius: 22px; background: #fff; color: var(--encre); font: inherit; font-size: 1rem; }
+/* v11.73 (demande du 14/12/2026) : la recherche est dans le bandeau vert, à droite du titre « Mini-jeux » (3e colonne de la barre) ; le parchemin est
+   entièrement réservé aux tuiles. L'étiquette « Chercher un jeu » reste pour les lecteurs d'écran (visually-hidden). */
+.mj-recherche { justify-self: end; width: 100%; max-width: 300px; min-width: 0; }
+.mj-recherche-champ { width: 100%; min-height: 44px; box-sizing: border-box; padding: 8px 14px 8px 38px; border: var(--contour) solid var(--encre); border-radius: 22px; color: var(--encre); font: inherit; font-size: 1rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233b2a1e' stroke-width='2.6' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='6.5'/%3E%3Cpath d='M15 15l6 6'/%3E%3C/svg%3E") no-repeat 12px center / 18px 18px; }
 .mj-recherche-champ:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; }
 .minijeux, .mj-contenu, .mj-ligne { min-width: 0; max-width: 100%; }
 #ecran-minijeux { max-width: 1400px; } /* ordinateur : Lettres, Chiffres et Quiz (12 tuiles) tiennent sur une seule ligne */
@@ -2405,7 +2407,11 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .mj-ligne .mj-rail::-webkit-scrollbar { display: none; }
   .mj-ligne .minijeu-case { scroll-snap-align: start; }
-  .minijeu-case { --t: 124px; }
+  .minijeu-case { --t: 93px; } /* v11.73 : 75 % de 124 px ; la pastille « i », l'étoile et le drapeau suivent (proportionnels à --t) : au moins 2 lignes de tuiles visibles */
+  /* v11.73 : marges internes des lignes réduites sur téléphone pour voir au moins 2 lignes de tuiles, même en paysage (667 × 375) ;
+     l'écart de 16 px entre deux lignes et le titre à 1,4 rem (choix du 02/12/2026) ne changent pas. */
+  .mj-ligne { padding-top: 6px; padding-bottom: 0; }
+  .mj-ligne .mj-rail { padding-top: 10px; padding-bottom: 4px; }
 }
 
 .minijeu-info:active { transform: scale(.92); }
