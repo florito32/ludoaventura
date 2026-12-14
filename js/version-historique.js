@@ -2,6 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.59', date: '2026-12-14', changes: [
+    "Téléphone en paysage : tous les mini-jeux prennent toute la largeur et toute la hauteur de l’écran, sans être rétrécis. Score, cœurs, temps, mots et touches passent sur les côtés pour que la zone de jeu soit plus haute.",
+    "Mots mêlés (anglais) : aux niveaux 9 et 10, la grille passe de 6 colonnes × 8 lignes à 8 × 6 quand l’écran est en paysage.",
+    "Aventure des multiplications, pendu, fabrique à mots, lire l’heure, quiz : réorganisés en colonnes ; la préparation de la partie et la fenêtre de fin tiennent sans être coupées.",
+    "Ordinateur, tablette debout et écran carré : rien ne change."
+  ] },
   { v: '11.58', date: '2026-12-13', changes: [
     "Téléphone en paysage (360 px de haut) : la préparation de la partie tient sans défiler pour les jeux d’Histoire, de Géographie et d’Anglais et pour le choix de la matière (Maths). Le bouton « Tout sélectionner » monte sur la ligne du titre et le pied de page se cache. Ordinateur : rien ne change."
   ] },

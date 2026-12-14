@@ -18,7 +18,9 @@
   function reglages(niveau) {
     if (niveau <= 4) return { cols: 5, lignes: 5, nb: 3, max: 5 };
     if (niveau <= 8) return { cols: 6, lignes: 6, nb: 4, max: 6 };
-    return { cols: 6, lignes: 8, nb: 5, max: 7 };
+    // v11.59 (demande du 14/12/2026) : en paysage (écran plus large que haut), on inverse colonnes et lignes : 8 × 6 au lieu de 6 × 8, pour gagner de la place.
+    var large = !!(racine.matchMedia && racine.matchMedia('(min-aspect-ratio: 5/4)').matches);
+    return { cols: large ? 8 : 6, lignes: large ? 6 : 8, nb: 5, max: 7 };
   }
   var REMPLISSAGE = 'eeeaaiioonnrrssttlldcumhgpbfywkv'; // lettres au hasard, les plus courantes plus souvent
   var COULEURS = ['#2f9e5b', '#3b6cf6', '#e8562a', '#a347c8', '#d6336c']; // mêmes couleurs que .mjx-c0 à .mjx-c4 (css/site.css)
