@@ -3613,7 +3613,10 @@ main { min-height: 0; overflow: hidden; }
   .rep-prep.mj-alphabet .rep-seg button { min-height: 36px; font-size: .95rem; }
   .rep-prep.mj-alphabet .rep-seg .rep-cursive { min-height: 44px; }
   .rep-prep.mj-bulles > .mjb-niveaux { grid-column: 2; grid-row: 1 / span 2; gap: 6px; align-self: center; }
-  .rep-prep.mj-bulles .mjb-niveau { min-height: 52px; }
+  .rep-prep.mj-bulles { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+  .rep-prep.mj-bulles .mjb-niveau { min-height: 52px; min-width: 0; padding-inline: 2px; font-size: .74rem; line-height: 1.15; overflow: hidden; white-space: normal; }
+  .rep-prep.mj-bulles .mjb-niveau * { white-space: normal; overflow-wrap: anywhere; }
+  .rep-prep.mj-bulles > .mjb-niveaux { grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .rep-prep.mj-alphabet > .rep-jouer, .rep-prep.mj-bulles > .rep-jouer { grid-column: 1 / -1; grid-row: 3; min-width: 50%; min-height: 44px; }
 
   /* --- Sélecteurs de niveau (quiz, lire l'heure) : titre et consigne à gauche, grands boutons de niveau à droite --- */
@@ -3627,13 +3630,13 @@ main { min-height: 0; overflow: hidden; }
   .quiz-choix #quiz-lancer, .mjh-choix #mjh-lancer { grid-column: 1 / -1; grid-row: 3; justify-self: center; min-width: 50%; min-height: 46px; }
 
   /* --- Fenêtre de fin d'aventure (« Aventure manquée… ») : tient dans l'écran, boutons côte à côte --- */
-  .fin { max-width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 12px); overflow-y: auto; padding: 8px 20px 12px; }
-  .fin-icone { font-size: 2.2rem; }
-  .fin h2 { font-size: 1.4rem; margin: 2px 0; }
-  .fin > p { margin: 2px 0; }
-  .fin-etoiles { margin-top: 6px; padding: 6px 10px; }
-  .fin-actions { flex-wrap: nowrap; margin-top: 8px; gap: 8px; }
-  .fin-actions .btn { min-height: 42px; padding: 4px 12px; font-size: .95rem; flex: 1 1 0; min-width: 0; }
+  #fin.fin { max-width: min(720px, calc(100vw - 24px)); max-height: calc(100dvh - 12px); overflow-y: auto; padding: 8px 20px 12px; }
+  #fin .fin-icone { font-size: 2.2rem; }
+  #fin h2 { font-size: 1.4rem; margin: 2px 0; }
+  #fin > p { margin: 2px 0; }
+  #fin .fin-etoiles { margin-top: 6px; padding: 6px 10px; }
+  #fin .fin-actions { flex-wrap: nowrap; margin-top: 8px; gap: 8px; }
+  #fin .fin-actions .btn { min-height: 42px; padding: 4px 12px; font-size: .95rem; flex: 1 1 0; min-width: 0; }
 
   /* --- Le pendu : à gauche le numéro du mot, l'image-indice et les cases ; à droite le clavier, sur toute la hauteur --- */
   .mja-pendu { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto auto auto minmax(0, 1fr); grid-template-areas: "haut clavier" "vide1 clavier" "scene clavier" "mot clavier" "retour clavier" "suite clavier"; column-gap: 14px; row-gap: 4px; justify-items: stretch; align-items: center; }
