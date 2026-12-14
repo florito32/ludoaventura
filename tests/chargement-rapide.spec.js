@@ -89,7 +89,7 @@ test('lancement : rechargements répétés sur réseau lent, l’écran dispara�
 
 // Choix de l'utilisateur (12/12/2026) : l'écran vert n'apparaît qu'à l'ouverture du jeu, jamais au retour à l'accueil après une partie.
 const { repondre, lancerPartie, lancerLeDe } = require('./aide');
-test('retour à l’accueil après une partie : pas d’écran de lancement, et il revient à l’ouverture suivante', async ({ page }) => {
+test('retour à l’accueil après une partie : pas de rechargement, donc pas d’écran de lancement', async ({ page }) => {
   await page.addInitScript(() => { try { localStorage.setItem('ludo-vu', '1'); } catch (e) { /* */ } });
   await lancerPartie(page, { joueurs: 1 });
   for (let t = 0; t < 5; t++) {
@@ -98,15 +98,15 @@ test('retour à l’accueil après une partie : pas d’écran de lancement, et 
     await lancerLeDe(page);
   }
   await expect(page.locator('#fin-titre')).toHaveText('Aventure réussie !');
-  // On surveille l'écran dès le premier instant de la page rechargée.
-  await page.addInitScript(() => {
-    window.__lancementVu = false;
+  // 14/12/2026 : le retour à l'accueil ne recharge plus la page (le plein écran serait perdu) : l'écran de lancement ne peut donc
+  // pas revenir. On le surveille tout de même, et on pose un repère qu'un rechargement effacerait.
+  await page.evaluate(() => {
+    window.__repere = 1; window.__lancementVu = false;
     new MutationObserver(() => { const l = document.getElementById('lancement'); if (l && getComputedStyle(l).display !== 'none') window.__lancementVu = true; })
       .observe(document, { childList: true, subtree: true });
   });
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click();
   await expect(page.locator('#btn-commencer')).toBeVisible();
+  expect(await page.evaluate(() => window.__repere), 'pas de rechargement').toBe(1);
   expect(await page.evaluate(() => window.__lancementVu)).toBe(false);
-  expect(await page.evaluate(() => sessionStorage.getItem('ludoaventura-sans-lancement'))).toBeNull(); // consommé : une seule fois
-  expect(await page.evaluate(() => document.documentElement.classList.contains('sans-lancement'))).toBe(true);
 });

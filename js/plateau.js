@@ -127,7 +127,9 @@
   // choix[i] = aventurier du joueur i (par défaut : les 4 premiers de la liste) ;
   // packs[i] = packs où le joueur i pioche (tous niveaux mêlés : plus de choix du niveau depuis la v4.8).
   // Packs et types de questions sont décochés au départ : c'est au joueur de les cocher (demande du 02/11/2026).
-  var partie = {
+  // v11.62 : l'état de départ est une fonction : « Retour à l'accueil » remet la partie à zéro SANS recharger la page
+  // (un rechargement fait quitter le plein écran), voir reinitialiser().
+  function partieInitiale() { return {
     eval: null, // évaluation en cours (v10.49) : { etat, matiere, nomMatiere, profil, nomJoueur, niveau } ; null en partie normale
     nbJoueurs: 1, aventure: A.LISTE[0], joueurs: [], choix: ['lea', 'tom', 'nour', 'malo'], actif: 0, regles: null,
     // profils[i] = joueur du compte (js/joueurs.js) qui joue à la place i ; choix[i] = son personnage (v10.29, 23/11/2026).
@@ -171,7 +173,8 @@
     savoirs: [savoirVide(), savoirVide(), savoirVide(), savoirVide()],
     // Lettres et Chiffres (v10.41) : réglages de chaque joueur { ecriture, lettres, chiffres, jeux } (js/baby.js → reglagesMatiere).
     baby: [babyVide(), babyVide(), babyVide(), babyVide()]
-  };
+  }; }
+  var partie = partieInitiale();
 
   function afficher(id) {
     partie.ecran = id;
@@ -3361,10 +3364,15 @@
     var n = rc && R.reussie(r) && window.Recompenses ? window.Recompenses.gainTotal(rc) : 0;
     // v10.3 : s'ajoute aux étoiles déjà en attente (coffre ouvert sur l'écran de fin) : un seul envol pour le tout.
     if (n > 0) {
-      try {
-        var avant = JSON.parse(sessionStorage.getItem('ludoaventura-gain-accueil') || 'null');
-        sessionStorage.setItem('ludoaventura-gain-accueil', JSON.stringify({ n: n + (avant && Number(avant.n) > 0 ? Math.floor(Number(avant.n)) : 0) }));
-      } catch (e) { /* rien : pas d'animation */ }
+      // v11.62 : la page n'est plus rechargée au retour à l'accueil : le gain passe par js/recompenses.js (comme les mini-jeux),
+      // qui l'ajoute à celui qui attend déjà et le garde aussi dans l'onglet ; l'envol part à l'arrivée sur l'accueil.
+      if (window.Recompenses && window.Recompenses.annoncerGain) window.Recompenses.annoncerGain(n);
+      else {
+        try {
+          var avant = JSON.parse(sessionStorage.getItem('ludoaventura-gain-accueil') || 'null');
+          sessionStorage.setItem('ludoaventura-gain-accueil', JSON.stringify({ n: n + (avant && Number(avant.n) > 0 ? Math.floor(Number(avant.n)) : 0) }));
+        } catch (e) { /* rien : pas d'animation */ }
+      }
     }
     retourAccueil();
   }
@@ -3627,12 +3635,50 @@
   function retourAccueil() {
     fermerMenu();
     annulerMinuteurs();
-    // Tout repart de zéro : on efface la partie gardée dans l'onglet et on recharge la page sur l'accueil.
+    // Tout repart de zéro, comme à l'ouverture du jeu, mais SANS recharger la page : un rechargement fait quitter le plein
+    // écran (demande du 14/12/2026). Plus d'écran de lancement non plus : il n'apparaît qu'à l'ouverture (js/lancement-garde.js).
+    reinitialiser();
+  }
+  // Remet le jeu dans l'état d'une page neuve, sur l'accueil (tests/accueil-sans-rechargement.spec.js compare les deux).
+  function reinitialiser() {
     pretASauver = false;
     try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
-    // v11.44 : pas d'écran de lancement au retour à l'accueil (il n'est là qu'à l'ouverture du jeu) : js/lancement-garde.js.
-    try { sessionStorage.setItem('ludoaventura-sans-lancement', '1'); } catch (e) { /* rien */ }
-    window.location.reload();
+    clearTimeout(minuteurDe); minuteurDe = null;
+    // Fenêtres ouvertes (menu, fin de partie, coffre, évaluation…) : fermées.
+    document.querySelectorAll('dialog[open]').forEach(function (d) { try { d.close(); } catch (e) { /* rien */ } });
+    // État de la partie : le même objet (window.Aventura.partie le partage), vidé puis rempli comme au premier chargement.
+    var neuve = partieInitiale();
+    Object.keys(partie).forEach(function (k) { delete partie[k]; });
+    Object.keys(neuve).forEach(function (k) { partie[k] = neuve[k]; });
+    clavierEtat = null; lettresEnCorrection = false; aConfirmer = null; quitter = false;
+    saisie.suivi = false; saisie.clavierVu = false; saisie.hauteurSansClavier = 0; clearTimeout(saisie.minuteur); saisie.minuteur = 0;
+    $('ecran-plateau').classList.remove('mode-eval');
+    ['question-plein', 'saisie-clavier', 'saisie-basse'].forEach(function (c) { document.body.classList.remove(c); });
+    // Préparation : cases décochées, première aventure, un seul joueur (le premier du compte), étape 1.
+    $('form-preparation').reset();
+    if (choixJ) {
+      var l = profilsDuCompte();
+      choixJ.fixer(0);
+      choixJ.definir(l.length ? [l[0].id] : [null]);
+      surChoixJoueurs(choixJ.places());
+    }
+    majDetail(); majAventuriers();
+    montrerEtape(1);
+    pretASauver = true;
+    afficher('ecran-accueil');
+    // Défi noté « en cours » mais plus joué : arrêté, comme après un rechargement (v6.47).
+    if (window.Recompenses) { window.Recompenses.compte.verifierDefis(null, null); window.Recompenses.majTout(); }
+    ouvrirApresEval();
+  }
+  // Après une évaluation (v10.49) : retour sur Mon compte, statistiques du joueur ouvertes.
+  function ouvrirApresEval() {
+    try {
+      var apresEval = sessionStorage.getItem('ludoaventura-apres-eval');
+      if (!apresEval) return;
+      sessionStorage.removeItem('ludoaventura-apres-eval');
+      if (window.JoueursEcran && window.JoueursEcran.ouvrirStats) window.JoueursEcran.ouvrirStats(apresEval);
+      afficher('ecran-compte');
+    } catch (e) { /* rien */ }
   }
 
   // Sauvegarde aussi au moment où la page est quittée ou masquée (veille, autre application).
@@ -3712,15 +3758,7 @@
   sauver();
   // Après une évaluation (v10.49) : la page est rechargée, on revient sur Mon compte, statistiques du joueur ouvertes.
   // (au chargement complet : js/joueurs-ecran.js, qui dessine les cartes, est chargé après ce fichier)
-  window.addEventListener('load', function () {
-    try {
-      var apresEval = sessionStorage.getItem('ludoaventura-apres-eval');
-      if (!apresEval) return;
-      sessionStorage.removeItem('ludoaventura-apres-eval');
-      if (window.JoueursEcran && window.JoueursEcran.ouvrirStats) window.JoueursEcran.ouvrirStats(apresEval);
-      afficher('ecran-compte');
-    } catch (e) { /* rien */ }
-  });
+  window.addEventListener('load', ouvrirApresEval);
   // Défi quitté (v6.47) : un défi noté « en cours » qui n'est pas la partie reprise a été arrêté
   // (retour à l'accueil, jeu fermé…) : plus de récompense pour ce défi aujourd'hui.
   if (window.Recompenses) {
