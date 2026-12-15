@@ -4,7 +4,7 @@
 À relancer quand un mini-jeu est ajouté ou change d'aspect :
     python3 -m http.server 4173 --bind 127.0.0.1 &      # depuis la racine du dépôt
     python3 outils/captures_minijeux.py [id …]           # sans id : tous les mini-jeux
-Chaque capture est prise au milieu d'une partie, sur un format de téléphone (390 × 640), puis réduite en WebP.
+Chaque capture est prise au milieu d'une partie, sur un format de téléphone en paysage (780 × 360), puis réduite en WebP.
 Pour un nouveau mini-jeu : ajouter une entrée dans ETAPES (gestes à faire pour arriver « au milieu du jeu »).
 """
 import io, sys
@@ -13,7 +13,7 @@ from playwright.sync_api import sync_playwright
 
 URL = 'http://127.0.0.1:4173/'
 SORTIE = 'img/minijeux/'
-LARGEUR = 390  # largeur finale de la capture (px)
+LARGEUR = 640  # largeur finale de la capture (px) : paysage 780 × 360 → 640 × 295
 
 def qui_joue(page):
     f = page.get_by_role('dialog', name='Qui joue ?')
@@ -187,9 +187,9 @@ def main(ids):
     with sync_playwright() as p:
         nav = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         for jeu in ids:
-            ctx = nav.new_context(viewport={'width': 390, 'height': 640}, device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
+            ctx = nav.new_context(viewport={'width': 780, 'height': 360}, device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
             page = ctx.new_page()
-            page.add_init_script("window.AVENTURA_TESTS_SANS_FENETRE=true;window.AVENTURA_PAUSE=80;window.AVENTURA_DUREE_DE=0;window.AVENTURA_AUTO_DE=600000;window.AVENTURA_SANS_BANDE=true;try{localStorage.setItem('ludo-vu','1')}catch(e){}")
+            page.add_init_script("window.AVENTURA_TESTS_SANS_FENETRE=true;window.AVENTURA_TESTS_SANS_PLEIN=true;window.AVENTURA_PAUSE=80;window.AVENTURA_DUREE_DE=0;window.AVENTURA_AUTO_DE=600000;window.AVENTURA_SANS_BANDE=true;try{localStorage.setItem('ludo-vu','1')}catch(e){}")
             page.goto(URL)
             page.evaluate("""() => { const J = window.Joueurs, c = window.Recompenses.compte, A = window.Aventuriers.LISTE;
               const l = J.duCompte(); if (l.length === 1 && l[0].nom === 'Joueur 1') J.renommer(c.etat, l[0].id, A[0].nom);
@@ -198,7 +198,7 @@ def main(ids):
             page.locator('.minijeu-carte[data-jeu="%s"]' % ('quiz-culture' if jeu == 'quiz' else jeu)).first.click()  # v10.91 : la capture « quiz » est commune aux 12 tuiles de quiz
             qui_joue(page)
             ETAPES[jeu](page)
-            png = page.screenshot()  # le haut de l'écran (390 × 640), sans défiler
+            png = page.screenshot()  # le haut de l'écran (780 × 360), sans défiler
             im = Image.open(io.BytesIO(png)).convert('RGB')
             im = im.resize((LARGEUR, round(im.height * LARGEUR / im.width)), Image.LANCZOS)
             im.save(SORTIE + jeu + '.webp', 'WEBP', quality=80, method=6)
