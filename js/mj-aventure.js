@@ -1,5 +1,6 @@
 // Mini-jeu « Aventure des multiplications » (v10.44, repris du dépôt florito32/minijeux) : jeu de plateforme 2D. Le personnage court
 // et saute ; on casse les caisses en les frappant par en dessous.
+// v11.74 (demande du 15/12/2026) : plus de caisse ni de marche près d'un trou, un 2e étage de caisses (rare) et des étoiles en hauteur.
 // v10.72 (demande du 30/11/2026) : aventure SANS FIN. Chaque « manche » propose un nombre à trouver et une rangée de caisses : une seule
 // donne ce nombre. Tant qu'elle n'est pas cassée, une barrière (4 caisses plus loin) empêche d'avancer. Dès qu'elle est cassée, un nouveau
 // nombre apparaît, de nouvelles caisses surgissent sur la droite et l'aventure continue. Après 5 manches le niveau est fini : un rond noir
@@ -20,6 +21,9 @@
   var ACCEL_GROUND = 1400, ACCEL_AIR = 900, FRICTION = 1600;
   var COEURS = 3, BOX_W = 52, BOX_H = 30;
   var TROU_W = 40;                 // largeur d'un trou (80 avant la v10.72)
+  var MARGE_TROU = 70;             // v11.74 : espace libre (sans caisse ni marche) avant et après chaque trou : élan, puis réception
+  var ETAGE2_PROBA = 0.22;         // v11.74 : chance, par manche, d'avoir une caisse au 2e étage (au-dessus d'une caisse du sol)
+  var ETOILE_HAUTE_PROBA = 0.3;    // v11.74 : chance, par manche, d'une étoile en hauteur au-dessus d'une caisse du sol
   var ESPACE = 130;                // distance entre deux caisses
   var MANCHES = 5;                 // manches (= nombres à trouver) par niveau
   var BARRIERE_W = 16, BARRIERE_H = 130; // trop haute pour être sautée (saut ≈ 97)
@@ -61,7 +65,8 @@
     return liste[Math.floor(Math.random() * liste.length)];
   }
   // n multiplications dont une seule donne « but » (à l'indice « bonne »). Les autres sont plutôt proches du but (pièges).
-  function tirerPaires(pool, but, n, bonne) {
+  // bonne2 (facultatif) : indice d'une caisse d'étage 2, qui peut être une 2e bonne réponse (s'il en existe une autre) une fois sur deux.
+  function tirerPaires(pool, but, n, bonne, bonne2) {
     var ok = [], proches = [], loin = [], seuil = Math.max(12, but * 0.25);
     pool.forEach(function (pr) {
       var p = pr[0] * pr[1];
@@ -71,7 +76,7 @@
     var fausses = proches.slice(0, Math.ceil((n - 1) * 0.65)).concat(loin).concat(proches.slice(Math.ceil((n - 1) * 0.65)));
     var r = [], k = 0;
     for (var i = 0; i < n; i++) {
-      var pr = i === bonne ? ok[0] : fausses[(k++) % fausses.length];
+      var pr = i === bonne ? ok[0] : (i === bonne2 && ok.length > 1 && Math.random() < 0.5) ? ok[1] : fausses[(k++) % fausses.length];
       r.push(Math.random() < 0.5 ? [pr[0], pr[1]] : [pr[1], pr[0]]); // « 3×7 » ou « 7×3 »
     }
     return r;
@@ -155,18 +160,34 @@
       nouvelleManche();
     }
     // Une manche : un nombre à trouver, c + 5 caisses (une bonne à l'indice c, puis 4 autres), la barrière derrière la 4e.
+    // v11.74 : un trou n'a jamais de caisse ni de marche à moins de MARGE_TROU (avant : la caisse suivante démarrait à 2 px du trou) ;
+    // rarement, une caisse de plus au 2e étage (il faut monter sur la caisse du dessous pour la frapper) ; parfois une étoile en hauteur.
     function nouvelleManche() {
       var pool = paires(tablesActives(), palierDe(niveau)), bonne = entier(2, 5), nb = bonne + 5, x0 = monde.prochainX;
       cible = choisirCible(pool, cible);
-      var tirage = tirerPaires(pool, cible, nb, bonne), genre = [], k;
+      var genre = [], k, etage = -1, candidats = [];
       for (k = 0; k < nb; k++) genre.push(k > 0 && !genre[k - 1] && Math.random() < 0.3);   // true = sur une marche
+      for (k = 1; k < nb; k++) if (!genre[k] && k !== bonne) candidats.push(k);
+      if (candidats.length && Math.random() < ETAGE2_PROBA) etage = candidats[Math.floor(Math.random() * candidats.length)];
+      var tirage = tirerPaires(pool, cible, nb + (etage >= 0 ? 1 : 0), bonne, etage >= 0 ? nb : -1), x = x0, hautes = [], locales = [];
       for (k = 0; k < nb; k++) {
-        var x = x0 + k * ESPACE, base = genre[k] ? 160 : GROUND;
+        var base = genre[k] ? 160 : GROUND, y1 = base - 30 - 24 - BOX_H;
         if (genre[k]) monde.marches.push({ x: x - 24, y: 160, w: 100, h: 40 });
-        monde.caisses.push({ a: tirage[k][0], b: tirage[k][1], broken: false, x: x, y: base - 30 - 24 - BOX_H, w: BOX_W, h: BOX_H, age: 0, apparue: false });
-        if (k >= 1 && k < nb - 1 && !genre[k] && !genre[k + 1] && Math.random() < 0.32) monde.trous.push({ x: x + 88, w: TROU_W });
+        var cs = { a: tirage[k][0], b: tirage[k][1], broken: false, x: x, y: y1, w: BOX_W, h: BOX_H, age: 0, apparue: false };
+        monde.caisses.push(cs); locales.push(cs);
+        if (!genre[k] && k !== etage) hautes.push({ x: x + BOX_W / 2, y: y1 - 56 });
+        var droite = genre[k] ? x + 76 : x + BOX_W;   // bord droit de ce qui est posé là (la marche dépasse de la caisse)
+        if (k >= 1 && k < nb - 1 && Math.random() < 0.32) {
+          monde.trous.push({ x: droite + MARGE_TROU, w: TROU_W });
+          x = droite + MARGE_TROU + TROU_W + MARGE_TROU + (genre[k + 1] ? 24 : 0);   // la caisse suivante (ou sa marche) est loin du trou
+        } else x += ESPACE;
       }
-      var bx = x0 + (nb - 1) * ESPACE + BOX_W + 34;
+      if (etage >= 0) {   // 2e étage : 80 px au-dessus de la caisse du sol ; on ne l'atteint pas du sol (saut ≈ 97), seulement depuis cette caisse
+        var c1 = locales[etage];
+        monde.caisses.push({ a: tirage[nb][0], b: tirage[nb][1], broken: false, x: c1.x, y: c1.y - 80, w: BOX_W, h: BOX_H, age: 0, apparue: false, etage: 2 });
+      }
+      if (hautes.length && Math.random() < ETOILE_HAUTE_PROBA) { var h = hautes[Math.floor(Math.random() * hautes.length)]; monde.etoiles.push({ x: h.x, y: h.y, prise: false, haute: true }); }
+      var bx = locales[nb - 1].x + BOX_W + 34;
       monde.barrieres.push({ x: bx, w: BARRIERE_W, actif: true, ouverture: 0, cible: cible });
       if (monde.manchesEtoile.indexOf(monde.manche) >= 0) monde.etoiles.push({ x: x0 + 65, y: GROUND - 62, prise: false });
       monde.prochainX = bx + BARRIERE_W + 150;
@@ -470,8 +491,9 @@
           manche: monde.manche, trouW: TROU_W, trous: monde.trous.map(function (t) { return { x: t.x, w: t.w }; }),
           barriere: bar ? { x: bar.x, w: bar.w } : null, theme: ambiance && ambiance.theme, teinte: ambiance && ambiance.teinte,
           joueur: { x: joueur.x, y: joueur.y, onGround: joueur.onGround },
-          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, x: b.x, correct: b.a * b.b === cible, broken: b.broken }; }),
-          etoilesNiveau: monde.etoiles.map(function (e) { return { x: e.x, y: e.y, prise: e.prise }; }) };
+          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, x: b.x, y: b.y, w: b.w, correct: b.a * b.b === cible, broken: b.broken, etage: b.etage || 1 }; }),
+          marches: monde.marches.map(function (m) { return { x: m.x, w: m.w }; }),
+          etoilesNiveau: monde.etoiles.map(function (e) { return { x: e.x, y: e.y, prise: e.prise, haute: !!e.haute }; }) };
       },
       placerSous: function (i) { var b = monde.caisses[i]; joueur.x = b.x + b.w / 2 - joueur.w / 2; joueur.y = b.y + b.h + 2; joueur.vx = 0; joueur.vy = 0; },
       allerAuNiveau: function (n) { niveau = n; construireNiveau(); majHud(); },

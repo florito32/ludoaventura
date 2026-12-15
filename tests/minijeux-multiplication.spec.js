@@ -150,9 +150,10 @@ async function frapper(page, i, fait) {
   await expect.poll(fait, { timeout: 4000 }).toBe(true);
   await page.keyboard.up('Space');
 }
+// v11.74 : une caisse d'étage 2 (b.etage === 2), rare, peut s'ajouter à une manche : les tests de base ne comptent que celles du sol.
 const casser = (page, i) => frapper(page, i, async () => (await jeu(page)).caisses[i].broken);
 async function casserBonne(page) {   // casse la bonne caisse du moment ; attend que le score monte
-  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken);
+  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken && b.etage === 1);
   expect(i).toBeGreaterThanOrEqual(0);
   await frapper(page, i, async () => (await jeu(page)).score === s.score + 1);
 }
@@ -168,11 +169,11 @@ test('Aventure : nombre à trouver, une seule bonne caisse, barrière après 4 c
   const s = await jeu(page);
   await expect(page.locator('[data-cible]')).toHaveText(String(s.cible));
   await expect(page.locator('[data-mj-niveau]')).toHaveText('1');
-  const bonnes = s.caisses.map((b, i) => (b.correct ? i : -1)).filter((i) => i >= 0);
+  const sol = s.caisses.filter((b) => b.etage === 1), bonnes = sol.map((b, i) => (b.correct ? i : -1)).filter((i) => i >= 0);
   expect(bonnes.length).toBe(1);                       // une seule bonne caisse par manche
-  expect(s.caisses.length).toBe(bonnes[0] + 5);        // puis 4 caisses : la barrière est derrière la 4e
-  expect(s.barriere.x).toBeGreaterThan(s.caisses[s.caisses.length - 1].x);
-  expect(s.barriere.x).toBeLessThan(s.caisses[s.caisses.length - 1].x + 130);
+  expect(sol.length).toBe(bonnes[0] + 5);        // puis 4 caisses : la barrière est derrière la 4e
+  expect(s.barriere.x).toBeGreaterThan(sol[sol.length - 1].x);
+  expect(s.barriere.x).toBeLessThan(sol[sol.length - 1].x + 130);
   expect(s.trouW).toBe(40);
   for (const t of s.trous) expect(t.w).toBe(40);
   for (const b of s.caisses) expect(b.a * b.b === s.cible).toBe(b.correct);
@@ -207,7 +208,7 @@ test('Aventure : la barrière bloque le joueur ; la bonne caisse change le nombr
   expect(apres.caisses.length).toBeGreaterThan(s.caisses.length);
   for (const b of apres.caisses.slice(s.caisses.length)) expect(b.x).toBeGreaterThan(s.barriere.x);
   expect(apres.barriere.x).toBeGreaterThan(s.barriere.x);
-  expect(apres.caisses.filter((b) => !b.broken && b.correct && b.x > s.barriere.x).length).toBe(1);
+  expect(apres.caisses.filter((b) => !b.broken && b.correct && b.etage === 1 && b.x > s.barriere.x).length).toBe(1);
   await expect(page.locator('[data-score]')).toHaveText('1');
   await expect(page.locator('[data-cible]')).toHaveText(String(apres.cible));
   // L'ancienne barrière est ouverte : on passe de l'autre côté.
@@ -223,7 +224,7 @@ test('Aventure : 5 bonnes caisses = niveau 2, un cœur de plus (3 au plus), déc
   await accueil(page);                     // mouvement réduit : pas de rond noir, le niveau change d’un coup
   await demarrerAventure(page);
   const s0 = await jeu(page);
-  const faux = s0.caisses.findIndex((b) => !b.correct);
+  const faux = s0.caisses.findIndex((b) => !b.correct && b.etage === 1);
   await casser(page, faux);
   expect((await jeu(page)).coeurs).toBe(2);
   await finirNiveau(page);
@@ -245,7 +246,7 @@ test('Aventure : entre deux niveaux, un rond noir se referme sur le personnage p
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await demarrerAventure(page);
   for (let m = 0; m < 4; m++) await casserBonne(page);
-  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken);
+  const s = await jeu(page), i = s.caisses.findIndex((b) => b.correct && !b.broken && b.etage === 1);
   await page.evaluate((n) => window.__mjAventure.placerSous(n), i);
   await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
   await page.keyboard.down('Space');
@@ -300,7 +301,7 @@ test('Aventure : 2 étoiles à ramasser par niveau, ajoutées aux 10 étoiles de
   await expect.poll(async () => (await jeu(page)).etoiles).toBe(1);
   await expect(page.locator('[data-etoiles]')).toHaveText('1');
   // On perd la partie avec 3 mauvaises caisses : 10 étoiles + 1 ramassée.
-  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken || b.etage !== 1 ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
   for (const i of fausses) await casser(page, i);
   await expect(page.locator('.minijeu-fin')).toContainText('+11 étoiles', { timeout: 8000 });
   expect((await compte(page)) - avant).toBe(11);
@@ -311,7 +312,7 @@ test('Aventure : 3 mauvaises caisses = plus de cœurs, +10 étoiles quand même 
   const avant = await compte(page);
   await demarrerAventure(page);
   const s = await jeu(page);
-  const fausses = s.caisses.map((b, i) => (b.correct ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  const fausses = s.caisses.map((b, i) => (b.correct || b.etage !== 1 ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
   for (const i of fausses) await casser(page, i);
   await expect(page.locator('.minijeu-fin')).toContainText('+10 étoiles', { timeout: 8000 });
   await expect(page.locator('.minijeu-bravo')).toContainText('Dommage');
@@ -325,7 +326,7 @@ test('Aventure : le score est le nombre de bonnes caisses cassées (affiché à 
   await accueil(page);
   await demarrerAventure(page);
   await casserBonne(page); await casserBonne(page);
-  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken || b.etage !== 1 ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
   for (const i of fausses) await casser(page, i);
   await expect(page.locator('.minijeu-fin')).toContainText('Tu as cassé 2 bonnes caisses', { timeout: 8000 });
   await expect(page.locator('.minijeu-bravo')).toContainText('Bravo');
@@ -363,7 +364,7 @@ test('Aventure : record lu (record_mj) au choix des tables, score enregistré (e
   await page.locator('[data-jouer]').click();
   await expect.poll(async () => (await jeu(page)).statut).toBe('playing');
   await casserBonne(page); await casserBonne(page);
-  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
+  const fausses = (await jeu(page)).caisses.map((b, i) => (b.correct || b.broken || b.etage !== 1 ? -1 : i)).filter((i) => i >= 0).slice(0, 3);
   for (const i of fausses) await casser(page, i);
   await expect(page.locator('.minijeu-fin')).toContainText('Nouveau record', { timeout: 8000 });
   await expect(page.locator('.minijeu-fin')).toContainText('mieux que 80 %');
@@ -374,4 +375,65 @@ test('Aventure : record lu (record_mj) au choix des tables, score enregistré (e
   await page.locator('#minijeu-rejouer').click();
   await expect(page.locator('.mj-aventure [data-record]')).toContainText('Ton record : 2 bonnes caisses');
   expect(await debordements(page)).toEqual([]);
+});
+
+/* ---------- v11.74 (demande du 15/12/2026) : trous isolés, 2e étage de caisses, étoiles en hauteur ---------- */
+// Génère n niveaux (manche 1) et renvoie leur état : les règles de placement ne dépendent pas de la manche.
+async function niveaux(page, n, garde) {
+  const res = [];
+  for (let k = 0; k < n; k++) {
+    await page.evaluate(() => window.__mjAventure.allerAuNiveau(1));
+    const s = await jeu(page); res.push(s);
+    if (garde && garde(s)) break;
+  }
+  return res;
+}
+
+test('Aventure : aucun trou à moins de 70 px d’une caisse ou d’une marche (avant : 2 px)', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  let trous = 0;
+  for (const s of await niveaux(page, 80)) {
+    for (const t of s.trous) {
+      trous++;
+      for (const b of [...s.caisses, ...s.marches]) {
+        const l = b.w == null ? 0 : b.w, dist = b.x >= t.x + t.w ? b.x - (t.x + t.w) : t.x - (b.x + l);
+        expect(dist, `trou ${t.x} / objet ${b.x}`).toBeGreaterThanOrEqual(70);
+      }
+    }
+  }
+  expect(trous).toBeGreaterThan(0);   // il reste bien des trous
+});
+
+test('Aventure : caisse d’étage 2 rare, hors de portée du sol, atteinte en montant sur la caisse du dessous', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  const tous = await niveaux(page, 60);
+  const avec = tous.filter((s) => s.caisses.some((b) => b.etage === 2));
+  expect(avec.length).toBeLessThan(tous.length * 0.6);   // rare
+  const s = (await niveaux(page, 400, (n) => n.caisses.some((b) => b.etage === 2))).pop();
+  const haut = s.caisses.find((b) => b.etage === 2), dessous = s.caisses.find((b) => b.etage === 1 && b.x === haut.x);
+  expect(dessous).toBeTruthy();
+  expect(haut.y + 30).toBeLessThanOrEqual(70);   // le saut du sol monte la tête à 73 au plus : le sol n'y arrive pas
+  expect(dessous.y - (haut.y + 30)).toBeGreaterThanOrEqual(40);   // et debout sur la caisse du dessous, on y arrive en sautant
+  await page.evaluate((c) => window.__mjAventure.placerA(c.x + 16, c.y - 31), dessous);
+  await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await jeu(page)).caisses.find((b) => b.etage === 2 && b.x === haut.x).broken, { timeout: 4000 }).toBe(true);
+  await page.keyboard.up('Space');
+});
+
+test('Aventure : étoile en hauteur au-dessus d’une caisse, ramassée depuis cette caisse', async ({ page }) => {
+  await accueil(page);
+  await demarrerAventure(page);
+  const s = (await niveaux(page, 400, (n) => n.etoilesNiveau.some((e) => e.haute))).pop();
+  const e = s.etoilesNiveau.find((x) => x.haute), c = s.caisses.find((b) => b.etage === 1 && Math.abs(b.x + 26 - e.x) < 1);
+  expect(c).toBeTruthy();
+  expect(e.y).toBeLessThan(64);   // trop haut pour le sol (la tête monte à 73 au plus)
+  const avant = (await jeu(page)).etoiles;
+  await page.evaluate((x) => window.__mjAventure.placerA(x.x + 16, x.y - 31), c);
+  await expect.poll(async () => (await jeu(page)).joueur.onGround).toBe(true);
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await jeu(page)).etoiles, { timeout: 4000 }).toBe(avant + 1);
+  await page.keyboard.up('Space');
 });
