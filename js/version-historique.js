@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.76', date: '2026-12-15', changes: [
+    "Aventure des multiplications : plus aucune caisse ni marche près d'un trou (70 px libres avant et après) ; avant, la caisse suivante démarrait à 2 px du trou et on y mourait souvent.",
+    "Aventure des multiplications : de temps en temps, une caisse au 2e étage, 80 px au-dessus d'une caisse du sol : il faut monter sur la caisse du dessous pour la frapper (elle peut être une 2e bonne réponse).",
+    "Aventure des multiplications : quelques étoiles en plus, en hauteur au-dessus des caisses du sol ; on les attrape en sautant depuis la caisse."
+  ] },
   { v: '11.75', date: '2026-12-15', changes: [
     "Joueur principal : chaque profil a une couronne dans un cercle. Dorée pour le joueur principal, grisée pour les autres ; en toucher une grise ouvre « Es-tu sûr de vouloir que … soit le joueur principal ? ». Le choix est gardé dans le compte (tous les appareils).",
     "Le joueur principal est proposé d'abord : en solo (« Commencer l'aventure »), en mini-jeu, en partie rapide, en défi du jour et en place n° 1 en multijoueur. On peut toujours en choisir un autre au début de la partie.",
