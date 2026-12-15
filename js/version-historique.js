@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.78', date: '2026-12-15', changes: [
+    "Questions de géographie avec une carte (France, Europe, Monde) : après la réponse, bonne ou fausse, la carte à jouer tient entière dans son encadré ; avant, elle défilait et son haut (titre, question, haut de la carte) sortait de l’écran.",
+    "Pour cela, la carte géographique rétrécit juste ce qu’il faut ; sur les petits téléphones en paysage, les 4 réponses passent sur 2 colonnes et les boutons de zoom se mettent en ligne."
+  ] },
   { v: '11.77', date: '2026-12-15', changes: [
     "Mini-jeux, pastille « i » : les présentations des jeux sont maintenant en paysage, comme les jeux. La capture est à gauche, le nom et l’explication à droite, et « Fermer » juste en dessous. Les 30 captures ont été refaites."
   ] },

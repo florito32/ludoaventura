@@ -67,6 +67,63 @@
     if (tourRegle && tourRegle !== t) { zoomer(tourRegle, 1); tourRegle.classList.remove('sans-defilement'); }
     tourRegle = t;
     if (t && !t.closest('[hidden]') && t.getClientRects().length) ajuster(t, TOUR_MIN, true);
+    ajusterCarteGeo();
+  }
+
+  // v11.78 (demande du 15/12/2026) : carte de question avec une carte géographique (France, Europe, Monde, quiz ou à toucher).
+  // Le zoom ci-dessus ne la réduit pas (sa hauteur suit sa largeur) : quand la correction apparaît, l'encadré du tour débordait
+  // et défilait jusqu'en bas, ce qui coupait le titre et le haut de la carte. Ici, tout doit tenir sans défiler :
+  //  1. la carte géographique rétrécit (hauteur maximale en px ; le dessin reste centré dans son cadre bleu) ;
+  //  2. si elle atteint sa hauteur minimale, les réponses passent sur 2 colonnes, en boutons plus bas (.serre) ;
+  //  3. une fois la réponse donnée (la carte ne se touche plus), si cela ne suffit pas, tout l'encadré rétrécit un peu
+  //     (zoom CSS, plancher 0,6 comme les autres cartes : la carte géographique a maintenant une hauteur fixe en px, le zoom la réduit) ;
+  //  4. si rien ne suffit (encadré trop bas, ex. écran carré où le plateau revient après la réponse),
+  //     on remet la taille normale et l'encadré défile comme avant (une carte minuscule ET coupée serait pire).
+  // Boutons de zoom : sur une carte basse, ils passent en ligne (.basse) pour ne pas déborder sur les réponses.
+  var CARTE_GEO_MIN = 110; // en dessous, les pays ne se distinguent plus
+  var svgRegle = null;
+  function deborde(tour) { return tour.scrollHeight - tour.clientHeight; }
+  function remettreGeo(svg) {
+    if (!svg) return;
+    var tour = document.getElementById('tour');
+    if (tour && tour.classList.contains('geo-zoome')) { zoomer(tour, 1); tour.classList.remove('geo-zoome', 'sans-defilement'); }
+    svg.style.maxHeight = '';
+    var geo = svg.closest('.carte-geo'), savoir = svg.closest('.carte-savoir');
+    if (geo) geo.classList.remove('basse');
+    if (savoir) savoir.classList.remove('serre');
+  }
+  function retrecirSvg(tour, svg) {
+    for (var k = 0; k < 4; k++) {
+      var trop = deborde(tour);
+      if (trop <= 1) return true;
+      var h = svg.getBoundingClientRect().height, cible = Math.floor(h - trop - 2);
+      if (cible < CARTE_GEO_MIN) { if (h > CARTE_GEO_MIN) svg.style.maxHeight = CARTE_GEO_MIN + 'px'; return deborde(tour) <= 1; }
+      svg.style.maxHeight = cible + 'px';
+    }
+    return deborde(tour) <= 1;
+  }
+  function ajusterCarteGeo() {
+    var tour = document.getElementById('tour');
+    var svg = tour && tour.querySelector('#carte-piochee:not([hidden]) .carte-geo svg');
+    if (svgRegle && svgRegle !== svg) remettreGeo(svgRegle);
+    svgRegle = svg;
+    if (!svg || tour.closest('[hidden]') || !tour.clientHeight) return;
+    remettreGeo(svg);
+    if (deborde(tour) <= 1) return;
+    var savoir = svg.closest('.carte-savoir');
+    var tient = retrecirSvg(tour, svg);
+    if (!tient && savoir) { svg.style.maxHeight = ''; savoir.classList.add('serre'); tient = retrecirSvg(tour, svg); }
+    var rep = document.getElementById('carte-reponse');
+    if (!tient && rep && !rep.hidden) {
+      tour.classList.add('geo-zoome');
+      ajuster(tour, TOUR_MIN, true);
+      tient = deborde(tour) <= 1;
+    }
+    if (!tient) { remettreGeo(svg); return; }
+    // Boutons de zoom en ligne si la colonne (+, −, ↔) est plus haute que la carte.
+    var geo = svg.closest('.carte-geo'), zoom = geo && geo.querySelector('.carte-zoom');
+    if (zoom && zoom.getBoundingClientRect().height + 12 > svg.getBoundingClientRect().height) geo.classList.add('basse');
+    tour.scrollTop = 0;
   }
   var retard = 0;
   function planifier() {
