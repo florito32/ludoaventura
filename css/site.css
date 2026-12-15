@@ -2812,6 +2812,13 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .icone-btn::after { content: ""; position: absolute; inset: -6px; } /* zone de toucher de 44 px, icône de 32 px */
 .icone-btn:hover { background: var(--parchemin); }
 .icone-btn.suppr { color: var(--rouge-texte); }
+/* Couronne du joueur principal (v11.74) : grisée pour les autres joueurs, dorée (jaune de la charte) pour le principal. */
+.principal-btn { color: #6b6b6b; background: #ececec; border-color: #b5b5b5; }
+.principal-btn svg { opacity: .75; }
+.principal-btn:hover { background: #dedede; }
+.principal-btn.actif { color: var(--encre); background: var(--jaune); border-color: var(--encre); }
+.principal-btn.actif svg { opacity: 1; fill: #ffb800; }
+.confirmer.confirmer-neutre h2 { color: var(--encre); }
 .joueur-pied { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .stats-btn {
   font: inherit; font-weight: 800; font-size: .9rem; color: var(--encre); display: inline-flex; align-items: center; gap: 6px;

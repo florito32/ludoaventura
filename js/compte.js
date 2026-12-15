@@ -88,6 +88,9 @@
     // Joueurs supprimés (v10.32) : leur identifiant reste « enterré » des deux côtés, ils ne reviennent pas.
     r.supprimes = unir(a.supprimes, d.supprimes);
     r.joueurs = joueursFusion(a.joueurs, d.joueurs, r.supprimes);
+    // Joueur principal (v11.74) : le choix le plus récent, d'où qu'il vienne.
+    var JP = (typeof module !== 'undefined' && module.exports) ? require('./joueurs.js') : racine.Joueurs, pr = JP ? JP.fusionnerPrincipal(a, d) : { principal: d.principal || null, principalT: d.principalT || '' };
+    r.principal = pr.principal; r.principalT = pr.principalT;
     // Trésor de chaque joueur (v10.30) : comme pour le compte, les étoiles et pierres gagnées sur l'appareil depuis le
     // dernier envoi (base.joueurs) s'ajoutent à celles du compte. Sans base pour ce joueur : le plus grand des deux.
     // 1re synchronisation avec ce compte (base vide) : tout ce que l'appareil a gagné s'ajoute, comme pour le compte.

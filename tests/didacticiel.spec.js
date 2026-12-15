@@ -73,6 +73,12 @@ test('premier lancement avec un compte : mon compte, joueur, matières, étoiles
   await page.locator('#champ-edition').fill('Léa');
   await page.getByRole('button', { name: 'Enregistrer' }).click();
 
+  // v11.74 : la couronne du joueur principal est expliquée, puis « Suivant ».
+  await expect(texte(page)).toContainText('La couronne montre le joueur principal');
+  await expect(texte(page)).toContainText('couronne grise');
+  await verifier(page, '#joueurs-liste .joueur-carte .principal-btn');
+  await suivant(page).click();
+
   // « Créer un joueur » : on pourra en créer d'autres pour faire des parties ensemble.
   await expect(texte(page)).toContainText('créer d’autres joueurs');
   await expect(texte(page)).toContainText('des parties ensemble dans l’aventure');
@@ -144,6 +150,7 @@ test('didacticiel : une étape qui explique seulement bloque aussi sa zone ; « 
   await page.locator('#joueurs-liste .joueur-carte .stats-btn').waitFor();
   await page.locator('#joueurs-liste .joueur-carte [data-act="modifier"]').click();
   await page.getByRole('button', { name: 'Enregistrer' }).click();
+  await suivant(page).click(); // v11.74 : la couronne du joueur principal
   await suivant(page).click(); // « Créer un joueur »
   await page.locator('#joueurs-liste .joueur-carte .stats-btn').click();
   await expect(texte(page)).toContainText('Chaque matière a sa jauge');
