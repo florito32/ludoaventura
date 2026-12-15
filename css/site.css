@@ -1212,6 +1212,22 @@ span.gram-bulle.posee { display: inline-flex; align-items: center; cursor: defau
 .fin.perdu h2 { color: var(--rouge-texte); }
 .fin-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 16px; }
 
+/* Fenêtre « Joue en grand ! » (demande du 15/12/2026) : sur un téléphone en paysage, surtout avec une grande taille de texte,
+   le contenu dépassait la hauteur de la fenêtre et les boutons touchaient (voire coupaient) le bas du parchemin.
+   Ici la fenêtre est plus compacte et garde toujours une vraie marge de parchemin sous les boutons. */
+.plein-invite { padding: 18px 28px 26px; max-height: calc(100dvh - 16px); }
+.plein-invite .fin-icone { font-size: 2.6rem; }
+.plein-invite h2 { margin: 6px 0 4px; }
+.plein-invite #plein-desc { margin: 0; }
+.plein-invite .fin-actions { margin-top: 18px; }
+@media (max-height: 560px) {
+  .plein-invite { padding: 10px 26px 22px; }
+  .plein-invite .fin-icone { font-size: 1.9rem; }
+  .plein-invite h2 { font-size: 1.45rem; margin: 2px 0; }
+  .plein-invite .fin-actions { margin-top: 14px; flex-wrap: nowrap; }
+  .plein-invite .fin-actions .btn { min-height: 46px; padding: 6px 22px; }
+}
+
 /* ---------- Menu de la partie (v6.22) ---------- */
 .menu-icone { font-size: 1.15em; line-height: 1; }
 .menu-partie { position: fixed; inset: 0; margin: auto; width: min(360px, calc(100vw - 32px)); padding: 18px 22px 22px; }

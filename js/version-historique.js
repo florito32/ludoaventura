@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.78', date: '2026-12-15', changes: [
+    "Fenêtre « Joue en grand ! » : les boutons « Plein écran » et « Plus tard » ne touchent plus le bas du parchemin. La fenêtre est plus compacte sur un téléphone en paysage et garde une marge sous les boutons, même avec une grande taille de texte."
+  ] },
   { v: '11.77', date: '2026-12-15', changes: [
     "Mini-jeux, pastille « i » : les présentations des jeux sont maintenant en paysage, comme les jeux. La capture est à gauche, le nom et l’explication à droite, et « Fermer » juste en dessous. Les 30 captures ont été refaites."
   ] },

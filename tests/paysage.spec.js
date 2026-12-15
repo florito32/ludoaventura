@@ -107,6 +107,26 @@ test('tactile en paysage : « Joue en grand ! » à l’ouverture ; « Plus tard
   await ctx.close();
 });
 
+// Demande du 15/12/2026 : sur un téléphone en paysage avec une grande taille de texte, les boutons touchaient le bas du parchemin.
+test('« Joue en grand ! » : les boutons gardent une marge sous eux, même bas d’écran et gros texte', async ({ browser }) => {
+  for (const [width, height] of [[740, 280], [920, 300], [844, 390]]) {
+    const ctx = await ecran(browser, { width, height, plein: true });
+    await ctx.addInitScript(() => document.addEventListener('DOMContentLoaded', () => { document.documentElement.style.fontSize = '130%'; }));
+    const page = await ctx.newPage();
+    await page.goto('./');
+    await expect(page.locator('#dlg-plein')).toBeVisible();
+    const m = await page.evaluate(() => {
+      const d = document.getElementById('dlg-plein');
+      return { marge: d.getBoundingClientRect().bottom - d.querySelector('.fin-actions').getBoundingClientRect().bottom,
+        deborde: d.scrollHeight - d.clientHeight, bas: d.getBoundingClientRect().bottom };
+    });
+    expect(m.deborde, `${width}×${height} : rien ne dépasse`).toBeLessThanOrEqual(1);
+    expect(m.marge, `${width}×${height} : marge sous les boutons`).toBeGreaterThanOrEqual(18);
+    expect(m.bas, `${width}×${height} : fenêtre dans l'écran`).toBeLessThanOrEqual(height);
+    await ctx.close();
+  }
+});
+
 test('téléphone en paysage 863×360 : 4 joueurs et les réglages Mathématiques « Expert » tiennent sans défiler', async ({ browser }) => {
   const { creerJoueurs, rapide, valider, cocher } = require('./aide');
   const ctx = await ecran(browser, { width: 863, height: 360 });
