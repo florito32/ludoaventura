@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.77', date: '2026-12-15', changes: [
+    "Mini-jeux, pastille « i » : les présentations des jeux sont maintenant en paysage, comme les jeux. La capture est à gauche, le nom et l’explication à droite, et « Fermer » juste en dessous. Les 30 captures ont été refaites."
+  ] },
   { v: '11.76', date: '2026-12-15', changes: [
     "Aventure des multiplications : plus aucune caisse ni marche près d'un trou (70 px libres avant et après) ; avant, la caisse suivante démarrait à 2 px du trou et on y mourait souvent.",
     "Aventure des multiplications : de temps en temps, une caisse au 2e étage, 80 px au-dessus d'une caisse du sol : il faut monter sur la caisse du dessous pour la frapper (elle peut être une 2e bonne réponse).",
