@@ -21,6 +21,8 @@
     var d = $('dlg-confirmer');
     if (!d || !d.showModal) return Promise.resolve(window.confirm ? window.confirm(o.titre + '\n' + o.texte) : false);
     $('confirmer-titre').textContent = o.titre; $('confirmer-texte').textContent = o.texte; $('confirmer-oui').textContent = o.oui || 'Oui, supprimer';
+    // v11.74 : o.neutre = question sans danger (ex. joueur principal) : bouton « Oui » normal, titre non rouge.
+    $('confirmer-oui').className = 'btn ' + (o.neutre ? 'btn-principal' : 'btn-danger'); d.classList.toggle('confirmer-neutre', !!o.neutre);
     return new Promise(function (fini) {
       function fin(v) { d.removeEventListener('close', annule); $('confirmer-oui').onclick = $('confirmer-non').onclick = null; if (d.open) d.close(); fini(v); }
       function annule() { fin(false); }
@@ -37,6 +39,8 @@
   var I_CRAYON = SVG('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13 7l4 4"/>');
   var I_POUBELLE = SVG('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>');
   var I_CHEVRON = SVG('<path d="M6 9l6 6 6-6" stroke-width="3"/>');
+  // Couronne du joueur principal (v11.74) : dessinée dans le bouton rond (.icone-btn), grise ou dorée selon l'état.
+  var I_COURONNE = SVG('<path d="M4 17L3 8l5 4 4-7 4 7 5-4-1 9z"/><path d="M5 20.5h14"/>');
   var I_GRAPHIQUE = SVG('<path d="M5 20V12M12 20V5M19 20v-5" stroke-width="2.4"/>');
 
   // edition : { mode: 'nom' | 'perso' | 'creer', id, erreur, perso, nom } ou null.
@@ -94,12 +98,19 @@
       '<div class="joueur-jauges">' + J.MATIERES.map(function (m) { return blocMatiere(j, m); }).join('') + '</div></div>';
   }
 
+  // Couronne dans un cercle (v11.74, demande du 15/12/2026) : dorée = joueur principal ; grisée = un autre joueur, qu'on touche pour
+  // en faire le joueur principal (après confirmation). aria-pressed dit l'état aux lecteurs d'écran.
+  function boutonPrincipal(j) {
+    var c = compte(), est = !!(c && J.estPrincipal(c.etat, j.id)), nom = esc(j.nom);
+    return '<button type="button" class="icone-btn principal-btn' + (est ? ' actif' : '') + '" data-act="principal" aria-pressed="' + est + '" aria-label="' +
+      (est ? nom + ' est le joueur principal' : 'Choisir ' + nom + ' comme joueur principal') + '" title="' + (est ? 'Joueur principal' : 'Choisir comme joueur principal') + '">' + I_COURONNE + '</button>';
+  }
   function carte(j) {
     var p = perso(j.perso), ouvert = !!ouverts[j.id];
     return '<article class="carte-page joueur-carte" data-id="' + esc(j.id) + '" aria-label="Joueur ' + esc(j.nom) + '">' +
       '<div class="joueur-tete"><img class="joueur-avatar" src="' + esc(p.image) + '" alt="" width="56" height="56">' +
       '<div class="joueur-qui"><div class="joueur-nomligne"><h4 class="joueur-nom">' + esc(j.nom) + '</h4>' +
-      '<button type="button" class="icone-btn" data-act="modifier" aria-label="Modifier le joueur ' + esc(j.nom) + '">' + I_CRAYON + '</button></div>' +
+      '<button type="button" class="icone-btn" data-act="modifier" aria-label="Modifier le joueur ' + esc(j.nom) + '">' + I_CRAYON + '</button>' + boutonPrincipal(j) + '</div>' +
       '<p class="petit">Personnage : ' + esc(p.nom + ', ' + p.titre) + '</p></div>' +
       '<span class="joueur-niv" title="Niveau moyen">Niv. ' + J.niveauGlobal(j) + '</span></div>' +
       coffres(j) +
@@ -153,6 +164,7 @@
     if (act === 'aide-etoiles' && window.Recompenses) { window.Recompenses.aideEtoiles(); return; }
     if (act === 'coffres' && window.Recompenses) { window.Recompenses.ouvrirCoffresDe(id); return; }
     if (act === 'evaluer' && window.Aventura) { window.Aventura.lancerEvaluation(id, b.getAttribute('data-matiere')); return; }
+    if (act === 'principal') { choisirPrincipal(id); return; }
     if (act === 'stats') {
       ouverts[id] = !ouverts[id];
       var panneau = $('stats-' + id); panneau.hidden = !ouverts[id]; b.setAttribute('aria-expanded', String(ouverts[id]));
@@ -171,6 +183,16 @@
       var champ = $('champ-edition'); if (champ) edition.nom = champ.value;
       edition.perso = b.getAttribute('data-perso'); focus = { selecteur: '[data-perso="' + edition.perso + '"]' }; rendre();
     }
+  }
+  // Joueur principal (v11.74) : fenêtre de validation, puis le choix est enregistré (et envoyé au compte).
+  function choisirPrincipal(id) {
+    var c = compte(), j = c && J.trouver(c.etat, id); if (!j) return;
+    var nom = j.nom, sel = '.joueur-carte[data-id="' + id + '"] [data-act="principal"]';
+    if (J.estPrincipal(c.etat, id)) { annonce(nom + ' est déjà le joueur principal.'); return; }
+    confirmer({ titre: 'Changer de joueur principal ?', texte: 'Es-tu sûr de vouloir que ' + nom + ' soit le joueur principal ?', oui: 'Oui', neutre: true }).then(function (oui) {
+      if (oui) { J.definirPrincipal(c.etat, id); enregistrer(c); focus = { selecteur: sel }; rendre(); annonce(nom + ' est maintenant le joueur principal.'); }
+      else { var b = document.querySelector(sel); if (b) b.focus(); }
+    });
   }
   // Supprimer un joueur : confirmation d'abord (« détruira toute sa progression et ses gains »), puis suppression et envoi au compte.
   function supprimer(id) {

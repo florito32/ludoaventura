@@ -239,6 +239,14 @@
   // chaque joueur vient de son profil ; deux joueurs peuvent avoir le même personnage (pion de couleur différente).
   var choixJ = null; // contrôleur de js/choix-joueurs.js
   function profilsDuCompte() { return window.Joueurs.duCompte(); }
+  // Joueur principal du compte (v11.74) : celui qui est proposé d'abord (solo, mini-jeux, partie rapide, défi, place n° 1 en multijoueur).
+  function principalId() { return window.Joueurs.principalDuCompte(); }
+  // Liste de départ de n places : le joueur principal d'abord, puis (s'il y a de la place) les joueurs de la dernière partie.
+  function departAvecPrincipal(ids, n) {
+    var p = principalId(), r = p ? [p] : [];
+    ids.forEach(function (id) { if (r.indexOf(id) < 0) r.push(id); });
+    return r.slice(0, n);
+  }
   function profil(id) { var l = profilsDuCompte(); for (var i = 0; i < l.length; i++) if (l[i].id === id) return l[i]; return null; }
   // Nom affiché du joueur à la place i (nom de son profil, sinon celui de son personnage).
   function nomDe(i) { var j = partie.profils[i] && profil(partie.profils[i]); return j ? j.nom : P.trouver(partie.choix[i]).nom; }
@@ -308,7 +316,7 @@
   function construireJoueurs() {
     var l = profilsDuCompte(), ids = l.map(function (j) { return j.id; });
     var slots = partie.profils.filter(function (id) { return ids.indexOf(id) >= 0; });
-    if (!slots.length) slots = l.length ? [l[0].id] : [null];
+    if (!slots.length) slots = l.length ? [principalId() || l[0].id] : [null];
     choixJ = window.ChoixJoueurs.creer($('choix-joueurs'), {
       idBase: 'prepa', slots: slots, surChangement: surChoixJoueurs,
       surCreer: function () { afficher('ecran-compte'); },
@@ -3126,7 +3134,8 @@
     var dlg = $('fenetre-joueurs'), ok = $('fenetre-joueurs-ok'), annuler = $('fenetre-joueurs-annuler');
     if (!dlg || !window.ChoixJoueurs) { suite(partie.profils.slice(0, n)); return; }
     var ids = profilsDuCompte().map(function (j) { return j.id; });
-    var depart = partie.profils.filter(function (id) { return ids.indexOf(id) >= 0; }).slice(0, n);
+    // v11.74 : le joueur principal d'abord, puis les joueurs de la dernière partie (on peut toujours changer).
+    var depart = departAvecPrincipal(partie.profils.filter(function (id) { return ids.indexOf(id) >= 0; }), n);
     if (!depart.length && ids.length) depart = [ids[0]];
     var ctl = window.ChoixJoueurs.creer($('fenetre-joueurs-choix'), {
       idBase: 'qui', fixe: n, slots: depart, surCreer: function () { dlg.close(); afficher('ecran-compte'); },
@@ -3655,8 +3664,11 @@
   function demarrer(mode) {
     partie.mode = mode;
     partie.parcours = [null, null, null, null]; partie.pret = [false, false, false, false];
-    if (mode === 'solo') partie.profils = partie.profils.slice(0, 1);
-    if (choixJ) choixJ.fixer(mode === 'solo' ? 1 : 0);
+    // v11.74 : le joueur principal est proposé d'abord (solo : seul ; multijoueur : en place n° 1, les autres places restent). Sans
+    // changement en début de partie, c'est lui qui joue et qui gagne les étoiles.
+    var existants = partie.profils.filter(Boolean);
+    partie.profils = departAvecPrincipal(existants, mode === 'solo' ? 1 : 4);
+    if (choixJ) { choixJ.fixer(mode === 'solo' ? 1 : 0); majChoixJoueurs(); }
     preparer(1);
   }
   $('btn-solo').addEventListener('click', function () { demarrer('solo'); });

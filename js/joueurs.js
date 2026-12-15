@@ -138,6 +138,31 @@
     return j.niv[k];
   }
 
+  // ---------- Joueur principal (v11.74, demande du 15/12/2026) ----------
+  // Le joueur principal n'est pas forcément le premier créé : c'est celui qui apparaît par défaut en solo (« Commencer l'aventure »),
+  // en mini-jeu, en partie rapide et en défi, et en place n° 1 en Multijoueur (choix de l'utilisateur : « partout »). On peut le
+  // changer au début de la partie. Rangé dans la progression du compte : etat.principal (identifiant) et etat.principalT (instant
+  // du choix, pour que la fusion avec un autre appareil garde le choix le plus récent). Sans choix (ou si le joueur choisi est
+  // supprimé) : « Joueur 1 », sinon le premier joueur de la liste.
+  function principal(etat) {
+    var l = lister(etat);
+    return trouver(etat, etat && etat.principal) || trouver(etat, ID_PREMIER) || l[0] || null;
+  }
+  function estPrincipal(etat, id) { var p = principal(etat); return !!p && p.id === id; }
+  // Renvoie le joueur devenu principal, ou null si l'identifiant est inconnu.
+  function definirPrincipal(etat, id, maintenant) {
+    var j = trouver(etat, id); if (!j) return null;
+    etat.principal = j.id; etat.principalT = maintenantISO(maintenant);
+    return j;
+  }
+  // Fusion de deux appareils : le choix le plus récent l'emporte.
+  function fusionnerPrincipal(a, b) {
+    a = a || {}; b = b || {};
+    var ta = String(a.principalT || ''), tb = String(b.principalT || '');
+    var gagnant = tb > ta ? b : a;
+    return gagnant.principal ? { principal: gagnant.principal, principalT: String(gagnant.principalT || '') } : { principal: null, principalT: '' };
+  }
+
   // ---------- Suppression (v10.32, demande du 23/11/2026) ----------
   // Détruit le joueur, sa progression et ses gains (niveaux, étoiles, pierres, coffres, statistiques). Son identifiant est
   // gardé dans « supprimes » : à la fusion avec un autre appareil, il ne revient pas. Le total du compte (classements) ne baisse pas.
@@ -146,6 +171,7 @@
     for (var k = 0; k < l.length; k++) if (l[k].id === id) i = k;
     if (i < 0) return false;
     l.splice(i, 1);
+    if (etat.principal === id) { etat.principal = null; etat.principalT = ''; } // le joueur principal supprimé : retour au repli (Joueur 1)
     etat.supprimes = etat.supprimes || [];
     if (etat.supprimes.indexOf(id) < 0) etat.supprimes.push(id);
     return true;
@@ -242,6 +268,8 @@
     }
     return lister(c.etat);
   }
+  // Identifiant du joueur principal du compte de la page (null si aucun joueur).
+  function principalDuCompte() { var c = compteDeLaPage(); if (!c) return null; duCompte(); var p = principal(c.etat); return p ? p.id : null; }
   // Enregistre un changement fait sur les joueurs (écriture + envoi au compte).
   function enregistrer() { var c = compteDeLaPage(); if (c) c.ecrire(); }
 
@@ -252,7 +280,8 @@
     lister: lister, trouver: trouver, verifierNom: verifierNom, creer: creer, assurerPremier: assurerPremier,
     renommer: renommer, changerPerso: changerPerso, ajouterPoints: ajouterPoints, fixerScore: fixerScore, fusionner: fusionner,
     supprimer: supprimer, statDe: statDe, enregistrerPartie: enregistrerPartie, statTotal: statTotal,
-    duCompte: duCompte, enregistrer: enregistrer, compteDeLaPage: compteDeLaPage
+    principal: principal, estPrincipal: estPrincipal, definirPrincipal: definirPrincipal, fusionnerPrincipal: fusionnerPrincipal,
+    duCompte: duCompte, principalDuCompte: principalDuCompte, enregistrer: enregistrer, compteDeLaPage: compteDeLaPage
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else racine.Joueurs = api;

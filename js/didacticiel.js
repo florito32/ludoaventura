@@ -40,6 +40,8 @@
     { cle: 'edition', ecran: 'ecran-compte', agir: true, cible: function () { return q('#joueurs-liste .joueur-edition .joueur-form'); },
       fait: function () { return !q('#joueurs-liste .joueur-edition'); },
       texte: 'Écris ton prénom et choisis ton personnage, puis touche « Enregistrer ».' },
+    { cle: 'principal', ecran: 'ecran-compte', cible: function () { return q('#joueurs-liste .joueur-carte .principal-btn'); },
+      texte: 'La couronne montre le joueur principal : c’est lui qui joue d’abord en solo et en mini-jeu, et qui gagne les étoiles. Pour changer, touche la couronne grise d’un autre joueur, puis confirme.' },
     { cle: 'autres', ecran: 'ecran-compte', cible: function () { return q('#joueurs-liste .joueur-ajout'); },
       texte: 'Tu pourras aussi créer d’autres joueurs avec « Créer un joueur », pour faire des parties ensemble dans l’aventure !' },
     { cle: 'stats', ecran: 'ecran-compte', agir: true, cible: function () { return q('#joueurs-liste .joueur-carte .stats-btn'); },

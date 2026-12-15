@@ -71,6 +71,8 @@
       defisEnCours: {}, defisQuittes: {},
       // joueurs : les joueurs du compte (nom, personnage, niveaux), voir js/joueurs.js (v10.26).
       joueurs: [],
+      // principal (v11.74) : identifiant du joueur principal (null = « Joueur 1 »), principalT : instant du choix (fusion : le plus récent gagne).
+      principal: null, principalT: '',
       // parJoueur (v10.30) : 1 quand les étoiles, pierres et coffres du compte ont été donnés à « Joueur 1 » (voir migrer).
       parJoueur: 0,
       // favoris (v11.7, demande du 03/12/2026) : les mini-jeux marqués d'une étoile, rangés dans le COMPTE (donc retrouvés sur tous les
@@ -213,6 +215,8 @@
     if (d && d.v === 1) for (var k in e) if (d[k] !== undefined) e[k] = d[k];
     assainirTresor(e); // audit F4 : compteurs, clés et joueurs remis dans leur forme attendue
     e.joueurs = assainirJoueurs(e.joueurs);
+    if (typeof e.principal !== 'string' || !ID_JOUEUR.test(e.principal)) e.principal = null; // valeur modifiée à la main : on l'oublie
+    if (typeof e.principalT !== 'string') e.principalT = '';
     if (e.simplesDepuis === null) e.simplesDepuis = niveau(e.total).niveau;
     migrer(e);
     return e;

@@ -39,9 +39,11 @@
 
   function ouvrir() {
     var dlg = $('fenetre-defi'), ids = J.duCompte().map(function (j) { return j.id; });
-    // On propose d'abord les joueurs de la dernière partie, sinon le premier joueur du compte.
+    // v11.74 : on propose le joueur principal seul (défi solo, le plus courant ; on coche d'autres joueurs pour un défi en équipe).
+    // Sans joueur principal connu : les joueurs de la dernière partie, sinon le premier joueur du compte.
     var derniers = (window.Aventura && window.Aventura.partie.profils || []).filter(function (id) { return ids.indexOf(id) >= 0; });
-    sel = derniers.length ? derniers.slice(0, MAX) : ids.slice(0, 1);
+    var principal = J.principalDuCompte();
+    sel = principal ? [principal] : derniers.length ? derniers.slice(0, MAX) : ids.slice(0, 1);
     rendre();
     if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
   }
