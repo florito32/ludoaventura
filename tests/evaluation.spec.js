@@ -278,3 +278,26 @@ test('Évaluer Géographie (20 questions) : les pastilles et l’en-tête ne dé
   expect(m.debordeX).toBe(false);
   expect(m.pastillesDansEcran).toBe(true);
 });
+
+// v11.79 (demande du 15/12/2026) : la fin d'une évaluation ne recharge plus la page, le plein écran reste (Android).
+test('Évaluer : en plein écran, « Enregistrer ma progression » et « Ne rien enregistrer » gardent le plein écran, sans recharger', async ({ page }) => {
+  const plein = () => page.evaluate(() => !!(document.fullscreenElement || document.webkitFullscreenElement));
+  await ouvrirCompte(page, { 'maths.calcul': 30 });
+  test.skip(!(await page.evaluate(() => !!(document.fullscreenEnabled || document.webkitFullscreenEnabled))), 'plein écran indisponible');
+  await page.evaluate(() => { window.__sansRechargement = true; });
+  await page.evaluate(() => document.documentElement.requestFullscreen()).catch(() => {});
+  if (!(await plein())) { await page.locator('#btn-plein-ecran').click({ force: true }).catch(() => {}); }
+  test.skip(!(await plein()), 'plein écran non obtenu dans ce navigateur de test');
+  await evaluerMaths(page, REPONSES_MATHS);
+  await page.getByRole('button', { name: 'Enregistrer ma progression' }).click();
+  await expect(page.locator('#ecran-compte')).toBeVisible();
+  expect(await page.evaluate(() => window.__sansRechargement === true)).toBe(true);
+  expect(await plein()).toBe(true);
+  expect((await enregistre(page)).niv['maths.calcul']).toBeGreaterThan(30);
+  // Deuxième évaluation, « Ne rien enregistrer » : retour à l'accueil, toujours en plein écran.
+  await evaluerMaths(page, Array(10).fill(false));
+  await page.getByRole('button', { name: 'Ne rien enregistrer' }).click();
+  await expect(page.locator('#ecran-accueil')).toBeVisible();
+  expect(await page.evaluate(() => window.__sansRechargement === true)).toBe(true);
+  expect(await plein()).toBe(true);
+});

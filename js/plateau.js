@@ -173,6 +173,9 @@
     baby: [babyVide(), babyVide(), babyVide(), babyVide()]
   };
 
+  // État du départ (v11.78), pour remettre la partie à zéro sans recharger la page (accueilSansRecharger).
+  var PARTIE_DEPART = JSON.stringify(partie, function (k, v) { return k === 'aventure' ? undefined : v; });
+
   function afficher(id) {
     partie.ecran = id;
     sauver();
@@ -3314,9 +3317,12 @@
         }
       });
       J.enregistrer();
-      try { sessionStorage.setItem('ludoaventura-apres-eval', e.profil); } catch (x) { /* rien */ }
       $('eval-fin').close();
-      retourAccueil();
+      // v11.79 : sans rechargement, on va droit sur Mon compte, statistiques du joueur ouvertes (avant : au chargement, v10.49).
+      var profil = e.profil;
+      accueilSansRecharger(0);
+      if (window.JoueursEcran && window.JoueursEcran.ouvrirStats) window.JoueursEcran.ouvrirStats(profil);
+      afficher('ecran-compte');
     };
     $('eval-fin-non').onclick = function () { $('eval-fin').close(); retourAccueil(); };
     $('eval-fin').showModal();
@@ -3369,13 +3375,8 @@
     var r = partie.regles, rc = r && r.recompense;
     var n = rc && R.reussie(r) && window.Recompenses ? window.Recompenses.gainTotal(rc) : 0;
     // v10.3 : s'ajoute aux étoiles déjà en attente (coffre ouvert sur l'écran de fin) : un seul envol pour le tout.
-    if (n > 0) {
-      try {
-        var avant = JSON.parse(sessionStorage.getItem('ludoaventura-gain-accueil') || 'null');
-        sessionStorage.setItem('ludoaventura-gain-accueil', JSON.stringify({ n: n + (avant && Number(avant.n) > 0 ? Math.floor(Number(avant.n)) : 0) }));
-      } catch (e) { /* rien : pas d'animation */ }
-    }
-    retourAccueil();
+    // v11.78 : plus de rechargement, l'envol est annoncé directement (Recompenses.annoncerGain cumule ce qui attend déjà).
+    accueilSansRecharger(n);
   }
 
   // ---------- Sauvegarde de la partie (stockage de session) ----------
@@ -3631,18 +3632,33 @@
     preparer(1);
   });
   $('btn-accueil').addEventListener('click', function () {
-    demanderConfirmation('Retour à l’accueil ?', 'La partie en cours sera arrêtée et tous les choix effacés.' + avertirDefi(), 'Oui, arrêter la partie', retourAccueil);
+    demanderConfirmation('Retour à l’accueil ?', 'La partie en cours sera arrêtée et tous les choix effacés.' + avertirDefi(), 'Oui, arrêter la partie', function () { accueilSansRecharger(0); });
   });
-  function retourAccueil() {
+  // v11.78-v11.79 (demandes du 15/12/2026) : recharger la page fait sortir du plein écran (Android). Tout retour à l'accueil
+  // (fin d'aventure, menu, évaluation) se fait donc SANS recharger, comme les mini-jeux : la partie est remise à zéro en mémoire
+  // (état du départ, copié au chargement) et les étoiles gagnées s'envolent sur l'accueil (Recompenses.annoncerGain).
+  function accueilSansRecharger(gain) {
     fermerMenu();
+    if ($('fin').open) $('fin').close();
+    if ($('eval-fin').open) $('eval-fin').close();
     annulerMinuteurs();
-    // Tout repart de zéro : on efface la partie gardée dans l'onglet et on recharge la page sur l'accueil.
-    pretASauver = false;
+    if (window.Voix && window.Voix.taire) window.Voix.taire();
+    // Un défi du jour encore en cours est quitté (au rechargement, c'était fait au chargement de la page : verifierDefis).
+    if (window.Recompenses) window.Recompenses.compte.verifierDefis(null);
+    var depart = JSON.parse(PARTIE_DEPART);
+    Object.keys(partie).forEach(function (k) { if (!(k in depart)) delete partie[k]; });
+    Object.keys(depart).forEach(function (k) { partie[k] = depart[k]; });
+    partie.aventure = A.LISTE[0];
+    var av = document.querySelector('input[name="aventure"][value="' + A.LISTE[0].id + '"]'); if (av) av.checked = true;
+    // Places des joueurs comme au chargement (construireJoueurs) : le joueur principal du compte en place n° 1.
+    if (choixJ) { var l = profilsDuCompte(); choixJ.definir(l.length ? [principalId() || l[0].id] : [null]); surChoixJoueurs(choixJ.places()); }
+    montrerEtape(1);
     try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
-    // v11.44 : pas d'écran de lancement au retour à l'accueil (il n'est là qu'à l'ouverture du jeu) : js/lancement-garde.js.
-    try { sessionStorage.setItem('ludoaventura-sans-lancement', '1'); } catch (e) { /* rien */ }
-    window.location.reload();
+    afficher('ecran-accueil');
+    if (gain > 0 && window.Recompenses && window.Recompenses.annoncerGain) window.Recompenses.annoncerGain(gain);
   }
+  // v11.79 (demande du 15/12/2026) : l'évaluation non plus ne recharge plus la page (le plein écran reste).
+  function retourAccueil() { accueilSansRecharger(0); }
 
   // Sauvegarde aussi au moment où la page est quittée ou masquée (veille, autre application).
   window.addEventListener('pagehide', sauver);
