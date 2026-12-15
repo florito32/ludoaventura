@@ -3715,7 +3715,7 @@ main { min-height: 0; overflow: hidden; }
   #minijeu-jeu > .rep, #minijeu-jeu > .mja, #minijeu-jeu > .mjh, #minijeu-jeu > .baby, #minijeu-jeu > .quiz, #minijeu-jeu > .mj-jeu { height: 100%; }
 
   /* --- Jeux « rep » (Les bulles, Alphabet, Chasse aux lettres, J'entends…) : cœurs, temps et score en colonne à gauche --- */
-  .rep-jeu { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; column-gap: 0; row-gap: 4px; }
+  .rep-jeu { display: grid; grid-template-columns: 96px minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; column-gap: 0; row-gap: 0; }
   .rep-hud { grid-column: 1; grid-row: 1 / span 6; width: auto; grid-template-columns: 1fr; grid-auto-rows: auto; align-content: space-evenly; justify-items: center; text-align: center;
     padding: 8px 6px; gap: 6px; border-width: var(--contour); border-right-width: 0; border-radius: 14px 0 0 14px; }
   .rep-compte { text-align: center; font-size: 1.5rem; }
@@ -3723,7 +3723,8 @@ main { min-height: 0; overflow: hidden; }
   .rep-cible { flex-direction: column; gap: 2px; }
   .rep-cible small { text-align: center; }
   .rep-aire { grid-column: 2; grid-row: 1; min-width: 0; height: auto !important; border-radius: 0 14px 14px 0; }
-  .rep-jeu > :not(.rep-hud):not(.rep-aire) { grid-column: 2; }
+  /* v11.74 : row-gap à 0 (la barre verte couvre 6 lignes : 5 espaces de 4 px la faisaient dépasser de la zone de jeu de 20 px) ; l'espace entre éléments de la colonne de droite passe en marge. */
+  .rep-jeu > :not(.rep-hud):not(.rep-aire) { grid-column: 2; margin-top: 4px; }
   /* Jeux à réponses (Compte les objets, Le chiffre qui manque, J'entends…) : l'image au milieu, les touches de réponse en colonne à droite. */
   .mjc-corps { flex-direction: row; align-items: stretch; gap: 8px; height: 100%; min-height: 0; padding-left: 6px; }
   .mjc-corps > .rep-aire { flex: 1; min-width: 0; border-radius: 14px; }
