@@ -98,15 +98,10 @@ test('retour à l’accueil après une partie : pas d’écran de lancement, et 
     await lancerLeDe(page);
   }
   await expect(page.locator('#fin-titre')).toHaveText('Aventure réussie !');
-  // On surveille l'écran dès le premier instant de la page rechargée.
-  await page.addInitScript(() => {
-    window.__lancementVu = false;
-    new MutationObserver(() => { const l = document.getElementById('lancement'); if (l && getComputedStyle(l).display !== 'none') window.__lancementVu = true; })
-      .observe(document, { childList: true, subtree: true });
-  });
+  // v11.78 : la page ne se recharge plus (pour garder le plein écran) : l'écran de lancement, retiré au premier chargement, ne revient pas.
+  await page.evaluate(() => { window.__sansRechargement = true; });
   await page.getByRole('button', { name: 'Retour à l’accueil' }).click();
   await expect(page.locator('#btn-commencer')).toBeVisible();
-  expect(await page.evaluate(() => window.__lancementVu)).toBe(false);
-  expect(await page.evaluate(() => sessionStorage.getItem('ludoaventura-sans-lancement'))).toBeNull(); // consommé : une seule fois
-  expect(await page.evaluate(() => document.documentElement.classList.contains('sans-lancement'))).toBe(true);
+  expect(await page.evaluate(() => window.__sansRechargement === true)).toBe(true);
+  await expect(page.locator('#lancement')).toHaveCount(0);
 });

@@ -173,6 +173,9 @@
     baby: [babyVide(), babyVide(), babyVide(), babyVide()]
   };
 
+  // État du départ (v11.78), pour remettre la partie à zéro sans recharger la page (accueilSansRecharger).
+  var PARTIE_DEPART = JSON.stringify(partie, function (k, v) { return k === 'aventure' ? undefined : v; });
+
   function afficher(id) {
     partie.ecran = id;
     sauver();
@@ -3369,13 +3372,8 @@
     var r = partie.regles, rc = r && r.recompense;
     var n = rc && R.reussie(r) && window.Recompenses ? window.Recompenses.gainTotal(rc) : 0;
     // v10.3 : s'ajoute aux étoiles déjà en attente (coffre ouvert sur l'écran de fin) : un seul envol pour le tout.
-    if (n > 0) {
-      try {
-        var avant = JSON.parse(sessionStorage.getItem('ludoaventura-gain-accueil') || 'null');
-        sessionStorage.setItem('ludoaventura-gain-accueil', JSON.stringify({ n: n + (avant && Number(avant.n) > 0 ? Math.floor(Number(avant.n)) : 0) }));
-      } catch (e) { /* rien : pas d'animation */ }
-    }
-    retourAccueil();
+    // v11.78 : plus de rechargement, l'envol est annoncé directement (Recompenses.annoncerGain cumule ce qui attend déjà).
+    accueilSansRecharger(n);
   }
 
   // ---------- Sauvegarde de la partie (stockage de session) ----------
@@ -3631,8 +3629,31 @@
     preparer(1);
   });
   $('btn-accueil').addEventListener('click', function () {
-    demanderConfirmation('Retour à l’accueil ?', 'La partie en cours sera arrêtée et tous les choix effacés.' + avertirDefi(), 'Oui, arrêter la partie', retourAccueil);
+    demanderConfirmation('Retour à l’accueil ?', 'La partie en cours sera arrêtée et tous les choix effacés.' + avertirDefi(), 'Oui, arrêter la partie', function () { accueilSansRecharger(0); });
   });
+  // v11.78 (demande du 15/12/2026) : recharger la page fait sortir du plein écran (Android). Pour la fin d'une aventure et
+  // « Retour à l'accueil » du menu, on revient donc à l'accueil SANS recharger, comme les mini-jeux : la partie est remise à
+  // zéro en mémoire (état du départ, copié ci-dessous) et les étoiles gagnées s'envolent sur l'accueil (Recompenses.annoncerGain).
+  // L'évaluation garde le rechargement (elle rouvre « Mon compte » au chargement).
+  function accueilSansRecharger(gain) {
+    fermerMenu();
+    if ($('fin').open) $('fin').close();
+    annulerMinuteurs();
+    if (window.Voix && window.Voix.taire) window.Voix.taire();
+    // Un défi du jour encore en cours est quitté (au rechargement, c'était fait au chargement de la page : verifierDefis).
+    if (window.Recompenses) window.Recompenses.compte.verifierDefis(null);
+    var depart = JSON.parse(PARTIE_DEPART);
+    Object.keys(partie).forEach(function (k) { if (!(k in depart)) delete partie[k]; });
+    Object.keys(depart).forEach(function (k) { partie[k] = depart[k]; });
+    partie.aventure = A.LISTE[0];
+    var av = document.querySelector('input[name="aventure"][value="' + A.LISTE[0].id + '"]'); if (av) av.checked = true;
+    // Places des joueurs comme au chargement (construireJoueurs) : le joueur principal du compte en place n° 1.
+    if (choixJ) { var l = profilsDuCompte(); choixJ.definir(l.length ? [principalId() || l[0].id] : [null]); surChoixJoueurs(choixJ.places()); }
+    montrerEtape(1);
+    try { sessionStorage.removeItem(CLE); } catch (e) { /* rien */ }
+    afficher('ecran-accueil');
+    if (gain > 0 && window.Recompenses && window.Recompenses.annoncerGain) window.Recompenses.annoncerGain(gain);
+  }
   function retourAccueil() {
     fermerMenu();
     annulerMinuteurs();
