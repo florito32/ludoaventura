@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.80', date: '2026-12-17', changes: [
+    "Fenêtre « Joue en grand ! » : les boutons « Plein écran » et « Plus tard » ne touchent plus le bas du parchemin. La fenêtre est plus compacte sur un téléphone en paysage et garde une marge sous les boutons, même avec une grande taille de texte."
+  ] },
   { v: '11.79', date: '2026-12-15', changes: [
     "Fin d'une aventure : « Retour à l’accueil » ne recharge plus la page, le jeu reste donc en plein écran sur Android, comme au retour d'un mini-jeu. Même chose pour « Retour à l’accueil » du menu de la partie. Les étoiles gagnées s'envolent toujours sur l'accueil.",
     "Fin d'une évaluation (« Enregistrer ma progression », « Ne rien enregistrer » ou « Quitter l’évaluation ») : plus de rechargement non plus, le plein écran reste."
