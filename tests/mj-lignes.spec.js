@@ -27,12 +27,12 @@ test('Liste : 13 lignes dans l’ordre validé (« Lire l’heure » juste aprè
   expect(await ligne(page, 'chiffres').locator('.minijeu-carte').count()).toBe(10);
   expect(await noms(page, 'multiplication')).toEqual(['Course aux étoiles', 'Aventure des multiplications']);
   expect(await noms(page, 'calcul')).toContain('Course aux étoiles'); // « Course aux étoiles » : Calcul ET Multiplication
-  expect(await noms(page, 'action')).toEqual(['Aventure des multiplications']);
+  expect(await noms(page, 'action')).toEqual(['Aventure des multiplications', 'Aventure des additions', 'Aventure des sons', 'Aventure des capitales']); // v11.81
   expect(await ligne(page, 'minute').locator('.minijeu-carte').count()).toBe(20); // v11.50 : + « Vrai ou faux express »
   expect(await noms(page, 'attraper')).toEqual(['Chasse aux lettres', 'Attrape le chiffre', 'Les bulles', 'Alphabet dans l’ordre']);
   expect(await noms(page, 'relier')).toEqual(['Les sons', 'Relier dés et chiffres', 'Grandes et petites']);
   expect(await noms(page, 'ecouter')).toContain('Les sons');
-  expect(await noms(page, 'phonemes')).toEqual(['La fabrique à mots', 'Les sons', 'Les syllabes', 'Un son, des écritures']);
+  expect(await noms(page, 'phonemes')).toEqual(['La fabrique à mots', 'Les sons', 'Aventure des sons', 'Les syllabes', 'Un son, des écritures']); // v11.81
   const quiz = await noms(page, 'quiz');
   expect(quiz[0]).toBe('Quiz Culture générale');
   expect(quiz).toHaveLength(12);

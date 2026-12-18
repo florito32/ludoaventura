@@ -140,7 +140,7 @@
     [[x + 4, y + 4], [x + w - 4, y + 4], [x + 4, y + h - 4], [x + w - 4, y + h - 4]].forEach(function (r) { // rivets
       ctx.beginPath(); ctx.arc(r[0], r[1], 1.5, 0, 7); ctx.fillStyle = '#d9d2c0'; ctx.fill(); trait(ctx, 0.7);
     });
-    var txt = b.a + '×' + b.b, taille = 15;
+    var txt = b.label != null ? b.label : b.a + '×' + b.b, taille = 15;   // v11.81 : « label » = ce qui est écrit sur la caisse (calcul, mot, capitale)
     ctx.fillStyle = ENC; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     do { ctx.font = '800 ' + taille + 'px ' + POLICE; taille--; } while (ctx.measureText(txt).width > w - 14 && taille > 8);
     ctx.fillText(txt, 0, 1); ctx.textBaseline = 'alphabetic';
@@ -178,11 +178,12 @@
     ctx.beginPath(); ctx.moveTo(fx - 2, fy + 1); ctx.quadraticCurveTo(fx + vac * 0.3, fy - 5, fx + vac * 0.6, fy - 9); ctx.quadraticCurveTo(fx + 2.5, fy - 3, fx + 2, fy + 1); ctx.closePath();
     ctx.fillStyle = '#ffe600'; ctx.fill();
     // panneau suspendu : le nombre à trouver
-    var sy = top + 26, pw = 44, ph = 22, sw = Math.sin(t * 1.6) * 0.04;
+    var txtC = typeof cible === 'number' ? '= ' + cible : String(cible);   // v11.81 : le mode donne le texte du panneau (« = 12 », « [ʃ] », « Italie »)
+    ctx.font = '800 13px ' + POLICE; var sy = top + 26, pw = Math.max(44, Math.ceil(ctx.measureText(txtC).width) + 16), ph = 22, sw = Math.sin(t * 1.6) * 0.04;
     ctx.save(); ctx.translate(fx, sy - 8); ctx.rotate(sw);
     ctx.beginPath(); ctx.moveTo(-pw / 2 + 6, 0); ctx.lineTo(-pw / 2 + 6, 8); ctx.moveTo(pw / 2 - 6, 0); ctx.lineTo(pw / 2 - 6, 8); trait(ctx, 1.3);
     rect(ctx, -pw / 2, 8, pw, ph, 4); ctx.fillStyle = PARCHEMIN; ctx.fill(); trait(ctx, 1.8);
-    ctx.fillStyle = ENC; ctx.font = '800 13px ' + POLICE; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('= ' + cible, 0, 8 + ph / 2 + 1);
+    ctx.fillStyle = ENC; ctx.font = '800 13px ' + POLICE; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(txtC, 0, 8 + ph / 2 + 1);
     ctx.textBaseline = 'alphabetic'; ctx.restore();
     ctx.restore();
   }
