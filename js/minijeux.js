@@ -61,6 +61,9 @@
     { id: 'abeille-anglais', nom: 'Spelling Bee', icone: '🐝', cats: ['anglais', 'ecouter'], mots: 'anglais english spelling bee épeler écrire dictée orthographe lettres écouter voix vocabulaire', module: 'MJAbeilleAnglais', aide: 'Écoute le mot anglais (🔊 pour le réécouter), puis touche ses lettres dans l’ordre. Attention, 3 lettres pièges se cachent parmi elles ! 5 mots par partie, 3 essais par mot, 10 niveaux.' },
     { id: 'vraifaux-anglais', nom: 'Vrai ou faux express', icone: '✅', cats: ['anglais', 'ecouter', 'minute'], mots: 'anglais english vrai faux express rapide écouter voix image mot vocabulaire série', module: 'MJVraiFauxAnglais', aide: 'Regarde l’image et écoute le mot anglais : est-ce le bon mot ? Touche Vrai ou Faux le plus vite possible et enchaîne les séries. 60 secondes, 10 niveaux.' },
     { id: 'meles-anglais', nom: 'Mots mêlés', icone: '🔠', cats: ['anglais', 'lettres'], mots: 'anglais english mots mêlés mélangés cachés grille chercher trouver lettres vocabulaire', module: 'MJMelesAnglais', aide: 'Retrouve les 5 mots anglais cachés dans la grille : les images (ou les mots français) te disent lesquels. Un mot ne va pas forcément tout droit : il serpente de lettre voisine en lettre voisine. Garde le doigt appuyé et glisse de lettre en lettre, puis lâche. 10 niveaux.' },
+    // v11.81 (demande du 18/12/2026) : mini-jeux de français (ligne « Français »), calqués sur ceux d'anglais ; js/mj-francais.js.
+    { id: 'meles-francais', nom: 'Mots mêlés', icone: '🔠', cats: ['francais'], mots: 'français francais mots mêlés mélangés cachés grille chercher trouver lettres vocabulaire images', module: 'MJMelesFrancais', aide: 'Retrouve les mots cachés dans la grille de 8 colonnes sur 6 lignes : chaque image te dit quel mot chercher. Un mot ne va pas forcément tout droit : il serpente de lettre voisine en lettre voisine. Garde le doigt appuyé et glisse de lettre en lettre, puis lâche. 10 niveaux.' },
+    { id: 'pendu-francais', nom: 'Le pendu', icone: '🎈', cats: ['francais'], mots: 'français francais pendu hangman lettres deviner mot ballons indice thème vocabulaire', module: 'MJPenduFrancais', aide: 'Devine le mot lettre par lettre. Son thème est caché : touche « Indice » pour le découvrir. Chaque mauvaise lettre fait s’envoler un des 6 ballons. 5 mots par partie, 10 niveaux.' },
     { id: 'heures', nom: 'Lire l’heure', icone: '🕒', cats: ['heure'], mots: 'heure heures horloge cadran minutes montre temps durée lire', module: 'MJHeures', aide: 'Lis l’heure sur le cadran et touche la bonne réponse parmi quatre : une heure, un cadran ou une durée. 10 niveaux, des heures pile jusqu’aux calculs de minutes. 10 questions par partie.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }
@@ -77,6 +80,7 @@
     { id: 'quiz', nom: 'Quiz', icone: '❓' },
     { id: 'heure', nom: 'Lire l’heure', icone: '🕒' }, // v11.19 : juste après Quiz (choix de l'utilisateur du 10/12/2026)
     { id: 'anglais', nom: 'Anglais', icone: '🇬🇧' }, // v11.46 : mini-jeux d'anglais (hypothèse à valider : juste après « Lire l'heure »)
+    { id: 'francais', nom: 'Français', icone: '🇫🇷' }, // v11.81 : mini-jeux de français (hypothèse à valider : juste après « Anglais »)
     { id: 'calcul', nom: 'Calcul', icone: '➕' },
     { id: 'multiplication', nom: 'Multiplication', icone: '✖️' },
     { id: 'ecouter', nom: 'Écouter', icone: '👂' },

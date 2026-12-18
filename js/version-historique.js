@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.85', date: '2026-12-18', changes: [
+    "Mini-jeux : une nouvelle ligne « Français » avec deux jeux, calqués sur ceux d'anglais. « Mots mêlés » : grille de 8 colonnes sur 6 lignes à tous les niveaux, les mots à trouver sont montrés en images, on glisse le doigt de lettre en lettre. « Le pendu » : 6 ballons, clavier ABC, et le thème du mot reste caché jusqu'à ce qu'on touche « Indice ». 10 niveaux chacun. Les tuiles sont provisoires, à remplacer par tes illustrations."
+  ] },
   { v: '11.84', date: '2026-12-18', changes: [
     "Trois nouveaux mini-jeux d'aventure, sur le modèle de l'Aventure des multiplications : « Aventure des additions » (tu choisis les nombres à ajouter), « Aventure des sons » (le son est dit au début de chaque manche, 🔊 pour le réécouter ; les caisses montrent des mots, dits quand tu les casses) et « Aventure des capitales » (un pays avec son drapeau, tu casses la caisse de sa capitale).",
     "Les trois nouveaux jeux sont dans la ligne « Action ». Les tuiles sont provisoires, en attendant les tuiles illustrées."
