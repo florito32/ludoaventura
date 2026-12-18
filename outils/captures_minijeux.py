@@ -45,6 +45,27 @@ def aventure(page):
     page.keyboard.down('ArrowRight'); page.wait_for_timeout(500); page.keyboard.up('ArrowRight')
     page.wait_for_timeout(600)
 
+def aventure_add(page):
+    page.locator('.mj-aventure [data-table="3"]').click()  # le nombre à ajouter
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(2600)
+    page.keyboard.down('ArrowRight'); page.wait_for_timeout(500); page.keyboard.up('ArrowRight')
+    page.wait_for_timeout(600)
+
+def aventure_sons(page):
+    page.locator('.mj-aventure [data-table="S"]').click()  # le son [ʃ]
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(2600)
+    page.keyboard.down('ArrowRight'); page.wait_for_timeout(500); page.keyboard.up('ArrowRight')
+    page.wait_for_timeout(600)
+
+def aventure_cap(page):
+    page.locator('.mj-aventure [data-table="f"]').click()  # pays faciles
+    page.locator('[data-jouer]').click()
+    page.wait_for_timeout(2600)
+    page.keyboard.down('ArrowRight'); page.wait_for_timeout(500); page.keyboard.up('ArrowRight')
+    page.wait_for_timeout(600)
+
 def quiz(page):
     page.locator('#quiz-lancer').click()
     page.wait_for_timeout(600)
@@ -199,11 +220,11 @@ def meles_francais(page):
     for k in autre[:3]: page.locator('.mjx-case[data-k="%d"]' % k).press('Enter')  # un mot en cours de tracé
     page.wait_for_timeout(400)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais}
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'aventure-add': aventure_add, 'aventure-sons': aventure_sons, 'aventure-cap': aventure_cap, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais}
 
 def main(ids):
     with sync_playwright() as p:
-        nav = p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        nav = p.chromium.launch(args=['--no-sandbox'])
         for jeu in ids:
             ctx = nav.new_context(viewport={'width': 780, 'height': 360}, device_scale_factor=2, is_mobile=True, has_touch=True, reduced_motion='reduce')
             page = ctx.new_page()

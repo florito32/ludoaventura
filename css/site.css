@@ -2970,6 +2970,20 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .mj-canvas { display: block; width: 100%; aspect-ratio: 5 / 3; height: auto; object-fit: contain; border: var(--contour) solid var(--encre); border-radius: 14px; background: #8fc8ea; touch-action: none; }
 .mj-cible { margin: 0; text-align: center; font-weight: 700; }
 .mj-cible strong { display: inline-block; min-width: 2.2em; padding: 0 12px; text-align: center; background: #fff; border: var(--contour) solid var(--encre); border-radius: 12px; font: 800 1.4rem/1.4 "Rockwell", "Roboto Slab", Georgia, serif; }
+/* v11.81 (demande du 18/12/2026) : aventures des sons et des capitales (js/mj-aventure-modes.js) : 37 puces de sons rangées par catégorie
+   (défilement dans leur zone), niveaux de pays en 2 colonnes, drapeau et bouton 🔊 à côté du but. */
+.mj-groupe { margin: 6px 0 2px; font-weight: 800; font-size: .85rem; color: var(--encre-douce); }
+.mj-puces-zone { display: grid; gap: 4px; min-width: 0; }
+.mj-puces-defile { max-height: min(46dvh, 20rem); overflow-y: auto; padding: 2px 4px 6px 2px; overscroll-behavior: contain; }
+.mj-puces-sons { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; }
+.mj-puces-sons .mj-puce { min-height: 38px; font-size: 1rem; padding: 0 2px; }
+.mj-mode-cap .mj-puces { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mj-mode-cap .mj-puce { font-size: 1rem; }
+.mj-mode-sons .mj-cible strong, .mj-mode-cap .mj-cible strong { font-size: 1.05rem; min-width: 0; overflow-wrap: anywhere; }
+.mj-drapeau { height: 1.3em; width: auto; vertical-align: middle; margin-right: 6px; border: 1px solid var(--encre); border-radius: 3px; }
+.mj-drapeau[hidden] { display: none; }
+.mj-ecoute { min-width: 44px; min-height: 44px; margin-left: 8px; vertical-align: middle; font-size: 1.3rem; line-height: 1; background: #fff; cursor: pointer; border: var(--contour) solid var(--encre); border-radius: 12px; box-shadow: 0 var(--ombre) 0 var(--encre); }
+.mj-ecoute:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--encre); }
 .mj-manette { display: flex; justify-content: space-between; gap: 10px; }
 .mj-manette-dir { display: flex; gap: 10px; }
 .mj-manette .btn { touch-action: none; user-select: none; -webkit-user-select: none; min-width: 64px; }
@@ -3891,6 +3905,15 @@ main { min-height: 0; overflow: hidden; }
   .mj-aventure [data-pad="jump"] { grid-area: saut; align-self: end; justify-self: stretch; }
   .mj-aventure [data-arreter] { grid-area: arret; justify-self: end; min-height: 28px; padding: 0; font-size: .8rem; }
   .mj-aventure .mj-clavier { display: none; }
+  /* v11.81 : aventures des sons et des capitales, en paysage */
+  .mj-mode-sons > [data-ecran="choix"]:not([hidden]) .mj-col-d { grid-template-rows: minmax(0, 1fr) auto auto auto; height: 100%; min-height: 0; }
+  .mj-mode-sons .mj-puces-defile { max-height: none; min-height: 0; }
+  .mj-mode-sons .mj-puces-sons .mj-puce { min-height: 32px; font-size: .9rem; }
+  .mj-mode-sons .mj-regle { font-size: .8rem; }
+  .mj-mode-sons .mj-cible, .mj-mode-cap .mj-cible { max-width: 150px; }
+  .mj-mode-sons .mj-cible strong, .mj-mode-cap .mj-cible strong { font-size: .95rem; }
+  .mj-mode-cap .mj-drapeau { display: block; margin: 0 0 2px; height: 1.1em; }
+  .mj-mode-sons .mj-ecoute { margin: 2px 0 0; min-height: 36px; }
 }
 
 /* v11.78 (demande du 15/12/2026, js/ajuste-ecran.js) : carte géographique rétrécie pour que la carte à jouer tienne entière
