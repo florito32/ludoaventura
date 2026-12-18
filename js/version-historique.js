@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.83', date: '2026-12-18', changes: [
+    "Profils Joueurs : le nom du joueur n'est plus coupé (« Maxim / e »), « Personnage : … » reste sur une seule ligne et la carte garde la hauteur du visage du personnage, avec le bouton « Ouvrir mon coffre » sur la même ligne, dès 780 px de large environ."
+  ] },
   { v: '11.82', date: '2026-12-18', changes: [
     "Aventura s’installe de nouveau sur l’écran d’accueil, sur Android, iPhone et tablette : Paramètres › Aide › « Installer l’application ». Sur Android, un bouton ouvre la fenêtre d’installation ; sur iPhone et iPad, la carte donne les étapes (Partager › Sur l’écran d’accueil). Toujours pas de copie hors ligne : le jeu vient du site en ligne et se met à jour seul.",
   ] },
