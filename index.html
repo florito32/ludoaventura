@@ -21,6 +21,13 @@
   <meta name="theme-color" content="#3f7a46">
   <link rel="icon" href="icons/favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <!-- v11.82 (demande du 18/12/2026) : application installable sur téléphone et tablette (Android, iPhone, iPad), sans service worker ni copie hors ligne :
+       le jeu vient toujours du site en ligne. Manifeste : manifest.webmanifest ; bouton d'installation : Paramètres › Aide (js/installer.js). -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Aventura">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <!-- Les illustrations de l'accueil sont chargées en priorité. -->
   <link rel="preload" as="image" href="img/fond.webp" type="image/webp">
   <link rel="preload" as="image" href="img/lancement-arche.webp" type="image/webp" fetchpriority="high"><!-- v11.39 : petite arche de l’écran de lancement (36 Ko) -->
@@ -469,6 +476,12 @@
       <!-- Aide et mentions légales (v10.32) : liens, crédits, version. Les mentions légales et les crédits ne sont plus dans le pied de l'accueil. -->
       <div class="compte-panneau" role="tabpanel" id="panneau-aide" aria-labelledby="onglet-aide" hidden>
         <h3 class="panneau-titre">Aide et mentions légales</h3>
+        <!-- v11.82 : installer Aventura sur l'écran d'accueil (téléphone et tablette). js/installer.js : bouton « Installer » si le navigateur le permet (Android), sinon les étapes à suivre. Carte cachée sur ordinateur et dans l'application déjà installée. -->
+        <section class="carte-page compte-carte" id="installer-carte" aria-labelledby="installer-titre" hidden>
+          <h3 id="installer-titre">Installer l’application</h3>
+          <p class="petit" id="installer-texte">Mets l’icône d’Aventura sur l’écran d’accueil de ton appareil.</p>
+          <button type="button" class="btn btn-principal compte-large" id="btn-installer" hidden>📲 Installer l’application</button>
+        </section>
         <section class="carte-page compte-carte">
           <h3>Informations</h3>
           <div class="aide-liens">
@@ -1322,6 +1335,7 @@
 <script defer src="js/parchemin.js"></script>
 <script defer src="js/version.js"></script>
 <script defer src="js/maj-auto.js"></script>
+<script defer src="js/installer.js"></script>
 <script defer src="js/navigateur.js"></script>
 </body>
 </html>

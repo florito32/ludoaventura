@@ -1,21 +1,25 @@
-// Jeu dans le navigateur uniquement (v6.48, demande du 12/11/2026) : plus d'application installable,
-// plus de bouton « Installer l'application », plus de copie hors ligne ; l'ancienne est nettoyée.
+// Pas de copie hors ligne ni de service worker (v6.48, 12/11/2026) : l'ancienne est nettoyée. Depuis la v11.82 (18/12/2026) le jeu est
+// de nouveau installable sur l'écran d'accueil (manifeste), sans service worker : il vient toujours du site en ligne.
 const { test, expect } = require('./base');
 
-test('plus installable : ni manifeste, ni mode application, ni bouton d\'installation @smoke', async ({ page, request }) => {
+test('installable sur téléphone et tablette : manifeste présent, mais toujours ni service worker ni copie hors ligne @smoke', async ({ page, request }) => {
   await page.goto('./');
   await expect(page.getByRole('button', { name: 'Commencer l\'aventure' })).toBeVisible();
-  await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
-  await expect(page.locator('meta[name="apple-mobile-web-app-capable"], meta[name="mobile-web-app-capable"]')).toHaveCount(0);
-  await expect(page.locator('link[rel="apple-touch-startup-image"]')).toHaveCount(0);
-  await expect(page.getByRole('button', { name: /Installer/ })).toHaveCount(0);
-  await expect(page.locator('#btn-installer, #installer')).toHaveCount(0);
-  // Le manifeste n'existe plus (404). Sur la vraie page, GitHub Pages répond parfois 503 un court moment
-  // pour un fichier absent (vu le 17/11/2026, 2 fois) : on redemande tant que c'est 503, 20 s au plus.
-  await expect.poll(async () => (await request.get('manifest.webmanifest')).status(), { timeout: 20000, intervals: [1000, 2000, 3000] })
-    .not.toBe(503);
-  expect((await request.get('manifest.webmanifest')).status()).toBe(404);
-  // L'icône reste pour les favoris et les raccourcis du navigateur.
+  // v11.82 (18/12/2026) : le manifeste revient (Android, iPhone, iPad).
+  await expect(page.locator('link[rel="manifest"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
+  await expect(page.locator('meta[name="apple-mobile-web-app-capable"]')).toHaveAttribute('content', 'yes');
+  const rep = await request.get('manifest.webmanifest');
+  expect(rep.status()).toBe(200);
+  const m = await rep.json();
+  expect(m.name).toBe('Aventura');
+  expect(m.display).toBe('standalone');
+  expect(m.orientation).toBe('landscape');
+  // Critères d'installation Android : nom, adresse de départ, icônes 192 et 512 qui existent.
+  expect(m.start_url).toBeTruthy();
+  const tailles = m.icons.map((i) => i.sizes);
+  expect(tailles).toContain('192x192'); expect(tailles).toContain('512x512');
+  for (const ic of m.icons) expect((await request.get(new URL(ic.src, page.url()).href)).ok()).toBeTruthy();
   const icone = await page.locator('link[rel="apple-touch-icon"]').getAttribute('href');
   expect((await request.get(new URL(icone, page.url()).href)).ok()).toBeTruthy();
 });

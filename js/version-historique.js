@@ -2,8 +2,14 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '11.82', date: '2026-12-18', changes: [
+  { v: '11.84', date: '2026-12-18', changes: [
     "Mini-jeux : une nouvelle ligne « Français » avec deux jeux, calqués sur ceux d'anglais. « Mots mêlés » : grille de 8 colonnes sur 6 lignes à tous les niveaux, les mots à trouver sont montrés en images, on glisse le doigt de lettre en lettre. « Le pendu » : 6 ballons, clavier ABC, et le thème du mot reste caché jusqu'à ce qu'on touche « Indice ». 10 niveaux chacun. Les tuiles sont provisoires, à remplacer par tes illustrations."
+  ] },
+  { v: '11.83', date: '2026-12-18', changes: [
+    "Profils Joueurs : le nom du joueur n'est plus coupé (« Maxim / e »), « Personnage : … » reste sur une seule ligne et la carte garde la hauteur du visage du personnage, avec le bouton « Ouvrir mon coffre » sur la même ligne, dès 780 px de large environ."
+  ] },
+  { v: '11.82', date: '2026-12-18', changes: [
+    "Aventura s’installe de nouveau sur l’écran d’accueil, sur Android, iPhone et tablette : Paramètres › Aide › « Installer l’application ». Sur Android, un bouton ouvre la fenêtre d’installation ; sur iPhone et iPad, la carte donne les étapes (Partager › Sur l’écran d’accueil). Toujours pas de copie hors ligne : le jeu vient du site en ligne et se met à jour seul.",
   ] },
   { v: '11.81', date: '2026-12-18', changes: [
     "Spelling Bee : le bouton « Mot suivant » est remonté ; en paysage sur téléphone, il touchait le bas du parchemin. Les tuiles et les cases sont un peu plus compactes et tiennent sur une seule rangée, même pour un mot long."
