@@ -30,6 +30,11 @@
     { id: 'sons', nom: 'Les sons', icone: '👂', cats: ['ecouter', 'phonemes', 'relier'], mots: 'phonèmes sons écouter oreille mots', aide: 'Complète, trie, relie : trouve les sons des mots (phonèmes).' },
     { id: 'etoiles', nom: 'Course aux étoiles', icone: '⭐', cats: ['calcul', 'multiplication'], mots: 'multiplication tables calcul mathématiques maths réponse choix', module: 'MJEtoiles', aide: 'Choisis la bonne réponse parmi trois, gagne des étoiles et bats ton record.' },
     { id: 'aventure', nom: 'Aventure des multiplications', icone: '🏃', cats: ['calcul', 'multiplication', 'action'], mots: 'multiplication tables calcul mathématiques maths plateforme saut course cœurs', module: 'MJAventure', aide: 'Cours, saute et casse la caisse qui donne le nombre à trouver : il change à chaque fois et l’aventure ne s’arrête que quand tu n’as plus de cœur.' },
+    // v11.81 (demande du 18/12/2026) : trois nouvelles aventures sur le moteur de l'« Aventure des multiplications » (js/mj-aventure.js, modes de js/mj-aventure-modes.js).
+    // Tuiles et captures provisoires (nom écrit par outils/tuiles_aventures.py) : à remplacer par les tuiles de l'utilisateur (img/minijeux/tuiles/<id>.webp).
+    { id: 'aventure-add', nom: 'Aventure des additions', icone: '🏃', cats: ['calcul', 'action'], mots: 'addition additions ajouter somme plus calcul mathématiques maths plateforme saut course cœurs', module: 'MJAventure', mode: 'add', aide: 'Cours, saute et casse la caisse dont l’addition donne le nombre à trouver : il change à chaque fois et l’aventure ne s’arrête que quand tu n’as plus de cœur.' },
+    { id: 'aventure-sons', nom: 'Aventure des sons', icone: '🏃', cats: ['ecouter', 'phonemes', 'action'], mots: 'sons phonèmes écouter oreille mots lire plateforme saut course cœurs', module: 'MJAventure', mode: 'sons', aide: 'Écoute le son (🔊 pour le réécouter), puis cours, saute et casse la caisse dont le mot contient ce son.' },
+    { id: 'aventure-cap', nom: 'Aventure des capitales', icone: '🏃', cats: ['action'], mots: 'capitales pays drapeaux géographie monde plateforme saut course cœurs', module: 'MJAventure', mode: 'cap', aide: 'Un pays t’est donné : cours, saute et casse la caisse de sa capitale.' },
     { id: 'reperes', nom: 'Chasse aux lettres', icone: '🔎', cats: ['lettres', 'minute', 'attraper'], mots: 'b d m n lettres repérer observer chercher attraper', module: 'MJReperes', aide: 'Trouve le plus de fois possible la lettre demandée en une minute : b ou d, m ou n…' },
     { id: 'chiffres', nom: 'Attrape le chiffre', icone: '🎲', cats: ['chiffres', 'minute', 'attraper'], mots: 'chiffres 6 9 repérer observer chercher attraper nombres', module: 'MJChiffres', aide: 'Trouve le plus de fois possible le chiffre demandé en une minute : 6 ou 9, 2 ou 5, 3 ou 8…' },
     { id: 'bulles', nom: 'Les bulles', icone: '🫧', cats: ['chiffres', 'minute', 'attraper'], mots: 'bulles éclater ordre nombres chiffres attraper', module: 'MJBulles', aide: 'Éclate les bulles dans l’ordre, du plus petit chiffre au plus grand, puis d’autres arrivent. 10 niveaux (de 1 à 10 jusqu’à de 1 à 100), 1 minute, 3 cœurs.' },
@@ -239,7 +244,7 @@
       $('minijeu-corps').innerHTML = '<section class="carte-page minijeu"><p class="minijeu-qui">' + (etat.profil && nomJoueur(etat.profil) ? esc(nomJoueur(etat.profil)) + ' joue' : '') +
         '</p><div class="minijeu-jeu" id="minijeu-jeu"></div></section>';
       var moi = etat;
-      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, quiz: j.quiz, fini: function (gagne, ligne, bonus) { if (etat === moi) terminer(gagne, null, null, false, ligne, bonus); } });
+      etat.inst = window[j.module].monter($('minijeu-jeu'), { profil: etat.profil, quiz: j.quiz, mode: j.mode, fini: function (gagne, ligne, bonus) { if (etat === moi) terminer(gagne, null, null, false, ligne, bonus); } });
       return;
     }
     dessiner();

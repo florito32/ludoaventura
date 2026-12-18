@@ -19,7 +19,7 @@
   var GROUND = 200;                // hauteur du sol
   var GRAVITY = 1500, JUMP_V = 540, RUN_MAX = 170;
   var ACCEL_GROUND = 1400, ACCEL_AIR = 900, FRICTION = 1600;
-  var COEURS = 3, BOX_W = 52, BOX_H = 30;
+  var COEURS = 3, BOX_W = 52, BOX_H = 30;   // BOX_W et ESPACE : réglés par le mode au montage (caisses plus larges pour les mots)
   var TROU_W = 40;                 // largeur d'un trou (80 avant la v10.72)
   var MARGE_TROU = 70;             // v11.74 : espace libre (sans caisse ni marche) avant et après chaque trou : élan, puis réception
   var ETAGE2_PROBA = 0.22;         // v11.74 : chance, par manche, d'avoir une caisse au 2e étage (au-dessus d'une caisse du sol)
@@ -28,13 +28,13 @@
   var MANCHES = 5;                 // manches (= nombres à trouver) par niveau
   var BARRIERE_W = 16, BARRIERE_H = 130; // trop haute pour être sautée (saut ≈ 97)
   var ETOILES_PAR_NIVEAU = 2;
-  var CLE_TABLES = 'ludoaventura-mj-aventure-tables-v1';
+  var CLE_TABLES = 'ludoaventura-mj-aventure-tables-v1';   // v11.81 : les trois clés ci-dessous sont celles du mode joué (js/mj-aventure-modes.js)
   var CLE_RECORDS = 'ludoaventura-mj-aventure-records-v1';
   var JEU = 'aventure', DELAI_BASE = 4000;   // au plus 4 s d'attente de la base (record au choix des tables, enregistrement à la fin)
-  var T = window.MJAventureThemes, D = window.MJAventureDessin;
+  var T = window.MJAventureThemes, D = window.MJAventureDessin, MODES = window.MJAventureModes, M = MODES.mult;
 
   function charger() {
-    try { var s = JSON.parse(localStorage.getItem(CLE_TABLES)); if (Array.isArray(s)) return s.filter(function (n) { return n >= 1 && n <= 10; }); } catch (e) { /* stockage bloqué */ }
+    try { var s = JSON.parse(localStorage.getItem(CLE_TABLES)); if (Array.isArray(s)) return M.normaliser(s); } catch (e) { /* stockage bloqué */ }
     return [];
   }
   function garder(t) { try { localStorage.setItem(CLE_TABLES, JSON.stringify(t)); } catch (e) { /* sans importance */ } }
@@ -48,49 +48,27 @@
 
   // Palier de difficulté : on ne redescend jamais. Niveaux 1-5 → 0, 6-10 → 1, 11 et plus → 2.
   function palierDe(niveau) { return Math.min(2, Math.floor((niveau - 1) / 5)); }
-  // Multiplications possibles : un chiffre des tables choisies × un nombre (1-10, puis 1-20, puis 20-30).
-  function paires(tbls, palier) {
-    var bMin = palier === 2 ? 20 : 1, bMax = palier === 0 ? 10 : palier === 1 ? 20 : 30, l = [];
-    tbls.forEach(function (a) { for (var b = bMin; b <= bMax; b++) l.push([a, b]); });
-    return l;
-  }
-  // Nouveau nombre à trouver : on préfère ceux qui s'obtiennent de plusieurs façons (caisses plus variées).
-  function choisirCible(pool, avant) {
-    var nb = {};
-    pool.forEach(function (pr) { var p = pr[0] * pr[1]; nb[p] = (nb[p] || 0) + 1; });
-    var tous = Object.keys(nb).map(Number);
-    var varies = tous.filter(function (p) { return nb[p] >= 2 && p !== avant; });
-    var liste = varies.length ? varies : tous.filter(function (p) { return p !== avant; });
-    if (!liste.length) liste = tous;
-    return liste[Math.floor(Math.random() * liste.length)];
-  }
-  // n multiplications dont une seule donne « but » (à l'indice « bonne »). Les autres sont plutôt proches du but (pièges).
-  // bonne2 (facultatif) : indice d'une caisse d'étage 2, qui peut être une 2e bonne réponse (s'il en existe une autre) une fois sur deux.
-  function tirerPaires(pool, but, n, bonne, bonne2) {
-    var ok = [], proches = [], loin = [], seuil = Math.max(12, but * 0.25);
-    pool.forEach(function (pr) {
-      var p = pr[0] * pr[1];
-      if (p === but) ok.push(pr); else if (Math.abs(p - but) <= seuil) proches.push(pr); else loin.push(pr);
-    });
-    melanger(ok); melanger(proches); melanger(loin);
-    var fausses = proches.slice(0, Math.ceil((n - 1) * 0.65)).concat(loin).concat(proches.slice(Math.ceil((n - 1) * 0.65)));
-    var r = [], k = 0;
-    for (var i = 0; i < n; i++) {
-      var pr = i === bonne ? ok[0] : (i === bonne2 && ok.length > 1 && Math.random() < 0.5) ? ok[1] : fausses[(k++) % fausses.length];
-      r.push(Math.random() < 0.5 ? [pr[0], pr[1]] : [pr[1], pr[0]]); // « 3×7 » ou « 7×3 »
-    }
-    return r;
-  }
+  // v11.81 : le choix des caisses (multiplications, additions, sons, capitales) est dans js/mj-aventure-modes.js.
 
   // hote : l'élément qui reçoit le jeu ; opts.fini(gagne, ligneHtml, etoilesBonus) est appelé une seule fois, à la fin d'une partie.
   function monter(hote, opts) {
-    var h = '<section class="mj-jeu mj-aventure">' +
+    // v11.81 : le mode (multiplications par défaut, additions, sons, capitales) décide du choix de départ, des caisses et des textes.
+    M = MODES[(opts && opts.mode) || 'mult'] || MODES.mult;
+    CLE_TABLES = M.cle; CLE_RECORDS = M.cleRecords; JEU = M.jeu; BOX_W = M.boxW; ESPACE = M.espace;
+    var TOUT = typeof M.tout === 'function' ? M.tout() : M.tout.slice();
+    var groupes = M.groupes(), gros = groupes.reduce(function (n, g) { return n + g.puces.length; }, 0) > 12;
+    var h = '<section class="mj-jeu mj-aventure mj-mode-' + M.id + '">' +
       '<div data-ecran="choix">' +
-        '<div class="mj-col-g"><h3>Choisis tes tables</h3>' +
-        '<p class="mj-regle">Cours et saute, puis casse par en dessous la caisse dont la multiplication donne le nombre à trouver : une barrière te bloque tant que tu ne l’as pas trouvée. Ensuite le nombre change et l’aventure continue, niveau après niveau, de plus en plus dure. Tu as 3 cœurs : une mauvaise caisse ou une chute en coûte un, et tu en regagnes un à chaque niveau. Ramasse aussi les étoiles !</p>' +
+        '<div class="mj-col-g"><h3>' + M.titre + '</h3>' +
+        '<p class="mj-regle">' + M.regle + '</p>' +
         '<p class="petit" data-record></p>' +
-        '</div><div class="mj-col-d"><div class="mj-puces" role="group" aria-label="Tables de multiplication">';
-    for (var n = 1; n <= 10; n++) h += '<button type="button" class="mj-puce" data-table="' + n + '" aria-pressed="false">' + n + '</button>';
+        '</div><div class="mj-col-d"><div class="mj-puces-zone' + (gros ? ' mj-puces-defile' : '') + '">';
+    groupes.forEach(function (g) {
+      if (g.titre) h += '<p class="mj-groupe">' + g.titre + '</p>';
+      h += '<div class="mj-puces' + (gros ? ' mj-puces-sons' : '') + '" role="group" aria-label="' + (g.titre || M.ariaPuces) + '">';
+      g.puces.forEach(function (c) { h += '<button type="button" class="mj-puce" data-table="' + c.v + '" aria-label="' + c.aria + '" aria-pressed="false">' + c.l + '</button>'; });
+      h += '</div>';
+    });
     h += '</div><button type="button" class="mj-lien" data-toutes>Toutes</button>' +
         '<p class="petit" data-aide role="status"></p>' +
         '<button type="button" class="btn btn-principal" data-jouer disabled>Jouer</button>' +
@@ -98,8 +76,9 @@
       '<div data-ecran="jeu" hidden>' +
         '<div class="mj-hud"><p class="mj-coeurs" data-coeurs></p><p class="mj-stats"><span class="mj-stat">Niveau <strong data-mj-niveau>1</strong></span><span class="mj-sep"> · </span><span class="mj-stat">Score <strong data-score>0</strong></span><span class="mj-sep"> · </span><span class="mj-stat">★ <strong data-etoiles>0</strong></span></p></div>' +
         '<div class="mj-ecran"><canvas class="mj-canvas" data-canvas width="400" height="240" tabindex="0" role="img" ' +
-          'aria-label="Le niveau : un petit personnage court et saute sous des caisses marquées d’une multiplication.">Ce jeu a besoin d’un navigateur récent.</canvas></div>' +
-        '<p class="mj-cible">Nombre à trouver : <strong data-cible>?</strong></p>' +
+          'aria-label="' + M.aria + '">Ce jeu a besoin d’un navigateur récent.</canvas></div>' +
+        '<p class="mj-cible">' + M.intro + '<img class="mj-drapeau" data-drapeau alt="" width="28" height="21" hidden><strong data-cible>?</strong>' +
+          (M.ecoute ? '<button type="button" class="mj-ecoute" data-ecoute aria-label="Écouter le son">🔊</button>' : '') + '</p>' +
         '<div class="mj-manette">' +
           '<div class="mj-manette-dir"><button type="button" class="btn btn-secondaire" data-pad="left" aria-label="Aller à gauche">◀</button>' +
           '<button type="button" class="btn btn-secondaire" data-pad="right" aria-label="Aller à droite">▶</button></div>' +
@@ -117,7 +96,8 @@
     var btnJouer = $('[data-jouer]'), btnToutes = $('[data-toutes]'), aide = $('[data-aide]');
 
     /* ---------- État ---------- */
-    var tables = charger(), statut = 'choix';   // choix | playing | iris | lost
+    var tables = charger(), statut = 'choix', cibleInfo = null;   // cibleInfo : le but du moment (texte, barrière, drapeau, son…) fourni par le mode
+    var valeurs = {}; groupes.forEach(function (g) { g.puces.forEach(function (c) { valeurs[c.v] = c.v; }); });   // « 3 » (attribut) → 3 (valeur)   // choix | playing | iris | lost
     var niveau = 1, score = 0, etoilesPrises = 0, coeurs = COEURS, cible = 0, pertes = 0;   // pertes : cœurs perdus dans la partie
     var monde = null, joueur, camX = 0, ambiance = null, pal = null, iris = null, banniere = null;
     var particules = [], flottants = [], dernierSur = { x: 60, y: GROUND - 30 };
@@ -144,10 +124,13 @@
       var s = ''; for (var i = 0; i < COEURS; i++) s += '<span' + (i >= coeurs ? ' class="perdu"' : '') + '>♥</span>';
       var c = $('[data-coeurs]'); c.innerHTML = s; c.setAttribute('aria-label', 'Vies : ' + coeurs + ' sur ' + COEURS);
       $('[data-mj-niveau]').textContent = niveau; $('[data-score]').textContent = score; $('[data-etoiles]').textContent = etoilesPrises;
-      $('[data-cible]').textContent = cible || '?';
+      $('[data-cible]').textContent = cibleInfo ? cibleInfo.texte : '?';
+      var fl = $('[data-drapeau]'); if (fl) { if (cibleInfo && cibleInfo.drapeau) { fl.src = 'img/drapeaux/' + cibleInfo.drapeau + '.svg'; fl.hidden = false; } else fl.hidden = true; }
     }
-    function tablesActives() { return tables.length ? tables : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; }
-    function sensDe(c) { return c.a + ' × ' + c.b + ' = ' + (c.a * c.b); }
+    function tablesActives() { return tables.length ? tables : TOUT; }
+    // Dire le son à trouver (modes avec écoute) : la voix du jeu, une fois par manche, et au bouton 🔊.
+    var dernierDit = 0;
+    function ecouter() { var t = Date.now(); if (!M.parler || !cibleInfo || t - dernierDit < 700) return; dernierDit = t; M.parler(cibleInfo); }   // 700 ms : jamais deux fois de suite pour la même manche
 
     /* ---------- Fabrication du niveau, manche après manche ---------- */
     function construireNiveau() {
@@ -163,20 +146,20 @@
     // v11.74 : un trou n'a jamais de caisse ni de marche à moins de MARGE_TROU (avant : la caisse suivante démarrait à 2 px du trou) ;
     // rarement, une caisse de plus au 2e étage (il faut monter sur la caisse du dessous pour la frapper) ; parfois une étoile en hauteur.
     function nouvelleManche() {
-      var pool = paires(tablesActives(), palierDe(niveau)), bonne = entier(2, 5), nb = bonne + 5, x0 = monde.prochainX;
-      cible = choisirCible(pool, cible);
+      var pool = M.pool(tablesActives(), palierDe(niveau)), bonne = entier(2, 5), nb = bonne + 5, x0 = monde.prochainX;
+      cibleInfo = M.cible(pool, cible); cible = cibleInfo.val;
       var genre = [], k, etage = -1, candidats = [];
       for (k = 0; k < nb; k++) genre.push(k > 0 && !genre[k - 1] && Math.random() < 0.3);   // true = sur une marche
       for (k = 1; k < nb; k++) if (!genre[k] && k !== bonne) candidats.push(k);
       if (candidats.length && Math.random() < ETAGE2_PROBA) etage = candidats[Math.floor(Math.random() * candidats.length)];
-      var tirage = tirerPaires(pool, cible, nb + (etage >= 0 ? 1 : 0), bonne, etage >= 0 ? nb : -1), x = x0, hautes = [], locales = [];
+      var tirage = M.tirer(pool, cibleInfo, nb + (etage >= 0 ? 1 : 0), bonne, etage >= 0 ? nb : -1), x = x0, hautes = [], locales = [];
       for (k = 0; k < nb; k++) {
         var base = genre[k] ? 160 : GROUND, y1 = base - 30 - 24 - BOX_H;
-        if (genre[k]) monde.marches.push({ x: x - 24, y: 160, w: 100, h: 40 });
-        var cs = { a: tirage[k][0], b: tirage[k][1], broken: false, x: x, y: y1, w: BOX_W, h: BOX_H, age: 0, apparue: false };
+        if (genre[k]) monde.marches.push({ x: x - 24, y: 160, w: BOX_W + 48, h: 40 });
+        var cs = { a: tirage[k].a, b: tirage[k].b, label: tirage[k].label, sens: tirage[k].sens, ok: tirage[k].ok, mot: tirage[k].mot, broken: false, x: x, y: y1, w: BOX_W, h: BOX_H, age: 0, apparue: false };
         monde.caisses.push(cs); locales.push(cs);
         if (!genre[k] && k !== etage) hautes.push({ x: x + BOX_W / 2, y: y1 - 56 });
-        var droite = genre[k] ? x + 76 : x + BOX_W;   // bord droit de ce qui est posé là (la marche dépasse de la caisse)
+        var droite = genre[k] ? x + BOX_W + 24 : x + BOX_W;   // bord droit de ce qui est posé là (la marche dépasse de la caisse)
         if (k >= 1 && k < nb - 1 && Math.random() < 0.32) {
           monde.trous.push({ x: droite + MARGE_TROU, w: TROU_W });
           x = droite + MARGE_TROU + TROU_W + MARGE_TROU + (genre[k + 1] ? 24 : 0);   // la caisse suivante (ou sa marche) est loin du trou
@@ -184,33 +167,33 @@
       }
       if (etage >= 0) {   // 2e étage : 80 px au-dessus de la caisse du sol ; on ne l'atteint pas du sol (saut ≈ 97), seulement depuis cette caisse
         var c1 = locales[etage];
-        monde.caisses.push({ a: tirage[nb][0], b: tirage[nb][1], broken: false, x: c1.x, y: c1.y - 80, w: BOX_W, h: BOX_H, age: 0, apparue: false, etage: 2 });
+        monde.caisses.push({ a: tirage[nb].a, b: tirage[nb].b, label: tirage[nb].label, sens: tirage[nb].sens, ok: tirage[nb].ok, mot: tirage[nb].mot, broken: false, x: c1.x, y: c1.y - 80, w: BOX_W, h: BOX_H, age: 0, apparue: false, etage: 2 });
       }
       if (hautes.length && Math.random() < ETOILE_HAUTE_PROBA) { var h = hautes[Math.floor(Math.random() * hautes.length)]; monde.etoiles.push({ x: h.x, y: h.y, prise: false, haute: true }); }
       var bx = locales[nb - 1].x + BOX_W + 34;
-      monde.barrieres.push({ x: bx, w: BARRIERE_W, actif: true, ouverture: 0, cible: cible });
+      monde.barrieres.push({ x: bx, w: BARRIERE_W, actif: true, ouverture: 0, cible: cibleInfo.court });
       if (monde.manchesEtoile.indexOf(monde.manche) >= 0) monde.etoiles.push({ x: x0 + 65, y: GROUND - 62, prise: false });
       monde.prochainX = bx + BARRIERE_W + 150;
       majHud();
-      if (statut === 'playing') { banniere = { texte: 'Nouveau nombre : ' + cible, t: 1.8 }; annoncer('Nouveau nombre à trouver : ' + cible + '.'); }
+      if (statut === 'playing') { banniere = { texte: M.nouveau + cibleInfo.court.replace(/^= /, ''), t: 1.8 }; annoncer(M.annonceBut + cibleInfo.texte + '.'); if (M.ecoute) ecouter(); }
     }
 
     /* ---------- Choix des tables ---------- */
     function majPuces() {
-      puces.forEach(function (p) { p.setAttribute('aria-pressed', tables.indexOf(+p.dataset.table) >= 0 ? 'true' : 'false'); });
+      puces.forEach(function (p) { p.setAttribute('aria-pressed', tables.indexOf(valeurs[p.dataset.table]) >= 0 ? 'true' : 'false'); });
       btnJouer.disabled = !tables.length;
-      btnToutes.textContent = tables.length === 10 ? 'Aucune' : 'Toutes';
-      aide.textContent = tables.length ? '' : 'Touche une ou plusieurs tables pour jouer.';
+      btnToutes.textContent = tables.length === TOUT.length ? 'Aucune' : 'Toutes';
+      aide.textContent = tables.length ? '' : M.vide;
     }
     puces.forEach(function (p) {
       p.addEventListener('click', function () {
-        var k = +p.dataset.table, i = tables.indexOf(k);
-        if (tables.length === 10) tables = [k]; else if (i >= 0) tables.splice(i, 1); else tables.push(k);
-        tables.sort(function (a, b) { return a - b; });
+        var k = valeurs[p.dataset.table], i = tables.indexOf(k);
+        if (tables.length === TOUT.length) tables = [k]; else if (i >= 0) tables.splice(i, 1); else tables.push(k);
+        tables.sort(function (a, b) { return TOUT.indexOf(a) - TOUT.indexOf(b); });
         garder(tables); majPuces();
       });
     });
-    btnToutes.addEventListener('click', function () { tables = tables.length === 10 ? [] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]; garder(tables); majPuces(); });
+    btnToutes.addEventListener('click', function () { tables = tables.length === TOUT.length ? [] : TOUT.slice(); garder(tables); majPuces(); });
 
     function montrer(nom) { Object.keys(ecrans).forEach(function (k) { ecrans[k].hidden = k !== nom; }); }
     function redimensionner() {
@@ -226,7 +209,7 @@
       statut = 'playing'; construireNiveau();
       banniere = { texte: 'Niveau 1', t: 1.8 };
       majHud(); montrer('jeu'); redimensionner(); canvas.focus({ preventScroll: true });
-      annoncer('Niveau 1. Casse la caisse qui fait ' + cible + '.');
+      annoncer('Niveau 1. ' + M.annonceBut + cibleInfo.texte + '.'); if (M.ecoute) ecouter();
     }
     function terminer() {
       statut = 'lost'; iris = null;
@@ -240,7 +223,7 @@
         garderRecord(profil, Math.max(avantLocal, n));
         if (C && C.rpc) {
           envoi = Promise.race([
-            C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: n, p_temps_ms: null, p_erreurs: pertes, p_variante: tablesActives().join(','), p_joueur: profil }),
+            C.rpc('enregistrer_mj', { p_jeu: JEU, p_score: n, p_temps_ms: null, p_erreurs: pertes, p_variante: M.variante(tablesActives()), p_joueur: profil }),
             new Promise(function (ok) { setTimeout(function () { ok(null); }, DELAI_BASE); })
           ]).catch(function () { return null; });
         } else envoi = Promise.resolve(null);
@@ -269,8 +252,8 @@
       var ancien = palierDe(niveau - 1);
       construireNiveau();
       var plusDur = palierDe(niveau) > ancien;
-      banniere = { texte: 'Niveau ' + niveau, sous: plusDur ? 'Les multiplications sont plus dures !' : '', t: 2.2 };
-      majHud(); annoncer('Niveau ' + niveau + '. Nombre à trouver : ' + cible + '.' + (plusDur ? ' Les multiplications sont plus dures.' : ''));
+      banniere = { texte: 'Niveau ' + niveau, sous: plusDur ? M.plusDur : '', t: 2.2 };
+      majHud(); annoncer('Niveau ' + niveau + '. ' + M.annonceBut + cibleInfo.texte + '.' + (plusDur ? ' ' + M.plusDur : '')); if (M.ecoute) ecouter();
     }
 
     /* ---------- Physique et collisions ---------- */
@@ -292,7 +275,8 @@
     }
     function frapper(b) {
       b.broken = true;
-      var cx = b.x + b.w / 2, cy = b.y + b.h / 2, calc = sensDe(b), bonne = b.a * b.b === cible;   // juste par rapport au nombre à trouver du moment
+      var cx = b.x + b.w / 2, cy = b.y + b.h / 2, calc = b.sens || b.label, bonne = !!b.ok;   // juste par rapport au but du moment
+      if (M.ecoute && b.mot && window.Voix && window.Voix.disponible && window.Voix.disponible()) window.Voix.lire(b.mot);   // le mot cassé est dit (bon ou mauvais)
       if (bonne) {
         gerbe(cx, cy, 22, ['#ffe600', '#fff7b0', '#ffc400', '#ffffff'], true);
         score++; flottants.push({ x: cx, y: b.y, texte: '✓ ' + calc, couleur: '#1f7a3a', t: 1.4 });
@@ -303,7 +287,7 @@
       } else {
         gerbe(cx, cy, 10, ['#d8c7a0', '#b8814a'], false);
         flottants.push({ x: cx, y: b.y, texte: '✗ ' + calc, couleur: '#a8161b', t: 1.4 });
-        annoncer('Raté : ' + calc + ', pas ' + cible + '. Tu perds un cœur.'); perdreCoeur();
+        annoncer('Raté : ' + calc + ', pas ' + cibleInfo.texte + '. Tu perds un cœur.'); perdreCoeur();
       }
     }
     function surSolSur(p) {   // point de reprise : jamais au bord d'un trou
@@ -471,6 +455,8 @@
       btn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     });
     btnJouer.addEventListener('click', jouer);
+    var btnEcoute = $('[data-ecoute]');
+    if (btnEcoute) btnEcoute.addEventListener('click', function () { dernierDit = 0; ecouter(); canvas.focus({ preventScroll: true }); });
     $('[data-arreter]').addEventListener('click', function () {
       statut = 'choix'; iris = null; entree.left = entree.right = entree.jump = false; attente.forEach(clearTimeout); attente = [];
       montrer('choix'); majPuces(); btnJouer.focus({ preventScroll: true });
@@ -479,7 +465,7 @@
     window.addEventListener('resize', redimensionner);
 
     majPuces(); chargerRecord(); montrer('choix');
-    construireNiveau(); cible = 0; majHud();   // un niveau déjà prêt derrière l'écran de choix ; le nombre est révélé au lancement
+    construireNiveau(); cible = 0; cibleInfo = null; majHud();   // un niveau déjà prêt derrière l'écran de choix ; le nombre est révélé au lancement
 
     raf = requestAnimationFrame(image);
 
@@ -491,7 +477,7 @@
           manche: monde.manche, trouW: TROU_W, trous: monde.trous.map(function (t) { return { x: t.x, w: t.w }; }),
           barriere: bar ? { x: bar.x, w: bar.w } : null, theme: ambiance && ambiance.theme, teinte: ambiance && ambiance.teinte,
           joueur: { x: joueur.x, y: joueur.y, onGround: joueur.onGround },
-          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, x: b.x, y: b.y, w: b.w, correct: b.a * b.b === cible, broken: b.broken, etage: b.etage || 1 }; }),
+          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, label: b.label, x: b.x, y: b.y, w: b.w, correct: !!b.ok, broken: b.broken, etage: b.etage || 1 }; }),
           marches: monde.marches.map(function (m) { return { x: m.x, w: m.w }; }),
           etoilesNiveau: monde.etoiles.map(function (e) { return { x: e.x, y: e.y, prise: e.prise, haute: !!e.haute }; }) };
       },
