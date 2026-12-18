@@ -95,3 +95,20 @@ test('Spelling Bee : niveaux de traduction (mêmes mots que le pendu pour un niv
   });
   for (const en of r.partie) expect(r.niv9).toContain(en);
 });
+
+// v11.81 (demande du 18/12/2026, backlog ligne 823) : en paysage bas, « Mot suivant » ne touche plus le bas du parchemin, même pour un mot long.
+test('Spelling Bee : « Mot suivant » remonté, bien au-dessus du bas de l’écran en paysage', async ({ page }) => {
+  await lancer(page, 10);
+  await page.setViewportSize({ width: 860, height: 390 });
+  const { en } = await etat(page);
+  await ecrire(page, en);
+  const suite = page.locator('.mjs-suite');
+  await expect(suite).toBeVisible();
+  const r = await page.evaluate(() => {
+    const b = document.querySelector('.mjs-suite').getBoundingClientRect(), t = document.querySelector('.mjs-tuiles').getBoundingClientRect();
+    return { bas: innerHeight - b.bottom, hautTuiles: t.height, haut: b.top };
+  });
+  expect(r.bas).toBeGreaterThanOrEqual(16); // marge sous le bouton (avant : 1 px)
+  expect(r.hautTuiles).toBeLessThan(60); // une seule rangée de tuiles
+  expect(await debord(page)).toEqual([]);
+});

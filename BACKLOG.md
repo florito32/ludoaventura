@@ -440,3 +440,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 820 | Idem : mini-jeu aventure des mots comportant un son (le son doit pouvoir être écouté) | question en attente — même page : son dit au début de manche + bouton 🔊 ; attend les choix et la tuile | — |
 | 821 | Idem : mini-jeu aventure des capitales avec leur pays | question en attente — même page ; données de js/geographie.js (pays, capitales, drapeaux) ; attend les choix et la tuile | — |
 | 822 | Idem : l'utilisateur enverra les tuiles des 3 mini-jeux (comme js/minijeux.js › TUILES `img/minijeux/tuiles/<id>.webp`) | question en attente — action de l'utilisateur | — |
+| 823 | Demande du 18/12/2026 (14 h 33) : Spelling Bee, la barre « Mot suivant » est trop basse : la remonter un peu | fait à valider (v11.81) — marge de 18 px sous le bouton, tuiles et cases compactes en paysage (une rangée) ; avant : bouton à 1 px du bas | ✅ local (4 formats) + CI |
