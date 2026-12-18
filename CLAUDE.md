@@ -6,7 +6,7 @@
 - Ludoaventura : version numérique du jeu de société éducatif **Aventura** (plateau, pions, dés FAIBLE / FORT, cartes AVENTURE et JEU). Matériel d'origine sur l'ordinateur de l'utilisateur : `C:\Users\fbore\Documents\Projets\09- Aventura\jeu numérique` (illustrations, plateau.pdf, Règles.docx).
 - Site en ligne : https://florito32.github.io/ludoaventura/
 - Dépôt distinct de `florito32/minijeux` (site de petits jeux, ancien nom « ludoaventura »).
-- Fichiers clés : `index.html` (écrans : accueil, plateau), `js/plateau.js` (cases du parcours en % de l'image, pions), `img/` (illustrations détourées en WebP), `js/version.js` (version + historique), `js/navigateur.js` + `sw.js` (nettoyage de l'ancienne copie hors ligne, ne pas réactiver).
+- Fichiers clés : `index.html` (écrans : accueil, plateau), `js/plateau.js` (cases du parcours en % de l'image, pions), `img/` (illustrations détourées en WebP), `js/version.js` (version + historique), `js/navigateur.js` + `sw.js` (nettoyage de l'ancienne copie hors ligne, ne pas réactiver), `manifest.webmanifest` + `js/installer.js` (installation sur l'écran d'accueil).
 - À chaque mise en ligne : incrémenter `VERSION` dans `js/version.js` et ajouter l'entrée en tête de `js/version-historique.js` (chargé seulement au clic sur la version).
 
 ## Questions
@@ -25,7 +25,7 @@
 - Site web statique hébergé sur GitHub Pages.
 - HTML, CSS, JavaScript standards, minimum de dépendances, code sémantique, accessible, SEO, commenté.
 - Responsive : téléphones (y compris formats carrés), tablettes, ordinateurs.
-- **Pas d'application installable** (décision de l'utilisateur, 12/11/2026, v6.48) : le jeu se joue toujours dans le navigateur (ordinateur, tablette, iPhone, Android). Pas de manifeste, pas de bouton « Installer », pas de service worker ni de copie hors ligne. Cette décision remplace, pour ce projet, la préférence générale « PWA installable ».
+- **Application installable sur téléphone et tablette, sans copie hors ligne** (décision du 18/12/2026, v11.82, qui remplace celle du 12/11/2026, v6.48) : manifeste `manifest.webmanifest` + carte « Installer l'application » dans Paramètres › Aide (`js/installer.js`). Toujours **pas de service worker** ni de copie hors ligne : le jeu vient du site en ligne et se met à jour seul (`js/navigateur.js` + `sw.js` nettoient l'ancienne copie, ne pas réactiver).
 - Design sobre et efficace, couleurs simples, hiérarchie visuelle claire.
 
 ## Versions
