@@ -3545,6 +3545,10 @@ main { min-height: 0; overflow: hidden; }
 .mjp-touche:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
 .mja-retour.faux { color: var(--rouge-texte, #a8161b); }
 @media (max-height: 560px) { .mjp-touche { min-height: 36px; } .mjp-ballons { width: 96px; } .mjp-indice .mja-picto { width: 56px; height: 56px; } }
+/* Pendu en français (v11.81, js/mj-pendu-francais.js) : à la place de l'image, un thème caché que le bouton « Indice » révèle. */
+.mjp-theme { gap: 8px; }
+.mjp-theme-txt { font-weight: 700; text-align: center; line-height: 1.25; }
+.mjp-indice-btn { min-height: 44px; padding: 6px 14px; }
 /* Spelling Bee (v11.48, js/mj-abeille-anglais.js) : cases de la réponse, tuiles jaunes à toucher dans l'ordre. */
 .mjs-indice { display: grid; place-items: center; min-height: 72px; }
 .mjs-cases, .mjs-tuiles { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; width: 100%; max-width: 480px; }
