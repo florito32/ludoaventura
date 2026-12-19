@@ -48,7 +48,9 @@
 
   // ---------- 3. Plein écran ----------
   var demander = racine.requestFullscreen || racine.webkitRequestFullscreen;
-  var possible = !!(demander && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
+  // v11.86 : installée avec le manifeste « fullscreen », l'application est déjà en plein écran : pas de fenêtre « Joue en grand ! ».
+  var dejaPlein = !!(window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches);
+  var possible = !dejaPlein && !!(demander && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
   function actif() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
 
   // Verrouille l'écran en paysage (Chrome Android) ; ailleurs le navigateur refuse : rien ne change.

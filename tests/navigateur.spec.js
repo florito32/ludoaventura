@@ -13,7 +13,9 @@ test('installable sur téléphone et tablette : manifeste présent, mais toujour
   expect(rep.status()).toBe(200);
   const m = await rep.json();
   expect(m.name).toBe('Aventura');
-  expect(m.display).toBe('standalone');
+  // v11.86 : l'application installée s'ouvre directement en plein écran (repli : standalone si le téléphone ne sait pas).
+  expect(m.display).toBe('fullscreen');
+  expect(m.display_override).toEqual(['fullscreen', 'standalone']);
   expect(m.orientation).toBe('landscape');
   // Critères d'installation Android : nom, adresse de départ, icônes 192 et 512 qui existent.
   expect(m.start_url).toBeTruthy();

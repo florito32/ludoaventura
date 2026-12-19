@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.86', date: '2026-12-19', changes: [
+    "Application installée : elle s'ouvre maintenant directement en plein écran, sans barre d'état ni boutons Android (le navigateur interdit de le faire tout seul dans une simple page : le bouton « Plein écran » reste utile là). Si ton appareil ne sait pas, elle s'ouvre comme avant. Pour que ça marche sur ton téléphone, désinstalle l'icône puis réinstalle-la une fois (Paramètres › Aide › Installer l'application)."
+  ] },
   { v: '11.85', date: '2026-12-18', changes: [
     "Mini-jeux : une nouvelle ligne « Français » avec deux jeux, calqués sur ceux d'anglais. « Mots mêlés » : grille de 8 colonnes sur 6 lignes à tous les niveaux, les mots à trouver sont montrés en images, on glisse le doigt de lettre en lettre. « Le pendu » : 6 ballons, clavier ABC, et le thème du mot reste caché jusqu'à ce qu'on touche « Indice ». 10 niveaux chacun. Les tuiles sont provisoires, à remplacer par tes illustrations."
   ] },
