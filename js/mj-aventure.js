@@ -273,9 +273,12 @@
         particules.push({ x: x, y: y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 300 - 60, vie: 0.9, vie0: 0.9, couleur: couleurs[i % couleurs.length], t: etin ? 2.5 + Math.random() * 2 : 3 + Math.random() * 4, type: etin ? 'etincelle' : 'carre' });
       }
     }
+    // v11.87 : une caisse est juste ou fausse par rapport au but AFFICHÉ quand on la casse. Avant, « ok » était figé à la création de la manche :
+    // une fois la bonne caisse cassée, le but change aussitôt et les caisses de l'ancienne série (encore devant la barrière) étaient jugées sur l'ancien but.
+    function juge(b) { return M.juger && cibleInfo ? !!M.juger(b, cibleInfo) : !!b.ok; }
     function frapper(b) {
       b.broken = true;
-      var cx = b.x + b.w / 2, cy = b.y + b.h / 2, calc = b.sens || b.label, bonne = !!b.ok;   // juste par rapport au but du moment
+      var cx = b.x + b.w / 2, cy = b.y + b.h / 2, bonne = juge(b), calc = (b.sens && (bonne === !!b.ok || M.id === 'mult' || M.id === 'add')) ? b.sens : b.label;   // juste par rapport au but du moment (le « ✓ » de sens vaut pour l'ancien but des sons et capitales)
       if (M.ecoute && b.mot && window.Voix && window.Voix.disponible && window.Voix.disponible()) window.Voix.lire(b.mot);   // le mot cassé est dit (bon ou mauvais)
       if (bonne) {
         gerbe(cx, cy, 22, ['#ffe600', '#fff7b0', '#ffc400', '#ffffff'], true);
@@ -477,11 +480,12 @@
           manche: monde.manche, trouW: TROU_W, trous: monde.trous.map(function (t) { return { x: t.x, w: t.w }; }),
           barriere: bar ? { x: bar.x, w: bar.w } : null, theme: ambiance && ambiance.theme, teinte: ambiance && ambiance.teinte,
           joueur: { x: joueur.x, y: joueur.y, onGround: joueur.onGround },
-          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, label: b.label, x: b.x, y: b.y, w: b.w, correct: !!b.ok, broken: b.broken, etage: b.etage || 1 }; }),
+          caisses: monde.caisses.map(function (b) { return { a: b.a, b: b.b, label: b.label, x: b.x, y: b.y, w: b.w, correct: juge(b), broken: b.broken, etage: b.etage || 1 }; }),
           marches: monde.marches.map(function (m) { return { x: m.x, w: m.w }; }),
           etoilesNiveau: monde.etoiles.map(function (e) { return { x: e.x, y: e.y, prise: e.prise, haute: !!e.haute }; }) };
       },
       placerSous: function (i) { var b = monde.caisses[i]; joueur.x = b.x + b.w / 2 - joueur.w / 2; joueur.y = b.y + b.h + 2; joueur.vx = 0; joueur.vy = 0; },
+      donnerCaisse: function (i, champs) { Object.keys(champs).forEach(function (k) { monde.caisses[i][k] = champs[k]; }); },   // tests : change une caisse (v11.87)
       allerAuNiveau: function (n) { niveau = n; construireNiveau(); majHud(); },
       placerA: function (x, y) { joueur.x = x; joueur.y = y == null ? GROUND - 30 : y; joueur.vx = 0; joueur.vy = 0; }
     };

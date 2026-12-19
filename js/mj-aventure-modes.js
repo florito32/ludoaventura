@@ -63,6 +63,8 @@
       }
       return r;
     }
+    // v11.87 : une caisse est jugée par rapport au but AFFICHÉ au moment où on la casse (voir juger dans js/mj-aventure.js).
+    function juger(c, info) { return calc(c.a, c.b) === info.val; }
     return {
       id: mult ? 'mult' : 'add', jeu: mult ? 'aventure' : 'aventure-add',
       cle: mult ? 'ludoaventura-mj-aventure-tables-v1' : 'ludoaventura-mj-aventure-add-v1',
@@ -74,7 +76,7 @@
       intro: 'Nombre à trouver : ', nouveau: 'Nouveau nombre : ', annonceBut: 'Nombre à trouver : ', plusDur: 'Les ' + nom + ' sont plus dures !',
       noms: { un: 'nombre', pluriel: 'nombres' }, boxW: 52, espace: 130,
       tout: tous, normaliser: function (l) { return l.filter(function (n) { return n >= 1 && n <= 10; }); },
-      groupes: function () { return [{ titre: '', puces: puces() }]; }, pool: pool, cible: cible, tirer: tirer,
+      groupes: function () { return [{ titre: '', puces: puces() }]; }, pool: pool, cible: cible, tirer: tirer, juger: juger,
       variante: function (sel) { return sel.join(','); }
     };
   }
@@ -145,6 +147,7 @@
       }
       return r;
     },
+    juger: function (c, info) { var m = motsLus().filter(function (w) { return w.mot === c.mot; })[0]; return !!m && aSon(m, info.val); },   // v11.87
     variante: function (sel) { return sel.length > 12 ? 'sons-' + sel.length : sel.join(',').replace(/[^a-zA-Z0-9,~@]/g, ''); },
     parler: parler
   };
@@ -195,6 +198,7 @@
       }
       return r;
     },
+    juger: function (c, info) { return !!info.pays && c.label === info.pays.cap; },   // v11.87
     variante: function (sel) { return sel.join(''); }
   };
 
