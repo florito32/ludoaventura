@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.87', date: '2026-12-20', changes: [
+    "Aventures (multiplications, additions, sons, capitales) : une bonne réponse n'est plus refusée juste après avoir cassé la bonne caisse. Les caisses qui restent devant la barrière sont maintenant jugées d'après le nombre, le son ou le pays affiché à l'écran, et non plus d'après le précédent."
+  ] },
   { v: '11.86', date: '2026-12-19', changes: [
     "Application installée : elle s'ouvre maintenant directement en plein écran, sans barre d'état ni boutons Android (le navigateur interdit de le faire tout seul dans une simple page : le bouton « Plein écran » reste utile là). Si ton appareil ne sait pas, elle s'ouvre comme avant. Pour que ça marche sur ton téléphone, désinstalle l'icône puis réinstalle-la une fois (Paramètres › Aide › Installer l'application)."
   ] },
