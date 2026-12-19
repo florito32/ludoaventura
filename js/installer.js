@@ -20,7 +20,8 @@
   var propose = null; // événement beforeinstallprompt mis de côté
 
   function dejaInstallee() {
-    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    // v11.86 : le manifeste demande « fullscreen » (repli : standalone) ; les deux modes comptent comme « installée ».
+    return (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) || window.navigator.standalone === true;
   }
 
   function afficher() {

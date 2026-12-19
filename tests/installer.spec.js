@@ -72,3 +72,15 @@ test('application déjà installée (mode application) : la carte est cachée', 
   await expect(page.locator('#installer-carte')).toBeHidden();
   await ctx.close();
 });
+
+test('application installée en plein écran (display-mode fullscreen) : la carte est cachée', async ({ browser }) => {
+  const ctx = await ecran(browser, { ua: UA_ANDROID });
+  await ctx.addInitScript(() => {
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (/display-mode:\s*fullscreen/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q));
+  });
+  const page = await ctx.newPage();
+  await ouvrirAide(page);
+  await expect(page.locator('#installer-carte')).toBeHidden();
+  await ctx.close();
+});
