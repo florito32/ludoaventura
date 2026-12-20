@@ -28,10 +28,11 @@
 
   function afficher() {
     // Sur l'écran « Tourne ton téléphone » : le bouton n'apparaît que si le navigateur peut ouvrir l'installation (Android, Chrome).
-    // v11.89 : sur Android, le bouton est là tout de suite. Chrome ne donne l'événement d'installation qu'après un toucher et
-    // 30 secondes sur la page (web.dev/articles/install-criteria) : tant qu'il manque, le bouton montre les étapes du menu.
-    if (boutonTourne) boutonTourne.hidden = !((propose || android) && !dejaInstallee());
-    if (aideTourne && propose) aideTourne.hidden = true;
+    // v11.90 : le bouton n'apparaît que quand un toucher ouvre vraiment l'installation (Chrome donne l'accord après un toucher et
+    // environ 30 secondes sur la page : web.dev/articles/install-criteria). Avant, sur Android, un texte explique l'attente.
+    var installee = dejaInstallee();
+    if (boutonTourne) boutonTourne.hidden = !(propose && !installee);
+    if (aideTourne) aideTourne.hidden = !(android && !propose && !installee);
     if (dejaInstallee()) { carte.hidden = true; return; }
     if (propose) {
       texte.textContent = 'Mets l’icône d’Aventura sur l’écran d’accueil de ton appareil.';
@@ -58,7 +59,7 @@
   window.addEventListener('appinstalled', function () { propose = null; afficher(); });
 
   function installer() {
-    if (!propose) { if (aideTourne) aideTourne.hidden = false; return; } // pas encore d'événement : on montre le chemin par le menu
+    if (!propose) return;
     var e = propose;
     propose = null; // un événement ne sert qu'une fois
     try {

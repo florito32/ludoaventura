@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.91', date: '2026-12-20', changes: [
+    "Android, écran « Tourne ton téléphone » : le bouton « Installer l'application » n'apparaît plus que quand un toucher dessus ouvre vraiment l'installation (plus de bouton qui ne fait rien). En attendant l'accord de Chrome, un texte explique quoi faire. Une installation par Chrome crée une vraie application (icône Aventura, sans barre d'adresse)."
+  ] },
   { v: '11.90', date: '2026-12-20', changes: [
     "Deux nouveaux mini-jeux « Former des phrases », un en français et un en anglais (le français dans la ligne « Français », l'anglais dans la ligne « Anglais » avec le drapeau) : 10 niveaux, 5 phrases par partie, 3 essais par phrase. On touche les mots (dans des bulles) pour les placer dans la phrase, et un bouton 🔊 lit la phrase à former.",
     "Dans l'Aventure, les exercices « Remettre la phrase » (français) et « Remettre les mots dans l'ordre » (anglais) ont aussi leur bouton « 🔊 Écouter la phrase »."
