@@ -162,7 +162,8 @@
   function phrase(c, fait) {
     if (!Array.isArray(c.placees)) c.placees = [];
     var mots = c.ordre.map(function (k) { return c.mots[k]; });
-    var h = '';
+    // v11.89 (demande du 20/12/2026) : le bouton qui fait dire la phrase à former (avant comme après la réponse).
+    var h = '<button type="button" class="btn btn-bleu gram-ecoute-phrase" data-ecoute-phrase="1">🔊 Écouter la phrase</button>';
     if (!fait) {
       h += '<div class="gram-bulles" role="group" aria-label="Mots mélangés">' + mots.map(function (m, t) {
         return c.placees.indexOf(t) >= 0 ? '<span class="gram-bulle trou" aria-hidden="true">' + echapper(m) + '</span>'
@@ -254,8 +255,15 @@
     if (id && P.SONS[id]) V.dire(P.sonDit(id), 500);
   }
 
+  // v11.89 : « Écouter la phrase » (Remettre la phrase) : la voix dit la phrase entière, majuscule et ponctuation comprises.
+  function lirePhrase(c) {
+    var V = racine.Voix;
+    if (V && V.lire && Array.isArray(c.mots)) V.lire(G.texte(c.mots, c.fin));
+  }
+
   function toucher(e) {
     var c = rappels.carte();
+    if (c && c.type === 'grammaire' && c.jeu === 'phrase' && !c.module && e.target.closest('.gram-ecoute-phrase')) { lirePhrase(c); return; }
     if (!c || c.type !== 'grammaire' || c.reponseDonnee != null || !actif()) return;
     var b;
     direSon(c, e);

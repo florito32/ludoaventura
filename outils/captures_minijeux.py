@@ -220,7 +220,21 @@ def meles_francais(page):
     for k in autre[:3]: page.locator('.mjx-case[data-k="%d"]' % k).press('Enter')  # un mot en cours de tracé
     page.wait_for_timeout(400)
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'aventure-add': aventure_add, 'aventure-sons': aventure_sons, 'aventure-cap': aventure_cap, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais}
+def phrases(page, champ, module):
+    page.locator('input[name="%s-niveau"][value="4"]' % champ).check(force=True)
+    page.locator('#%s-lancer' % champ).click()
+    st = page.evaluate("() => { const p = window.%s.courant(); return { t: p.phrases[p.k].texte, ordre: p.ordre, mots: p.mots }; }" % module)
+    pris = []
+    for m in st['t'].split(' ')[:3]:  # les trois premiers mots sont déjà placés
+        t = next(i for i, k in enumerate(st['ordre']) if st['mots'][k] == m and i not in pris); pris.append(t)
+        page.locator('.mjf-bulle[data-t="%d"]' % t).click()
+    page.wait_for_timeout(300)
+
+def phrases_francais(page): phrases(page, 'mjpf', 'MJPhrasesFrancais')
+
+def phrases_anglais(page): phrases(page, 'mjpe', 'MJPhrasesAnglais')
+
+ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'aventure-add': aventure_add, 'aventure-sons': aventure_sons, 'aventure-cap': aventure_cap, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais, 'phrases-francais': phrases_francais, 'phrases-anglais': phrases_anglais}
 
 def main(ids):
     with sync_playwright() as p:
