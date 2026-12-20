@@ -3587,6 +3587,40 @@ main { min-height: 0; overflow: hidden; }
   .mja-abeille .mjs-suite { min-height: 40px; margin-bottom: 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .mjs-cases.secoue { animation: none; } }
+/* v11.89 (demande du 20/12/2026) : bouton « Écouter la phrase » des exercices « Remettre la phrase » (français) et « Remettre les mots dans l'ordre » (anglais). */
+.gram-ecoute-phrase, .ordre-ecoute-phrase { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 0 auto 8px; min-height: 40px; padding: 4px 16px; }
+/* Former des phrases (v11.89, js/mj-phrases.js) : la phrase à former se joue avec des bulles, comme « Remettre la phrase » de l'Aventure. */
+.mjf { gap: 10px; }
+.mjf .mjh-haut { flex-wrap: wrap; align-items: center; }
+.mjf-ligne, .mjf-bulles { width: 100%; max-width: 760px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px 6px; }
+.mjf-ligne { min-height: 56px; padding: 8px 4px; border-top: var(--contour-fin, 1px) dashed var(--parchemin-bord, #d8c7a0); border-bottom: var(--contour-fin, 1px) dashed var(--parchemin-bord, #d8c7a0); }
+.mjf-bulle {
+  min-height: 44px; padding: 4px 12px; font: 700 1.1rem/1.2 system-ui, sans-serif; color: var(--encre); cursor: pointer; max-width: 100%; overflow-wrap: anywhere;
+  background: #fff; border: var(--contour, 1.5px) solid var(--encre); border-radius: 99px; box-shadow: 0 var(--ombre, 3px) 0 var(--encre); touch-action: manipulation;
+}
+.mjf-bulle:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--encre); }
+.mjf-bulle:disabled { cursor: default; opacity: .6; }
+.mjf-bulle:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
+.mjf-bulle.posee { background: var(--parchemin, #f6ecd2); }
+span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: default; }
+.mjf-bulle.trou { visibility: hidden; display: inline-flex; align-items: center; } /* le mot posé garde sa place parmi les bulles : rien ne bouge */
+.mjf-vide { width: 38px; height: 40px; border: var(--contour-fin, 1px) dashed var(--parchemin-bord, #d8c7a0); border-radius: 99px; }
+.mjf-ligne.juste .mjf-bulle { background: #e3f3e6; border-color: #1e7b45; color: #1f5a2f; box-shadow: 0 var(--ombre, 3px) 0 #1e7b45; }
+.mjf-ligne.montre .mjf-bulle { border-color: var(--rouge-texte, #a8161b); color: var(--rouge-texte, #a8161b); }
+.mjf-ligne.secoue { animation: mjb-secoue .25s 2; }
+.mjf-texte { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.mjf-ecoute { min-height: 44px; }
+@media (max-height: 560px) {
+  .mjf { gap: 6px; }
+  .mjf-bulle { min-height: 34px; padding: 1px 9px; font-size: .95rem; }
+  .mjf-vide { width: 30px; height: 32px; }
+  .mjf-ligne { min-height: 42px; padding: 4px; }
+  .mjf-ligne, .mjf-bulles { gap: 5px 5px; }
+  .mjf .mja-retour { min-height: 1.3em; font-size: .95rem; }
+  .mjf .mjf-suite { min-height: 40px; margin-bottom: 18px; }
+  .mjf .mjf-ecoute { min-height: 38px; padding: 2px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .mjf-ligne.secoue { animation: none; } }
 /* Vrai ou faux express (v11.50, js/mj-vraifaux-anglais.js) : une grande carte (image ou mot français), la voix dit un mot anglais. */
 .mjv-carte { display: grid; place-items: center; align-content: center; gap: 8px; width: 100%; max-width: 420px; min-height: 190px; padding: 12px; border: var(--contour, 1.5px) solid var(--parchemin-bord, #d8c7a0); border-radius: 16px; background: #fffaf0; transition: background-color .15s; }
 .mjv-carte .mjv-picto { width: 120px; height: 120px; }

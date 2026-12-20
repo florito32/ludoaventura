@@ -177,6 +177,7 @@
       c.elements = elements; c.bonnes = mots; c.valeurs = mots.map(function () { return ''; });
       c.places = mots.map(function () { return null; });
       c.explication = e[2] + ' — ' + e[4];
+      c.phraseDite = e[2]; // v11.89 : le bouton « Écouter la phrase » la dit en anglais
       c.cle = 'en|phrases-ordre|' + e[2];
       return c;
     }

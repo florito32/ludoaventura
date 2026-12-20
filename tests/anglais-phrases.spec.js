@@ -155,3 +155,44 @@ for (const niveau of [30, 95]) {
     expect(erreurs).toEqual([]);
   });
 }
+
+// v11.89 (demande du 20/12/2026) : « Remettre les mots dans l'ordre » a son bouton « Écouter la phrase » (voix anglaise).
+test('Remettre les mots dans l\'ordre : le bouton « Écouter la phrase » dit la phrase anglaise, avant comme après la réponse', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Voix simulée : direAnglais garde le texte demandé.
+    const muette = { speak() {}, cancel() {}, getVoices() { return []; }, addEventListener() {}, paused: false };
+    Object.defineProperty(window, 'speechSynthesis', { value: muette, configurable: true });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  });
+  const erreurs = await ouvrir(page, ETAT(Object.fromEntries(['vocab', 'ecoute', 'ortho', 'conj', 'temps', 'phrases'].map((s) => ['anglais.' + s, 30]))));
+  await versReglages(page, 1);
+  await cocher(page, '#matieres', 'anglais');
+  await valider(page);
+  await page.locator('#savoir-jeux').waitFor();
+  await page.locator('#btn-tout-savoir').click();
+  await lancer(page);
+  await page.getByRole('heading', { name: 'Le plateau' }).waitFor();
+  await page.evaluate(() => { window.Aventura.partie.savoirs[0].anglais.jeux = ['en-phrases-ordre']; });
+  await page.getByRole('button', { name: /^(Première question|Question suivante)$/ }).click();
+  await page.locator('#carte-piochee').waitFor();
+  const c = await page.evaluate(() => window.Aventura.partie.carte);
+  expect(c.format).toBe('F');
+  expect(c.phraseDite).toBe(c.bonnes.join(' '));
+  const bouton = page.locator('#carte-savoir .ordre-ecoute-phrase');
+  await expect(bouton).toBeVisible();
+  await expect(bouton).toHaveText(/Écouter la phrase/);
+  await bouton.click();
+  expect(await page.evaluate(() => window.Voix.dernier)).toBe(c.phraseDite);
+  expect(await page.evaluate(() => window.Voix.derniereLangue)).toBe('en-GB');
+  // Le bouton ne place aucun mot.
+  await expect(page.locator('#carte-savoir .ordre-case:not(.vide)')).toHaveCount(0);
+  for (const mot of c.bonnes) await page.locator('#carte-savoir .ordre-el:not([data-pris])').filter({ hasText: new RegExp('^' + mot.replace(/[.?]/g, '\\$&') + '$') }).first().click();
+  await page.locator('#carte-savoir .btn-savoir-ok').click();
+  await expect(page.locator('#carte-reponse')).toContainText('bon ordre');
+  // Après la réponse, il redit la phrase.
+  await page.evaluate(() => { window.Voix.dernier = ''; });
+  await page.locator('#carte-savoir .ordre-ecoute-phrase').click();
+  expect(await page.evaluate(() => window.Voix.dernier)).toBe(c.phraseDite);
+  expect(erreurs).toEqual([]);
+});
+

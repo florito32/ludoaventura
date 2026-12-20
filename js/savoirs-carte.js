@@ -157,7 +157,9 @@
         '<span class="ordre-num">' + (i + 1) + '</span><span class="ordre-texte">' + (k == null ? '' : esc(c.elements[k])) + '</span></button></li>';
     }).join('');
     var complet = places.every(function (k) { return k != null; });
-    return '<div class="ordre-pioche" role="group" aria-label="Éléments à ranger">' + haut + '</div>' +
+    // v11.89 (demande du 20/12/2026) : anglais « Remettre les mots dans l'ordre » : le bouton qui fait dire la phrase à former.
+    var ecoute = c.phraseDite ? '<button type="button" class="btn btn-bleu ordre-ecoute-phrase" data-dire-phrase="1">🔊 Écouter la phrase</button>' : '';
+    return ecoute + '<div class="ordre-pioche" role="group" aria-label="Éléments à ranger">' + haut + '</div>' +
       '<p class="ordre-sens"><span>↓ ' + esc(c.sens[0]) + '</span></p><ol class="ordre-cases" aria-label="Ton ordre">' + bas + '</ol>' +
       '<p class="ordre-sens"><span>↑ ' + esc(c.sens[1]) + '</span></p>' +
       (fait ? '' : '<div class="savoir-actions"><button type="button" class="btn btn-secondaire" data-remettre="1"' + (places.some(function (k) { return k != null; }) ? '' : ' disabled') + '>↺ Tout remettre</button>' +
@@ -372,12 +374,14 @@
     box.onkeydown = null;
     // Anglais : le bouton 🔊 marche avant comme après la réponse.
     var ecoute = function (e) {
+      var ph = e.target.closest && e.target.closest('[data-dire-phrase]'); // v11.89 : la phrase anglaise à former, dite en anglais
+      if (ph && c.phraseDite) { if (racine.Voix && racine.Voix.direAnglais) racine.Voix.direAnglais(c.phraseDite); return true; }
       var b = e.target.closest && e.target.closest('[data-dire]');
       if (!b) return false;
       if (racine.Voix && racine.Voix.direAnglais) racine.Voix.direAnglais(c.motAnglais || c.dire);
       return true;
     };
-    if (fait) { box.onclick = c.motAnglais || c.ecouteAnglais || c.dictee ? ecoute : null; return; }
+    if (fait) { box.onclick = c.motAnglais || c.ecouteAnglais || c.dictee || c.phraseDite ? ecoute : null; return; }
     // Écoute (v11.31) et Dictée d'anglais (v11.33) : le mot est dit tout seul quand la carte apparaît (une seule fois) ; « Écouter » le redit.
     if ((c.ecouteAnglais || c.dictee) && !c.entendu && racine.Voix && racine.Voix.direAnglais) { c.entendu = true; racine.Voix.direAnglais(c.dire); if (rappels.change) rappels.change(); }
     if (c.format === 'C') {

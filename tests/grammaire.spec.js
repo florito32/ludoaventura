@@ -245,6 +245,35 @@ test('remettre la phrase : les mots touchés vont à la suite, un mot posé revi
   expect(await de(page)).toBe('fort');
 });
 
+test('remettre la phrase : le bouton « Écouter la phrase » dit la phrase entière, avant comme après la réponse, sans la placer ni la corriger', async ({ page }) => {
+  // Voix simulée (la synthèse vocale du navigateur de test ne parle pas) : Voix.dernier garde le texte demandé.
+  await page.addInitScript(() => {
+    const muette = { speak() {}, cancel() {}, getVoices() { return []; }, addEventListener() {}, paused: false };
+    Object.defineProperty(window, 'speechSynthesis', { value: muette, configurable: true });
+    window.SpeechSynthesisUtterance = function (t) { this.text = t; };
+  });
+  const c = await partie(page, { jeux: ['phrase'], niveau: 'moyen' });
+  const bouton = page.locator('#carte-gram .gram-ecoute-phrase');
+  await expect(bouton).toBeVisible();
+  await expect(bouton).toHaveText(/Écouter la phrase/);
+  await sansDebordement(page);
+  await bouton.click();
+  expect(await page.evaluate(() => window.Voix.dernier)).toBe(G.texte(c.mots, c.fin));
+  // Toucher le bouton ne place aucun mot et ne répond pas.
+  await expect(page.locator('.gram-ligne .gram-bulle')).toHaveCount(0);
+  expect(await page.evaluate(() => window.Aventura.partie.carte.reponseDonnee == null)).toBe(true);
+  // Après la réponse, il redit la phrase.
+  const mots = c.ordre.map((k) => c.mots[k]), pris = [];
+  for (let i = 0; i < c.mots.length; i++) {
+    const t = mots.findIndex((x, j) => x === c.mots[i] && !pris.includes(j)); pris.push(t);
+    await page.locator('#carte-gram .gram-bulle[data-t="' + t + '"]').click();
+  }
+  await expect(page.locator('#carte-reponse')).toContainText('Bonne réponse');
+  await page.evaluate(() => { window.Voix.dernier = ''; });
+  await page.locator('#carte-gram .gram-ecoute-phrase').click();
+  expect(await page.evaluate(() => window.Voix.dernier)).toBe(G.texte(c.mots, c.fin));
+});
+
 test('relier les paires (Expert, 8 paires) : liens de couleur dans les deux sens, un lien se défait ; tout juste → dé FORT', async ({ page }) => {
   const c = await partie(page, { jeux: ['relier'], niveau: 'expert' });
   const n = c.gauche.length;
