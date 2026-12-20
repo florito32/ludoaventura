@@ -91,10 +91,8 @@ test('« Tourne ton téléphone » : bouton d\'installation sur Android si le je
   const page = await ctx.newPage();
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Tourne ton téléphone' })).toBeVisible();
-  // v11.89 : Android, pas encore d'événement du navigateur : le bouton est là tout de suite et montre les étapes du menu.
-  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
-  await expect(page.locator('#installer-tourne-aide')).toBeHidden();
-  await page.locator('#btn-installer-tourne').click();
+  // v11.90 : Android, pas encore d'accord de Chrome : pas de bouton qui ne ferait rien, mais un texte qui explique.
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
   await expect(page.locator('#installer-tourne-aide')).toBeVisible();
   // Chrome signale que le jeu est installable : le bouton apparaît, et un toucher ouvre la fenêtre du navigateur.
   await page.evaluate(() => {
@@ -106,8 +104,8 @@ test('« Tourne ton téléphone » : bouton d\'installation sur Android si le je
   await expect(page.locator('#installer-tourne-aide')).toBeHidden();
   await page.locator('#btn-installer-tourne').click();
   expect(await page.evaluate(() => window.__invites)).toBe(1);
-  // Après un refus, l'événement est consommé : le bouton reste et ne montre plus que les étapes du menu.
-  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
+  // L'événement est consommé : le bouton disparaît, le texte d'explication revient.
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
   await ctx.close();
 });
 

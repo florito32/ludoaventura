@@ -455,3 +455,5 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 
 | 835 | Demande du 20/12/2026 (8 h 39) : 2 mini-jeux « Former des phrases » (anglais et français), 10 niveaux, bouton pour écouter la phrase, mots dans des bulles à toucher | fait à valider (v11.90) — 5 phrases, 3 essais (choix validé) ; phrases FR écrites par Claude ; niveau EN N = niveaux Aventure (N-1)*10+1..N*10 ; tuiles provisoires | ✅ local (4 formats) + CI |
 | 836 | Idem : bouton d'écoute de la phrase à former dans l'exercice de l'Aventure | fait à valider (v11.90) — « 🔊 Écouter la phrase » dans « Remettre la phrase » (FR) et « Remettre les mots dans l'ordre » (EN) | ✅ local (4 formats) + CI |
+| 837 | Demande du 20/12/2026 (9 h 25) : le bouton d'installation doit marcher d'un toucher dès qu'il apparaît ; je veux une vraie application, pas un lien | fait à valider (v11.91) — bouton visible seulement quand Chrome autorise l'installation (WebAPK) ; APK hors Play Store non retenu (choix de l'utilisateur) | ✅ local + CI |
+
