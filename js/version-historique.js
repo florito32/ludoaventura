@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.89', date: '2026-12-20', changes: [
+    "Android : le bouton « Installer l'application » de l'écran « Tourne ton téléphone » est là tout de suite, sans attendre. Si Chrome a déjà donné son accord, un toucher ouvre la fenêtre d'installation ; sinon il montre le chemin par le menu (trois points › Installer l'application). Le délai d'environ 30 secondes avant l'accord de Chrome ne vient pas du jeu et ne peut pas être supprimé."
+  ] },
   { v: '11.88', date: '2026-12-20', changes: [
     "Sur l'écran « Tourne ton téléphone », un bouton « Installer l'application » apparaît sur Android (Chrome) quand le jeu n'est pas encore installé : un toucher ouvre la fenêtre d'installation. Il reste caché si le jeu est déjà installé ou si le navigateur ne propose pas l'installation (iPhone : les étapes sont dans Paramètres › Aide)."
   ] },

@@ -91,8 +91,11 @@ test('« Tourne ton téléphone » : bouton d\'installation sur Android si le je
   const page = await ctx.newPage();
   await page.goto('./');
   await expect(page.getByRole('heading', { name: 'Tourne ton téléphone' })).toBeVisible();
-  // Pas d'événement du navigateur (iPhone, autre navigateur) : pas de bouton.
-  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  // v11.89 : Android, pas encore d'événement du navigateur : le bouton est là tout de suite et montre les étapes du menu.
+  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
+  await expect(page.locator('#installer-tourne-aide')).toBeHidden();
+  await page.locator('#btn-installer-tourne').click();
+  await expect(page.locator('#installer-tourne-aide')).toBeVisible();
   // Chrome signale que le jeu est installable : le bouton apparaît, et un toucher ouvre la fenêtre du navigateur.
   await page.evaluate(() => {
     const e = new Event('beforeinstallprompt', { cancelable: true });
@@ -100,10 +103,11 @@ test('« Tourne ton téléphone » : bouton d\'installation sur Android si le je
     e.userChoice = Promise.resolve({ outcome: 'dismissed' });
     window.dispatchEvent(e);
   });
-  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
+  await expect(page.locator('#installer-tourne-aide')).toBeHidden();
   await page.locator('#btn-installer-tourne').click();
   expect(await page.evaluate(() => window.__invites)).toBe(1);
-  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  // Après un refus, l'événement est consommé : le bouton reste et ne montre plus que les étapes du menu.
+  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
   await ctx.close();
 });
 
@@ -117,6 +121,16 @@ test('« Tourne ton téléphone » : pas de bouton d\'installation quand le jeu 
   const page = await ctx.newPage();
   await page.goto('./');
   await page.evaluate(() => window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })));
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  await ctx.close();
+});
+
+test('« Tourne ton téléphone » : iPhone, pas de bouton d\'installation', async ({ browser }) => {
+  const ctx = await ecran(browser, { ua: UA_IPHONE, width: 390, height: 844 });
+  await ctx.addInitScript(() => { window.AVENTURA_TESTS_TOURNE = true; });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Tourne ton téléphone' })).toBeVisible();
   await expect(page.locator('#btn-installer-tourne')).toBeHidden();
   await ctx.close();
 });
