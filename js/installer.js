@@ -9,6 +9,7 @@
   var carte = document.getElementById('installer-carte');
   var bouton = document.getElementById('btn-installer');
   var texte = document.getElementById('installer-texte');
+  var boutonTourne = document.getElementById('btn-installer-tourne'); // même bouton, sur l'écran « Tourne ton téléphone » (v11.87)
   if (!carte || !bouton || !texte) return;
 
   var ua = navigator.userAgent || '';
@@ -25,6 +26,8 @@
   }
 
   function afficher() {
+    // Sur l'écran « Tourne ton téléphone » : le bouton n'apparaît que si le navigateur peut ouvrir l'installation (Android, Chrome).
+    if (boutonTourne) boutonTourne.hidden = !(propose && !dejaInstallee());
     if (dejaInstallee()) { carte.hidden = true; return; }
     if (propose) {
       texte.textContent = 'Mets l’icône d’Aventura sur l’écran d’accueil de ton appareil.';
@@ -50,7 +53,7 @@
   });
   window.addEventListener('appinstalled', function () { propose = null; afficher(); });
 
-  bouton.addEventListener('click', function () {
+  function installer() {
     if (!propose) return;
     var e = propose;
     propose = null; // un événement ne sert qu'une fois
@@ -58,7 +61,9 @@
       e.prompt();
       if (e.userChoice && e.userChoice.then) e.userChoice.then(afficher, afficher);
     } catch (err) { afficher(); }
-  });
+  }
+  bouton.addEventListener('click', installer);
+  if (boutonTourne) boutonTourne.addEventListener('click', installer);
 
   afficher();
 })();

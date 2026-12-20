@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.88', date: '2026-12-20', changes: [
+    "Sur l'écran « Tourne ton téléphone », un bouton « Installer l'application » apparaît sur Android (Chrome) quand le jeu n'est pas encore installé : un toucher ouvre la fenêtre d'installation. Il reste caché si le jeu est déjà installé ou si le navigateur ne propose pas l'installation (iPhone : les étapes sont dans Paramètres › Aide)."
+  ] },
   { v: '11.87', date: '2026-12-20', changes: [
     "Aventures (multiplications, additions, sons, capitales) : une bonne réponse n'est plus refusée juste après avoir cassé la bonne caisse. Les caisses qui restent devant la barrière sont maintenant jugées d'après le nombre, le son ou le pays affiché à l'écran, et non plus d'après le précédent."
   ] },

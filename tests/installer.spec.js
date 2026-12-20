@@ -84,3 +84,40 @@ test('application installée en plein écran (display-mode fullscreen) : la cart
   await expect(page.locator('#installer-carte')).toBeHidden();
   await ctx.close();
 });
+
+test('« Tourne ton téléphone » : bouton d\'installation sur Android si le jeu n\'est pas installé, caché sinon', async ({ browser }) => {
+  const ctx = await ecran(browser, { ua: UA_ANDROID, width: 412, height: 839 });
+  await ctx.addInitScript(() => { window.AVENTURA_TESTS_TOURNE = true; window.__invites = 0; });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  await expect(page.getByRole('heading', { name: 'Tourne ton téléphone' })).toBeVisible();
+  // Pas d'événement du navigateur (iPhone, autre navigateur) : pas de bouton.
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  // Chrome signale que le jeu est installable : le bouton apparaît, et un toucher ouvre la fenêtre du navigateur.
+  await page.evaluate(() => {
+    const e = new Event('beforeinstallprompt', { cancelable: true });
+    e.prompt = () => { window.__invites++; return Promise.resolve(); };
+    e.userChoice = Promise.resolve({ outcome: 'dismissed' });
+    window.dispatchEvent(e);
+  });
+  await expect(page.locator('#btn-installer-tourne')).toBeVisible();
+  await page.locator('#btn-installer-tourne').click();
+  expect(await page.evaluate(() => window.__invites)).toBe(1);
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  await ctx.close();
+});
+
+test('« Tourne ton téléphone » : pas de bouton d\'installation quand le jeu est déjà installé', async ({ browser }) => {
+  const ctx = await ecran(browser, { ua: UA_ANDROID, width: 412, height: 839 });
+  await ctx.addInitScript(() => {
+    window.AVENTURA_TESTS_TOURNE = true;
+    const mm = window.matchMedia.bind(window);
+    window.matchMedia = (q) => (/display-mode:\s*fullscreen/.test(q) ? { matches: true, media: q, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {} } : mm(q));
+  });
+  const page = await ctx.newPage();
+  await page.goto('./');
+  await page.evaluate(() => window.dispatchEvent(new Event('beforeinstallprompt', { cancelable: true })));
+  await expect(page.locator('#btn-installer-tourne')).toBeHidden();
+  await ctx.close();
+});
+
