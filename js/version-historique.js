@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.92', date: '2026-12-26', changes: [
+    "Deux nouveaux mini-jeux à relier, 10 niveaux et 3 cœurs : « Contraires et synonymes » (français) et « Opposites » (anglais)."
+  ] },
   { v: '11.91', date: '2026-12-20', changes: [
     "Android, écran « Tourne ton téléphone » : le bouton « Installer l'application » n'apparaît plus que quand un toucher dessus ouvre vraiment l'installation (plus de bouton qui ne fait rien). En attendant l'accord de Chrome, un texte explique quoi faire. Une installation par Chrome crée une vraie application (icône Aventura, sans barre d'adresse)."
   ] },

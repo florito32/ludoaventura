@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Tuiles provisoires des mini-jeux « partie de 10 » (v11.92) : à remplacer par les illustrations de l'utilisateur.
+Relancer :  python3 outils/tuiles_dix.py
+"""
+from PIL import Image, ImageDraw, ImageFont
+
+S = 3                      # dessin ×3 puis réduction (lissage)
+W, H = 400 * S, 308 * S
+GRAS = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
+
+def fond():
+    im = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    haut, bas = (143, 207, 245), (65, 145, 225)
+    deg = Image.new('RGBA', (W, H))
+    d = ImageDraw.Draw(deg)
+    for y in range(H):
+        t = y / (H - 1)
+        d.line([(0, y), (W, y)], fill=tuple(round(haut[i] + (bas[i] - haut[i]) * t) for i in range(3)) + (255,))
+    masque = Image.new('L', (W, H), 0)
+    ImageDraw.Draw(masque).rounded_rectangle([2 * S, 2 * S, W - 2 * S, H - 2 * S], radius=56 * S, fill=255)
+    im.paste(deg, (0, 0), masque)
+    ImageDraw.Draw(im).rounded_rectangle([2 * S, 2 * S, W - 2 * S, H - 2 * S], radius=56 * S, outline=(150, 170, 205, 255), width=2 * S)
+    return im
+
+def titre(im, texte):
+    d = ImageDraw.Draw(im)
+    f = ImageFont.truetype(GRAS, 30 * S)
+    w = d.textlength(texte, font=f)
+    d.text(((W - w) / 2, 232 * S), texte, font=f, fill=(24, 32, 50, 255))
+
+def bulle(d, x, y, texte, couleur, taille=30):
+    """Étiquette centrée en (x, y)."""
+    f = ImageFont.truetype(GRAS, taille * S)
+    l = d.textlength(texte, font=f) + 30 * S
+    d.rounded_rectangle([x * S - l / 2, (y - 26) * S, x * S + l / 2, (y + 26) * S], radius=26 * S, fill=couleur, outline=(40, 30, 25, 255), width=2 * S)
+    d.text((x * S, y * S), texte, font=f, fill=(24, 32, 50, 255), anchor='mm')
+
+JAUNE, BLANC = (255, 230, 0, 255), (255, 255, 255, 255)
+
+def relier(nom, a, b, c, e):
+    def dessin(d):
+        for y in (72, 160):
+            d.line([(130 * S, y * S), (270 * S, (232 - y) * S)], fill=(28, 52, 115, 255), width=6 * S)
+        bulle(d, 100, 72, a, JAUNE); bulle(d, 300, 72, b, BLANC); bulle(d, 100, 160, c, BLANC); bulle(d, 300, 160, e, JAUNE)
+    return dessin
+
+JEUX = {
+    'contraires-francais': ('Contraires', relier('fr', 'chaud', 'petit', 'grand', 'froid')),
+    'opposites-anglais': ('Opposites', relier('en', 'up', 'cold', 'hot', 'down')),
+}
+for nom, (nom_affiche, dessin) in JEUX.items():
+    im = fond(); dessin(ImageDraw.Draw(im)); titre(im, nom_affiche)
+    im.resize((400, 308), Image.LANCZOS).save('img/minijeux/tuiles/%s.webp' % nom, 'WEBP', quality=85, method=6)
+    print(nom)

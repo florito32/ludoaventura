@@ -3957,3 +3957,22 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .carte-savoir.serre .savoir-options, .carte-savoir.serre .savoir-options.longues { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .carte-savoir.serre .carte-quiz + .savoir-options { margin-top: 4px; }
 .carte-savoir.serre .btn-option { min-height: 36px; padding: 2px 6px; font-size: .9rem; line-height: 1.1; text-align: center; }
+
+/* Mini-jeux « partie de 10 » (v11.92, js/mj-dix.js). */
+.mjd-zone { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.mjd-consigne { margin: 0; font-weight: 800; font-size: 1.1rem; }
+.mjd-relier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; width: 100%; max-width: 560px; }
+.mjd-col { display: grid; gap: 8px; align-content: start; }
+.mjd-mot { min-height: 46px; padding: 4px 10px; font: 700 1.1rem/1.2 system-ui, sans-serif; color: var(--encre); background: #fff; border: var(--contour, 1.5px) solid var(--encre); border-radius: 14px; box-shadow: 0 var(--ombre, 3px) 0 var(--encre); cursor: pointer; overflow-wrap: anywhere; touch-action: manipulation; }
+.mjd-mot[aria-pressed="true"] { background: #ffe600; }
+.mjd-mot.juste { background: #e3f3e6; border-color: #1e7b45; color: #1f5a2f; box-shadow: none; cursor: default; }
+.mjd-mot.faux { background: #f6d5d5; border-color: #a8161b; }
+.mjd-mot:focus-visible { outline: 3px solid var(--bleu, #3b6cf6); outline-offset: 2px; }
+@media (max-height: 560px) {
+  .mjd, .mjd-zone { gap: 4px; }
+  .mjd-consigne { font-size: .95rem; }
+  .mjd-relier { gap: 5px 16px; }
+  .mjd-col { gap: 5px; }
+  .mjd-mot { min-height: 34px; padding: 1px 8px; font-size: .95rem; }
+  .mjd .mja-retour { min-height: 1.3em; font-size: .95rem; }
+}

@@ -465,3 +465,8 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 843 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | question en attente — même page de choix | — |
 | 844 | Idem : proposer les endroits où montrer les blasons | fait à valider — 6 emplacements proposés sur la page de choix | ✅ page testée (5 formats, sans débordement) |
 | 845 | Idem : une page dédiée à l’avancement du joueur dans les blasons | question en attente — 3 présentations proposées (frise, sentier, vitrine) | — |
+| 846 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | en cours — livrés un par un (lignes 847 à 850) | — |
+| 847 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.92) — mots écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
+| 848 | Trie les mots (français : nom / verbe / adjectif ; anglais : thèmes) | à faire | — |
+| 849 | Le train des verbes (français et anglais) | à faire | — |
+| 850 | Le bon homophone (français) + Écoute et touche (anglais) | à faire | — |

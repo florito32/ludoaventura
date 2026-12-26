@@ -234,7 +234,16 @@ def phrases_francais(page): phrases(page, 'mjpf', 'MJPhrasesFrancais')
 
 def phrases_anglais(page): phrases(page, 'mjpe', 'MJPhrasesAnglais')
 
-ETAPES = {'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'aventure-add': aventure_add, 'aventure-sons': aventure_sons, 'aventure-cap': aventure_cap, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais, 'phrases-francais': phrases_francais, 'phrases-anglais': phrases_anglais}
+def dix(page, champ):
+    page.locator('input[name="%s-niveau"][value="2"]' % champ).check(force=True)
+    page.locator('#%s-lancer' % champ).click()
+    page.wait_for_timeout(300)
+
+def contraires_francais(page): dix(page, 'mjco')
+
+def opposites_anglais(page): dix(page, 'mjop')
+
+ETAPES = {'contraires-francais': contraires_francais, 'opposites-anglais': opposites_anglais, 'fabrique': fabrique, 'sons': sons, 'etoiles': etoiles, 'aventure': aventure, 'aventure-add': aventure_add, 'aventure-sons': aventure_sons, 'aventure-cap': aventure_cap, 'quiz': quiz, 'reperes': reperes, 'chiffres': chiffres, 'bulles': bulles, 'alphabet': alphabet, 'compte': compte, 'manque': manque, 'ordre': ordre, 'plus': plus, 'ajoute': ajoute, 'doigts': doigts, 'relier': relier, 'entends': entends, 'lmanque': lmanque, 'lentends': lentends, 'premiere': premiere, 'grandes': grandes, 'voyelle': voyelle, 'syllabes': syllabes, 'ecritures': ecritures, 'heures': heures, 'memory-anglais': memory_anglais, 'pendu-anglais': pendu_anglais, 'abeille-anglais': abeille_anglais, 'vraifaux-anglais': vraifaux_anglais, 'meles-anglais': meles_anglais, 'pendu-francais': pendu_francais, 'meles-francais': meles_francais, 'phrases-francais': phrases_francais, 'phrases-anglais': phrases_anglais}
 
 def main(ids):
     with sync_playwright() as p:
