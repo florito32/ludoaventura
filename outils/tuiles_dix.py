@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tuiles provisoires des mini-jeux « partie de 10 » (v11.92) : à remplacer par les illustrations de l'utilisateur.
+"""Tuiles provisoires des mini-jeux « partie de 10 » (v11.93) : à remplacer par les illustrations de l'utilisateur.
 Relancer :  python3 outils/tuiles_dix.py
 """
 from PIL import Image, ImageDraw, ImageFont

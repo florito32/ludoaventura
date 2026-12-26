@@ -2,8 +2,14 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.93', date: '2026-12-26', changes: [
+    "8 nouveaux mini-jeux, 10 niveaux et 3 cœurs. En français : « Contraires et synonymes », « Trie les mots », « Le train des verbes » et « Le bon homophone ».",
+    "En anglais : « Opposites », « Trie les mots anglais », « Le train des verbes anglais » et « Écoute et touche »."
+  ] },
   { v: '11.92', date: '2026-12-26', changes: [
-    "Deux nouveaux mini-jeux à relier, 10 niveaux et 3 cœurs : « Contraires et synonymes » (français) et « Opposites » (anglais)."
+    "À la première « Commencer l'aventure » d'un compte (une fois aussi pour les comptes existants), Ludo explique chaque écran puis le plateau, la question, le dé et la fin de partie. « Arrêter » coupe tout le didacticiel de l'aventure.",
+    "Menu de la partie : nouveau bouton « Revoir le didacticiel » ; la partie continue et Ludo réexplique à partir du plateau.",
+    "Didacticiel d'accueil : les étoiles se gagnent « en réussissant des aventures et des défis » (et non en les terminant)."
   ] },
   { v: '11.91', date: '2026-12-20', changes: [
     "Android, écran « Tourne ton téléphone » : le bouton « Installer l'application » n'apparaît plus que quand un toucher dessus ouvre vraiment l'installation (plus de bouton qui ne fait rien). En attendant l'accord de Chrome, un texte explique quoi faire. Une installation par Chrome crée une vraie application (icône Aventura, sans barre d'adresse)."

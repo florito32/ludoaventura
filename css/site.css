@@ -3982,7 +3982,7 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .mjd-panier { flex: 1 1 130px; min-height: 60px; }
 .mjd-panier.faux { background: #f6d5d5; }
 @media (max-height: 560px) { .mjd-vedette { padding: 6px 16px; font-size: 1.35rem; } .mjd-panier { min-height: 46px; } }
-/* v11.94 : « Le train des verbes » : la locomotive et les wagons (les réponses). */
+/* v11.93 : « Le train des verbes » : la locomotive et les wagons (les réponses). */
 .mjd-train { align-items: center; flex-wrap: wrap; row-gap: 16px; }
 .mjd-loco { font-size: 2.6rem; line-height: 1; transform: scaleX(1); }
 .mjd-train .mjd-panier { position: relative; flex: 1 1 110px; max-width: 200px; min-height: 58px; margin-bottom: 8px; border-radius: 10px 10px 6px 6px; }
@@ -3990,7 +3990,7 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .mjd-train .mjd-panier::before { left: 14px; }
 .mjd-train .mjd-panier::after { right: 14px; }
 @media (max-height: 560px) { .mjd-loco { font-size: 2rem; } .mjd-train .mjd-panier { min-height: 42px; } }
-/* v11.95 : « Écoute et touche » : des images à toucher. */
+/* v11.93 : « Écoute et touche » : des images à toucher. */
 .mjd-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
 .mjd-images[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; }
 .mjd-images img { width: 72px; height: 72px; max-width: 100%; }

@@ -1,4 +1,4 @@
-// Mini-jeux « partie de 10 » (v11.92, demande du 26/12/2026) : js/mj-dix.js et js/mj-dix-contenu.js.
+// Mini-jeux « partie de 10 » (v11.93, demande du 26/12/2026) : js/mj-dix.js et js/mj-dix-contenu.js.
 // 10 niveaux, 10 questions, 3 cœurs.
 const { test, expect } = require('./base');
 const { rapide, creerJoueurs, quiJoue } = require('./aide');

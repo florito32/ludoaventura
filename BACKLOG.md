@@ -457,16 +457,21 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 836 | Idem : bouton d'écoute de la phrase à former dans l'exercice de l'Aventure | fait à valider (v11.90) — « 🔊 Écouter la phrase » dans « Remettre la phrase » (FR) et « Remettre les mots dans l'ordre » (EN) | ✅ local (4 formats) + CI |
 | 837 | Demande du 20/12/2026 (9 h 25) : le bouton d'installation doit marcher d'un toucher dès qu'il apparaît ; je veux une vraie application, pas un lien | fait à valider (v11.91) — bouton visible seulement quand Chrome autorise l'installation (WebAPK) ; APK hors Play Store non retenu (choix de l'utilisateur) | ✅ local + CI |
 
-| 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | question en attente — propositions écran par écran sur une page de choix Claude, rien n’est encore codé | — |
-| 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | question en attente — même page de choix | — |
-| 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | fait à valider — page « Didacticiel de l’aventure : choix des bulles » v1.1 (artefact e40b267e) | ✅ page testée (4 formats) |
-| 841 | Idem : même forme que le didacticiel existant | à faire — après les choix (bulle de Ludo, voile, flèche, « Suivant » / « Arrêter ») | — |
 | 842 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | question en attente — page de choix « Blasons Aventura » v1.0 (artefact 8987d0a4) ; rien n’est codé dans le jeu | — |
 | 843 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | question en attente — même page de choix | — |
 | 844 | Idem : proposer les endroits où montrer les blasons | fait à valider — 6 emplacements proposés sur la page de choix | ✅ page testée (5 formats, sans débordement) |
 | 845 | Idem : une page dédiée à l’avancement du joueur dans les blasons | question en attente — 3 présentations proposées (frise, sentier, vitrine) | — |
-| 846 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | en cours — livrés un par un (lignes 847 à 850) | — |
-| 847 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.92) — mots écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
-| 848 | Trie les mots (français : nom / verbe / adjectif ; anglais : thèmes) | à faire | — |
-| 849 | Le train des verbes (français et anglais) | à faire | — |
-| 850 | Le bon homophone (français) + Écoute et touche (anglais) | à faire | — |
+| 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | fait à valider (v11.92) — Solo et Multi, jusqu’à la fin de partie | ✅ local (4 formats) + CI |
+| 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | fait à valider (v11.92) — plateau, question, correction, dé FORT/FAIBLE, points, résultat | ✅ local (4 formats) + CI |
+| 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | terminé — choix reçus le 26/12 (page v1.1) | ✅ page testée (4 formats) |
+| 841 | Idem : même forme que le didacticiel existant | fait à valider (v11.92) — bulle de Ludo, voile, flèche, « Suivant » / « Arrêter » ; si la bulle couvre le bouton à toucher (petit écran), elle propose « Suivant » | ✅ local (4 formats) + CI |
+| 846 | Choix du 26/12 : lancer à la toute première aventure du compte (une fois aussi pour les comptes existants) | fait à valider (v11.92) — noté dans la progression synchronisée ; partie abandonnée : il revient | ✅ local + CI |
+| 847 | Choix du 26/12 : bouton « Revoir le didacticiel » dans le Menu de la partie | fait à valider (v11.92) — reprend au plateau sans perdre la partie ; caché en défi et partie rapide | ✅ local (4 formats) + CI |
+| 848 | Choix du 26/12 : « Arrêter » coupe tout le didacticiel de l’aventure | fait à valider (v11.92) | ✅ local (4 formats) + CI |
+| 849 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
+| 850 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |
+| 851 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | fait à valider (v11.93) — lignes suivantes ; mots et phrases écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
+| 852 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
+| 853 | Trie les mots (français : nom/verbe/adjectif puis masculin/féminin ; anglais : thèmes) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
+| 854 | Le train des verbes (français et anglais) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
+| 855 | Le bon homophone (français) + Écoute et touche (anglais : mot puis devinettes) | fait à valider (v11.93) — devinettes au-delà du niveau 4, à valider | ✅ local (4 formats) + CI |
