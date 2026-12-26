@@ -1,0 +1,14 @@
+# GitHub Pages (Jekyll) : fichiers du dépôt à NE PAS publier sur le site du jeu (audit de sécurité M6, 26/12/2026).
+# Le jeu n'utilise Jekyll que pour cette liste. tests/securite-m6.spec.js échoue si un nouveau fichier ou dossier
+# à la racine n'est ni dans cette liste, ni dans la liste des fichiers publics du test.
+exclude:
+  - BACKLOG.md
+  - BACKLOG-archive.md
+  - CLAUDE.md
+  - README.md
+  - node_modules
+  - outils
+  - package.json
+  - package-lock.json
+  - playwright.config.js
+  - tests

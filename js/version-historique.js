@@ -2,6 +2,11 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.93', date: '2026-12-26', changes: [
+    "Sécurité du compte : un nouveau mot de passe fait maintenant au moins 8 caractères, et il faut écrire l'actuel pour en changer (audit M4). Les mots de passe déjà choisis marchent toujours.",
+    "Sécurité du site : les fichiers internes (carnet de suivi, outils, tests, plan de la base) ne sont plus publiés avec le jeu (audit M6).",
+    "Vie privée : le jeu ne garde plus que le pays de chaque compte. Les villes et adresses IP enregistrées avec ont été effacées (audit M5)."
+  ] },
   { v: '11.92', date: '2026-12-26', changes: [
     "À la première « Commencer l'aventure » d'un compte (une fois aussi pour les comptes existants), Ludo explique chaque écran puis le plateau, la question, le dé et la fin de partie. « Arrêter » coupe tout le didacticiel de l'aventure.",
     "Menu de la partie : nouveau bouton « Revoir le didacticiel » ; la partie continue et Ludo réexplique à partir du plateau.",
