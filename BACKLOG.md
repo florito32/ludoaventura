@@ -457,12 +457,16 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 836 | Idem : bouton d'écoute de la phrase à former dans l'exercice de l'Aventure | fait à valider (v11.90) — « 🔊 Écouter la phrase » dans « Remettre la phrase » (FR) et « Remettre les mots dans l'ordre » (EN) | ✅ local (4 formats) + CI |
 | 837 | Demande du 20/12/2026 (9 h 25) : le bouton d'installation doit marcher d'un toucher dès qu'il apparaît ; je veux une vraie application, pas un lien | fait à valider (v11.91) — bouton visible seulement quand Chrome autorise l'installation (WebAPK) ; APK hors Play Store non retenu (choix de l'utilisateur) | ✅ local + CI |
 
+| 842 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | question en attente — page de choix « Blasons Aventura » v1.0 (artefact 8987d0a4) ; rien n’est codé dans le jeu | — |
+| 843 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | question en attente — même page de choix | — |
+| 844 | Idem : proposer les endroits où montrer les blasons | fait à valider — 6 emplacements proposés sur la page de choix | ✅ page testée (5 formats, sans débordement) |
+| 845 | Idem : une page dédiée à l’avancement du joueur dans les blasons | question en attente — 3 présentations proposées (frise, sentier, vitrine) | — |
 | 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | fait à valider (v11.92) — Solo et Multi, jusqu’à la fin de partie | ✅ local (4 formats) + CI |
 | 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | fait à valider (v11.92) — plateau, question, correction, dé FORT/FAIBLE, points, résultat | ✅ local (4 formats) + CI |
 | 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | terminé — choix reçus le 26/12 (page v1.1) | ✅ page testée (4 formats) |
 | 841 | Idem : même forme que le didacticiel existant | fait à valider (v11.92) — bulle de Ludo, voile, flèche, « Suivant » / « Arrêter » ; si la bulle couvre le bouton à toucher (petit écran), elle propose « Suivant » | ✅ local (4 formats) + CI |
-| 842 | Choix du 26/12 : lancer à la toute première aventure du compte (une fois aussi pour les comptes existants) | fait à valider (v11.92) — noté dans la progression synchronisée ; partie abandonnée : il revient | ✅ local + CI |
-| 843 | Choix du 26/12 : bouton « Revoir le didacticiel » dans le Menu de la partie | fait à valider (v11.92) — reprend au plateau sans perdre la partie ; caché en défi et partie rapide | ✅ local (4 formats) + CI |
-| 844 | Choix du 26/12 : « Arrêter » coupe tout le didacticiel de l’aventure | fait à valider (v11.92) | ✅ local (4 formats) + CI |
-| 845 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
-| 846 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |
+| 846 | Choix du 26/12 : lancer à la toute première aventure du compte (une fois aussi pour les comptes existants) | fait à valider (v11.92) — noté dans la progression synchronisée ; partie abandonnée : il revient | ✅ local + CI |
+| 847 | Choix du 26/12 : bouton « Revoir le didacticiel » dans le Menu de la partie | fait à valider (v11.92) — reprend au plateau sans perdre la partie ; caché en défi et partie rapide | ✅ local (4 formats) + CI |
+| 848 | Choix du 26/12 : « Arrêter » coupe tout le didacticiel de l’aventure | fait à valider (v11.92) | ✅ local (4 formats) + CI |
+| 849 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
+| 850 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |
