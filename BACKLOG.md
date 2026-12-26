@@ -476,9 +476,14 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 858 | Audit M1 : scores falsifiables, limite de rythme | fait à valider — 20 parties par minute et 500 par jour et par compte ; le score calculé par le serveur viendra avec C2 | ✅ testé en base (20 gardées sur 30) |
 | 859 | Audit F5 : workflows GitHub en lecture seule, action épinglée, Dependabot | fait à valider (v11.93) | ✅ CI |
 | 860 | Audit F2 : vérification de pseudo sans connexion | terminé — laissé tel quel, jugé acceptable par le rapport (utile à l’inscription) | — |
-| 861 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | fait à valider (v11.94) — moyenne des 5 matières, 1 blason / 5 niveaux ; choix des joueurs, liste du compte, carte du profil (remplace la pastille « Niv. ») | ✅ local (4 formats) + CI |
-| 862 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | fait à valider (v11.94) — silhouettes mystère avec leur nom (à valider), animation « Nouveau blason ! » | ✅ local (4 formats) + CI |
-| 863 | Idem : proposer les endroits où montrer les blasons | terminé — choix faits sur la page (26/12, 16 h 04) | ✅ page testée |
-| 864 | Idem : une page dédiée à l’avancement du joueur dans les blasons | fait à valider (v11.94) — « Mes blasons » : sentier qui monte, ouverte en touchant un blason | ✅ local (4 formats) + CI |
-| 865 | Demande du 26/12/2026 (16 h 04) : sentier sans cadres autour des blasons, ligne qui les relie par derrière, titre à côté ou dessous ; bouton « Mes blasons » sur la carte | fait à valider (v11.94) — titre à côté ; « Mes blasons » écrit sous le blason de la carte | ✅ local (4 formats) + CI |
-| 866 | Idem : l'utilisateur donnera plus tard le fond de la page « Mes blasons » | question en attente — fond provisoire (ciel et prairie), à remplacer : --fond-sentier dans css/site.css | — |
+| 861 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | fait à valider (v11.94) — lignes suivantes ; mots et phrases écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
+| 862 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 863 | Trie les mots (français : nom/verbe/adjectif puis masculin/féminin ; anglais : thèmes) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 864 | Le train des verbes (français et anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 865 | Le bon homophone (français) + Écoute et touche (anglais : mot puis devinettes) | fait à valider (v11.94) — devinettes au-delà du niveau 4, à valider | ✅ local (4 formats) + CI |
+| 866 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | fait à valider (v11.95) — moyenne des 5 matières, 1 blason / 5 niveaux ; choix des joueurs, liste du compte, carte du profil (remplace la pastille « Niv. ») | ✅ local (4 formats) + CI |
+| 867 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | fait à valider (v11.95) — silhouettes mystère avec leur nom (à valider), animation « Nouveau blason ! » | ✅ local (4 formats) + CI |
+| 868 | Idem : proposer les endroits où montrer les blasons | terminé — choix faits sur la page (26/12, 16 h 04) | ✅ page testée |
+| 869 | Idem : une page dédiée à l’avancement du joueur dans les blasons | fait à valider (v11.95) — « Mes blasons » : sentier qui monte, ouverte en touchant un blason | ✅ local (4 formats) + CI |
+| 870 | Demande du 26/12/2026 (16 h 04) : sentier sans cadres autour des blasons, ligne qui les relie par derrière, titre à côté ou dessous ; bouton « Mes blasons » sur la carte | fait à valider (v11.95) — titre à côté ; « Mes blasons » écrit sous le blason de la carte | ✅ local (4 formats) + CI |
+| 871 | Idem : l'utilisateur donnera plus tard le fond de la page « Mes blasons » | question en attente — fond provisoire (ciel et prairie), à remplacer : --fond-sentier dans css/site.css | — |
