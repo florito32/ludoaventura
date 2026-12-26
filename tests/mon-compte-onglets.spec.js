@@ -320,21 +320,43 @@ test('changer l’adresse e-mail : vérifiée, envoyée au service, message de c
   expect(await sansDebordement(page)).toBe(true);
 });
 
-test('changer le mot de passe : 6 caractères au moins, puis envoyé au service', async ({ page }) => {
+test('changer le mot de passe : l’actuel est demandé, 8 caractères au moins, puis envoyé au service (audit M4)', async ({ page }) => {
   await preparer(page, { session: SESSION });
   const appels = await service(page);
   await page.goto('./');
   await page.locator('#btn-parametres').click();
   await page.locator('#onglet-id').click();
   await page.getByRole('button', { name: 'Changer le mot de passe' }).click();
-  await page.locator('#compte-mdp-champ').fill('abc');
+  await page.locator('#compte-mdp-champ').fill('secret123');
   await page.getByRole('button', { name: 'Enregistrer le mot de passe' }).click();
-  await expect(page.locator('#compte-mdp-message')).toHaveText('Au moins 6 caractères.');
+  await expect(page.locator('#compte-mdp-message')).toHaveText('Écris d’abord ton mot de passe actuel.');
+  await page.locator('#compte-mdp-actuel').fill('ancien1');
+  await page.locator('#compte-mdp-champ').fill('abcdefg');
+  await page.getByRole('button', { name: 'Enregistrer le mot de passe' }).click();
+  await expect(page.locator('#compte-mdp-message')).toHaveText('Au moins 8 caractères.');
   expect(appels.put).toHaveLength(0);
   await page.locator('#compte-mdp-champ').fill('secret123');
   await page.getByRole('button', { name: 'Enregistrer le mot de passe' }).click();
   await expect(page.locator('#compte-message')).toHaveText('Nouveau mot de passe enregistré.');
-  expect(appels.put).toEqual([{ password: 'secret123' }]);
+  expect(appels.put).toEqual([{ password: 'secret123', current_password: 'ancien1' }]);
+});
+
+test('changer le mot de passe : mauvais mot de passe actuel refusé par le service, message clair (audit M4)', async ({ page }) => {
+  await preparer(page, { session: SESSION });
+  await service(page);
+  await page.route(SERVICE + '/auth/v1/user', (route) => route.request().method() === 'PUT'
+    ? route.fulfill({ status: 400, contentType: 'application/json', body: JSON.stringify({ code: 400, error_code: 'current_password_invalid', msg: 'Current password required when setting new password.' }) })
+    : route.fallback());
+  await page.goto('./');
+  await page.locator('#btn-parametres').click();
+  await page.locator('#onglet-id').click();
+  await page.getByRole('button', { name: 'Changer le mot de passe' }).click();
+  await page.locator('#compte-mdp-actuel').fill('mauvais1');
+  await page.locator('#compte-mdp-champ').fill('secret123');
+  await page.getByRole('button', { name: 'Enregistrer le mot de passe' }).click();
+  await expect(page.locator('#compte-message')).toHaveText('Le mot de passe actuel n’est pas le bon.');
+  await expect(page.locator('#compte-mdp-form')).toBeVisible();
+  expect(await sansDebordement(page)).toBe(true);
 });
 
 test('compte Google : ni e-mail ni mot de passe à changer ici', async ({ page }) => {

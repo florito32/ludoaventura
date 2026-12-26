@@ -470,8 +470,18 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 848 | Choix du 26/12 : « Arrêter » coupe tout le didacticiel de l’aventure | fait à valider (v11.92) | ✅ local (4 formats) + CI |
 | 849 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
 | 850 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |
-| 851 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | fait à valider (v11.93) — lignes suivantes ; mots et phrases écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
-| 852 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
-| 853 | Trie les mots (français : nom/verbe/adjectif puis masculin/féminin ; anglais : thèmes) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
-| 854 | Le train des verbes (français et anglais) | fait à valider (v11.93) | ✅ local (4 formats) + CI |
-| 855 | Le bon homophone (français) + Écoute et touche (anglais : mot puis devinettes) | fait à valider (v11.93) — devinettes au-delà du niveau 4, à valider | ✅ local (4 formats) + CI |
+| 851 | Demande du 26/12/2026 (16 h 18) : reprendre l’audit de sécurité du 10/12, classer du plus grave au moins grave et tout corriger | en cours — 6 points sur 15 étaient déjà réglés ; suite aux lignes suivantes | — |
+| 852 | Audit C1 : contrôle d’accès payant entre Shopify et le jeu | question en attente — reporté par l’utilisateur (26/12) : jeu gratuit environ 6 mois, on verra plus tard | — |
+| 853 | Audit C2 : sortir questions et réponses du code public | question en attente — reporté par l’utilisateur (26/12), avec C1 ; change l’hébergement | — |
+| 854 | Audit E1 : réglage « Allow anonymous sign-ins » et suppression d’invité0001 et invité0002 | question en attente — 2 invités supprimés (accord du 26/12), CAPTCHA actif, nouveaux anonymes bloqués par la base ; reste le réglage du tableau de bord (utilisateur, facultatif) | ✅ vérifié en ligne |
+| 855 | Audit M4 : 8 caractères au moins, mot de passe actuel demandé pour en changer | fait à valider (v11.93) — reste à l’utilisateur, dans Supabase : minimum 8 et « Require current password » | ✅ local (212 tests, 4 formats) + CI |
+| 856 | Audit M5 : ne garder que le pays des comptes (choix du 26/12) | fait à valider (v11.93) — IP et villes effacées, fonction « localiser » v2, texte RGPD du jeu à jour | ✅ local (212 tests, 4 formats) + CI |
+| 857 | Audit M6 : fichiers internes retirés du site | fait à valider (v11.93) — _config.yml ; les pages de test outils/propositions-*.html ne s’ouvrent plus en ligne | ✅ local + CI (tests/securite-m6.spec.js) |
+| 858 | Audit M1 : scores falsifiables, limite de rythme | fait à valider — 20 parties par minute et 500 par jour et par compte ; le score calculé par le serveur viendra avec C2 | ✅ testé en base (20 gardées sur 30) |
+| 859 | Audit F5 : workflows GitHub en lecture seule, action épinglée, Dependabot | fait à valider (v11.93) | ✅ CI |
+| 860 | Audit F2 : vérification de pseudo sans connexion | terminé — laissé tel quel, jugé acceptable par le rapport (utile à l’inscription) | — |
+| 861 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | fait à valider (v11.94) — lignes suivantes ; mots et phrases écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
+| 862 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 863 | Trie les mots (français : nom/verbe/adjectif puis masculin/féminin ; anglais : thèmes) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 864 | Le train des verbes (français et anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 865 | Le bon homophone (français) + Écoute et touche (anglais : mot puis devinettes) | fait à valider (v11.94) — devinettes au-delà du niveau 4, à valider | ✅ local (4 formats) + CI |
