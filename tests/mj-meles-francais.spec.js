@@ -127,7 +127,7 @@ test('Mots mêlés français : la ligne « Français » existe, la tuile et la f
   await creerJoueurs(page, 1);
   await page.locator('#btn-minijeux').click();
   await expect(page.locator('.mj-ligne[data-cat="francais"]')).toHaveCount(1);
-  await expect(page.locator('.mj-ligne[data-cat="francais"] .minijeu-carte')).toHaveCount(6); // v11.94 : + Le train des verbes
+  await expect(page.locator('.mj-ligne[data-cat="francais"] .minijeu-carte')).toHaveCount(7); // v11.95 : + Le bon homophone
   for (const id of ['meles-francais', 'pendu-francais', 'phrases-francais']) {
     const img = page.locator('.mj-ligne[data-cat="francais"] .minijeu-carte[data-jeu="' + id + '"] img.minijeu-img');
     await expect.poll(() => img.evaluate((e) => e.complete && e.naturalWidth > 0), { message: 'tuile de ' + id }).toBe(true);

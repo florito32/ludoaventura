@@ -200,4 +200,76 @@
       });
     }
   });
+
+  // ---------- Le bon homophone (français) : un niveau = les mots à choisir, puis « phrase à trou=bonne réponse » ----------
+  var HOMOPHONES = [
+    ['a à', 'Léa ___ un chat.=a', 'Il va ___ l’école.=à', 'Papa ___ une voiture.=a', 'Je pense ___ toi.=à', 'Tom ___ faim.=a', 'Elle joue ___ la balle.=à',
+      'Mon chien ___ peur.=a', 'Nous partons ___ midi.=à', 'Il ___ sept ans.=a', 'Donne ce livre ___ Nina.=à', 'Elle ___ gagné.=a', 'La glace ___ la fraise est bonne.=à'],
+    ['et est', 'Le ciel ___ bleu.=est', 'Un frère ___ une sœur.=et', 'La soupe ___ chaude.=est', 'Du pain ___ du beurre.=et', 'Mon ami ___ là.=est', 'Il court ___ il saute.=et',
+      'Ma robe ___ rouge.=est', 'Le chat ___ le chien dorment.=et', 'Où ___ ton sac ?=est', 'Elle chante ___ elle danse.=et', 'La porte ___ ouverte.=est', 'Lundi ___ mardi, il a plu.=et'],
+    ['son sont', 'Il prend ___ vélo.=son', 'Les enfants ___ partis.=sont', 'Elle range ___ cartable.=son', 'Mes chaussures ___ sales.=sont', 'Tom appelle ___ chien.=son', 'Ils ___ contents.=sont',
+      'Léa lit ___ livre.=son', 'Les volets ___ fermés.=sont', 'Il aime ___ travail.=son', 'Où ___ les clés ?=sont', 'Elle met ___ manteau.=son', 'Les pommes ___ mûres.=sont'],
+    ['on ont', '___ joue dans le jardin.=on', 'Les oiseaux ___ des ailes.=ont', '___ va à la plage.=on', 'Ils ___ un grand jardin.=ont', '___ frappe à la porte.=on', 'Mes amis ___ gagné.=ont',
+      'Ce soir, ___ mange des crêpes.=on', 'Les élèves ___ fini.=ont', '___ a oublié le pain.=on', 'Elles ___ froid.=ont', 'Demain, ___ partira tôt.=on', 'Les chats ___ des moustaches.=ont'],
+    ['ou où', 'Tu veux du lait ___ du jus ?=ou', '___ vas-tu ?=où', 'Pile ___ face ?=ou', 'Voici la ville ___ je suis né.=où', 'Une pomme ___ une poire ?=ou', 'Je sais ___ il se cache.=où',
+      'Aujourd’hui ___ demain ?=ou', 'Dis-moi ___ tu habites.=où', 'Il a six ___ sept ans.=ou', 'La maison ___ elle vit est petite.=où', 'Rouge ___ bleu, choisis.=ou', 'Par ___ faut-il passer ?=où'],
+    ['ce se', '___ chien aboie.=ce', 'Il ___ lave les mains.=se', 'Regarde ___ nuage.=ce', 'Elle ___ réveille tôt.=se', '___ matin, il pleut.=ce', 'Les enfants ___ cachent.=se',
+      'J’adore ___ gâteau.=ce', 'Le chat ___ couche sur le lit.=se', '___ garçon court vite.=ce', 'Ils ___ parlent souvent.=se', 'Qui a fait ___ dessin ?=ce', 'Le soleil ___ lève.=se'],
+    ['c’est s’est', '___ mon ami.=c’est', 'Il ___ blessé au genou.=s’est', '___ très joli.=c’est', 'Elle ___ assise près de moi.=s’est', 'Je crois que ___ fini.=c’est', 'Le chat ___ sauvé.=s’est',
+      'Demain, ___ mon anniversaire.=c’est', 'Il ___ levé à sept heures.=s’est', '___ une bonne idée.=c’est', 'La porte ___ fermée toute seule.=s’est', 'Regarde, ___ lui !=c’est', 'Mon frère ___ perdu dans le magasin.=s’est'],
+    ['mais mes', 'Je voudrais venir, ___ je suis malade.=mais', 'J’ai rangé ___ jouets.=mes', 'Il est petit ___ fort.=mais', 'Où sont ___ lunettes ?=mes', 'Elle a couru, ___ trop tard.=mais', 'J’invite ___ deux cousins.=mes',
+      'Ce n’est pas rouge ___ orange.=mais', 'Voici ___ parents.=mes', 'J’ai faim, ___ c’est trop tôt.=mais', 'Je mets ___ chaussures.=mes', 'Il pleut, ___ nous sortons.=mais', 'Prends ___ crayons si tu veux.=mes'],
+    ['la là l’a', 'Range ___ chaise.=la', 'Pose ton sac ___, près de moi.=là', 'Cette lettre, il ___ lue hier.=l’a', '___ lune est ronde.=la', 'Reste ___ sans bouger.=là', 'Son vélo ? Papa ___ réparé.=l’a',
+      'Ferme ___ fenêtre.=la', 'Qui est ___ ?=là', 'Ma clé ? Tom ___ trouvée.=l’a', 'J’aime ___ musique.=la', 'C’est ___ que j’habite.=là', 'Le gâteau, elle ___ mangé.=l’a'],
+    ['leur leurs', 'Je ___ parle doucement.=leur', 'Les enfants rangent ___ jouets.=leurs', 'Tu ___ diras merci.=leur', 'Ils ont mis ___ grandes bottes.=leurs', 'Il ___ donne du pain.=leur', 'Elles cherchent ___ lunettes.=leurs',
+      'Nous ___ écrivons une carte.=leur', 'Les oiseaux ouvrent ___ deux ailes.=leurs', 'Je vais ___ montrer le chemin.=leur', 'Les voisins promènent ___ trois chiens.=leurs', 'On ___ a tout expliqué.=leur', 'Les arbres perdent ___ feuilles jaunes.=leurs']
+  ];
+  D.creer({
+    module: 'MJHomophones', id: 'mjho', nom: 'Le bon homophone', langue: 'fr', type: 'choix', detail: '10 phrases à compléter : a ou à, et ou est…',
+    questions: function (niveau) {
+      var n = HOMOPHONES[niveau - 1], mots = n[0].split(' ');
+      return melanger(n.slice(1)).slice(0, 10).map(function (x) {
+        var p = x.split('='), debut = p[0].indexOf('___') === 0, bonne = p[1];
+        function maj(m) { return debut ? m.charAt(0).toUpperCase() + m.slice(1) : m; }
+        var choix = mots.map(maj);
+        return { consigne: 'Quel mot faut-il ?', phrase: p[0], choix: choix, bon: choix.indexOf(maj(bonne)), correction: p[0].replace('___', maj(bonne)) };
+      });
+    }
+  });
+
+  // ---------- Écoute et touche (anglais) : niveaux 1 à 4, un mot entendu (4 images) ; niveaux 5 à 10, une devinette (6 images) ----------
+  // Devinettes : « phrase entendue=mot de l'image » (mots du vocabulaire qui ont un pictogramme).
+  var DEVINETTES = [
+    ['It barks.=dog', 'It says meow.=cat', 'It gives us milk.=cow', 'It can fly and it sings.=bird', 'It lives in water and it swims.=fish', 'It is very long and has no legs.=snake', 'It makes honey.=bee', 'It says quack.=duck', 'It is the king of the animals.=lion', 'You can ride it.=horse', 'It has big ears and loves carrots.=rabbit', 'It is green and it jumps.=frog'],
+    ['You wear it on your head.=hat', 'You wear them on your hands.=glove', 'You wear it around your neck in winter.=scarf', 'You use it when it rains.=umbrella', 'You sleep in it.=bed', 'You sit on it.=chair', 'You open the door with it.=key', 'You see your face in it.=mirror', 'You eat soup with it.=spoon', 'You wash your hands with it.=soap', 'You cut bread with it.=knife', 'You read it.=book'],
+    ['It takes you to school with many children.=bus', 'It flies in the sky with passengers.=plane', 'It goes on rails.=train', 'It sails on the sea.=ship', 'It has two wheels and pedals.=bike', 'It flies to the moon.=spaceship', 'It carries heavy things on the road.=truck', 'It shines during the day.=sun', 'It falls from the clouds and it is wet.=rain', 'It is cold and white.=snow', 'You can see it at night.=moon', 'It is very hot and it burns.=fire'],
+    ['This person helps you when you are ill.=doctor', 'This person works on a farm.=farmer', 'This person works at school.=teacher', 'This person flies a plane.=pilot', 'This person travels in space.=astronaut', 'This person makes meals.=cook', 'He wears a crown.=king', 'She is the daughter of a king.=princess', 'You take it when you go on holiday.=suitcase', 'You need it to get on the train.=ticket', 'It tells you the time on your wrist.=watch', 'You take photos with it.=camera'],
+    ['People cross the river on it.=bridge', 'Sick people go there to get better.=hospital', 'Travellers sleep there for a few nights.=hotel', 'You keep your money there.=bank', 'Knights lived there long ago.=castle', 'It is a very tall and narrow building.=tower', 'Workers make things inside it.=factory', 'It is a stone figure of a person.=statue', 'It has black and white keys.=piano', 'It has strings and you play it with a bow.=violin', 'You hit it to make a rhythm.=drum', 'A game with a king, a queen and pawns.=chess'],
+    ['It grows on a tree and turns red in autumn.=leaf', 'It is a flower with thorns.=rose', 'A very high place covered with snow at the top.=mountain', 'A hot and dry place with a lot of sand.=desert', 'A grey cloud close to the ground that hides everything.=fog', 'Loud noise and lightning during bad weather.=thunderstorm', 'You find it on the beach and hear the sea in it.=shell', 'It is light and covers a bird.=feather', 'You wind it to tie a boat.=rope', 'Its links are joined one after another.=chain', 'It gives light when you switch it on.=bulb', 'You turn it to hold two pieces of wood together.=screw']
+  ];
+  D.creer({
+    module: 'MJEcouteTouche', id: 'mjet', nom: 'Écoute et touche', langue: 'en', type: 'choix', style: 'mjd-images', detail: 'écoute l’anglais et touche la bonne image',
+    questions: function (niveau) {
+      var A = racine.MJAnglais, V = racine.AnglaisVocabulaire;
+      function img(m) { return { picto: 'img/twemoji/' + V.PICTOS[m.en] + '.svg', alt: m.fr }; }
+      var tous = [], vus = {};
+      for (var n = 1; n <= 4; n++) A.mots(n, function (m) { return m.picto; }).forEach(function (m) { if (!vus[m.en]) { vus[m.en] = m; tous.push(m); } });
+      function carte(mot, audio, consigne, nb) {
+        var autres = melanger(tous.filter(function (x) { return x.picto !== mot.picto; })), pris = {}, l = [mot];
+        pris[mot.picto] = 1;
+        autres.forEach(function (x) { if (l.length < nb && !pris[x.picto]) { pris[x.picto] = 1; l.push(x); } });
+        l = melanger(l);
+        return { consigne: consigne, phrase: '', audio: audio, choix: l.map(img), bon: l.indexOf(mot), correction: audio + ' → ' + mot.en };
+      }
+      if (niveau <= 4) {
+        return melanger(A.mots(niveau, function (m) { return m.picto; })).slice(0, 10).map(function (m) { return carte(m, m.en, 'Touche l’image du mot entendu', 4); });
+      }
+      var res = [];
+      melanger(DEVINETTES[niveau - 5]).forEach(function (x) {
+        var p = x.split('='), m = vus[p[1]] || (V.PICTOS[p[1]] ? { en: p[1], fr: p[1], picto: 'img/twemoji/' + V.PICTOS[p[1]] + '.svg' } : null);
+        if (m && res.length < 10) res.push(carte(m, p[0], 'Écoute la devinette et touche la bonne image', 6));
+      });
+      return res;
+    }
+  });
 })(window);

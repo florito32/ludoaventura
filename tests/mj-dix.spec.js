@@ -45,6 +45,7 @@ async function verifierChoix(page, J) {
       if (l.length !== 10) out.push('niveau ' + n + ' : ' + l.length + ' questions');
       l.forEach((q) => {
         const c = q.choix.map((x) => x.picto || x);
+        if (q.choix.some((x) => x.picto && !x.alt)) out.push('image sans texte');
         if (c.length < 2 || new Set(c).size !== c.length || q.bon < 0 || c.some((x) => !x || /undefined/.test(x))) out.push('niveau ' + n + ' : ' + q.consigne + ' ' + q.phrase + ' ' + c);
       });
     }
@@ -55,10 +56,12 @@ async function verifierChoix(page, J) {
 const mot = (page, cote, i) => page.locator('.mjd-mot[data-cote="' + cote + '"][data-i="' + i + '"]');
 
 for (const J of [
+  { id: 'homophones-francais', cat: 'francais', champ: 'mjho', module: 'MJHomophones' },
+  { id: 'ecoute-anglais', cat: 'anglais', champ: 'mjet', module: 'MJEcouteTouche' },
   { id: 'train-francais', cat: 'francais', champ: 'mjtr', module: 'MJTrainFr' },
   { id: 'train-anglais', cat: 'anglais', champ: 'mjtn', module: 'MJTrainEn' },
 ]) {
-  test(J.id + ' : 10 wagons, une erreur montre la bonne réponse @smoke', async ({ page }) => {
+  test(J.id + ' : 10 questions, une erreur montre la bonne réponse @smoke', async ({ page }) => {
     await jouerChoix(page, J);
   });
   test(J.id + ' : les 10 niveaux ont 10 questions à réponse unique', async ({ page }) => {

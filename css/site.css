@@ -3990,3 +3990,10 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .mjd-train .mjd-panier::before { left: 14px; }
 .mjd-train .mjd-panier::after { right: 14px; }
 @media (max-height: 560px) { .mjd-loco { font-size: 2rem; } .mjd-train .mjd-panier { min-height: 42px; } }
+/* v11.95 : « Écoute et touche » : des images à toucher. */
+.mjd-images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 420px; }
+.mjd-images[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 480px; }
+.mjd-images img { width: 72px; height: 72px; max-width: 100%; }
+.mjd-muet { margin: 0; font-weight: 700; }
+.mjd-ecoute { min-height: 44px; }
+@media (max-height: 560px) { .mjd-images, .mjd-images[data-n="6"] { display: flex; flex-wrap: nowrap; max-width: 680px; gap: 6px; } .mjd-images .mjd-panier { flex: 1 1 0; min-height: 64px; min-width: 0; padding: 2px; } .mjd-images img { width: 56px; height: 56px; } .mjd-ecoute { min-height: 38px; padding: 2px 14px; } }
