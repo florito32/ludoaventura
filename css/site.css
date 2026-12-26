@@ -3982,3 +3982,11 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .mjd-panier { flex: 1 1 130px; min-height: 60px; }
 .mjd-panier.faux { background: #f6d5d5; }
 @media (max-height: 560px) { .mjd-vedette { padding: 6px 16px; font-size: 1.35rem; } .mjd-panier { min-height: 46px; } }
+/* v11.94 : « Le train des verbes » : la locomotive et les wagons (les réponses). */
+.mjd-train { align-items: center; flex-wrap: wrap; row-gap: 16px; }
+.mjd-loco { font-size: 2.6rem; line-height: 1; transform: scaleX(1); }
+.mjd-train .mjd-panier { position: relative; flex: 1 1 110px; max-width: 200px; min-height: 58px; margin-bottom: 8px; border-radius: 10px 10px 6px 6px; }
+.mjd-train .mjd-panier::before, .mjd-train .mjd-panier::after { content: ""; position: absolute; bottom: -11px; width: 16px; height: 16px; border-radius: 50%; background: #3b2a1e; }
+.mjd-train .mjd-panier::before { left: 14px; }
+.mjd-train .mjd-panier::after { right: 14px; }
+@media (max-height: 560px) { .mjd-loco { font-size: 2rem; } .mjd-train .mjd-panier { min-height: 42px; } }

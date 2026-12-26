@@ -22,7 +22,49 @@ const debord = (page) => page.evaluate(() => {
   document.querySelectorAll('.mjd button').forEach((e) => { const r = e.getBoundingClientRect(); if (r.width && (r.right > w + 1 || r.left < -1)) out.push('hors écran : ' + e.textContent); });
   return out;
 });
+// Jeu à choix : la bonne réponse est lue dans la partie en cours (window.<module>.courant().question).
+async function jouerChoix(page, J) {
+  await lancer(page, J, 9);
+  expect(await debord(page)).toEqual([]);
+  for (let k = 0; k < 10; k++) {
+    await expect(page.locator('.mjd-panier.juste, .mjd-panier.faux')).toHaveCount(0);
+    const bon = await page.evaluate((m) => window[m].courant().question.bon, J.module);
+    const n = await page.locator('.mjd-panier').count();
+    await page.locator('.mjd-panier[data-i="' + (k === 0 ? (bon + 1) % n : bon) + '"]').click();
+    if (k === 0) { await expect(page.locator('.mja-retour')).toContainText('La bonne réponse'); await expect(page.locator('.mj-coeurs')).toHaveAttribute('aria-label', '2 vies sur 3'); }
+    await expect(page.locator('.mjd-num')).toHaveText(k + 1 + ' / 10');
+  }
+  await expect(page.locator('.quiz-score')).toHaveText('9 / 10');
+}
+async function verifierChoix(page, J) {
+  await page.goto('./');
+  const pb = await page.evaluate((m) => {
+    const out = [];
+    for (let n = 1; n <= 10; n++) for (let e = 0; e < 40; e++) {
+      const l = window[m].questions(n);
+      if (l.length !== 10) out.push('niveau ' + n + ' : ' + l.length + ' questions');
+      l.forEach((q) => {
+        const c = q.choix.map((x) => x.picto || x);
+        if (c.length < 2 || new Set(c).size !== c.length || q.bon < 0 || c.some((x) => !x || /undefined/.test(x))) out.push('niveau ' + n + ' : ' + q.consigne + ' ' + q.phrase + ' ' + c);
+      });
+    }
+    return [...new Set(out)].slice(0, 10);
+  }, J.module);
+  expect(pb).toEqual([]);
+}
 const mot = (page, cote, i) => page.locator('.mjd-mot[data-cote="' + cote + '"][data-i="' + i + '"]');
+
+for (const J of [
+  { id: 'train-francais', cat: 'francais', champ: 'mjtr', module: 'MJTrainFr' },
+  { id: 'train-anglais', cat: 'anglais', champ: 'mjtn', module: 'MJTrainEn' },
+]) {
+  test(J.id + ' : 10 wagons, une erreur montre la bonne réponse @smoke', async ({ page }) => {
+    await jouerChoix(page, J);
+  });
+  test(J.id + ' : les 10 niveaux ont 10 questions à réponse unique', async ({ page }) => {
+    await verifierChoix(page, J);
+  });
+}
 
 for (const J of [
   { id: 'trier-francais', cat: 'francais', champ: 'mjtf', module: 'MJTrierFr' },

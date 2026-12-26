@@ -53,7 +53,23 @@ def trier(mot, a, b):
             d.text((x * S, 182 * S), t, font=ImageFont.truetype(GRAS, 26 * S), fill=(24, 32, 50, 255), anchor='mm')
     return dessin
 
+def train(a, b):
+    def dessin(d):
+        noir = (40, 30, 25, 255)
+        d.rectangle([40 * S, 92 * S, 120 * S, 155 * S], fill=(198, 52, 48, 255), outline=noir, width=3 * S)
+        d.rectangle([48 * S, 52 * S, 82 * S, 92 * S], fill=(198, 52, 48, 255), outline=noir, width=3 * S)
+        d.rectangle([98 * S, 62 * S, 114 * S, 92 * S], fill=noir)
+        for x0, t, c in ((134, a, JAUNE), (256, b, BLANC)):
+            d.rounded_rectangle([x0 * S, 98 * S, (x0 + 108) * S, 155 * S], radius=10 * S, fill=c, outline=noir, width=3 * S)
+            d.text(((x0 + 54) * S, 126 * S), t, font=ImageFont.truetype(GRAS, 24 * S), fill=(24, 32, 50, 255), anchor='mm')
+        for x in (60, 102, 156, 220, 278, 342):
+            d.ellipse([(x - 16) * S, 148 * S, (x + 16) * S, 180 * S], fill=noir)
+        d.line([(20 * S, 183 * S), (380 * S, 183 * S)], fill=(28, 52, 115, 255), width=5 * S)
+    return dessin
+
 JEUX = {
+    'train-francais': ('Le train des verbes', train('je vais', 'tu vas')),
+    'train-anglais': ('Verb train', train('go', 'went')),
     'trier-francais': ('Trie les mots', trier('chien', 'Nom', 'Verbe')),
     'trier-anglais': ('Trie en anglais', trier('dog', 'Animals', 'Food')),
     'contraires-francais': ('Contraires', relier('fr', 'chaud', 'petit', 'grand', 'froid')),

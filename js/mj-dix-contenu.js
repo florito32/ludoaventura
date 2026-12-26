@@ -108,4 +108,96 @@
       return melanger(res);
     }
   });
+
+  // Une question à choix : la bonne réponse et jusqu'à 3 fausses, mélangées.
+  function question(q, bonne, fausses) {
+    var vues = {}, l = [];
+    vues[bonne] = 1;
+    melanger(fausses).forEach(function (f) { if (l.length < 3 && f && !vues[f]) { vues[f] = 1; l.push(f); } });
+    var choix = melanger([bonne].concat(l));
+    q.choix = choix; q.bon = choix.indexOf(bonne);
+    return q;
+  }
+  // 10 questions sans doublon, à partir d'un générateur.
+  function dix(generer) {
+    var res = [], vues = {};
+    for (var e = 0; e < 600 && res.length < 10; e++) {
+      var q = generer(e), cle = q.consigne + q.phrase;
+      if (!vues[cle]) { vues[cle] = 1; res.push(q); }
+    }
+    return res;
+  }
+  function au(t) { return t[Math.floor(Math.random() * t.length)]; }
+
+  // ---------- Le train des verbes (français) : formes fabriquées par js/conjugaison.js ----------
+  var TRAIN_FR = [
+    ['être avoir', 'present'], ['chanter parler jouer aimer danser regarder donner marcher', 'present'],
+    ['chanter parler jouer aimer danser regarder donner marcher', 'futur'], ['être avoir chanter parler jouer', 'imparfait'],
+    ['finir choisir grandir rougir obéir remplir réussir', 'present futur'], ['aller faire dire venir', 'present'],
+    ['prendre pouvoir vouloir voir savoir', 'present futur'], ['chanter finir aller venir faire prendre', 'passe-compose'],
+    ['être avoir aller faire voir prendre', 'conditionnel.present passe-simple'], ['être avoir aller faire pouvoir savoir vouloir', 'subjonctif.present']
+  ];
+  var NOMS_TEMPS = { 'indicatif.present': 'au présent', 'indicatif.futur': 'au futur', 'indicatif.imparfait': 'à l’imparfait',
+    'indicatif.passe-compose': 'au passé composé', 'indicatif.passe-simple': 'au passé simple', 'conditionnel.present': 'au conditionnel présent',
+    'subjonctif.present': 'au subjonctif présent' };
+  function voyelle(t) { return /^[aeiouyhâàéèêîïôû]/i.test(t); }
+  D.creer({
+    module: 'MJTrainFr', id: 'mjtr', nom: 'Le train des verbes', langue: 'fr', type: 'choix', style: 'mjd-train', detail: '10 verbes à conjuguer : accroche le bon wagon',
+    questions: function (niveau) {
+      var C = racine.Conjugaison, l = TRAIN_FR[niveau - 1];
+      var verbes = l[0].split(' ').filter(function (v) { return C.verbe(v); });
+      var temps = l[1].split(' ').map(function (t) { return t.indexOf('.') < 0 ? 'indicatif.' + t : t; });
+      return dix(function () {
+        var v = au(verbes), t = au(temps), k = au(C.personnes(v, t));
+        var bonnes = C.formes(v, t, k), bonne = bonnes[0], fausses = [];
+        // Les autres personnes du même temps, puis la même personne à un autre temps.
+        [0, 1, 2, 3, 4, 5].forEach(function (j) { var f = C.formes(v, t, j)[0]; if (f) fausses.push(f); });
+        ['indicatif.present', 'indicatif.futur', 'indicatif.imparfait'].forEach(function (u) { var f = C.formes(v, u, k)[0]; if (u !== t && f) fausses.push(f); });
+        fausses = fausses.filter(function (f) { return bonnes.indexOf(f) < 0 && voyelle(f) === voyelle(bonne); });
+        var pronom = C.PRONOMS[k];
+        if (t === 'subjonctif.present') pronom = (/^il/.test(pronom) ? 'qu’' : 'que ') + pronom;
+        if (voyelle(bonne) && /je$/.test(pronom)) pronom = pronom.slice(0, -2) + 'j’';
+        var debut = pronom + (/’$/.test(pronom) ? '' : ' ');
+        return question({ consigne: v + ', ' + NOMS_TEMPS[t], phrase: debut + '___', correction: debut + bonne }, bonne, fausses);
+      });
+    }
+  });
+
+  // ---------- Le train des verbes anglais : [base, 3e personne, prétérit, participe passé, -ing] ----------
+  function verbes(t) { return t.split(' ').map(function (x) { var p = x.split(','); return { b: p[0], s: p[1], p: p[2], pp: p[3], ing: p[4] }; }); }
+  var REGULIERS = verbes('play,plays,played,played,playing like,likes,liked,liked,liking walk,walks,walked,walked,walking jump,jumps,jumped,jumped,jumping dance,dances,danced,danced,dancing watch,watches,watched,watched,watching study,studies,studied,studied,studying stop,stops,stopped,stopped,stopping cook,cooks,cooked,cooked,cooking open,opens,opened,opened,opening clean,cleans,cleaned,cleaned,cleaning carry,carries,carried,carried,carrying');
+  var IRR1 = verbes('go,goes,went,gone,going eat,eats,ate,eaten,eating see,sees,saw,seen,seeing take,takes,took,taken,taking make,makes,made,made,making come,comes,came,come,coming give,gives,gave,given,giving run,runs,ran,run,running drink,drinks,drank,drunk,drinking write,writes,wrote,written,writing swim,swims,swam,swum,swimming sing,sings,sang,sung,singing');
+  var IRR2 = verbes('buy,buys,bought,bought,buying think,thinks,thought,thought,thinking bring,brings,brought,brought,bringing catch,catches,caught,caught,catching teach,teaches,taught,taught,teaching speak,speaks,spoke,spoken,speaking break,breaks,broke,broken,breaking choose,chooses,chose,chosen,choosing drive,drives,drove,driven,driving fly,flies,flew,flown,flying know,knows,knew,known,knowing sleep,sleeps,slept,slept,sleeping');
+  var IRR3 = verbes('bear,bears,bore,borne,bearing swear,swears,swore,sworn,swearing forbid,forbids,forbade,forbidden,forbidding forsake,forsakes,forsook,forsaken,forsaking weave,weaves,wove,woven,weaving cling,clings,clung,clung,clinging slay,slays,slew,slain,slaying strive,strives,strove,striven,striving tread,treads,trod,trodden,treading seek,seeks,sought,sought,seeking shrink,shrinks,shrank,shrunk,shrinking arise,arises,arose,arisen,arising');
+  var SUJETS = ['I', 'You', 'He', 'She', 'We', 'They'];
+  function il(s) { return s === 'He' || s === 'She'; }
+  function be(s) { return s === 'I' ? 'am' : (il(s) ? 'is' : 'are'); }
+  var TRAIN_EN = [
+    { temps: 'be' }, { temps: 'have' }, { temps: 'present', v: REGULIERS.concat(IRR1) }, { temps: 'continu', v: REGULIERS.concat(IRR1) },
+    { temps: 'passe', v: REGULIERS }, { temps: 'passe', v: IRR1 }, { temps: 'passe', v: IRR2 }, { temps: 'parfait', v: IRR1 },
+    { temps: 'parfait', v: IRR2 }, { temps: 'parfait', v: IRR3 }
+  ];
+  D.creer({
+    module: 'MJTrainEn', id: 'mjtn', nom: 'Le train des verbes anglais', langue: 'en', type: 'choix', style: 'mjd-train', detail: '10 verbes anglais : accroche le bon wagon',
+    questions: function (niveau) {
+      var n = TRAIN_EN[niveau - 1];
+      return dix(function () {
+        var s = au(SUJETS);
+        if (n.temps === 'be' || n.temps === 'have') {
+          var passe = Math.random() < 0.4, bonne;
+          if (n.temps === 'be') bonne = passe ? (s === 'I' || il(s) ? 'was' : 'were') : be(s);
+          else bonne = passe ? 'had' : (il(s) ? 'has' : 'have');
+          return question({ consigne: 'to ' + n.temps + (passe ? ', au prétérit (hier)' : ', au présent'), phrase: s + ' ___' + (passe ? ' … yesterday.' : ' … today.'), correction: s + ' ' + bonne },
+            bonne, n.temps === 'be' ? ['am', 'is', 'are', 'was', 'were', 'be'] : ['have', 'has', 'had', 'having', 'haves']);
+        }
+        var v = au(n.v), regulier = v.b + (/e$/.test(v.b) ? 'd' : 'ed'), c, b, f, ph;
+        if (n.temps === 'present') { c = 'au présent simple'; b = il(s) ? v.s : v.b; ph = s + ' ___ every day.'; f = [v.b, v.s, v.ing, v.p]; }
+        else if (n.temps === 'continu') { c = 'en train de le faire (présent en -ing)'; b = be(s) + ' ' + v.ing; ph = s + ' ___ right now.'; f = [be(s) + ' ' + v.b, (il(s) ? 'are ' : 'is ') + v.ing, v.ing, (il(s) ? v.s : v.b)]; }
+        else if (n.temps === 'passe') { c = 'au prétérit'; b = v.p; ph = s + ' ___ yesterday.'; f = [v.b, v.s, v.ing, v.pp, regulier]; }
+        else { c = 'au present perfect'; var h = il(s) ? 'has' : 'have'; b = h + ' ' + v.pp; ph = s + ' ___ already.'; f = [h + ' ' + v.p, h + ' ' + v.b, h + ' ' + regulier, h + ' ' + v.ing, (il(s) ? 'have ' : 'has ') + v.pp]; }
+        f = f.filter(function (x) { return x !== b; });
+        return question({ consigne: 'to ' + v.b + ', ' + c, phrase: ph, correction: ph.replace('___', b) }, b, f);
+      });
+    }
+  });
 })(window);

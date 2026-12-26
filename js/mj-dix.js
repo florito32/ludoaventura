@@ -78,6 +78,43 @@
         if (!partie.fini) partie.attente(function () { k++; if (k < liste.length) { partie.effacer(); carte(); } else partie.terminer(); }, ok ? 800 : 1800);
       });
       carte();
+    },
+    // « choix » : questions() rend 10 questions { consigne, phrase, choix: [textes ou { picto, alt }], bon, correction, audio }.
+    // audio : texte anglais dit par la voix (🔊 pour le réécouter). cfg.style : classe ajoutée aux réponses (« mjd-train » : wagons).
+    choix: function (partie) {
+      var liste = partie.cfg.questions(partie.niveau), k = 0, verrou = false, lang = partie.lang;
+      function dire() {
+        var V = racine.Voix;
+        return !!(liste[k].audio && V && V.direAnglais && V.direAnglais(liste[k].audio));
+      }
+      function carte() {
+        var q = liste[k]; verrou = false; partie.question = q;
+        var V = racine.Voix, muet = q.audio && !(V && V.disponible && V.disponible());
+        var h = '<p class="mjd-consigne">' + esc(q.consigne) + '</p>';
+        if (q.audio) h += '<button type="button" class="btn btn-bleu mjd-ecoute">🔊 Écouter</button>' + (muet ? '<p class="mjd-muet" lang="en">' + esc(q.audio) + '</p>' : '');
+        if (q.phrase) h += '<p class="mjd-vedette"' + lang + '>' + esc(q.phrase) + '</p>';
+        h += '<div class="mjd-paniers ' + (partie.cfg.style || '') + '" data-n="' + q.choix.length + '">' +
+          (partie.cfg.style === 'mjd-train' ? '<span class="mjd-loco" aria-hidden="true">🚂</span>' : '') +
+          q.choix.map(function (c, i) {
+            return '<button type="button" class="mjd-mot mjd-panier" data-i="' + i + '"' + (c.picto ? '' : lang) + '>' +
+              (c.picto ? '<img src="' + c.picto + '" alt="' + esc(c.alt) + '" width="72" height="72" decoding="async">' : esc(c)) + '</button>';
+          }).join('') + '</div>';
+        partie.zone.innerHTML = h;
+        dire();
+      }
+      partie.zone.addEventListener('click', function (e) {
+        if (partie.fini) return;
+        if (e.target.closest('.mjd-ecoute')) { dire(); return; }
+        var b = e.target.closest('.mjd-panier');
+        if (!b || verrou) return;
+        verrou = true;
+        var q = liste[k], ok = Number(b.dataset.i) === q.bon;
+        partie.zone.querySelector('.mjd-panier[data-i="' + q.bon + '"]').classList.add('juste');
+        if (ok) partie.juste(q.correction || '');
+        else { b.classList.add('faux'); partie.faite(); partie.erreur('La bonne réponse : ' + (q.correction || q.choix[q.bon])); }
+        if (!partie.fini) partie.attente(function () { k++; if (k < liste.length) { partie.effacer(); carte(); } else partie.terminer(); }, ok ? 900 : 2200);
+      });
+      carte();
     }
   };
 
