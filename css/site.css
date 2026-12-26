@@ -3964,6 +3964,8 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .blason-img { width: 100%; height: 100%; object-fit: contain; }
 .blason-btn:focus-visible, .sentier-blason:focus-visible { outline: 3px solid var(--bleu); outline-offset: 2px; border-radius: 12px; }
 /* Titre du blason et barre : une 3e ligne sous le nom, sans élargir la carte (contain). */
+.joueur-qui .joueur-nomligne { margin-block: -3px; } /* les 3 lignes tiennent sur la hauteur du visage (demande du 18/12) */
+.joueur-qui .petit, .joueur-rang { line-height: 1.15; }
 .joueur-rang { display: flex; align-items: center; gap: 6px; contain: inline-size; min-width: 0; }
 .joueur-rang-nom { margin: 0; font-size: .8rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 .joueur-rang .blason-barre { flex: 1 0 40px; max-width: 90px; }

@@ -109,7 +109,7 @@
   function rangJoueur(j) {
     var B = window.Blasons, n = B.niveau(j);
     return '<div class="joueur-rang"><p class="joueur-rang-nom">' + esc(B.nom(B.rangDe(n))) + '</p>' +
-      '<div class="blason-barre" role="meter" aria-label="' + esc(B.manque(n)) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + B.part(n) + '" title="' + esc(B.manque(n)) + '"><i data-css="width:' + B.part(n) + '%"></i></div></div>';
+      '<div class="blason-barre" role="img" aria-label="' + esc(B.manque(n)) + '" title="' + esc(B.manque(n)) + '"><i data-css="width:' + B.part(n) + '%"></i></div></div>';
   }
   function carte(j) {
     var p = perso(j.perso), ouvert = !!ouverts[j.id];
