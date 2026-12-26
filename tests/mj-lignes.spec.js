@@ -38,7 +38,7 @@ test('Liste : 14 lignes dans l’ordre validé (« Lire l’heure » juste aprè
   expect(quiz).toHaveLength(12);
   expect(quiz).toContain('Quiz Renaissance');
   expect(quiz).toContain('Quiz Géo France');
-  expect(await noms(page, 'francais')).toEqual(['Mots mêlés', 'Le pendu', 'Former des phrases']); // v11.81 : mini-jeux de français ; v11.89 : + Former des phrases
+  expect(await noms(page, 'francais')).toEqual(['Mots mêlés', 'Le pendu', 'Former des phrases', 'Contraires et synonymes', 'Trie les mots', 'Le train des verbes', 'Le bon homophone']); // v11.81 : mini-jeux de français ; v11.89 : + Former des phrases
   expect(await noms(page, 'anglais')).toContain('Former des phrases'); // v11.89 : même nom, ligne « Anglais » (avec le drapeau)
   expect(await noms(page, 'heure')).toEqual(['Lire l’heure']); // v11.19 : une catégorie à elle, avec un seul jeu
 });

@@ -480,3 +480,8 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 858 | Audit M1 : scores falsifiables, limite de rythme | fait à valider — 20 parties par minute et 500 par jour et par compte ; le score calculé par le serveur viendra avec C2 | ✅ testé en base (20 gardées sur 30) |
 | 859 | Audit F5 : workflows GitHub en lecture seule, action épinglée, Dependabot | fait à valider (v11.93) | ✅ CI |
 | 860 | Audit F2 : vérification de pseudo sans connexion | terminé — laissé tel quel, jugé acceptable par le rapport (utile à l’inscription) | — |
+| 861 | Demande du 26/12/2026 (16 h 20) : de nouveaux mini-jeux d'anglais et de français — choix : 4 + 4 ; 10 niveaux, partie de 10, 3 cœurs, sans chrono | fait à valider (v11.94) — lignes suivantes ; mots et phrases écrits par Claude, à relire ; tuiles provisoires | ✅ local (4 formats) + CI |
+| 862 | Contraires et synonymes (français) + Opposites (anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 863 | Trie les mots (français : nom/verbe/adjectif puis masculin/féminin ; anglais : thèmes) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 864 | Le train des verbes (français et anglais) | fait à valider (v11.94) | ✅ local (4 formats) + CI |
+| 865 | Le bon homophone (français) + Écoute et touche (anglais : mot puis devinettes) | fait à valider (v11.94) — devinettes au-delà du niveau 4, à valider | ✅ local (4 formats) + CI |

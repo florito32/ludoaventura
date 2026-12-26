@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.94', date: '2026-12-26', changes: [
+    "8 nouveaux mini-jeux, 10 niveaux et 3 cœurs. En français : « Contraires et synonymes », « Trie les mots », « Le train des verbes » et « Le bon homophone ».",
+    "En anglais : « Opposites », « Trie les mots anglais », « Le train des verbes anglais » et « Écoute et touche »."
+  ] },
   { v: '11.93', date: '2026-12-26', changes: [
     "Sécurité du compte : un nouveau mot de passe fait maintenant au moins 8 caractères, et il faut écrire l'actuel pour en changer (audit M4). Les mots de passe déjà choisis marchent toujours.",
     "Sécurité du site : les fichiers internes (carnet de suivi, outils, tests, plan de la base) ne sont plus publiés avec le jeu (audit M6).",
