@@ -10,12 +10,12 @@ async function jouerUnTour(page) {
 }
 const menu = (page) => page.locator('#menu-partie');
 
-test('le menu s\'ouvre au milieu de l\'écran avec les 3 choix, et se referme sans toucher à la partie', async ({ page }) => {
+test('le menu s\'ouvre au milieu de l\'écran avec les 4 choix, et se referme sans toucher à la partie', async ({ page }) => {
   await lancerPartie(page, { joueurs: 2 });
   await page.getByRole('button', { name: 'Menu' }).click();
   await expect(menu(page)).toBeVisible();
   const boutons = menu(page).locator('.menu-actions button:visible');
-  await expect(boutons).toHaveText(['Redémarrer partie', 'Modifier les choix', 'Retour à l’accueil']);
+  await expect(boutons).toHaveText(['Redémarrer partie', 'Modifier les choix', 'Retour à l’accueil', 'Revoir le didacticiel']);
   // Au milieu de l'écran, entier, sur tous les formats.
   const b = await menu(page).boundingBox(), v = page.viewportSize();
   expect(b.x).toBeGreaterThanOrEqual(0); expect(b.y).toBeGreaterThanOrEqual(0);

@@ -117,6 +117,7 @@
     // Favoris des mini-jeux (v11.7) : le choix le plus récent de chaque jeu, d'où qu'il vienne.
     r.favoris = E ? E.fusionnerFavoris(a.favoris, d.favoris) : objet(d.favoris);
     r.parJoueur = a.parJoueur || d.parJoueur || 0;
+    r.didaAventure = a.didaAventure || d.didaAventure || ''; // didacticiel de l'aventure vu sur un appareil : vu partout (v11.92)
     r.visites = unir(a.visites, d.visites).sort();
     r.parties = unir(a.parties, d.parties).slice(0, 50);
     r.defisEnCours = objet(a.defisEnCours); // défi commencé sur CET appareil

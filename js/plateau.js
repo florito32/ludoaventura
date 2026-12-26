@@ -3780,5 +3780,6 @@
 
   window.Aventura = { afficher: afficher, demanderJoueurs: demanderJoueurs, lancerEvaluation: lancerEvaluation, lancerDefi: lancerDefi, piocherCarte: piocherCarte, piocherUnique: piocherUnique, cases: CASES, route: ROUTE, trajet: trajet, decalages: DECALAGES, partie: partie, cartesDuJoueur: cartesDuJoueur, majConstruction: majConstruction,
     // Tests : lancer le dé sans attendre le lancer automatique (il n'y a plus de bouton depuis v4.3).
-    lancerDe: function () { lancerDe(partie.regles.de); } };
+    lancerDe: function () { lancerDe(partie.regles.de); },
+    introEnCours: function () { return !!intro; } };
 })();
