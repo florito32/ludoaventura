@@ -213,7 +213,7 @@ test('plein écran gardé : après un rechargement, pas de fenêtre « Joue en g
   await expect(dlg).toBeVisible(); // première ouverture : la fenêtre est là
   await dlg.getByRole('button', { name: 'Plein écran' }).click();
   await expect.poll(() => page.evaluate(() => !!document.fullscreenElement)).toBe(true);
-  expect(await page.evaluate(() => window.Paysage.note())).toBe(true);
+  await expect.poll(() => page.evaluate(() => window.Paysage.note())).toBe(true);
   // Fin de partie / retour à l'accueil = rechargement de la page.
   await page.reload();
   await page.waitForTimeout(800); // la fenêtre s'ouvrirait 300 ms après le chargement

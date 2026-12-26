@@ -996,6 +996,23 @@
 </dialog>
 
 <!-- Fin de partie : l'équipe a-t-elle atteint l'objectif de l'aventure ? -->
+<!-- Blasons de rang (26/12/2026, js/blasons.js) : la page « Mes blasons » (fenêtre plein écran, ouverte depuis n'importe quel
+     écran sans le quitter) et la fiche d'un blason, qui sert aussi à l'animation « Nouveau blason ! ». -->
+<dialog class="blasons-page" id="dlg-blasons" aria-labelledby="blasons-titre">
+  <header class="blasons-barre">
+    <button type="button" class="btn btn-secondaire" id="blasons-fermer"><span aria-hidden="true">←</span> Retour</button>
+    <h2 id="blasons-titre">Mes blasons</h2>
+  </header>
+  <div class="blasons-defile" id="blasons-defile">
+    <div class="blasons-tete" id="blasons-tete"></div>
+    <div class="sentier" id="sentier"></div>
+  </div>
+</dialog>
+<dialog class="fin blason-fiche" id="dlg-blason" aria-labelledby="blason-titre">
+  <div id="blason-corps"></div>
+  <form method="dialog" class="fin-actions"><button type="submit" class="btn btn-principal">Continuer</button></form>
+</dialog>
+
 <dialog class="fin" id="fin" aria-labelledby="fin-titre">
   <p class="fin-icone" id="fin-icone" aria-hidden="true"></p>
   <h2 id="fin-titre"></h2>
@@ -1245,6 +1262,7 @@
 <script defer src="js/aventures.js"></script>
 <script defer src="js/aventuriers.js"></script>
 <script defer src="js/joueurs.js"></script>
+<script defer src="js/blasons.js"></script>
 <script defer src="js/cartes.js"></script>
 <script defer src="js/questions.js"></script>
 <script defer src="js/calcul.js"></script>

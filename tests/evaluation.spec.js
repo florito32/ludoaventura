@@ -294,6 +294,9 @@ test('Évaluer : en plein écran, « Enregistrer ma progression » et « Ne rien
   expect(await page.evaluate(() => window.__sansRechargement === true)).toBe(true);
   expect(await plein()).toBe(true);
   expect((await enregistre(page)).niv['maths.calcul']).toBeGreaterThan(30);
+  // Le niveau a monté d'un rang : « Nouveau blason ! » (26/12/2026), on le referme avant de continuer.
+  await expect(page.locator('#blason-titre')).toHaveText('Nouveau blason !');
+  await page.locator('#dlg-blason button').click();
   // Deuxième évaluation, « Ne rien enregistrer » : retour à l'accueil, toujours en plein écran.
   await evaluerMaths(page, Array(10).fill(false));
   await page.getByRole('button', { name: 'Ne rien enregistrer' }).click();

@@ -426,7 +426,7 @@
     r.niveauxNotes = true;
     if (partie.defi) return; // v10.36 : le défi du jour ne fait pas progresser les niveaux (étoiles ×3 seulement)
     var c = window.Recompenses.compte, pts = pointsParJoueur(r), part = partIndividuelle(r);
-    partie.joueurs.forEach(function (j, i) {
+    window.Blasons.surveiller(partie.joueurs.map(function (j) { return j.profil; }), function () { partie.joueurs.forEach(function (j, i) {
       var sm = j.profil && (sousSuivie(j) || j.sousMat); // v10.36 : « Suivre ma progression » = la sous-matière la plus jouée
       if (!sm) return;
       var reussi = pts[i] >= part;
@@ -436,7 +436,7 @@
       if (reussi) cibles.forEach(function (t) { window.Joueurs.ajouterPoints(c.etat, j.profil, t.m, t.s, 1); });
       // v10.32 : statistiques du joueur (parties jouées / réussies / d'affilée par matière), pour « Statistiques » dans Mon compte.
       window.Joueurs.enregistrerPartie(c.etat, j.profil, sm.m, reussi);
-    });
+    }); });
     c.ecrire();
   }
 
@@ -3309,13 +3309,13 @@
     });
     $('eval-fin-liste').innerHTML = h;
     $('eval-fin-ok').onclick = function () {
-      plan.forEach(function (p) {
+      window.Blasons.surveiller([e.profil], function () { plan.forEach(function (p) {
         if (p.action === 'monte') J.ajouterPoints(c.etat, e.profil, m.id, p.id, p.propose - p.actuel);
         else if (p.action === 'demande') {
           var ch = $('eval-fin-liste').querySelector('input[name="eval-' + p.id + '"]:checked');
           if (ch && ch.value === 'prendre') J.fixerScore(c.etat, e.profil, m.id, p.id, p.propose);
         }
-      });
+      }); });
       J.enregistrer();
       $('eval-fin').close();
       // v11.79 : sans rechargement, on va droit sur Mon compte, statistiques du joueur ouvertes (avant : au chargement, v10.49).

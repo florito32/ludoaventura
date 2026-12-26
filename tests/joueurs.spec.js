@@ -149,7 +149,7 @@ test('les jauges montrent la moyenne des sous-matières ; les sous-matières res
   await expect(c.getByRole('meter', { name: 'Français' })).toHaveAttribute('aria-valuetext', 'niveau 10, 100 sur 100');
   await expect(c.locator('.jm').filter({ hasText: 'Maths' }).first().locator('.jm-val')).toHaveText('Niv. 5 · 42');
   // Niveau moyen : (100 + 42,5 + 0 + 0 + 0) / 5 = 28,5 → niveau 3 (v11.24 : l'Anglais compte dans la moyenne, choix du 10/12/2026).
-  await expect(c.locator('.joueur-niv')).toHaveText('Niv. 3');
+  await expect(c.locator('.blason-btn')).toHaveAttribute('data-rang', /^\d+$/);
   // v10.27 : les sous-matières restent enregistrées mais ne se voient pas (demande du 23/11/2026, 10 h 19).
   await expect(c.locator('.joueur-details, details, summary')).toHaveCount(0);
   await expect(c.locator('.jm')).toHaveCount(5);

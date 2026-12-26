@@ -172,7 +172,8 @@ test('multijoueur à deux : « passe l’appareil » au premier tour, part de ch
       await suivant(page).click();
     } else if (await page.locator('#de-plateau[role="button"]').isVisible()) await page.locator('#de-plateau').press('Enter');
     else if (await compris.isVisible()) await compris.click();
-    else if (await suite.isVisible()) await suite.click();
+    // Une bulle peut surgir entre le test de visibilité et le clic : on abandonne vite, le tour de boucle suivant la lit.
+    else if (await suite.isVisible()) await suite.click({ timeout: 2000 }).catch(() => {});
     else if (await page.locator('#btn-valider-reponse').isVisible() && await page.locator('#reponse-joueur').isEnabled()) {
       await page.locator('#reponse-joueur').fill('999');
       await page.locator('#btn-valider-reponse').click();

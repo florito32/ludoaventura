@@ -105,14 +105,20 @@
     return '<button type="button" class="icone-btn principal-btn' + (est ? ' actif' : '') + '" data-act="principal" aria-pressed="' + est + '" aria-label="' +
       (est ? nom + ' est le joueur principal' : 'Choisir ' + nom + ' comme joueur principal') + '" title="' + (est ? 'Joueur principal' : 'Choisir comme joueur principal') + '">' + I_COURONNE + '</button>';
   }
+  // Blason du joueur, son titre et la barre vers le blason suivant (26/12/2026, js/blasons.js).
+  function rangJoueur(j) {
+    var B = window.Blasons, n = B.niveau(j);
+    return '<div class="joueur-rang"><p class="joueur-rang-nom">' + esc(B.nom(B.rangDe(n))) + '</p>' +
+      '<div class="blason-barre" role="img" aria-label="' + esc(B.manque(n)) + '" title="' + esc(B.manque(n)) + '"><i data-css="width:' + B.part(n) + '%"></i></div></div>';
+  }
   function carte(j) {
     var p = perso(j.perso), ouvert = !!ouverts[j.id];
     return '<article class="carte-page joueur-carte" data-id="' + esc(j.id) + '" aria-label="Joueur ' + esc(j.nom) + '">' +
       '<div class="joueur-tete"><img class="joueur-avatar" src="' + esc(p.image) + '" alt="" width="56" height="56">' +
       '<div class="joueur-qui"><div class="joueur-nomligne"><h4 class="joueur-nom">' + esc(j.nom) + '</h4>' +
       '<button type="button" class="icone-btn" data-act="modifier" aria-label="Modifier le joueur ' + esc(j.nom) + '">' + I_CRAYON + '</button>' + boutonPrincipal(j) + '</div>' +
-      '<p class="petit">Personnage : ' + esc(p.nom + ', ' + p.titre) + '</p></div>' +
-      '<span class="joueur-niv" title="Niveau moyen">Niv. ' + J.niveauGlobal(j) + '</span></div>' +
+      '<p class="petit">Personnage : ' + esc(p.nom + ', ' + p.titre) + '</p>' + rangJoueur(j) + '</div>' +
+      window.Blasons.bouton(j, 'Mes blasons') + '</div>' +
       coffres(j) +
       '<div class="joueur-pied"><button type="button" class="stats-btn" data-act="stats" aria-expanded="' + ouvert + '" aria-controls="stats-' + esc(j.id) + '">' + I_GRAPHIQUE + 'Statistiques' + I_CHEVRON + '</button>' +
       '<button type="button" class="icone-btn suppr" data-act="supprimer" aria-label="Supprimer le joueur ' + esc(j.nom) + '">' + I_POUBELLE + '</button></div>' +
