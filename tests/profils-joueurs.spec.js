@@ -39,7 +39,7 @@ for (const f of [
     // Visage, nom, niveau, coffre, statistiques et poubelle sont sur la même ligne.
     const c = page.locator('.joueur-carte').first();
     const ys = [];
-    for (const sel of ['.joueur-avatar', '.joueur-nom', '.joueur-niv', '[data-act="stats"]', '[data-act="supprimer"]']) {
+    for (const sel of ['.joueur-avatar', '.joueur-nom', '.blason-btn', '[data-act="stats"]', '[data-act="supprimer"]']) {
       const b = await c.locator(sel).boundingBox();
       ys.push(b.y + b.height / 2);
     }

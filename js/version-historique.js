@@ -2,6 +2,10 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.92', date: '2026-12-26', changes: [
+    "Les blasons : 20 rangs, un tous les 5 niveaux, sur la moyenne des 5 matières. Le blason se voit au choix des joueurs, dans la liste des joueurs du compte et sur la carte du profil.",
+    "Nouvelle page « Mes blasons » (en touchant un blason) : un sentier qui monte, les blasons gagnés en couleur, les suivants en silhouettes mystère. Animation « Nouveau blason ! » quand un joueur monte de rang."
+  ] },
   { v: '11.91', date: '2026-12-20', changes: [
     "Android, écran « Tourne ton téléphone » : le bouton « Installer l'application » n'apparaît plus que quand un toucher dessus ouvre vraiment l'installation (plus de bouton qui ne fait rien). En attendant l'accord de Chrome, un texte explique quoi faire. Une installation par Chrome crée une vraie application (icône Aventura, sans barre d'adresse)."
   ] },

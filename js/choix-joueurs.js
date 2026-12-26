@@ -60,6 +60,7 @@
           (j ? '<img class="cj-avatar" src="' + esc(p.image) + '" alt="" width="58" height="58">' : '') +
           '<div class="cj-qui"><div class="cj-etiq">Joueur ' + (i + 1) + ' · pion ' + coul + '</div>' +
           (j ? '<div class="cj-nom"' + (e && e.matiere ? ' data-matiere="' + esc(e.matiere) + '"' : '') + '>' + esc(j.nom) + '</div>' + (mat ? '<div class="cj-niv">' + mat + '</div>' : '') : '<div class="cj-niv">Choisis un joueur</div>') + '</div>' +
+          (j ? window.Blasons.bouton(j) : '') +
           // « Changer » n'existe plus : seule une place vide propose « Choisir » (et, en défi ou partie rapide, les places imposées).
           (!j || opts.fixe ? '<button type="button" class="btn btn-secondaire cj-btn" data-ouvrir="' + i + '" aria-label="' + (j ? 'Changer le joueur ' : 'Choisir le joueur ') + (i + 1) + '">' + (j ? 'Changer' : 'Choisir') + '</button>' : '') +
           (poubelle ? '<button type="button" class="icone-btn suppr cj-retirer" data-retirer="' + i + '" aria-label="Retirer ' + (j ? esc(j.nom) : 'le joueur ' + (i + 1)) + ' de la partie (joueur ' + (i + 1) + ')">' + POUBELLE + '</button>' : '') +
@@ -73,7 +74,7 @@
         liste.forEach(function (j) {
           var pris = slots.indexOf(j.id) >= 0 && slots[ouvert] !== j.id, p = perso(j.perso);
           h += '<button type="button" class="cj-profil" data-choisir="' + esc(j.id) + '"' + (pris ? ' disabled' : '') + (slots[ouvert] === j.id ? ' aria-pressed="true"' : '') + '>' +
-            '<img src="' + esc(p.image) + '" alt="" width="52" height="52"><span class="cj-pnom">' + esc(j.nom) + '</span>' +
+            '<span class="cj-visages"><img src="' + esc(p.image) + '" alt="" width="52" height="52">' + window.Blasons.img(window.Blasons.rang(j), 'cj-blason') + '</span><span class="cj-pnom">' + esc(j.nom) + '</span>' +
             (pris ? '<small>Déjà dans la partie</small>' : '') + '</button>';
         });
         if (opts.surCreer) h += '<button type="button" class="cj-profil cj-creer" data-creer="1"><span aria-hidden="true">＋</span><small>Créer un joueur</small></button>';

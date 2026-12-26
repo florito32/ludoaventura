@@ -461,7 +461,9 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | question en attente — même page de choix | — |
 | 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | fait à valider — page « Didacticiel de l’aventure : choix des bulles » v1.1 (artefact e40b267e) | ✅ page testée (4 formats) |
 | 841 | Idem : même forme que le didacticiel existant | à faire — après les choix (bulle de Ludo, voile, flèche, « Suivant » / « Arrêter ») | — |
-| 842 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | question en attente — page de choix « Blasons Aventura » v1.0 (artefact 8987d0a4) ; rien n’est codé dans le jeu | — |
-| 843 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | question en attente — même page de choix | — |
-| 844 | Idem : proposer les endroits où montrer les blasons | fait à valider — 6 emplacements proposés sur la page de choix | ✅ page testée (5 formats, sans débordement) |
-| 845 | Idem : une page dédiée à l’avancement du joueur dans les blasons | question en attente — 3 présentations proposées (frise, sentier, vitrine) | — |
+| 842 | Demande du 26/12/2026 (15 h 51) : 20 blasons de rang (T1 à T20) visibles à la sélection du joueur et sur le profil | fait à valider (v11.92) — moyenne des 5 matières, 1 blason / 5 niveaux ; choix des joueurs, liste du compte, carte du profil (remplace la pastille « Niv. ») | ✅ local (4 formats) + CI |
+| 843 | Idem : le joueur suit sa progression et voit les blasons avant et au-dessus de lui | fait à valider (v11.92) — silhouettes mystère avec leur nom (à valider), animation « Nouveau blason ! » | ✅ local (4 formats) + CI |
+| 844 | Idem : proposer les endroits où montrer les blasons | terminé — choix faits sur la page (26/12, 16 h 04) | ✅ page testée |
+| 845 | Idem : une page dédiée à l’avancement du joueur dans les blasons | fait à valider (v11.92) — « Mes blasons » : sentier qui monte, ouverte en touchant un blason | ✅ local (4 formats) + CI |
+| 846 | Demande du 26/12/2026 (16 h 04) : sentier sans cadres autour des blasons, ligne qui les relie par derrière, titre à côté ou dessous ; bouton « Mes blasons » sur la carte | fait à valider (v11.92) — titre à côté ; « Mes blasons » écrit sous le blason de la carte | ✅ local (4 formats) + CI |
+| 847 | Idem : l'utilisateur donnera plus tard le fond de la page « Mes blasons » | question en attente — fond provisoire (ciel et prairie), à remplacer : --fond-sentier dans css/site.css | — |
