@@ -457,7 +457,12 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 836 | Idem : bouton d'écoute de la phrase à former dans l'exercice de l'Aventure | fait à valider (v11.90) — « 🔊 Écouter la phrase » dans « Remettre la phrase » (FR) et « Remettre les mots dans l'ordre » (EN) | ✅ local (4 formats) + CI |
 | 837 | Demande du 20/12/2026 (9 h 25) : le bouton d'installation doit marcher d'un toucher dès qu'il apparaît ; je veux une vraie application, pas un lien | fait à valider (v11.91) — bouton visible seulement quand Chrome autorise l'installation (WebAPK) ; APK hors Play Store non retenu (choix de l'utilisateur) | ✅ local + CI |
 
-| 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | question en attente — propositions écran par écran sur une page de choix Claude, rien n’est encore codé | — |
-| 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | question en attente — même page de choix | — |
-| 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | fait à valider — page « Didacticiel de l’aventure : choix des bulles » v1.1 (artefact e40b267e) | ✅ page testée (4 formats) |
-| 841 | Idem : même forme que le didacticiel existant | à faire — après les choix (bulle de Ludo, voile, flèche, « Suivant » / « Arrêter ») | — |
+| 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | fait à valider (v11.92) — Solo et Multi, jusqu’à la fin de partie | ✅ local (4 formats) + CI |
+| 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | fait à valider (v11.92) — plateau, question, correction, dé FORT/FAIBLE, points, résultat | ✅ local (4 formats) + CI |
+| 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | terminé — choix reçus le 26/12 (page v1.1) | ✅ page testée (4 formats) |
+| 841 | Idem : même forme que le didacticiel existant | fait à valider (v11.92) — bulle de Ludo, voile, flèche, « Suivant » / « Arrêter » ; si la bulle couvre le bouton à toucher (petit écran), elle propose « Suivant » | ✅ local (4 formats) + CI |
+| 842 | Choix du 26/12 : lancer à la toute première aventure du compte (une fois aussi pour les comptes existants) | fait à valider (v11.92) — noté dans la progression synchronisée ; partie abandonnée : il revient | ✅ local + CI |
+| 843 | Choix du 26/12 : bouton « Revoir le didacticiel » dans le Menu de la partie | fait à valider (v11.92) — reprend au plateau sans perdre la partie ; caché en défi et partie rapide | ✅ local (4 formats) + CI |
+| 844 | Choix du 26/12 : « Arrêter » coupe tout le didacticiel de l’aventure | fait à valider (v11.92) | ✅ local (4 formats) + CI |
+| 845 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
+| 846 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |

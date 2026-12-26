@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '11.91';
+  var VERSION = '11.92';
 
   // L'historique (ce qui a changé à chaque version) est dans js/version-historique.js, chargé au premier clic.
 
