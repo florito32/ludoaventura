@@ -364,7 +364,8 @@
   function aventureSimple(p) { return !!p && !p.defi && !p.rapide && !p.eval && !p.modif; }
   function aVoir() {
     var c = compte();
-    return revoir || (compteReel() && !!c && !c.etat.didaAventure);
+    // AVENTURA_DIDA === false : réservé aux tests qui jouent une aventure avec un compte imité.
+    return revoir || (window.AVENTURA_DIDA !== false && compteReel() && !!c && !c.etat.didaAventure);
   }
   function finirAventure() {
     clearInterval(etat.minuterie);
