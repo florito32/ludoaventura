@@ -471,8 +471,8 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 849 | Choix du 26/12 : textes des bulles (5 modifiés, 3 retirées, parcours au choix du joueur, texte poubelle en Multi) | fait à valider (v11.92) — à valider : texte Multi à un seul joueur, « choisit » corrigé, ordre dé FORT/FAIBLE avant le lancer | ✅ local (4 formats) + CI |
 | 850 | Choix du 26/12 : étoiles, écrire « en réussissant des aventures » | fait à valider (v11.92) | ✅ local + CI |
 | 851 | Demande du 26/12/2026 (16 h 18) : reprendre l’audit de sécurité du 10/12, classer du plus grave au moins grave et tout corriger | en cours — 6 points sur 15 étaient déjà réglés ; suite aux lignes suivantes | — |
-| 852 | Audit C1 : contrôle d’accès payant entre Shopify et le jeu | question en attente — le jeu resterait gratuit environ 6 mois ; explication donnée le 26/12, choix attendu | — |
-| 853 | Audit C2 : sortir questions et réponses du code public | question en attente — même décision que C1 ; change l’hébergement | — |
+| 852 | Audit C1 : contrôle d’accès payant entre Shopify et le jeu | question en attente — reporté par l’utilisateur (26/12) : jeu gratuit environ 6 mois, on verra plus tard | — |
+| 853 | Audit C2 : sortir questions et réponses du code public | question en attente — reporté par l’utilisateur (26/12), avec C1 ; change l’hébergement | — |
 | 854 | Audit E1 : réglage « Allow anonymous sign-ins » et suppression d’invité0001 et invité0002 | question en attente — 2 invités supprimés (accord du 26/12), CAPTCHA actif, nouveaux anonymes bloqués par la base ; reste le réglage du tableau de bord (utilisateur, facultatif) | ✅ vérifié en ligne |
 | 855 | Audit M4 : 8 caractères au moins, mot de passe actuel demandé pour en changer | fait à valider (v11.93) — reste à l’utilisateur, dans Supabase : minimum 8 et « Require current password » | ✅ local (212 tests, 4 formats) + CI |
 | 856 | Audit M5 : ne garder que le pays des comptes (choix du 26/12) | fait à valider (v11.93) — IP et villes effacées, fonction « localiser » v2, texte RGPD du jeu à jour | ✅ local (212 tests, 4 formats) + CI |
