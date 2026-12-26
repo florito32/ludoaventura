@@ -457,3 +457,7 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 836 | Idem : bouton d'écoute de la phrase à former dans l'exercice de l'Aventure | fait à valider (v11.90) — « 🔊 Écouter la phrase » dans « Remettre la phrase » (FR) et « Remettre les mots dans l'ordre » (EN) | ✅ local (4 formats) + CI |
 | 837 | Demande du 20/12/2026 (9 h 25) : le bouton d'installation doit marcher d'un toucher dès qu'il apparaît ; je veux une vraie application, pas un lien | fait à valider (v11.91) — bouton visible seulement quand Chrome autorise l'installation (WebAPK) ; APK hors Play Store non retenu (choix de l'utilisateur) | ✅ local + CI |
 
+| 838 | Demande du 26/12/2026 (14 h 28) : didacticiel à la première « Commencer l’aventure », qui explique chacune des étapes | question en attente — propositions écran par écran sur une page de choix Claude, rien n’est encore codé | — |
+| 839 | Idem : dans la première partie jouée, expliquer les éléments et les règles du jeu (plateau compris) | question en attente — même page de choix | — |
+| 840 | Idem : proposer, pour chaque page jouée et pour le plateau, les éléments à expliquer | fait à valider — page « Didacticiel de l’aventure : choix des bulles » v1.1 (artefact e40b267e) | ✅ page testée (4 formats) |
+| 841 | Idem : même forme que le didacticiel existant | à faire — après les choix (bulle de Ludo, voile, flèche, « Suivant » / « Arrêter ») | — |
