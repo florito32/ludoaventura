@@ -78,7 +78,9 @@
       // favoris (v11.7, demande du 03/12/2026) : les mini-jeux marqués d'une étoile, rangés dans le COMPTE (donc retrouvés sur tous les
       // appareils) : { identifiant du jeu : { on : vrai = favori, t : instant du dernier choix (ms) } }. Le retrait est gardé (on = faux)
       // pour qu'il ne soit pas annulé par un autre appareil ; l'ordre d'ajout est celui de t.
-      favoris: {} };
+      favoris: {},
+      // didaAventure (v11.92) : date à laquelle le didacticiel de la première aventure a été fini ou arrêté ('' = pas encore vu).
+      didaAventure: '' };
   }
   // Trésor propre à un joueur (v10.30, backlog lignes 447, 453, 454) : mêmes champs que le compte, rangés dans joueur.rec.
   // Un nouveau joueur a ses coffres simples dès le niveau 2 (simplesDepuis 1).
@@ -217,6 +219,7 @@
     e.joueurs = assainirJoueurs(e.joueurs);
     if (typeof e.principal !== 'string' || !ID_JOUEUR.test(e.principal)) e.principal = null; // valeur modifiée à la main : on l'oublie
     if (typeof e.principalT !== 'string') e.principalT = '';
+    if (typeof e.didaAventure !== 'string') e.didaAventure = '';
     if (e.simplesDepuis === null) e.simplesDepuis = niveau(e.total).niveau;
     migrer(e);
     return e;

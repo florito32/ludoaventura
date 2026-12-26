@@ -11,6 +11,7 @@ const chevauche = (a, b) => a.x < b.x + b.width && a.x + a.width > b.x && a.y < 
 test('la version (même pour l’auteur) n’est visible nulle part sauf dans Paramètres › Aide, pas même sur le plateau @smoke', async ({ page }) => {
   await estAdmin(page);
   await page.addInitScript((s) => { try { localStorage.setItem('ludoaventura-session', JSON.stringify(s)); } catch (e) { /* */ } }, ADMIN);
+  await page.addInitScript(() => { window.AVENTURA_DIDA = false; }); // compte imité : pas de didacticiel de l'aventure (v11.92)
   await A.lancerPartie(page, { joueurs: 1 });
   await expect(page.locator('#ecran-plateau')).toBeVisible();
   await expect(page.locator('footer.pied')).not.toContainText(/v\d+\.\d+/);
