@@ -2,6 +2,7 @@
 // 3 cœurs (une erreur en retire un), pas de chrono. Gagné = les 10 questions finies avec au moins un cœur.
 // Ce fichier est le moteur commun ; les mots sont dans js/mj-dix-contenu.js, qui déclare chaque jeu avec window.MJDix.creer(cfg).
 // cfg : { module (nom global), id (préfixe des champs), nom, langue ('fr' | 'en'), type, detail (texte sous les niveaux), questions(niveau) }
+// type « trier » : voir TYPES.trier ci-dessous.
 // type « relier » : questions() rend des planches de 5 paires { consigne, paires: [[a, b], …] } (10 paires au total).
 (function (racine) {
   'use strict';
@@ -55,6 +56,28 @@
         }
       });
       planche();
+    },
+    // « trier » : questions() rend 10 mots { mot, paniers: [noms], bon (numéro du panier), consigne }.
+    trier: function (partie) {
+      var liste = partie.cfg.questions(partie.niveau), k = 0, verrou = false, lang = partie.lang;
+      function carte() {
+        var q = liste[k]; verrou = false;
+        partie.zone.innerHTML = '<p class="mjd-consigne">' + esc(q.consigne) + '</p><p class="mjd-vedette"' + lang + '>' + esc(q.mot) + '</p>' +
+          '<div class="mjd-paniers">' + q.paniers.map(function (n, i) {
+            return '<button type="button" class="mjd-mot mjd-panier" data-i="' + i + '"' + lang + '>' + esc(n) + '</button>';
+          }).join('') + '</div>';
+      }
+      partie.zone.addEventListener('click', function (e) {
+        var b = e.target.closest('.mjd-panier');
+        if (!b || verrou || partie.fini) return;
+        verrou = true;
+        var q = liste[k], ok = Number(b.dataset.i) === q.bon;
+        partie.zone.querySelector('.mjd-panier[data-i="' + q.bon + '"]').classList.add('juste');
+        if (ok) partie.juste('');
+        else { b.classList.add('faux'); partie.faite(); partie.erreur('« ' + q.mot + ' » va dans : ' + q.paniers[q.bon] + '.'); }
+        if (!partie.fini) partie.attente(function () { k++; if (k < liste.length) { partie.effacer(); carte(); } else partie.terminer(); }, ok ? 800 : 1800);
+      });
+      carte();
     }
   };
 
@@ -94,18 +117,20 @@
         hote.innerHTML = '<section class="mja mjd"><div class="mjh-haut"><span class="mjd-num"></span><span class="mj-coeurs" role="img"></span><span class="mjh-niv">Niveau ' + n + '</span></div>' +
           '<div class="mjd-zone"></div><p class="mja-retour" role="status"></p></section>';
         p = courant = {
-          cfg: cfg, niveau: n, faites: 0, vies: VIES, fini: false, lang: cfg.langue === 'en' ? ' lang="en"' : '',
+          cfg: cfg, niveau: n, faites: 0, reussies: 0, vies: VIES, fini: false, lang: cfg.langue === 'en' ? ' lang="en"' : '',
           zone: hote.querySelector('.mjd-zone'),
           attente: function (fn, ms) { minuteries.push(setTimeout(function () { if (vivant) fn(); }, ms)); },
           apres: function (fn) { p.attente(function () { if (!p.fini) fn(); }, 800); },
-          juste: function (texte) { p.faites++; maj(); message('juste', 'Bravo ! ' + (texte || '')); },
+          juste: function (texte) { p.faites++; p.reussies++; maj(); message('juste', 'Bravo ! ' + (texte || '')); },
+          faite: function () { p.faites++; }, // question passée après une erreur (la bonne réponse est montrée)
+          effacer: function () { message('', ''); },
           erreur: function (texte) {
             p.vies--; maj(); message('faux', texte);
             if (p.vies <= 0) { p.fini = true; p.attente(function () { p.terminer(); }, 1100); }
           },
           terminer: function () {
             var fin = p; p.fini = true; courant = null;
-            var ligne = '<span class="quiz-contexte">' + esc(cfg.nom) + ' › niveau ' + fin.niveau + '</span><br>Réussies : <strong class="quiz-score">' + fin.faites + ' / ' + TOTAL + '</strong>' +
+            var ligne = '<span class="quiz-contexte">' + esc(cfg.nom) + ' › niveau ' + fin.niveau + '</span><br>Réussies : <strong class="quiz-score">' + fin.reussies + ' / ' + TOTAL + '</strong>' +
               (fin.vies <= 0 ? '<br>Tes 3 cœurs sont partis.' : '');
             if (opts.fini) opts.fini(fin.vies > 0, ligne);
           }

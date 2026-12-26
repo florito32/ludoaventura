@@ -44,7 +44,18 @@ def relier(nom, a, b, c, e):
         bulle(d, 100, 72, a, JAUNE); bulle(d, 300, 72, b, BLANC); bulle(d, 100, 160, c, BLANC); bulle(d, 300, 160, e, JAUNE)
     return dessin
 
+def trier(mot, a, b):
+    def dessin(d):
+        bulle(d, 200, 62, mot, JAUNE, 34)
+        d.line([(175 * S, 92 * S), (110 * S, 140 * S)], fill=(28, 52, 115, 255), width=6 * S)
+        for x, t in ((105, a), (295, b)):
+            d.polygon([((x - 70) * S, 150 * S), ((x + 70) * S, 150 * S), ((x + 52) * S, 215 * S), ((x - 52) * S, 215 * S)], fill=(214, 164, 92, 255), outline=(40, 30, 25, 255), width=3 * S)
+            d.text((x * S, 182 * S), t, font=ImageFont.truetype(GRAS, 26 * S), fill=(24, 32, 50, 255), anchor='mm')
+    return dessin
+
 JEUX = {
+    'trier-francais': ('Trie les mots', trier('chien', 'Nom', 'Verbe')),
+    'trier-anglais': ('Trie en anglais', trier('dog', 'Animals', 'Food')),
     'contraires-francais': ('Contraires', relier('fr', 'chaud', 'petit', 'grand', 'froid')),
     'opposites-anglais': ('Opposites', relier('en', 'up', 'cold', 'hot', 'down')),
 }

@@ -58,4 +58,54 @@
       return [{ consigne: 'Relie les contraires en anglais (1 sur 2)', paires: m.slice(0, 5) }, { consigne: 'Relie les contraires en anglais (2 sur 2)', paires: m.slice(5, 10) }];
     }
   });
+  // ---------- Trie les mots (français) : 6 mots à classer (nom, verbe, adjectif), puis 4 noms (masculin ou féminin) ----------
+  // Un niveau : noms | verbes | adjectifs | noms masculins | noms féminins. Aucun mot qui puisse aller dans deux paniers.
+  function liste(t) { return t.split(' ').map(function (m) { return m.replace(/_/g, ' '); }); }
+  var NATURES = [
+    ['chien maison ballon arbre lapin', 'manger courir dormir sauter chanter', 'petit gentil joli lourd méchant', 'chat vélo gâteau sapin', 'lune pomme fleur chaise'],
+    ['école voiture jardin oiseau cahier', 'jouer dessiner laver ouvrir tomber', 'grand propre heureux chaud long', 'soleil bateau crayon nuage', 'table pluie neige clé'],
+    ['village cuisine montagne poisson fenêtre', 'écrire choisir apprendre répondre attendre', 'rapide ancien sucré léger poli', 'camion fromage tapis marteau', 'forêt chemise valise fourchette'],
+    ['château voyage musique capitaine orage', 'construire découvrir raconter réfléchir obéir', 'curieux fragile immense timide joyeux', 'escalier miroir parapluie volcan', 'horloge échelle abeille usine'],
+    ['sommeil bibliothèque tempête courage paysage', 'grandir nettoyer traverser promettre partager', 'silencieux généreux transparent prudent bruyant', 'ongle orteil hôtel avion', 'étoile assiette autoroute araignée'],
+    ['aventure sagesse navire tristesse horizon', 'observer prétendre franchir éblouir protéger', 'mystérieux audacieux paisible robuste discret', 'éclair été ascenseur orchestre', 'agrafe ambulance enclume écharpe'],
+    ['bienveillance crépuscule archipel stratégie vacarme', 'dissimuler s’évanouir entreprendre bâtir conquérir', 'sournois colossal limpide obstiné frugal', 'pétale obstacle ouragan équilibre', 'oasis hélice ébauche espèce'],
+    ['persévérance équinoxe quiétude labyrinthe aubaine', 'atteindre feindre résoudre acquérir prévaloir', 'perspicace éphémère austère sibyllin affable', 'tentacule haltère antidote obélisque', 'omoplate icône apostrophe orbite'],
+    ['mansuétude apanage prémices vicissitude gageure', 'fustiger exhorter louvoyer péricliter acquiescer', 'pusillanime obséquieux sagace prolixe idoine', 'hémisphère apogée intervalle planisphère', 'atmosphère ecchymose stalactite anagramme'],
+    ['palimpseste thuriféraire acrimonie prolégomènes parangon', 'atermoyer obvier morigéner tergiverser subsumer', 'abscons apocryphe fallacieux pérenne matois', 'augure armistice astérisque exutoire', 'acoustique épitaphe apothéose immondice']
+  ].map(function (n) { return n.map(liste); });
+  D.creer({
+    module: 'MJTrierFr', id: 'mjtf', nom: 'Trie les mots', langue: 'fr', type: 'trier', detail: 'nom, verbe ou adjectif, puis masculin ou féminin',
+    questions: function (niveau) {
+      var n = NATURES[niveau - 1], res = [];
+      [0, 1, 2].forEach(function (bon) {
+        melanger(n[bon]).slice(0, 2).forEach(function (mot) { res.push({ mot: mot, paniers: ['Nom', 'Verbe', 'Adjectif'], bon: bon, consigne: 'Nom, verbe ou adjectif ?' }); });
+      });
+      var genre = [];
+      [3, 4].forEach(function (c, bon) { melanger(n[c]).slice(0, 2).forEach(function (mot) { genre.push({ mot: mot, paniers: ['Masculin', 'Féminin'], bon: bon, consigne: 'Ce nom est-il masculin ou féminin ?' }); }); });
+      return melanger(res).concat(melanger(genre));
+    }
+  });
+
+  // ---------- Trie les mots anglais : 3 paniers de thèmes par niveau ----------
+  var THEMES = [
+    [['Animals', 'dog cat rabbit bird horse'], ['Food', 'apple bread cake milk egg'], ['Colours', 'red blue green yellow black']],
+    [['Family', 'mother father sister brother baby'], ['Body', 'hand head foot nose eye'], ['Clothes', 'hat shoe dress coat sock']],
+    [['School', 'pencil ruler desk teacher lesson'], ['House', 'kitchen bedroom window door sofa'], ['Transport', 'bus train plane boat bicycle']],
+    [['Weather', 'rain snow wind cloud storm'], ['Sports', 'football tennis swimming rugby cycling'], ['Jobs', 'doctor farmer nurse baker pilot']],
+    [['Fruit', 'strawberry pineapple pear cherry peach'], ['Vegetables', 'carrot onion potato leek cabbage'], ['Drinks', 'water juice tea coffee lemonade']],
+    [['Farm animals', 'cow sheep pig goat hen'], ['Sea animals', 'whale shark dolphin crab octopus'], ['Insects', 'bee ant butterfly ladybird wasp']],
+    [['Kitchen', 'saucepan kettle fork oven toaster'], ['Bathroom', 'towel soap toothbrush shower bathtub'], ['Tools', 'hammer saw screwdriver ladder drill']],
+    [['Feelings', 'angry proud worried jealous ashamed'], ['Appearance', 'slim bald freckled wrinkled bearded'], ['Personality', 'stubborn generous reliable selfish shy']],
+    [['Landscape', 'valley cliff marsh meadow glacier'], ['Money', 'wage loan debt savings fee'], ['Health', 'cough sprain fever bruise rash']],
+    [['Law', 'lawsuit verdict defendant bail statute'], ['Science', 'hypothesis molecule velocity nucleus genome'], ['Arts', 'sculpture sonnet fresco overture etching']]
+  ];
+  D.creer({
+    module: 'MJTrierEn', id: 'mjte', nom: 'Trie les mots anglais', langue: 'en', type: 'trier', detail: 'range chaque mot anglais dans son panier',
+    questions: function (niveau) {
+      var t = THEMES[niveau - 1], paniers = t.map(function (x) { return x[0]; }), res = [];
+      var tailles = melanger([4, 3, 3]);
+      t.forEach(function (x, bon) { melanger(liste(x[1])).slice(0, tailles[bon]).forEach(function (mot) { res.push({ mot: mot, paniers: paniers, bon: bon, consigne: 'Dans quel panier ?' }); }); });
+      return melanger(res);
+    }
+  });
 })(window);

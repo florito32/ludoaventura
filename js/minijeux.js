@@ -70,6 +70,8 @@
     // v11.92 (demande du 26/12/2026) : jeux « partie de 10 », 3 cœurs (js/mj-dix.js, mots dans js/mj-dix-contenu.js).
     { id: 'contraires-francais', nom: 'Contraires et synonymes', icone: '↔️', cats: ['francais'], mots: 'français francais contraires synonymes antonymes relier vocabulaire', module: 'MJContraires', aide: 'Touche un mot à gauche puis son partenaire à droite : d’abord les contraires, ensuite les synonymes. 10 paires, 3 cœurs, 10 niveaux.' },
     { id: 'opposites-anglais', nom: 'Opposites', icone: '↔️', cats: ['anglais'], mots: 'anglais english opposites contraires antonyms relier vocabulaire', module: 'MJOpposites', aide: 'Touche un mot anglais à gauche puis son contraire à droite. 10 paires, 3 cœurs, 10 niveaux.' },
+    { id: 'trier-francais', nom: 'Trie les mots', icone: '🧺', cats: ['francais'], mots: 'français francais trier ranger nom verbe adjectif masculin féminin grammaire', module: 'MJTrierFr', aide: 'Range chaque mot dans son panier : nom, verbe ou adjectif, puis masculin ou féminin. 10 mots, 3 cœurs, 10 niveaux.' },
+    { id: 'trier-anglais', nom: 'Trie les mots anglais', icone: '🧺', cats: ['anglais'], mots: 'anglais english trier ranger thèmes vocabulaire paniers', module: 'MJTrierEn', aide: 'Range chaque mot anglais dans le bon panier : animals, food, colours… 10 mots, 3 cœurs, 10 niveaux.' },
     { id: 'heures', nom: 'Lire l’heure', icone: '🕒', cats: ['heure'], mots: 'heure heures horloge cadran minutes montre temps durée lire', module: 'MJHeures', aide: 'Lis l’heure sur le cadran et touche la bonne réponse parmi quatre : une heure, un cadran ou une durée. 10 niveaux, des heures pile jusqu’aux calculs de minutes. 10 questions par partie.' }
   ];
   var etat = null; // partie en cours : { jeu, profil, carte, fini }

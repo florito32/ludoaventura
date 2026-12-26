@@ -3976,3 +3976,9 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
   .mjd-mot { min-height: 34px; padding: 1px 8px; font-size: .95rem; }
   .mjd .mja-retour { min-height: 1.3em; font-size: .95rem; }
 }
+/* v11.93 : « Trie les mots » : le mot au milieu, les paniers dessous. */
+.mjd-vedette { margin: 0; min-width: 200px; max-width: 100%; padding: 14px 22px; font: 800 1.7rem/1.2 system-ui, sans-serif; background: #fffaf0; border: var(--contour, 1.5px) solid var(--parchemin-bord, #d8c7a0); border-radius: 16px; overflow-wrap: anywhere; }
+.mjd-paniers { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; max-width: 640px; }
+.mjd-panier { flex: 1 1 130px; min-height: 60px; }
+.mjd-panier.faux { background: #f6d5d5; }
+@media (max-height: 560px) { .mjd-vedette { padding: 6px 16px; font-size: 1.35rem; } .mjd-panier { min-height: 46px; } }
