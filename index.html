@@ -330,10 +330,10 @@
           <label for="creation-pseudo">Pseudo <span class="petit-inline">(4 à 20 caractères)</span></label>
           <input type="text" id="creation-pseudo" name="nickname" autocomplete="nickname" spellcheck="false" autocapitalize="off" minlength="4" maxlength="20" aria-describedby="creation-pseudo-aide">
           <p class="petit" id="creation-pseudo-aide">Lettres, chiffres, tiret (-) et tiret bas (_), sans espace. Deux joueurs ne peuvent pas avoir le même pseudo.</p>
-          <label for="creation-mdp">Mot de passe <span class="petit-inline">(au moins 6 caractères)</span></label>
-          <input type="password" id="creation-mdp" name="password" autocomplete="new-password" minlength="6">
+          <label for="creation-mdp">Mot de passe <span class="petit-inline">(au moins 8 caractères)</span></label>
+          <input type="password" id="creation-mdp" name="password" autocomplete="new-password" minlength="8">
           <label for="creation-mdp2">Confirmer le mot de passe</label>
-          <input type="password" id="creation-mdp2" name="password2" autocomplete="new-password" minlength="6">
+          <input type="password" id="creation-mdp2" name="password2" autocomplete="new-password" minlength="8">
           <label class="compte-voir"><input type="checkbox" id="creation-voir"> Afficher les mots de passe</label>
           <div class="compte-captcha" id="creation-captcha" hidden></div>
           <button type="submit" class="btn btn-principal compte-large" id="creation-ok">Créer mon compte</button>
@@ -397,8 +397,11 @@
         <div class="compte-pseudo" id="compte-mdp-bloc">
           <button type="button" class="lien-bouton" id="compte-mdp-changer">Changer le mot de passe</button>
           <form id="compte-mdp-form" class="compte-form" novalidate hidden>
-            <label for="compte-mdp-champ">Nouveau mot de passe <span class="petit-inline">(au moins 6 caractères)</span></label>
-            <input type="password" id="compte-mdp-champ" autocomplete="new-password" minlength="6">
+            <!-- Audit M4 (26/12/2026) : le mot de passe actuel est demandé, pour qu'un appareil resté connecté ne suffise pas à prendre le compte. -->
+            <label for="compte-mdp-actuel">Mot de passe actuel</label>
+            <input type="password" id="compte-mdp-actuel" autocomplete="current-password">
+            <label for="compte-mdp-champ">Nouveau mot de passe <span class="petit-inline">(au moins 8 caractères)</span></label>
+            <input type="password" id="compte-mdp-champ" autocomplete="new-password" minlength="8">
             <p class="compte-message erreur" id="compte-mdp-message" role="alert" hidden></p>
             <div class="compte-boutons">
               <button type="submit" class="btn btn-principal">Enregistrer le mot de passe</button>
@@ -415,8 +418,8 @@
       <section class="carte-page compte-carte" id="compte-nouveau-bloc" hidden>
         <h3>Nouveau mot de passe</h3>
         <form id="compte-nouveau-form" class="compte-form" novalidate>
-          <label for="compte-nouveau">Nouveau mot de passe <span class="petit-inline">(au moins 6 caractères)</span></label>
-          <input type="password" id="compte-nouveau" autocomplete="new-password" minlength="6">
+          <label for="compte-nouveau">Nouveau mot de passe <span class="petit-inline">(au moins 8 caractères)</span></label>
+          <input type="password" id="compte-nouveau" autocomplete="new-password" minlength="8">
           <button type="submit" class="btn btn-principal">Enregistrer</button>
         </form>
       </section>
@@ -457,7 +460,7 @@
           <h3>Ce que le jeu garde de toi</h3>
           <ul class="rgpd-liste">
             <li><strong>Sur cet appareil</strong> : ta progression, tes joueurs (noms, personnages, niveaux, statistiques) et tes choix de jeu.</li>
-            <li><strong>Sur ton compte</strong> (connecté) : ton adresse e-mail, ton pseudo, ta progression et tes joueurs, hébergés par Supabase, ainsi que ton pays et ta ville approximatifs, déduits de l’adresse IP de ta connexion (service api.country.is).</li>
+            <li><strong>Sur ton compte</strong> (connecté) : ton adresse e-mail, ton pseudo, ta progression et tes joueurs, hébergés par Supabase, ainsi que ton pays, déduit de l’adresse IP de ta connexion (service api.country.is). Ta ville n’est pas enregistrée.</li>
             <li id="rgpd-captcha" hidden><strong>Vérification « Je suis humain »</strong> : quand tu te connectes ou crées ton compte avec ton adresse e-mail, le service Cloudflare Turnstile vérifie que tu n’es pas un robot. Il ne sert pas à la publicité.</li>
             <li><strong>Pas de suivi</strong> : le jeu n’affiche aucune publicité et n’utilise ni mesure d’audience ni cookie de suivi, donc il n’y a aucun consentement à donner ici.</li>
           </ul>

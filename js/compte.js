@@ -30,6 +30,7 @@
   'use strict';
 
   var URL_SUPABASE = 'https://qxaaqcivtnhikppwmgdh.supabase.co';
+  var MDP_MIN = 8; // longueur minimale d'un NOUVEAU mot de passe (audit M4) ; un ancien mot de passe plus court sert toujours à se connecter
   var CLE_API = 'sb_publishable_jsD5pZK2_7QooEpanwGEmw_bhj_TJYm';
   var CLE_ETOILES = 'ludoaventura-etoiles';
   var CLE_SESSION = 'ludoaventura-session'; // jetons de connexion (localStorage : on reste connecté)
@@ -398,7 +399,9 @@
     if (c === 'captcha_failed' || /captcha/i.test(m)) return 'La vérification « Je suis humain » a échoué : réessaie dans un instant.';
     if (c === 'invalid_credentials' || /invalid login credentials/i.test(m)) return 'Adresse e-mail ou mot de passe incorrect.';
     if (c === 'email_not_confirmed' || /not confirmed/i.test(m)) return 'Ton compte attend encore sa validation : ouvre l’e-mail reçu et touche « Valider mon compte ».';
-    if (c === 'weak_password' || /password should/i.test(m)) return 'Mot de passe trop faible : au moins 6 caractères.';
+    if (c === 'weak_password' || /password should/i.test(m)) return 'Mot de passe trop faible : au moins ' + MDP_MIN + ' caractères.';
+    if (c === 'current_password_invalid' || c === 'current_password_required') return 'Le mot de passe actuel n’est pas le bon.';
+    if (c === 'same_password') return 'Choisis un mot de passe différent de l’actuel.';
     if (c === 'user_already_exists' || /already registered/i.test(m)) return 'Un compte existe déjà avec cette adresse : connecte-toi.';
     if (c === 'otp_expired' || /expired|invalid/i.test(m) && /token|link|otp/i.test(m)) return 'Ce lien de validation a déjà servi ou n’est plus valable.';
     if (c === 'over_email_send_rate_limit' || /rate limit/i.test(m)) return 'Trop de demandes pour le moment : réessaie dans quelques minutes.';
@@ -431,7 +434,7 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { dire('Écris ton adresse e-mail (exemple : prenom@gmail.com).', 'erreur'); $('creation-email').focus(); return; }
     var raison = verifierPseudo(pseudo);
     if (raison) { dire(MESSAGES_PSEUDO[raison], 'erreur'); $('creation-pseudo').focus(); return; }
-    if (mdp.length < 6) { dire('Choisis un mot de passe d’au moins 6 caractères.', 'erreur'); $('creation-mdp').focus(); return; }
+    if (mdp.length < MDP_MIN) { dire('Choisis un mot de passe d’au moins ' + MDP_MIN + ' caractères.', 'erreur'); $('creation-mdp').focus(); return; }
     if (mdp !== mdp2) { dire('Les deux mots de passe ne sont pas pareils : écris le même dans les deux cases.', 'erreur'); $('creation-mdp2').focus(); return; }
     // Pseudo libre ? (vérifié avant la création ; la base le revérifie : s'il est pris entre-temps, elle en donne un automatique.)
     action(appel('/rest/v1/rpc/pseudo_disponible', { methode: 'POST', corps: { p_pseudo: pseudo } }).then(function (dispo) {
@@ -457,7 +460,7 @@
   }
   function nouveauMdp() {
     var mdp = $('compte-nouveau').value;
-    if (mdp.length < 6) { dire('Au moins 6 caractères.', 'erreur'); $('compte-nouveau').focus(); return; }
+    if (mdp.length < MDP_MIN) { dire('Au moins ' + MDP_MIN + ' caractères.', 'erreur'); $('compte-nouveau').focus(); return; }
     action(jeton().then(function (j) { return appel('/auth/v1/user', { methode: 'PUT', jeton: j, corps: { password: mdp } }); }).then(function () {
       $('compte-nouveau').value = ''; mode = 'connexion'; dire('Nouveau mot de passe enregistré.', 'ok');
     }));
@@ -672,14 +675,15 @@
   // ---------- Changer l'adresse e-mail et le mot de passe (v10.32) ----------
   function messageForm(id, texte) { var m = $(id); if (m) { m.textContent = texte || ''; m.hidden = !texte; } }
   function formulaire(idBouton, idForm, idChamp, idMessage, idAnnuler) {
-    $(idBouton).addEventListener('click', function () { $(idForm).hidden = false; $(idBouton).hidden = true; messageForm(idMessage, ''); $(idChamp).value = ''; $(idChamp).focus(); });
+    $(idBouton).addEventListener('click', function () { $(idForm).hidden = false; $(idBouton).hidden = true; messageForm(idMessage, ''); $(idForm).reset(); $(idChamp).focus(); });
     $(idAnnuler).addEventListener('click', function () { $(idForm).hidden = true; $(idBouton).hidden = false; $(idBouton).focus(); });
   }
   function fermerFormulaires() {
     [['compte-email-changer', 'compte-email-form'], ['compte-mdp-changer', 'compte-mdp-form']].forEach(function (p) { if ($(p[0])) { $(p[0]).hidden = false; $(p[1]).hidden = true; } });
   }
   formulaire('compte-email-changer', 'compte-email-form', 'compte-email-champ', 'compte-email-message', 'compte-email-annuler');
-  formulaire('compte-mdp-changer', 'compte-mdp-form', 'compte-mdp-champ', 'compte-mdp-message', 'compte-mdp-annuler');
+  // Le mot de passe actuel est vérifié par Supabase (réglage « Require current password »), jamais par le navigateur.
+  formulaire('compte-mdp-changer', 'compte-mdp-form', 'compte-mdp-actuel', 'compte-mdp-message', 'compte-mdp-annuler');
   $('compte-email-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var adresse = $('compte-email-champ').value.trim();
@@ -692,10 +696,11 @@
   });
   $('compte-mdp-form').addEventListener('submit', function (e) {
     e.preventDefault();
-    var mdp = $('compte-mdp-champ').value;
-    if (mdp.length < 6) { messageForm('compte-mdp-message', 'Au moins 6 caractères.'); $('compte-mdp-champ').focus(); return; }
-    action(jeton().then(function (j) { return appel('/auth/v1/user', { methode: 'PUT', jeton: j, corps: { password: mdp } }); }).then(function () {
-      fermerFormulaires(); $('compte-mdp-champ').value = ''; dire('Nouveau mot de passe enregistré.', 'ok');
+    var actuel = $('compte-mdp-actuel').value, mdp = $('compte-mdp-champ').value;
+    if (!actuel) { messageForm('compte-mdp-message', 'Écris d’abord ton mot de passe actuel.'); $('compte-mdp-actuel').focus(); return; }
+    if (mdp.length < MDP_MIN) { messageForm('compte-mdp-message', 'Au moins ' + MDP_MIN + ' caractères.'); $('compte-mdp-champ').focus(); return; }
+    action(jeton().then(function (j) { return appel('/auth/v1/user', { methode: 'PUT', jeton: j, corps: { password: mdp, current_password: actuel } }); }).then(function () {
+      fermerFormulaires(); $('compte-mdp-actuel').value = $('compte-mdp-champ').value = ''; dire('Nouveau mot de passe enregistré.', 'ok');
     }));
   });
 
@@ -854,7 +859,7 @@
     // Quitter l'écran « Mon compte » sans être connecté (Accueil, retour…) : la fenêtre revient.
     document.addEventListener('aventura-ecran', function (e) { if (e.detail !== 'ecran-compte') fenetreAuLancement(); });
   }
-  // Localisation approximative (pays, ville) du compte, enregistrée par la fonction serveur « localiser » ; sans gravité si elle échoue.
+  // Localisation du compte (pays seulement, audit M5 du 26/12/2026), enregistrée par la fonction serveur « localiser » ; sans gravité si elle échoue.
   function localiser() {
     if (!reel()) return;
     jeton().then(function (j) {

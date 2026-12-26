@@ -2,9 +2,14 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '11.93', date: '2026-12-26', changes: [
+  { v: '11.94', date: '2026-12-26', changes: [
     "Les blasons : 20 rangs, un tous les 5 niveaux, sur la moyenne des 5 matières. Le blason se voit au choix des joueurs, dans la liste des joueurs du compte et sur la carte du profil.",
     "Nouvelle page « Mes blasons » (en touchant un blason) : un sentier qui monte, les blasons gagnés en couleur, les suivants en silhouettes mystère. Animation « Nouveau blason ! » quand un joueur monte de rang."
+  ] },
+  { v: '11.93', date: '2026-12-26', changes: [
+    "Sécurité du compte : un nouveau mot de passe fait maintenant au moins 8 caractères, et il faut écrire l'actuel pour en changer (audit M4). Les mots de passe déjà choisis marchent toujours.",
+    "Sécurité du site : les fichiers internes (carnet de suivi, outils, tests, plan de la base) ne sont plus publiés avec le jeu (audit M6).",
+    "Vie privée : le jeu ne garde plus que le pays de chaque compte. Les villes et adresses IP enregistrées avec ont été effacées (audit M5)."
   ] },
   { v: '11.92', date: '2026-12-26', changes: [
     "À la première « Commencer l'aventure » d'un compte (une fois aussi pour les comptes existants), Ludo explique chaque écran puis le plateau, la question, le dé et la fin de partie. « Arrêter » coupe tout le didacticiel de l'aventure.",

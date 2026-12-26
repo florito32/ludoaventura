@@ -1,0 +1,7 @@
+# Audit F5 : propose chaque mois la mise à jour des actions GitHub épinglées (tests.yml, live-check.yml).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
