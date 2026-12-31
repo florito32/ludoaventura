@@ -4064,3 +4064,7 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .blason-fiche.fete .blason-grand { animation: blason-eclat .9s ease-out; }
 @keyframes blason-eclat { 0% { transform: scale(.2) rotate(-25deg); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .blason-fiche.fete .blason-grand { animation: none; } }
+/* v11.96 (31/12/2026) : les 4 cases se règlent sur la largeur de leur zone (et non du jeu entier) : en paysage, la 4e passait sous les réponses. */
+.mj-lmanque .mjm-aire, .mj-manque .mjm-aire { container-type: inline-size; }
+.mj-lmanque .mjm-suite, .mj-manque .mjm-suite { --ecart: clamp(6px, 2.4cqw, 16px); gap: var(--ecart); padding-inline: 10px; box-sizing: border-box; }
+.mj-lmanque .mjm-case, .mj-manque .mjm-case { --cote: min(110px, calc((100cqw - 20px - 3 * var(--ecart)) / 4)); width: var(--cote); min-width: 0; max-height: none; border-radius: min(16px, calc(var(--cote) * .22)); font-size: min(3.4rem, calc(var(--cote) * .55)); }

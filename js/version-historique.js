@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.96', date: '2026-12-31', changes: [
+    "« La lettre qui manque » et « Le chiffre qui manque » : téléphone couché, les 4 cases sont entièrement visibles (la dernière passait sous les réponses)."
+  ] },
   { v: '11.95', date: '2026-12-26', changes: [
     "Les blasons : 20 rangs, un tous les 5 niveaux, sur la moyenne des 5 matières. Le blason se voit au choix des joueurs, dans la liste des joueurs du compte et sur la carte du profil.",
     "Nouvelle page « Mes blasons » (en touchant un blason) : un sentier qui monte, les blasons gagnés en couleur, les suivants en silhouettes mystère. Animation « Nouveau blason ! » quand un joueur monte de rang."

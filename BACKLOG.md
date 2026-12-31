@@ -487,3 +487,5 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 869 | Idem : une page dédiée à l’avancement du joueur dans les blasons | fait à valider (v11.95) — « Mes blasons » : sentier qui monte, ouverte en touchant un blason | ✅ local (4 formats) + CI |
 | 870 | Demande du 26/12/2026 (16 h 04) : sentier sans cadres autour des blasons, ligne qui les relie par derrière, titre à côté ou dessous ; bouton « Mes blasons » sur la carte | fait à valider (v11.95) — titre à côté ; « Mes blasons » écrit sous le blason de la carte | ✅ local (4 formats) + CI |
 | 871 | Idem : l'utilisateur donnera plus tard le fond de la page « Mes blasons » | question en attente — fond provisoire (ciel et prairie), à remplacer : --fond-sentier dans css/site.css | — |
+| 872 | Demande du 31/12/2026 (17 h 35) : « La lettre qui manque », une case est cachée par les choix ; les 3 lettres et le « ? » doivent être visibles (visuel validé) | fait à valider (v11.96) | ✅ local (4 formats, paysage) + CI |
+| 873 | Choix du 31/12 : même correction pour « Le chiffre qui manque » | fait à valider (v11.96) | ✅ local (4 formats, paysage) + CI |
