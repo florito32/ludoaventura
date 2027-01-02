@@ -125,3 +125,16 @@ test('Favoris : la liste ouverte se met à jour quand la synchronisation apporte
   });
   expect(await noms(page)).toEqual(['Les bulles']);
 });
+
+// v11.97 (demande du 02/01/2027) : le favori est un cœur (plus une étoile) ; sélectionné, il est plein et rouge rosé sur pastille blanche.
+test('Favoris : un cœur sur chaque tuile, rouge rosé quand il est sélectionné, et un cœur devant le titre de la ligne @smoke', async ({ page }) => {
+  await appareil(page);
+  await page.getByRole('button', { name: /Mini-jeux/ }).first().click();
+  const bouton = page.locator('.minijeu-fav[data-fav="reperes"]').first();
+  const style = () => bouton.evaluate((b) => { const p = getComputedStyle(b.querySelector('.minijeu-coeur')); return { fond: getComputedStyle(b).backgroundColor, trait: p.stroke, plein: p.fill }; });
+  await expect(page.locator('.minijeu-etoile')).toHaveCount(0);
+  await expect.poll(async () => (await style()).plein).toBe('none');
+  await bouton.click();
+  await expect.poll(style).toEqual({ fond: 'rgb(255, 255, 255)', trait: 'none', plein: 'rgb(224, 51, 95)' });
+  await expect(page.locator('.mj-ligne[data-cat="favoris"] .mj-ligne-titre')).toContainText('❤️');
+});
