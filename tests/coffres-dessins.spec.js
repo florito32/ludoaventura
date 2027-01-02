@@ -1,4 +1,4 @@
-// v11.98 (demande du 02/01/2027) : les coffres sont les illustrations de l'utilisateur, avec la même animation d'ouverture.
+// v11.99 (demande du 02/01/2027) : les coffres sont les illustrations de l'utilisateur, avec la même animation d'ouverture.
 const { test, expect } = require('./base');
 
 const CAS = [['jour', 'bois'], ['simple', 'bois'], ['argent', 'argent'], ['or', 'or'], ['mega', 'mega']];

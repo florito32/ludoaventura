@@ -40,7 +40,7 @@
   // ---------- Petits outils d'écriture ----------
   function etoiles(n) { return n + ' étoile' + (n > 1 ? 's' : ''); }
   function ico(id, classe) { return '<svg class="ico ' + (classe || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
-  // v11.98 : les coffres sont des illustrations (img/coffres/) ; le coffre du jour et le coffre simple partagent le bois.
+  // v11.99 : les coffres sont des illustrations (img/coffres/) ; le coffre du jour et le coffre simple partagent le bois.
   var DESSINS = { jour: 'bois', simple: 'bois', argent: 'argent', or: 'or', mega: 'mega' };
   function icoCoffre(type) { return '<img class="ico ico-coffre coffre-' + type + '" src="img/coffres/' + DESSINS[type] + '-mini.webp" alt="" width="128" height="128">'; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
