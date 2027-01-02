@@ -35,6 +35,21 @@
     // Croix 4 → ARRIVÉE : la descente sinueuse jusqu'à la dernière croix.
     [[69.3, 52.8], [70.7, 55.3], [72.9, 57.1], [75, 59.1], [76.4, 62], [77.1, 64.6], [75.5, 66.5], [73.3, 68.7], [72.2, 71.9], [73.1, 75.1], [74, 77.7], [73.8, 79.9]]
   ];
+  // v11.97 (demande du 02/01/2027) : le plateau Savane n'a plus de croix (empreintes de patte, animaux). Mêmes étapes, sauf
+  // la 3e et l'ARRIVÉE, décalées pour que les pions ne couvrent ni les autruches ni une hyène (aucune empreinte ajoutée).
+  var PARCOURS = { savane: (function () {
+    var cases = CASES.map(function (c) { return { nom: c.nom.replace(/^Croix (\d)( — le pont)?$/, function (t, n, lac) { return 'Étape ' + n + (lac ? ' — le lac' : ''); }), x: c.x, y: c.y, depart: c.depart, arrivee: c.arrivee }; });
+    cases[3].x = 76.2; cases[3].y = 25;
+    cases[5].x = 73.4; cases[5].y = 76.8;
+    var route = ROUTE.slice();
+    route[3] = ROUTE[3].slice(0, -3); // le sentier s'arrête avant les autruches…
+    route[4] = [[81, 26], [83.3, 25.2], [85, 23.2]].concat(ROUTE[4]); // …et repart de là
+    route[5] = ROUTE[5].slice(0, -2);
+    return { cases: cases, route: route, destinations: { 2: 'le lac', 3: 'l’étape 3', 4: 'l’étape 4', 5: 'l’arrivée' } };
+  })() };
+  var PARCOURS_COMMUN = { cases: CASES, route: ROUTE, destinations: DESTINATIONS };
+  // Parcours du plateau de l'aventure en cours.
+  function parcours() { return PARCOURS[partie.aventure && partie.aventure.id] || PARCOURS_COMMUN; }
   // Durée d'un déplacement d'une case à la suivante (ms). Les tests la règlent avec window.AVENTURA_MARCHE.
   var DUREE_MARCHE = typeof window.AVENTURA_MARCHE === 'number' ? window.AVENTURA_MARCHE : 1500;
 
@@ -1737,6 +1752,13 @@
     var av = partie.aventure;
     // Plateau illustré propre à l'aventure choisie (v11.17).
     $('plateau-img').src = av.plateau;
+    // Cases propres à ce plateau (Savane) ou communes aux autres.
+    var cases = parcours().cases;
+    Array.prototype.forEach.call($('cases').children, function (li, i) {
+      li.style.left = cases[i].x + '%';
+      li.style.top = cases[i].y + '%';
+      li.firstChild.textContent = cases[i].nom;
+    });
     $('plateau').classList.toggle('soir', av.ambiance === 'soir');
 
     // Parchemin : plus d'écriture dessus (v11.18) ; le nom de l'aventure reste pour les lecteurs d'écran.
@@ -1760,7 +1782,7 @@
     pions.innerHTML = '';
     partie.joueurs.forEach(function (j, k) {
       var p = document.createElement('span');
-      var c = CASES[depart ? 0 : partie.regles.positions[k]];
+      var c = cases[depart ? 0 : partie.regles.positions[k]];
       p.className = 'pion arrive pion-' + j.couleur + (k >= 2 ? ' devant' : '');
       // L'animation d'arrivée ne doit jouer qu'une fois (voir css : .pion.arrive).
       function finArrivee(e) {
@@ -1790,10 +1812,11 @@
 
   // Points (en % du plateau) du trajet de la case « de » à la case « a » en suivant la route.
   function trajet(de, a) {
-    var pts = [[CASES[de].x, CASES[de].y]];
+    var cases = parcours().cases, route = parcours().route;
+    var pts = [[cases[de].x, cases[de].y]];
     for (var k = de + 1; k <= a; k++) {
-      (ROUTE[k] || []).forEach(function (q) { pts.push(q); });
-      pts.push([CASES[k].x, CASES[k].y]);
+      (route[k] || []).forEach(function (q) { pts.push(q); });
+      pts.push([cases[k].x, cases[k].y]);
     }
     return pts;
   }
@@ -1850,7 +1873,7 @@
       var avant = Number(p.dataset.case), apres = r.positions[i];
       if (apres > avant) marcher(p, i, avant, apres);
       else {
-        var c = CASES[apres];
+        var c = parcours().cases[apres];
         p.style.left = (c.x + DECALAGES[i][0]) + '%';
         p.style.top = (c.y + DECALAGES[i][1] * RAPPORT) + '%';
       }
@@ -2011,7 +2034,7 @@
       if (r.etape === 'suivant') {
         var k = r.joueur + 1 < r.nbJoueurs ? r.joueur + 1 : 0;
         // Nouvelle manche : on dit où l'équipe part (« en route vers le lac »…), demande du 04/11/2026.
-        suite = 'Au tour de ' + partie.joueurs[k].nom + (k === 0 ? ', en route vers ' + DESTINATIONS[r.manche + 1] : '') + '.';
+        suite = 'Au tour de ' + partie.joueurs[k].nom + (k === 0 ? ', en route vers ' + parcours().destinations[r.manche + 1] : '') + '.';
       } else {
         suite = 'Tout le monde est arrivé !';
       }
@@ -3778,7 +3801,7 @@
     }, { once: true });
   });
 
-  window.Aventura = { afficher: afficher, demanderJoueurs: demanderJoueurs, lancerEvaluation: lancerEvaluation, lancerDefi: lancerDefi, piocherCarte: piocherCarte, piocherUnique: piocherUnique, cases: CASES, route: ROUTE, trajet: trajet, decalages: DECALAGES, partie: partie, cartesDuJoueur: cartesDuJoueur, majConstruction: majConstruction,
+  window.Aventura = { afficher: afficher, demanderJoueurs: demanderJoueurs, lancerEvaluation: lancerEvaluation, lancerDefi: lancerDefi, piocherCarte: piocherCarte, piocherUnique: piocherUnique, cases: CASES, route: ROUTE, parcours: parcours, trajet: trajet, decalages: DECALAGES, partie: partie, cartesDuJoueur: cartesDuJoueur, majConstruction: majConstruction,
     // Tests : lancer le dé sans attendre le lancer automatique (il n'y a plus de bouton depuis v4.3).
     lancerDe: function () { lancerDe(partie.regles.de); },
     introEnCours: function () { return !!intro; } };
