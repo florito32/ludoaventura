@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.98', date: '2027-01-02', changes: [
+    "Nouveaux coffres illustrés (bois, argent, or, méga), fermés et ouverts, avec la même animation d’ouverture."
+  ] },
   { v: '11.97', date: '2027-01-02', changes: [
     "Savane : nouveau plateau, avec les animaux et les empreintes de patte.",
     "Les textes parlent d’« étapes » plutôt que de « croix »."

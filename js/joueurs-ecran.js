@@ -76,6 +76,7 @@
   function ico(id, classe) { return '<svg class="ico ' + (classe || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
   // Étoiles (avec le « ? » qui explique comment en gagner), niveau, pierres précieuses et « Mes coffres » (v10.36 : bouton
   // coffre sans texte ; l'écran montre les coffres des prochains niveaux, le coffre du jour, les défis et le méga coffre).
+  var COFFRE = '<img class="ico ico-coffre coffre-jour" src="img/coffres/bois-mini.webp" alt="" width="128" height="128">';
   function resumeTresor(j) {
     var R = window.Recompenses, t = R && R.resume && R.resume(j.id);
     if (!t) return '';
@@ -83,13 +84,13 @@
       '<button type="button" class="aide-etoiles" data-act="aide-etoiles" aria-haspopup="dialog" aria-controls="comment-gagner" aria-label="Comment gagner des étoiles ?"><span aria-hidden="true">?</span></button></span>' +
       '<span class="jt-niveau">niveau ' + num(t.niveau) + '</span>' +
       '<span class="jt-gemmes">' + ico('i-gemme') + '<strong>' + num(t.gemmes) + '</strong> ' + (t.gemmes > 1 ? 'pierres' : 'pierre') + '</span>' +
-      '<button type="button" class="btn btn-secondaire btn-icone" data-act="voir-coffres" aria-label="Mes coffres" title="Mes coffres">' + ico('i-coffre', 'coffre-jour') + '</button></div>';
+      '<button type="button" class="btn btn-secondaire btn-icone" data-act="voir-coffres" aria-label="Mes coffres" title="Mes coffres">' + COFFRE + '</button></div>';
   }
   // Ses coffres à ouvrir restent visibles sur la carte fermée : ils s'ouvrent ici, hors partie (backlog ligne 447).
   function coffres(j) {
     var R = window.Recompenses, t = R && R.resume && R.resume(j.id);
     if (!t || !t.coffres) return '';
-    return '<p class="joueur-coffres"><button type="button" class="btn btn-principal jt-coffres" data-act="coffres">' + ico('i-coffre', 'coffre-jour') + ' Ouvrir ' + (t.coffres > 1 ? 'mes ' + num(t.coffres) + ' coffres' : 'mon coffre') + '</button></p>';
+    return '<p class="joueur-coffres"><button type="button" class="btn btn-principal jt-coffres" data-act="coffres">' + COFFRE + ' Ouvrir ' + (t.coffres > 1 ? 'mes ' + num(t.coffres) + ' coffres' : 'mon coffre') + '</button></p>';
   }
   function statistiques(j, ouvert) {
     var tot = J.statTotal(j);

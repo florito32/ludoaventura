@@ -50,7 +50,7 @@
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <!-- Icônes dessinées pour les étoiles, les coffres, le défi du jour et la progression (v6.36).
-     Les coffres prennent leurs couleurs dans des variables CSS (.coffre-jour, .coffre-argent, .coffre-or). -->
+     Les coffres sont des illustrations (img/coffres/, v11.98). -->
 <svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0">
   <symbol id="i-etoile" viewBox="0 0 48 48">
     <path d="M24 4.5l5.8 12.4 13.6 1.6-10 9.3 2.6 13.4L24 34.5l-12 6.7 2.6-13.4-10-9.3 13.6-1.6z" fill="#ffd23f" stroke="#3b2a1e" stroke-width="3" stroke-linejoin="round"/>
@@ -143,20 +143,6 @@
         <path d="M12 16L21 10L24 18Z" fill="#d6cfbb"/>
       </symbol>
   
-  <symbol id="i-coffre" viewBox="0 0 48 48">
-    <!-- Coffre vu de face (v6.38) : couvercle bombé, planches, deux ferrures rivetées, serrure. -->
-    <path d="M5 24h38v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="var(--bois, #a0612b)"/>
-    <path d="M6.5 33.5h35" stroke="var(--bois-fonce, #6e3f18)" stroke-width="1.8"/>
-    <path d="M5 24v-7C5 10.5 11 6 24 6s19 4.5 19 11v7z" fill="var(--bois-clair, #c98445)"/>
-    <path d="M5 20.5h38" stroke="var(--bois, #a0612b)" stroke-width="3.5"/>
-    <path d="M11 14c3-4 8-5.2 13-5.3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-    <path d="M13.5 8.6V43M34.5 8.6V43" stroke="var(--metal, #6b5440)" stroke-width="3.6"/>
-    <circle cx="13.5" cy="29" r="1.1" fill="var(--metal-clair, #e9d9c4)"/><circle cx="34.5" cy="29" r="1.1" fill="var(--metal-clair, #e9d9c4)"/>
-    <circle cx="13.5" cy="38" r="1.1" fill="var(--metal-clair, #e9d9c4)"/><circle cx="34.5" cy="38" r="1.1" fill="var(--metal-clair, #e9d9c4)"/>
-    <path d="M5 24h38v16a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3zM5 24v-7C5 10.5 11 6 24 6s19 4.5 19 11v7" fill="none" stroke="#3b2a1e" stroke-width="2.8" stroke-linejoin="round"/>
-    <rect x="19" y="18.5" width="10" height="11.5" rx="2.4" fill="var(--serrure, #ffd23f)" stroke="#3b2a1e" stroke-width="2.4"/>
-    <path d="M24 22.3a1.6 1.6 0 0 1 .8 3l.4 2.2h-2.4l.4-2.2a1.6 1.6 0 0 1 .8-3z" fill="#3b2a1e"/>
-  </symbol>
   <!-- Pierre précieuse (v6.46) : gemme taillée turquoise. -->
   <symbol id="i-gemme" viewBox="0 0 48 48">
     <path d="M14 7h20l9 12-19 23L5 19z" fill="#2fb8d0"/>
@@ -209,7 +195,7 @@
         <span id="compte-pastille-texte">Mon compte</span><span class="visually-hidden" id="compte-pastille-aide"> : mes profils</span>
         <!-- v10.91 (demande du 02/12/2026) : un petit coffre qui remue dans l'angle de la pastille quand un coffre attend d'être ouvert
              (js/recompenses.js → majAccueil) ; sans coffre à ouvrir, rien n'apparaît. -->
-        <span class="compte-coffre" id="compte-coffre" hidden aria-hidden="true"><svg class="ico coffre-jour" aria-hidden="true"><use href="#i-coffre"/></svg></span><span class="visually-hidden" id="compte-coffre-aide" hidden> : un coffre t’attend</span>
+        <span class="compte-coffre" id="compte-coffre" hidden aria-hidden="true"><img class="ico ico-coffre coffre-jour" src="img/coffres/bois-mini.webp" alt="" loading="lazy" width="128" height="128"></span><span class="visually-hidden" id="compte-coffre-aide" hidden> : un coffre t’attend</span>
       </button>
       <button type="button" class="pastille pastille-parametres" id="btn-parametres">
         <svg class="ico" aria-hidden="true"><use href="#i-rouage"/></svg>
@@ -1066,70 +1052,16 @@
 <dialog class="fin coffre-fenetre" id="coffre" aria-labelledby="coffre-titre">
   <h2 id="coffre-titre">Coffre du jour</h2>
   <div class="coffre-scene" id="coffre-scene" aria-hidden="true">
-    <!-- Coffre vu de face, un peu d'en haut (v6.38). Ouverture « par devant » : le couvercle fermé s'aplatit
-         vers la charnière (y = 60) puis le dessous du couvercle se relève derrière ; les étoiles sortent de l'intérieur.
-         Couleurs : variables CSS de .coffre-jour, .coffre-argent, .coffre-or, .coffre-mega. -->
-    <svg viewBox="0 0 160 150" class="coffre-grand coffre-jour" id="coffre-grand" aria-hidden="true">
-      <defs>
-        <radialGradient id="coffre-lueur" cx="50%" cy="60%" r="60%">
-          <stop offset="0" stop-color="#fff6c2"/><stop offset=".45" stop-color="#ffd23f"/><stop offset="1" stop-color="#ffd23f" stop-opacity="0"/>
-        </radialGradient>
-        <clipPath id="coffre-clip-couvercle"><path d="M20 72V52c0-21 20-32 60-32s60 11 60 32v20z"/></clipPath>
-        <clipPath id="coffre-clip-corps"><path d="M20 72h120v56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z"/></clipPath>
-      </defs>
-      <ellipse cx="80" cy="138" rx="68" ry="7" fill="#000" opacity=".22"/>
-      <!-- Couvercle ouvert (on voit son dessous), caché tant que le coffre est fermé. -->
-      <g class="couvercle-ouvert">
-        <path d="M22 60l7-48c16-6 86-6 102 0l7 48z" fill="var(--bois-fonce)"/>
-        <path d="M25 44h110M27 28h106" stroke="#000" stroke-width="2.5" opacity=".2"/>
-        <path d="M52 60l2-50M108 60l-2-50" stroke="var(--metal)" stroke-width="9"/>
-        <path d="M22 60l7-48c16-6 86-6 102 0l7 48z" fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/>
-      </g>
-      <!-- Intérieur : trésor qui brille. -->
-      <path d="M20 72l8-12h104l8 12z" fill="#2a1708" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/>
-      <g class="coffre-eclat">
-        <path d="M80 66L58 2h44zM80 66L18 18l14-12zM80 66l62-48-14-12zM80 66L4 50l4-14zM80 66l76-16-4-14z" fill="#ffe680" opacity=".75"/>
-      </g>
-      <ellipse class="coffre-tresor" cx="80" cy="67" rx="52" ry="9" fill="url(#coffre-lueur)"/>
-      <g class="coffre-tresor" fill="#ffd23f" stroke="#8d5f00" stroke-width="1.5">
-        <circle cx="56" cy="68" r="4.5"/><circle cx="66" cy="66" r="4.5"/><circle cx="96" cy="67" r="4.5"/><circle cx="106" cy="68.5" r="4.5"/>
-        <path d="M80 58l2.6 5.3 5.8.7-4.3 4 1.1 5.7L80 71l-5.2 2.7 1.1-5.7-4.3-4 5.8-.7z"/>
-      </g>
-      <!-- Corps : planches, ferrures rivetées, coins, poignées, serrure. -->
-      <g class="coffre-corps">
-        <path d="M14 90h6v18h-6z" fill="none" stroke="var(--metal)" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M146 90h-6v18h6z" fill="none" stroke="var(--metal)" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M20 72h120v56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="var(--bois)"/>
-        <g clip-path="url(#coffre-clip-corps)">
-          <rect x="20" y="72" width="120" height="6" fill="var(--bois-clair)" opacity=".7"/>
-          <path d="M20 93h120M20 114h120" stroke="var(--bois-fonce)" stroke-width="3"/>
-          <path d="M30 84c10-2 20-1 26 0M98 102c12-2 22-1 30 1M34 124c8-1.5 16-1.5 22 0" fill="none" stroke="var(--bois-fonce)" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-          <rect x="40" y="72" width="12" height="64" fill="var(--metal)"/><rect x="108" y="72" width="12" height="64" fill="var(--metal)"/>
-          <path d="M20 118v18h18v-7H27v-11zM140 118v18h-18v-7h11v-11z" fill="var(--metal)"/>
-        </g>
-        <g fill="var(--metal-clair)">
-          <circle cx="46" cy="82" r="2.2"/><circle cx="46" cy="104" r="2.2"/><circle cx="46" cy="126" r="2.2"/>
-          <circle cx="114" cy="82" r="2.2"/><circle cx="114" cy="104" r="2.2"/><circle cx="114" cy="126" r="2.2"/>
-        </g>
-        <path d="M20 72h120v56a6 6 0 0 1-6 6H26a6 6 0 0 1-6-6z" fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M66 72h28v22a6 6 0 0 1-6 6H72a6 6 0 0 1-6-6z" fill="var(--serrure)" stroke="#3b2a1e" stroke-width="3.5" stroke-linejoin="round"/>
-        <path d="M80 79.5a4 4 0 0 1 2 7.4l1.2 6.1h-6.4l1.2-6.1a4 4 0 0 1 2-7.4z" fill="#3b2a1e"/>
-      </g>
-      <!-- Couvercle fermé (bombé). -->
-      <g class="couvercle-ferme">
-        <path d="M20 72V52c0-21 20-32 60-32s60 11 60 32v20z" fill="var(--bois-clair)"/>
-        <g clip-path="url(#coffre-clip-couvercle)">
-          <path d="M20 62h120v10H20z" fill="var(--bois)"/>
-          <path d="M20 46c20-10 100-10 120 0M24 34c22-9 90-9 112 0" fill="none" stroke="var(--bois)" stroke-width="2.6"/>
-          <rect x="40" y="18" width="12" height="56" fill="var(--metal)"/><rect x="108" y="18" width="12" height="56" fill="var(--metal)"/>
-          <path d="M34 36c10-8 26-11 42-12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".4"/>
-        </g>
-        <g fill="var(--metal-clair)"><circle cx="46" cy="40" r="2.2"/><circle cx="46" cy="58" r="2.2"/><circle cx="114" cy="40" r="2.2"/><circle cx="114" cy="58" r="2.2"/></g>
-        <path class="gemme" d="M80 27l9 9-9 11-9-11z" fill="#4fd1ff" stroke="#3b2a1e" stroke-width="2.5" stroke-linejoin="round"/>
-        <path d="M20 72V52c0-21 20-32 60-32s60 11 60 32v20z" fill="none" stroke="#3b2a1e" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M70 58h20v14H70z" fill="var(--serrure)" stroke="#3b2a1e" stroke-width="3.5" stroke-linejoin="round"/>
-      </g>
-    </svg>
+    <!-- Coffre illustré (v11.98, dessins de l'utilisateur : img/coffres/). Même animation qu'avant : le coffre tremble,
+         le coffre fermé s'aplatit, le coffre ouvert se redresse, la lueur et les étoiles sortent.
+         Les images sont choisies par js/recompenses.js selon le type (jour et simple : bois). -->
+    <div class="coffre-grand coffre-jour" id="coffre-grand">
+      <svg class="coffre-eclat" viewBox="0 0 160 150" aria-hidden="true">
+        <path d="M80 82L58 18h44zM80 82L18 34l14-12zM80 82l62-48-14-12zM80 82L4 66l4-14zM80 82l76-16-4-14z" fill="#ffe680" opacity=".75"/>
+      </svg>
+      <img class="couvercle-ferme" id="coffre-img-ferme" src="img/coffres/bois.webp" alt="" width="270" height="297" loading="lazy">
+      <img class="couvercle-ouvert" id="coffre-img-ouvert" src="img/coffres/bois-ouvert.webp" alt="" width="270" height="297" loading="lazy">
+    </div>
     <span class="coffre-volees" id="coffre-volees"></span>
   </div>
   <p class="coffre-gain" id="coffre-gain" role="status" aria-live="polite"></p>
@@ -1146,10 +1078,10 @@
   <ul class="regles-etoiles">
     <li><svg class="ico" aria-hidden="true"><use href="#i-etoile"/></svg><span><strong>Aventure gagnée</strong> : 1 étoile par tronc coupé, pierre taillée… récolté par l’équipe.</span></li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-defi"/></svg><span><strong>Défi du jour gagné</strong> : les étoiles de la partie sont triplées (×3, une fois par jour).</span></li>
-    <li><svg class="ico coffre-jour" aria-hidden="true"><use href="#i-coffre"/></svg><span><strong>Coffre du jour</strong> : 5 à 20 étoiles, chaque jour où tu viens jouer.</span></li>
-    <li><svg class="ico coffre-mega" aria-hidden="true"><use href="#i-coffre"/></svg><span><strong>Méga coffre</strong> : 100 à 200 étoiles chaque fois que tu viens 5 jours d’affilée.</span></li>
-    <li><svg class="ico coffre-simple" aria-hidden="true"><use href="#i-coffre"/></svg><span><strong>Chaque nouveau niveau</strong> : un coffre simple (10 à 25 étoiles).</span></li>
-    <li><svg class="ico coffre-argent" aria-hidden="true"><use href="#i-coffre"/></svg><span><strong>Tous les 5 niveaux</strong> : un coffre d’argent (30 à 60 étoiles) ; tous les 10 niveaux, un coffre d’or (80 à 150 étoiles).</span></li>
+    <li><img class="ico ico-coffre coffre-jour" src="img/coffres/bois-mini.webp" alt="" loading="lazy" width="128" height="128"><span><strong>Coffre du jour</strong> : 5 à 20 étoiles, chaque jour où tu viens jouer.</span></li>
+    <li><img class="ico ico-coffre coffre-mega" src="img/coffres/mega-mini.webp" alt="" loading="lazy" width="128" height="128"><span><strong>Méga coffre</strong> : 100 à 200 étoiles chaque fois que tu viens 5 jours d’affilée.</span></li>
+    <li><img class="ico ico-coffre coffre-simple" src="img/coffres/bois-mini.webp" alt="" loading="lazy" width="128" height="128"><span><strong>Chaque nouveau niveau</strong> : un coffre simple (10 à 25 étoiles).</span></li>
+    <li><img class="ico ico-coffre coffre-argent" src="img/coffres/argent-mini.webp" alt="" loading="lazy" width="128" height="128"><span><strong>Tous les 5 niveaux</strong> : un coffre d’argent (30 à 60 étoiles) ; tous les 10 niveaux, un coffre d’or (80 à 150 étoiles).</span></li>
     <li><svg class="ico" aria-hidden="true"><use href="#i-gemme"/></svg><span><strong>Pierres précieuses</strong> : parfois une en gagnant une partie ; dans chaque coffre : 1 (jour, simple), 2 (argent), 3 (or), 5 (méga coffre).</span></li>
   </ul>
   <div class="fin-actions">

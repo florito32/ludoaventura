@@ -490,3 +490,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 872 | Demande du 31/12/2026 (17 h 35) : « La lettre qui manque », une case est cachée par les choix ; les 3 lettres et le « ? » doivent être visibles (visuel validé) | fait à valider (v11.96) | ✅ local (4 formats, paysage) + CI |
 | 873 | Choix du 31/12 : même correction pour « Le chiffre qui manque » | fait à valider (v11.96) | ✅ local (4 formats, paysage) + CI |
 | 874 | Demande du 02/01/2027 : nouveau plateau pour l'aventure Savane ; choix : remplacer l'image, aucune empreinte ajoutée | fait à valider (v11.97) — 3e étape et ARRIVÉE décalées, « croix » devient « étape » (à valider) | ✅ local (4 formats) + CI |
+| 875 | Demande du 02/01/2027 : nouvelles illustrations des coffres (version sans ombre), même animation | fait à valider (v11.98) — bois = jour + simple ; dessins aussi en petites icônes (choix) | ✅ local (4 formats) + CI |
