@@ -40,6 +40,9 @@
   // ---------- Petits outils d'écriture ----------
   function etoiles(n) { return n + ' étoile' + (n > 1 ? 's' : ''); }
   function ico(id, classe) { return '<svg class="ico ' + (classe || '') + '" aria-hidden="true"><use href="#' + id + '"/></svg>'; }
+  // v11.99 : les coffres sont des illustrations (img/coffres/) ; le coffre du jour et le coffre simple partagent le bois.
+  var DESSINS = { jour: 'bois', simple: 'bois', argent: 'argent', or: 'or', mega: 'mega' };
+  function icoCoffre(type) { return '<img class="ico ico-coffre coffre-' + type + '" src="img/coffres/' + DESSINS[type] + '-mini.webp" alt="" width="128" height="128">'; }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   var NOMS_COFFRES = { jour: 'Coffre du jour', simple: 'Coffre simple', argent: 'Coffre d’argent', or: 'Coffre d’or', mega: 'Méga coffre' };
   function gemmes(n) { return n + ' pierre' + (n > 1 ? 's' : '') + ' précieuse' + (n > 1 ? 's' : ''); }
@@ -92,7 +95,9 @@
   function montrerCoffre(c) {
     actuel = { coffre: c, ouvert: false };
     $('coffre-titre').textContent = nomCoffre(c);
-    $('coffre-grand').setAttribute('class', 'coffre-grand coffre-' + c.type);
+    $('coffre-grand').className = 'coffre-grand coffre-' + c.type;
+    $('coffre-img-ferme').src = 'img/coffres/' + DESSINS[c.type] + '.webp';
+    $('coffre-img-ouvert').src = 'img/coffres/' + DESSINS[c.type] + '-ouvert.webp';
     $('coffre-scene').className = 'coffre-scene';
     $('coffre-scene').classList.remove('fini');
     $('coffre-volees').innerHTML = '';
@@ -190,11 +195,11 @@
       if (e.coffresNiveau[L] !== undefined) etat = '<span class="etat fait">Ouvert · +' + e.coffresNiveau[L] + ' ⭐</span>';
       else if (L <= nv.niveau) etat = '<button type="button" class="btn-petit" data-ouvrir="' + type + ':' + L + '">Ouvrir</button>';
       else etat = '<span class="etat">Dans ' + etoiles(E.seuil(L) - e.total) + '</span>';
-      h += '<li class="' + (L <= nv.niveau ? 'atteint' : '') + '">' + ico('i-coffre', 'coffre-' + type) +
+      h += '<li class="' + (L <= nv.niveau ? 'atteint' : '') + '">' + icoCoffre(type) +
         '<span class="palier"><strong>Niveau ' + L + '</strong><span>' + NOMS_COFFRES[type] + '</span></span>' + etat + '</li>';
     });
     if (paliers.indexOf(gros) < 0) {
-      h += '</ol><p class="prochain">' + ico('i-coffre', 'coffre-' + E.coffreDuNiveau(gros)) + '<span>Prochain gros coffre : <strong>' +
+      h += '</ol><p class="prochain">' + icoCoffre(E.coffreDuNiveau(gros)) + '<span>Prochain gros coffre : <strong>' +
         NOMS_COFFRES[E.coffreDuNiveau(gros)].toLowerCase() + '</strong> au niveau ' + gros + ', encore ' + etoiles(E.seuil(gros) - e.total) + '.</span></p><ol hidden>';
     }
     h += '</ol></section>';
@@ -203,7 +208,7 @@
     var coffreJour = v.coffreDuJourOuvert();
     var defisActifs = !!window.Defis;
     var taches = [{
-      ico: ico('i-coffre', 'coffre-jour'), nom: 'Coffre du jour',
+      ico: icoCoffre('jour'), nom: 'Coffre du jour',
       fait: coffreJour !== undefined, gain: coffreJour,
       action: '<button type="button" class="btn-petit" data-ouvrir="jour:' + auj + '">Ouvrir</button>'
     }];
@@ -228,19 +233,19 @@
     // Série de jours d'affilée vers le méga coffre (v6.38 ; remplace les 7 derniers jours, retirés à la demande de l'utilisateur).
     var vm = v.versMega(), megas = v.coffresAOuvrir().filter(function (c) { return c.type === 'mega'; });
     var cycle = vm.dans === 0 && vm.serie > 0 && e.coffresMega[auj] !== undefined ? vm.besoin : vm.dans;
-    h += '<section class="carte-page"><h3>Méga coffre</h3><p class="serie-mega">' + ico('i-coffre', 'coffre-mega') + '<span>' +
+    h += '<section class="carte-page"><h3>Méga coffre</h3><p class="serie-mega">' + icoCoffre('mega') + '<span>' +
       (vm.serie ? 'Tu es venu <strong id="serie-jours">' + jours(vm.serie) + '</strong> d’affilée.' : 'Viens jouer plusieurs jours de suite !') + ' ' +
       (cycle === vm.besoin ? 'Méga coffre gagné aujourd’hui !' : 'Encore <strong>' + jours(vm.besoin - cycle) + '</strong> pour le méga coffre (100 à 200 étoiles).') +
       '</span></p><ol class="serie-cases" aria-label="' + cycle + ' jour' + (cycle > 1 ? 's' : '') + ' sur ' + vm.besoin + '">';
     for (var s5 = 1; s5 <= vm.besoin; s5++) {
       h += '<li class="' + (s5 <= cycle ? 'fait' : '') + (s5 === vm.besoin ? ' mega' : '') + '">' +
-        (s5 === vm.besoin ? ico('i-coffre', 'coffre-mega') : '<span aria-hidden="true">' + (s5 <= cycle ? '✔' : s5) + '</span>') + '</li>';
+        (s5 === vm.besoin ? icoCoffre('mega') : '<span aria-hidden="true">' + (s5 <= cycle ? '✔' : s5) + '</span>') + '</li>';
     }
     h += '</ol>';
     if (megas.length) {
       h += '<ul class="taches-jour">';
       megas.forEach(function (c) {
-        h += '<li>' + ico('i-coffre', 'coffre-mega') + '<span class="t-nom">Méga coffre</span>' +
+        h += '<li>' + icoCoffre('mega') + '<span class="t-nom">Méga coffre</span>' +
           '<button type="button" class="btn-petit" data-ouvrir="mega:' + c.cle + '">Ouvrir</button></li>';
       });
       h += '</ul>';
@@ -361,7 +366,7 @@
     // Coffres de niveau ou méga coffres à ouvrir : ils s'ouvrent hors de la partie, dans la carte du joueur (v10.30).
     var avecCoffre = L.filter(function (y) { var v = y.id && compte.pourJoueur(y.id); return v && v.coffresAOuvrir().some(function (c) { return c.type !== 'jour'; }); });
     if (avecCoffre.length) {
-      h += '<p class="fin-coffre-note">' + ico('i-coffre', 'coffre-simple') + '<span>' + (seul ? 'Un coffre t’attend' : 'Un coffre attend ' + avecCoffre.map(function (y) { return esc(y.nom); }).join(', ')) + ' dans <strong>Mon compte</strong>.</span></p>';
+      h += '<p class="fin-coffre-note">' + icoCoffre('simple') + '<span>' + (seul ? 'Un coffre t’attend' : 'Un coffre attend ' + avecCoffre.map(function (y) { return esc(y.nom); }).join(', ')) + ' dans <strong>Mon compte</strong>.</span></p>';
     }
     box.innerHTML = h;
     box.hidden = false;

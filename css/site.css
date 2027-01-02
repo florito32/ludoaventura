@@ -1655,15 +1655,8 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 /* ---------- Étoiles, coffres et progression (v6.36) ---------- */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .ico { width: 1.6em; height: 1.6em; flex: none; display: inline-block; vertical-align: middle; }
-/* Couleurs des coffres (icône #i-coffre et grand coffre de la fenêtre) : bois, argent, or. */
-.coffre-jour, .coffre-coffre-jour { --bois: #a0612b; --bois-clair: #c98445; --bois-fonce: #6e3f18; --metal: #5a4636; --metal-clair: #e9d9c4; --serrure: #ffd23f; }
-.coffre-simple, .coffre-coffre-simple { --bois: #8a5a2b; --bois-clair: #b07a45; --bois-fonce: #5c3a17; --metal: #5a4636; --metal-clair: #d9c8b0; --serrure: #c9b28a; } /* coffre simple (v6.46) : bois brut */
-.coffre-argent, .coffre-coffre-argent { --bois: #8f9ba6; --bois-clair: #c9d2da; --bois-fonce: #5f6b75; --metal: #4a545d; --metal-clair: #f4f7fa; --serrure: #ffffff; }
-.coffre-or, .coffre-coffre-or { --bois: #d99a12; --bois-clair: #ffc93c; --bois-fonce: #a36f00; --metal: #8d5f00; --metal-clair: #fff1b8; --serrure: #fff3b0; }
-/* Méga coffre (5 jours d'affilée, v6.38) : violet, ferrures dorées, pierre bleue sur le couvercle. */
-.coffre-mega, .coffre-coffre-mega { --bois: #6b3fa0; --bois-clair: #9b6fd6; --bois-fonce: #44246c; --metal: #d99a12; --metal-clair: #fff1b8; --serrure: #ffd23f; }
-.coffre-grand .gemme { display: none; }
-.coffre-grand.coffre-mega .gemme { display: inline; }
+/* Coffres illustrés (v11.99) : petites icônes, sans déformation. */
+img.ico-coffre { object-fit: contain; }
 
 /* Accueil : barre en haut (étoiles + niveau, défi du jour, coffre). */
 .accueil { position: relative; }
@@ -1878,27 +1871,25 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 
 /* Fenêtre d'ouverture d'un coffre. */
 .coffre-fenetre { width: min(380px, calc(100vw - 32px)); }
-.coffre-scene { position: relative; display: block; margin: 34px auto 0; padding: 0; border: 0; background: none; cursor: pointer; width: 190px; max-width: 60vw; }
+.coffre-scene { position: relative; display: block; margin: 8px auto 0; padding: 0; border: 0; background: none; cursor: pointer; width: min(190px, 60vw, 26vh); } /* 26vh : téléphone couché, titre et bouton restent visibles */
 .coffre-scene.ouvert { cursor: default; }
-.coffre-grand { display: block; width: 100%; height: auto; overflow: visible; }
-/* Ouverture par devant (v6.38) : le couvercle fermé s'aplatit vers la charnière (y = 60 dans le dessin),
-   puis le dessous du couvercle se relève derrière ; lueur, trésor et étoiles sortent de l'intérieur. */
-.couvercle-ferme, .couvercle-ouvert { transform-box: view-box; transform-origin: 80px 60px; }
-.couvercle-ouvert { transform: scaleY(0); }
-.coffre-eclat, .coffre-tresor { opacity: 0; }
-.coffre-eclat { transform-box: view-box; transform-origin: 80px 66px; transform: scale(.3); transition: opacity .3s .25s, transform .6s .25s; }
+.coffre-grand { position: relative; width: 100%; aspect-ratio: 270 / 297; }
+/* Les deux dessins (fermé, ouvert) sont superposés, posés sur la même ligne de sol : l'ouverture aplatit le premier
+   puis redresse le second, depuis le bas du coffre. La lueur reste derrière. */
+.couvercle-ferme, .couvercle-ouvert { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; transform-origin: 50% 100%; }
+.couvercle-ouvert { opacity: 0; transform: scaleY(.75); }
+.coffre-eclat { position: absolute; left: 0; bottom: 0; width: 100%; overflow: visible; opacity: 0; transform-origin: 50% 55%; transform: scale(.3); transition: opacity .3s .25s, transform .6s .25s; }
 .coffre-scene.tremble .coffre-grand { animation: tremble .12s linear infinite; }
 @keyframes tremble { 0% { transform: rotate(-3deg); } 50% { transform: rotate(3deg) translateY(-2px); } 100% { transform: rotate(-3deg); } }
 .coffre-scene.ouvert .couvercle-ferme { animation: couvercle-se-leve .2s ease-in forwards; }
 .coffre-scene.ouvert .couvercle-ouvert { animation: couvercle-derriere .35s cubic-bezier(.3, 1.6, .5, 1) .2s forwards; }
-.coffre-scene.ouvert .coffre-tresor { opacity: 1; transition: opacity .2s .15s; }
 .coffre-scene.ouvert .coffre-eclat { opacity: 1; transform: none; }
 .coffre-scene.ouvert .coffre-grand { animation: coffre-saute .5s ease-out; }
-@keyframes couvercle-se-leve { to { transform: scaleY(0); } }
-@keyframes couvercle-derriere { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes couvercle-se-leve { 99% { opacity: 1; } to { transform: scaleY(.75); opacity: 0; } }
+@keyframes couvercle-derriere { from { opacity: 1; transform: scaleY(.75); } to { opacity: 1; transform: scaleY(1); } }
 @keyframes coffre-saute { 0% { transform: none; } 30% { transform: translateY(-6px) scale(1.04, .97); } 60% { transform: scale(.98, 1.03); } 100% { transform: none; } }
-/* Les étoiles sortent par l'ouverture du coffre (à 44 % de la hauteur du dessin) et montent en éventail. */
-.coffre-volees { position: absolute; left: 50%; top: 44%; width: 0; height: 0; pointer-events: none; }
+/* Les étoiles sortent par l'ouverture du coffre (à 55 % de la hauteur du dessin) et montent en éventail. */
+.coffre-volees { position: absolute; left: 50%; top: 55%; width: 0; height: 0; pointer-events: none; }
 .coffre-volees span { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; opacity: 0;
   animation: envol 1.2s cubic-bezier(.2, .8, .3, 1) calc(.3s + var(--d)) forwards; transform: rotate(var(--a)); }
 .coffre-volees span .ico { transform: rotate(calc(-1 * var(--a))); }
@@ -1910,9 +1901,9 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 @media (prefers-reduced-motion: reduce) {
   .pastille-coffre.a-ouvrir .ico, .coffre-scene.tremble .coffre-grand, .coffre-scene.ouvert .coffre-grand, .coffre-volees span { animation: none; }
   .coffre-volees span { opacity: 1; }
-  .coffre-scene.ouvert .couvercle-ferme { animation: none; transform: scaleY(0); }
-  .coffre-scene.ouvert .couvercle-ouvert { animation: none; transform: none; }
-  .coffre-eclat, .coffre-scene.ouvert .coffre-tresor { transition: none; }
+  .coffre-scene.ouvert .couvercle-ferme { animation: none; opacity: 0; }
+  .coffre-scene.ouvert .couvercle-ouvert { animation: none; opacity: 1; transform: none; }
+  .coffre-eclat { transition: none; }
 }
 
 /* Fin de partie : étoiles gagnées. */
@@ -4078,3 +4069,9 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .mj-lmanque .mjm-aire, .mj-manque .mjm-aire { container-type: inline-size; }
 .mj-lmanque .mjm-suite, .mj-manque .mjm-suite { --ecart: clamp(6px, 2.4cqw, 16px); gap: var(--ecart); padding-inline: 10px; box-sizing: border-box; }
 .mj-lmanque .mjm-case, .mj-manque .mjm-case { --cote: min(110px, calc((100cqw - 20px - 3 * var(--ecart)) / 4)); width: var(--cote); min-width: 0; max-height: none; border-radius: min(16px, calc(var(--cote) * .22)); font-size: min(3.4rem, calc(var(--cote) * .55)); }
+/* v11.99 : téléphone couché, marges réduites dans la fenêtre du coffre pour que titre, coffre et bouton tiennent sans défiler. */
+@media (orientation: landscape) and (max-height: 440px) {
+  .coffre-fenetre .coffre-scene { margin-top: 2px; }
+  .coffre-fenetre .coffre-gain { min-height: 0; margin-top: 4px; font-size: .95rem; }
+  .coffre-fenetre h2 { margin-block: 0 2px; font-size: 1.2rem; }
+}

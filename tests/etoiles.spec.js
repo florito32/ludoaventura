@@ -378,7 +378,7 @@ test('carte du joueur : le « ? » à côté des étoiles explique comment en ga
   // Le bouton coffre (sans texte, nom accessible « Mes coffres ») est au même endroit que l'ancien « Mes étoiles ».
   const btn = carte.getByRole('button', { name: 'Mes coffres' });
   expect(await btn.evaluate((b) => b.textContent.trim())).toBe('');
-  expect(await btn.evaluate((b) => b.querySelector('svg use').getAttribute('href'))).toBe('#i-coffre');
+  expect(await btn.evaluate((b) => b.querySelector('img').getAttribute('src'))).toBe('img/coffres/bois-mini.webp');
   const bb = await btn.boundingBox();
   expect(bb.width).toBeGreaterThanOrEqual(44); expect(bb.height).toBeGreaterThanOrEqual(44);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);

@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '11.99', date: '2027-01-02', changes: [
+    "Nouveaux coffres illustrés (bois, argent, or, méga), fermés et ouverts, avec la même animation d’ouverture."
+  ] },
   { v: '11.98', date: '2027-01-02', changes: [
     "Chaque blason a maintenant 5 niveaux : un bandeau de 1 à 5, avec ses étoiles, se pose au-dessus du blason, à ses couleurs.",
     "Le sentier « Mes blasons » compte 100 étapes, une par niveau. Animation « Nouveau niveau ! » à chaque bandeau gagné, « Nouveau blason ! » au changement de blason."

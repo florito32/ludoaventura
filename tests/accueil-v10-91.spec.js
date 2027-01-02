@@ -75,7 +75,7 @@ test('« Mon compte » : un coffre qui remue dans l’angle tant qu’un coffre 
   // Un nouveau joueur a toujours son coffre du jour à ouvrir.
   await expect(coffre).toBeVisible();
   await expect(page.locator('#compte-coffre-aide')).toHaveText(/un coffre t’attend/);
-  expect(await coffre.locator('svg').evaluate((e) => getComputedStyle(e).animationName)).not.toBe('none'); // il remue
+  expect(await coffre.locator('img').evaluate((e) => getComputedStyle(e).animationName)).not.toBe('none'); // il remue
   // Il est dans un angle de la pastille (bas droite), sans sortir de l'écran ni cacher le bonhomme.
   const p = await page.locator('#btn-compte').boundingBox(), c = await coffre.boundingBox(), vp = page.viewportSize();
   expect(c.x + c.width / 2, 'à droite').toBeGreaterThan(p.x + p.width * 0.6);
