@@ -74,7 +74,7 @@
         liste.forEach(function (j) {
           var pris = slots.indexOf(j.id) >= 0 && slots[ouvert] !== j.id, p = perso(j.perso);
           h += '<button type="button" class="cj-profil" data-choisir="' + esc(j.id) + '"' + (pris ? ' disabled' : '') + (slots[ouvert] === j.id ? ' aria-pressed="true"' : '') + '>' +
-            '<span class="cj-visages"><img src="' + esc(p.image) + '" alt="" width="52" height="52">' + window.Blasons.img(window.Blasons.rang(j), 'cj-blason') + '</span><span class="cj-pnom">' + esc(j.nom) + '</span>' +
+            '<span class="cj-visages"><img src="' + esc(p.image) + '" alt="" width="52" height="52">' + window.Blasons.ecu(window.Blasons.niveau(j), 'cj-blason') + '</span><span class="cj-pnom">' + esc(j.nom) + '</span>' +
             (pris ? '<small>Déjà dans la partie</small>' : '') + '</button>';
         });
         if (opts.surCreer) h += '<button type="button" class="cj-profil cj-creer" data-creer="1"><span aria-hidden="true">＋</span><small>Créer un joueur</small></button>';

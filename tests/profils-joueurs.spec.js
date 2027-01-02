@@ -33,9 +33,9 @@ for (const f of [
   { nom: 'téléphone en paysage', w: 915, h: 412, lignes: 1 },
   { nom: 'tablette en paysage', w: 1138, h: 712, lignes: 1 },
 ]) {
-  test(`carte d'un profil sur ${f.nom} : une seule ligne (moins de 110 px), tout visible`, async ({ page }) => {
+  test(`carte d'un profil sur ${f.nom} : une seule ligne (moins de 130 px), tout visible`, async ({ page }) => {
     await ouvrir(page, f.w, f.h);
-    for (const h of await hauteurs(page)) expect(h, 'hauteur de la carte').toBeLessThan(110);
+    for (const h of await hauteurs(page)) expect(h, 'hauteur de la carte').toBeLessThan(130); // bandeaux sur les blasons : ~30 px de plus (choix du 02/01/2027)
     // Visage, nom, niveau, coffre, statistiques et poubelle sont sur la même ligne.
     const c = page.locator('.joueur-carte').first();
     const ys = [];

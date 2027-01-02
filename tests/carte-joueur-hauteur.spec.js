@@ -38,7 +38,7 @@ for (const f of [
       if (nom.long) continue;
       const av = (await c.locator('.joueur-avatar').boundingBox()).height;
       const carte = (await c.boundingBox()).height;
-      expect(carte, 'carte = hauteur du visage + marges').toBeLessThan(av + 40);
+      expect(carte, 'carte un peu plus haute depuis les bandeaux (choix du 02/01/2027)').toBeLessThan(av + 70);
       const coffre = c.locator('[data-act="coffres"]');
       if (await coffre.count()) expect((await coffre.boundingBox()).height, 'bouton coffre sur une ligne').toBeLessThan(60);
     }
