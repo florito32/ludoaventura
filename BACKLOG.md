@@ -494,3 +494,4 @@ Numéros : toujours relire la dernière ligne de `main` juste avant la fusion (d
 | 876 | Idem : chaque bandeau prend la couleur dominante de son blason (ruban et dorures) | fait à valider (v11.98) — couleurs et réglages choisis sur la page de test (12 h 11) | ✅ local (4 formats) + CI |
 | 877 | Choix du 02/01 : sentier à 100 étapes, bandeaux aussi sur la carte (un peu plus haute), au choix des joueurs, dans la liste, et animation à chaque niveau | fait à valider (v11.98) | ✅ local (4 formats) + CI |
 | 878 | Demande du 02/01/2027 : nouvelles illustrations des coffres (version sans ombre), même animation | fait à valider (v11.99) — bois = jour + simple ; dessins aussi en petites icônes (choix) | ✅ local (4 formats) + CI |
+| 879 | Demande du 02/01/2027 : mini-jeux, favori en cœur au lieu de l'étoile, rouge rosé quand sélectionné (choix : fond blanc, cœur rouge ; cœur aussi devant la ligne « Favoris ») | fait à valider (v12.0) | ✅ local (4 formats) + CI |

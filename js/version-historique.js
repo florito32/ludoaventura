@@ -2,6 +2,9 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
+  { v: '12.0', date: '2027-01-02', changes: [
+    "Mini-jeux : le bouton favori est un cœur (à la place de l'étoile), plein et rouge rosé quand il est sélectionné."
+  ] },
   { v: '11.99', date: '2027-01-02', changes: [
     "Nouveaux coffres illustrés (bois, argent, or, méga), fermés et ouverts, avec la même animation d’ouverture."
   ] },

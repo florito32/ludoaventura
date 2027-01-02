@@ -13,7 +13,7 @@
 // Liste (v10.54, demande du 25/11/2026) : une petite tuile par jeu (icône + nom, rien d'autre : les 10 étoiles sont dites en haut de
 // l'écran) avec, à côté, une pastille « i » rouge qui ouvre une fenêtre : nom du jeu, explication (champ « aide ») et capture d'écran
 // de la partie (img/minijeux/<id>.webp, faite par outils/captures_minijeux.py). Ça vaut pour tous les jeux de JEUX, y compris les futurs.
-// v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec étoile « favori » et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
+// v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec cœur « favori » (étoile avant la v12.0) et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
 // v11.19 (10/12/2026) : « Lire l'heure » (js/mj-heures.js), seul jeu de la nouvelle catégorie « Lire l'heure ».
 // Pour en ajouter un : une ligne dans JEUX (avec « cats » et « mots ») (+ sa capture : python3 outils/captures_minijeux.py <id>), et soit sa fonction de départ dans DEPARTS (elle rend { carte, titre… }), soit un champ
 // « module » : un script qui expose window.X.monter(hote, { fini(gagne, ligneHtml) }) et rend { detruire() }.
@@ -85,7 +85,7 @@
   // ---------- Les lignes (catégories) ----------
   // v10.91 (demande du 02/12/2026) : la liste est faite de lignes, une par catégorie ; un jeu peut être dans plusieurs lignes
   // (champ « cats » de JEUX). Sur téléphone une ligne défile de droite à gauche ; sur tablette et ordinateur elle passe à la ligne.
-  // Les lignes « Favoris » (étoile de chaque tuile) et « Quiz » sont fabriquées ; les mots-clés « mots » ne servent qu'à la recherche.
+  // Les lignes « Favoris » (cœur de chaque tuile) et « Quiz » sont fabriquées ; les mots-clés « mots » ne servent qu'à la recherche.
   var CATEGORIES = [
     { id: 'lettres', nom: 'Lettres', icone: '🔤' },
     { id: 'chiffres', nom: 'Chiffres', icone: '🔢' },
@@ -102,7 +102,7 @@
     { id: 'action', nom: 'Action', icone: '🏃' },
     { id: 'relier', nom: 'Relier', icone: '🔗' }
   ];
-  var FAVORIS = { id: 'favoris', nom: 'Favoris', icone: '⭐' };
+  var FAVORIS = { id: 'favoris', nom: 'Favoris', icone: '❤️' };
   // Quiz éclatés (v10.91) : « Quiz Culture générale » (tous les thèmes), puis un quiz par période d'Histoire et par famille de Géographie.
   // Chaque tuile ouvre une préparation qui ne demande que le niveau (1 à 10), puis la partie (js/mj-quiz.js, option « quiz »).
   var NOMS_COURTS = { xix: 'XIXe siècle' }; // « Révolution et XIXe siècle » est trop long pour une tuile
@@ -152,9 +152,9 @@
     if (k >= 0) memoire.splice(k, 1); else memoire.push(id);
     return k < 0;
   }
-  // v11.5 (demande du 03/12/2026) : étoile « favori » dessinée en SVG (choix de l'utilisateur sur la page de test : pointes de 60° au lieu de 36° pour le caractère ★,
-  // pointes arrondies à 44 %, creux à 28 %, 65 % de la pastille, contour 1,7). Vide = contour seul ; favori = pleine (couleur : currentColor, fixée par le CSS).
-  var ETOILE = '<svg class="minijeu-etoile" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M-3.5 -43.9Q0.0 -50.0 3.5 -43.9L13.8 -26.0Q16.1 -22.1 20.5 -21.2L40.6 -16.9Q47.6 -15.5 42.8 -10.2L29.0 5.1Q26.0 8.5 26.5 12.9L28.6 33.4Q29.4 40.5 22.9 37.6L4.1 29.2Q0.0 27.4 -4.1 29.2L-22.9 37.6Q-29.4 40.5 -28.6 33.4L-26.5 12.9Q-26.0 8.5 -29.0 5.1L-42.8 -10.2Q-47.6 -15.5 -40.6 -16.9L-20.5 -21.2Q-16.1 -22.1 -13.8 -26.0Z"/></svg>';
+  // v12.0 (demande du 02/01/2027) : le favori est un cœur (à la place de l'étoile de la v11.5), dessiné en SVG. Vide = contour seul ;
+  // favori = plein, rouge rosé sur pastille blanche (choix de l'utilisateur, couleurs fixées par le CSS).
+  var COEUR = '<svg class="minijeu-coeur" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M0 44C-8 38 -46 14 -46 -14C-46 -30 -34 -41 -21 -41C-11 -41 -4 -35 0 -27C4 -35 11 -41 21 -41C34 -41 46 -30 46 -14C46 14 8 38 0 44Z"/></svg>';
   // v10.92 : la tuile est une image (nom du jeu compris, tuile « A » validée pour les 24 jeux le 02/12/2026) ; le nom reste dans le bouton pour les
   // lecteurs d'écran. v10.99 : chaque quiz a sa tuile illustrée (img/minijeux/tuiles/quiz-<matière>-<thème>.webp, planche du 02/12/2026). Aucune image n'a d'étoile ni de « i » dessinés : seuls les vrais boutons s'affichent.
   function enAnglais(j) { return (j.cats || []).indexOf('anglais') >= 0; }
@@ -163,9 +163,9 @@
       '<img class="minijeu-img" src="' + TUILES + (j.tuile || j.id) + '.webp" alt="" width="400" height="308" decoding="async">' +
       '<span class="visually-hidden minijeu-nom">' + esc(j.nom) + '</span></button>' +
       '<button type="button" class="minijeu-fav" data-fav="' + j.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + (fav ? 'Retirer ' : 'Mettre ') + esc(j.titre || j.nom) + (fav ? ' des favoris' : ' en favori') + '">' +
-      ETOILE + '</button>' +
+      COEUR + '</button>' +
       '<button type="button" class="minijeu-info" data-info="' + j.id + '" aria-label="Comment on joue à ' + esc(j.titre || j.nom) + ' ?"><span aria-hidden="true">i</span></button>' +
-      // v11.46 (demande du 12/12/2026) : drapeau britannique en bas à droite des tuiles des jeux en anglais, même taille que « i » et l'étoile.
+      // v11.46 (demande du 12/12/2026) : drapeau britannique en bas à droite des tuiles des jeux en anglais, même taille que « i » et le cœur.
       (enAnglais(j) ? '<span class="minijeu-langue" role="img" aria-label="Jeu en anglais"></span>' : '') + '</div>';
   }
   function ligne(cat, jeux, fav) {

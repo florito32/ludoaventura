@@ -2370,7 +2370,7 @@ img.ico-coffre { object-fit: contain; }
 
 /* ---------- Mini-jeux (v10.41, js/minijeux.js) : la liste, puis le jeu et son résultat ---------- */
 /* v10.92 (demande du 02/12/2026) : tuiles illustrées (images 200 × 154 avec le nom du jeu) ; --t = largeur de la tuile (148 px, validée par l'utilisateur ; 124 px
-   sur téléphone, où les lignes défilent). La pastille « i » (rouge, 22 % de la largeur, validée) est sur le coin haut droit, l'étoile « favori » sur le coin haut gauche. */
+   sur téléphone, où les lignes défilent). La pastille « i » (rouge, 22 % de la largeur, validée) est sur le coin haut droit, le cœur « favori » sur le coin haut gauche. */
 .minijeu-case { --t: 148px; position: relative; width: var(--t); flex: none; }
 .minijeu-carte { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 13%; background: none; box-shadow: none; font: inherit; line-height: 0; cursor: pointer; }
 .minijeu-img { display: block; width: 100%; height: auto; }
@@ -2381,7 +2381,7 @@ img.ico-coffre { object-fit: contain; }
   border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 calc(var(--t) * .13)/1 Georgia, "Times New Roman", serif; cursor: pointer; }
 .minijeu-info::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
 .minijeu-info:hover { filter: brightness(1.1); }
-/* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, une étoile « favori » en haut à gauche de chaque tuile (comme le « i » en haut à droite)
+/* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, un cœur « favori » (étoile avant la v12.0) en haut à gauche de chaque tuile (comme le « i » en haut à droite)
    et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
 /* v11.73 (demande du 14/12/2026) : la recherche est dans le bandeau vert, à droite du titre « Mini-jeux » (3e colonne de la barre) ; le parchemin est
    entièrement réservé aux tuiles. L'étiquette « Chercher un jeu » reste pour les lecteurs d'écran (visually-hidden). */
@@ -2401,11 +2401,11 @@ img.ico-coffre { object-fit: contain; }
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
 .minijeu-fav { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * -.065); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 calc(var(--t) * .13)/1 system-ui, sans-serif; cursor: pointer; }
-/* v11.5 : étoile SVG (remplace le caractère ★/☆, trop pointu) ; 65 % de la pastille. Vide : contour brun seul ; favori : pleine. */
-.minijeu-etoile { display: block; width: 65%; height: 65%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 6.8; stroke-linejoin: round; }
-.minijeu-fav[aria-pressed="true"] .minijeu-etoile { fill: currentColor; stroke: none; }
+/* v12.0 : cœur SVG (remplace l'étoile) ; 65 % de la pastille. Vide : contour brun seul ; favori : plein, rouge rosé, pastille blanche. */
+.minijeu-coeur { display: block; width: 65%; height: 65%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 8; stroke-linejoin: round; }
+.minijeu-fav[aria-pressed="true"] .minijeu-coeur { fill: currentColor; stroke: none; }
 .minijeu-fav::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
-.minijeu-fav[aria-pressed="true"] { background: #ffd23f; }
+.minijeu-fav[aria-pressed="true"] { color: #e0335f; }
 .minijeu-fav:hover { filter: brightness(1.05); }
 .minijeu-fav:active { transform: scale(.92); }
 .quiz-theme { margin: 0 0 8px; font-weight: 800; font-size: 1.1rem; text-align: center; }
@@ -2414,7 +2414,7 @@ img.ico-coffre { object-fit: contain; }
     -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 24px), transparent); }
   .mj-ligne .mj-rail::-webkit-scrollbar { display: none; }
   .mj-ligne .minijeu-case { scroll-snap-align: start; }
-  .minijeu-case { --t: 93px; } /* v11.73 : 75 % de 124 px ; la pastille « i », l'étoile et le drapeau suivent (proportionnels à --t) : au moins 2 lignes de tuiles visibles */
+  .minijeu-case { --t: 93px; } /* v11.73 : 75 % de 124 px ; la pastille « i », le cœur et le drapeau suivent (proportionnels à --t) : au moins 2 lignes de tuiles visibles */
   /* v11.73 : marges internes des lignes réduites sur téléphone pour voir au moins 2 lignes de tuiles, même en paysage (667 × 375) ;
      l'écart de 16 px entre deux lignes et le titre à 1,4 rem (choix du 02/12/2026) ne changent pas. */
   .mj-ligne { padding-top: 6px; padding-bottom: 0; }

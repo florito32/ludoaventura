@@ -138,7 +138,7 @@ test('Tuiles : angles du bas sans liseré beige (peu de pixels opaques dans le c
 
 // v11.1 (demande du 02/12/2026) : téléphone, la ligne défile et la tuile se cale au bord gauche ; l'étoile « favori » dépasse de 8 px à gauche de la tuile
 // et était coupée. Chaque tuile, une fois calée, doit avoir son étoile entière dans la ligne.
-test('Téléphone : l’étoile « favori » n’est jamais coupée à gauche quand une tuile se cale au bord de la ligne', async ({ page }) => {
+test('Téléphone : le cœur « favori » n’est jamais coupé à gauche quand une tuile se cale au bord de la ligne', async ({ page }) => {
   await liste(page);
   const coupees = await page.evaluate(async () => {
     const bad = [];
