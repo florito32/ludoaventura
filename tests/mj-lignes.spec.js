@@ -212,7 +212,7 @@ test('Séparateurs : fonds alternés (vert, ocre), 16 px entre deux lignes, titr
   expect(r.debord).toBe(false);
 });
 
-// v11.5 : l'icône « favori » est un dessin SVG (pas un caractère). v11.98 (demande du 02/01/2027) : c'est un cœur, plus une étoile.
+// v11.5 : l'icône « favori » est un dessin SVG (pas un caractère). v11.99 (demande du 02/01/2027) : c'est un cœur, plus une étoile.
 test('Favoris : le cœur est un SVG, vide (contour seul) puis pleine, et tient dans la pastille', async ({ page }) => {
   await liste(page);
   const fav = ligne(page, 'lettres').locator('.minijeu-fav[data-fav="reperes"]');

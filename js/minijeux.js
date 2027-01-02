@@ -13,7 +13,7 @@
 // Liste (v10.54, demande du 25/11/2026) : une petite tuile par jeu (icône + nom, rien d'autre : les 10 étoiles sont dites en haut de
 // l'écran) avec, à côté, une pastille « i » rouge qui ouvre une fenêtre : nom du jeu, explication (champ « aide ») et capture d'écran
 // de la partie (img/minijeux/<id>.webp, faite par outils/captures_minijeux.py). Ça vaut pour tous les jeux de JEUX, y compris les futurs.
-// v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec cœur « favori » (étoile avant la v11.98) et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
+// v10.91 (02/12/2026) : la liste est en lignes par catégorie (champ « cats »), avec cœur « favori » (étoile avant la v11.99) et recherche (champ « mots »). Le quiz est éclaté en 12 tuiles.
 // v11.19 (10/12/2026) : « Lire l'heure » (js/mj-heures.js), seul jeu de la nouvelle catégorie « Lire l'heure ».
 // Pour en ajouter un : une ligne dans JEUX (avec « cats » et « mots ») (+ sa capture : python3 outils/captures_minijeux.py <id>), et soit sa fonction de départ dans DEPARTS (elle rend { carte, titre… }), soit un champ
 // « module » : un script qui expose window.X.monter(hote, { fini(gagne, ligneHtml) }) et rend { detruire() }.
@@ -152,7 +152,7 @@
     if (k >= 0) memoire.splice(k, 1); else memoire.push(id);
     return k < 0;
   }
-  // v11.98 (demande du 02/01/2027) : le favori est un cœur (à la place de l'étoile de la v11.5), dessiné en SVG. Vide = contour seul ;
+  // v11.99 (demande du 02/01/2027) : le favori est un cœur (à la place de l'étoile de la v11.5), dessiné en SVG. Vide = contour seul ;
   // favori = plein, rouge rosé sur pastille blanche (choix de l'utilisateur, couleurs fixées par le CSS).
   var COEUR = '<svg class="minijeu-coeur" viewBox="-60 -60 120 120" aria-hidden="true" focusable="false"><path d="M0 44C-8 38 -46 14 -46 -14C-46 -30 -34 -41 -21 -41C-11 -41 -4 -35 0 -27C4 -35 11 -41 21 -41C34 -41 46 -30 46 -14C46 14 8 38 0 44Z"/></svg>';
   // v10.92 : la tuile est une image (nom du jeu compris, tuile « A » validée pour les 24 jeux le 02/12/2026) ; le nom reste dans le bouton pour les
