@@ -1,5 +1,5 @@
 // v11.98 (demande du 02/01/2027) : les coffres sont les illustrations de l'utilisateur, avec la même animation d'ouverture.
-const { test, expect } = require('@playwright/test');
+const { test, expect } = require('./base');
 
 const CAS = [['jour', 'bois'], ['simple', 'bois'], ['argent', 'argent'], ['or', 'or'], ['mega', 'mega']];
 
@@ -11,8 +11,6 @@ for (const [type, dessin] of CAS) {
     await page.addInitScript(() => { window.AVENTURA_DUREE_COFFRE = 0; });
     await page.goto('./');
     await page.waitForFunction(() => window.Recompenses);
-    const invite = page.getByRole('button', { name: 'Jouer en invité' });
-    if (await invite.isVisible()) await invite.click();
     await page.evaluate((t) => window.Recompenses.ouvrirCoffres([{ type: t, cle: 'test', niveau: t === 'jour' || t === 'mega' ? 0 : 2 }]), type);
     const ferme = page.locator('#coffre-img-ferme');
     const ouvert = page.locator('#coffre-img-ouvert');
