@@ -126,7 +126,7 @@ test('Favoris : la liste ouverte se met à jour quand la synchronisation apporte
   expect(await noms(page)).toEqual(['Les bulles']);
 });
 
-// v11.97 (demande du 02/01/2027) : le favori est un cœur (plus une étoile) ; sélectionné, il est plein et rouge rosé sur pastille blanche.
+// v11.98 (demande du 02/01/2027) : le favori est un cœur (plus une étoile) ; sélectionné, il est plein et rouge rosé sur pastille blanche.
 test('Favoris : un cœur sur chaque tuile, rouge rosé quand il est sélectionné, et un cœur devant le titre de la ligne @smoke', async ({ page }) => {
   await appareil(page);
   await page.getByRole('button', { name: /Mini-jeux/ }).first().click();

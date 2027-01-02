@@ -2,8 +2,12 @@
 // (js/version.js). Séparé du numéro depuis l'audit du 17/11/2026 (backlog ligne 395) : les joueurs ne le
 // téléchargent plus, et une mise en ligne ajoute une entrée en tête de ce tableau.
 window.SITE_HISTORY = [
-  { v: '11.97', date: '2027-01-02', changes: [
+  { v: '11.98', date: '2027-01-02', changes: [
     "Mini-jeux : le bouton favori est un cœur (à la place de l'étoile), plein et rouge rosé quand il est sélectionné."
+  ] },
+  { v: '11.97', date: '2027-01-02', changes: [
+    "Savane : nouveau plateau, avec les animaux et les empreintes de patte.",
+    "Les textes parlent d’« étapes » plutôt que de « croix »."
   ] },
   { v: '11.96', date: '2026-12-31', changes: [
     "« La lettre qui manque » et « Le chiffre qui manque » : téléphone couché, les 4 cases sont entièrement visibles (la dernière passait sous les réponses)."

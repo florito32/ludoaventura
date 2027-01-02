@@ -2390,7 +2390,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
   border: var(--contour-fin) solid var(--encre); background: var(--rouge); color: #fff; font: italic 800 calc(var(--t) * .13)/1 Georgia, "Times New Roman", serif; cursor: pointer; }
 .minijeu-info::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
 .minijeu-info:hover { filter: brightness(1.1); }
-/* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, un cœur « favori » (étoile avant la v11.97) en haut à gauche de chaque tuile (comme le « i » en haut à droite)
+/* v10.91 (demande du 02/12/2026) : la liste en lignes par catégorie, un cœur « favori » (étoile avant la v11.98) en haut à gauche de chaque tuile (comme le « i » en haut à droite)
    et une recherche. Téléphone : chaque ligne défile de droite à gauche ; tablette et ordinateur : la ligne passe à la ligne, sans défilement horizontal. */
 /* v11.73 (demande du 14/12/2026) : la recherche est dans le bandeau vert, à droite du titre « Mini-jeux » (3e colonne de la barre) ; le parchemin est
    entièrement réservé aux tuiles. L'étiquette « Chercher un jeu » reste pour les lecteurs d'écran (visually-hidden). */
@@ -2410,7 +2410,7 @@ body:has(#ecran-accueil:not([hidden])) .ludo-bouton { top: auto; bottom: max(8px
 .mj-nombre, .mj-aucun { margin: 0; padding: 0 12px; text-align: center; font-weight: 700; }
 .minijeu-fav { position: absolute; top: calc(var(--t) * -.085); left: calc(var(--t) * -.065); width: calc(var(--t) * .22); height: calc(var(--t) * .22); padding: 0; display: grid; place-items: center; border-radius: 50%;
   border: var(--contour-fin) solid var(--encre); background: #fff; color: var(--encre); font: 800 calc(var(--t) * .13)/1 system-ui, sans-serif; cursor: pointer; }
-/* v11.97 : cœur SVG (remplace l'étoile) ; 65 % de la pastille. Vide : contour brun seul ; favori : plein, rouge rosé, pastille blanche. */
+/* v11.98 : cœur SVG (remplace l'étoile) ; 65 % de la pastille. Vide : contour brun seul ; favori : plein, rouge rosé, pastille blanche. */
 .minijeu-coeur { display: block; width: 65%; height: 65%; overflow: visible; fill: none; stroke: currentColor; stroke-width: 8; stroke-linejoin: round; }
 .minijeu-fav[aria-pressed="true"] .minijeu-coeur { fill: currentColor; stroke: none; }
 .minijeu-fav::after { content: ""; position: absolute; inset: -10px; border-radius: 50%; }
