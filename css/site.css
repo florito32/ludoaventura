@@ -4030,6 +4030,7 @@ span.mjf-bulle.posee { display: inline-flex; align-items: center; cursor: defaul
 .cj-profil .cj-visages .cj-blason .ecu-blason { width: 96.15%; }
 @media (max-height: 500px) { .cj-ligne .blason-btn { width: 34px; } }
 .cj-places:has(.cj-ligne:nth-child(3)) .blason-btn { width: 28px; min-height: 0; }
+@media (max-height: 500px) and (max-aspect-ratio: 6/5) { .cj-places:has(.cj-ligne:nth-child(3)) .blason-btn { width: 20px; } } /* écran carré à 4 joueurs : la page ne doit pas défiler */
 
 /* La page « Mes blasons » : plein écran. --fond-sentier = le décor (provisoire, en attendant l'image de l'utilisateur). */
 .blasons-page {
