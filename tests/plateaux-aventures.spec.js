@@ -59,11 +59,21 @@ test.describe('un plateau par aventure', () => {
         });
       }
       return res;
-    }, AVENTURES.map((a) => a[1]));
+    }, AVENTURES.map((a) => a[1]).filter((id) => id !== 'savane')); // Savane : empreintes, plus de croix (test suivant)
     for (const [id, nombres] of Object.entries(rouges)) {
       // DÉPART : la flèche rouge (pas toujours présente, ex. Far West) ; croix 1 à 4 et ARRIVÉE : toujours une croix rouge.
       // Exception connue (v11.17, backlog) : sur le plateau Préhistoire, un campement est dessiné à la place de la croix d'ARRIVÉE.
       nombres.slice(1).forEach((n, i) => { if (id === 'prehistoire' && i === 4) return; expect(n, id + ' case ' + (i + 1)).toBeGreaterThan(150); });
     }
+  });
+
+  test('Savane : la 3e étape et l\'ARRIVÉE sont décalées, les autres plateaux ne changent pas', async ({ page }) => {
+    await lancerPartie(page, { aventure: 'Savane' });
+    const cases = page.locator('#cases li');
+    await expect(cases.nth(3)).toHaveText('Étape 3');
+    await expect(cases.nth(3)).toHaveAttribute('style', /left: 76\.2%; top: 25%/);
+    await expect(cases.nth(5)).toHaveAttribute('style', /left: 73\.4%; top: 76\.8%/);
+    const fin = await page.evaluate(() => window.Aventura.trajet(0, 5).pop());
+    expect(fin).toEqual([73.4, 76.8]);
   });
 });

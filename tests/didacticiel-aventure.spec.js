@@ -59,7 +59,7 @@ test('première aventure en solo : chaque écran est expliqué, jusqu’à la fi
   test.setTimeout(120000);
   await preparer(page);
   await jusquAuPlateau(page);
-  await lire(page, 'Voici le plateau', '5 croix', 'Voici ton pion', 'Au centre', 'Ce compteur', 'à qui c’est de jouer', 'Avec « Menu »');
+  await lire(page, 'Voici le plateau', '5 étapes', 'Voici ton pion', 'Au centre', 'Ce compteur', 'à qui c’est de jouer', 'Avec « Menu »');
   await bulle(page, 'Première question');
   await degager(page);
   await page.locator('#tour-actions button').click();
@@ -73,7 +73,7 @@ test('première aventure en solo : chaque écran est expliqué, jusqu’à la fi
   await bulle(page, 'Appuie sur le dé');
   await degager(page);
   await page.locator('#de-plateau').press('Enter');
-  await lire(page, 'tes points s’ajoutent', 'Encore 4 croix');
+  await lire(page, 'tes points s’ajoutent', 'Encore 4 étapes');
   await bulle(page, 'Question suivante');
   await degager(page);
   await page.locator('#tour-actions button').click();
@@ -119,7 +119,7 @@ test('« Arrêter » coupe tout ; « Revoir le didacticiel » dans le Menu repre
   await page.locator('#tour-actions button').waitFor();
   await page.locator('#btn-menu').click();
   await page.locator('#btn-revoir-dida').click();
-  await lire(page, 'Voici le plateau', '5 croix');
+  await lire(page, 'Voici le plateau', '5 étapes');
   expect(await page.evaluate(() => window.Aventura.partie.ecran)).toBe('ecran-plateau');
 });
 
